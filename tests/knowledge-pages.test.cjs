@@ -33,7 +33,8 @@ test('real content: exactly the verified articles are published — landing, the
     ...topics.map((c) => `knowledge/category/${c}/index.html`), ...kb.ARTICLES.map((a) => `knowledge/${a.id}/index.html`)].sort());
   const locs = [...files['sitemap.xml'].matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   for (const a of kb.ARTICLES) assert.ok(locs.includes(`https://studio.klabs.co.nz/knowledge/${a.id}/`), a.id);
-  assert.equal(locs.length, 2 + topics.length + kb.ARTICLES.length);
+  // Studio, the public introduction (Q48), the index, topics and articles.
+  assert.equal(locs.length, 3 + topics.length + kb.ARTICLES.length);
   // Nothing else under /knowledge/ but what the generator made.
   const onDisk = [];
   const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).forEach((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : onDisk.push(path.relative(root, path.join(dir, e.name)))));
@@ -153,7 +154,7 @@ test('drafts are never linked: related links and the index show verified article
 test('sitemap lists exactly Studio, the index and the verified articles, with lastmod', () => {
   const sm = gen.generate(verifiedCopy())['sitemap.xml'];
   const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.deepEqual(locs, ['https://studio.klabs.co.nz/', 'https://studio.klabs.co.nz/knowledge/',
+  assert.deepEqual(locs, ['https://studio.klabs.co.nz/', 'https://studio.klabs.co.nz/rod-building-software/', 'https://studio.klabs.co.nz/knowledge/',
     'https://studio.klabs.co.nz/knowledge/category/techniques/', 'https://studio.klabs.co.nz/knowledge/category/repairs/',
     'https://studio.klabs.co.nz/knowledge/fixture-route-choice/', 'https://studio.klabs.co.nz/knowledge/fixture-layout-method/']);
   assert.equal((sm.match(/<lastmod>2026-11-27<\/lastmod>/g) || []).length, 5);
@@ -220,6 +221,9 @@ test('offline: the service worker still serves Studio from its cache but leaves 
   assert.equal(respond('https://studio.klabs.co.nz/knowledge/'), false);
   assert.equal(respond(`https://studio.klabs.co.nz/knowledge/${PROOF}/`), false);
   assert.equal(respond('https://studio.klabs.co.nz/knowledgeable'), true); // only the /knowledge/ folder is excluded
+  // Q48: the public introduction is a web page, never the app shell.
+  assert.equal(respond('https://studio.klabs.co.nz/rod-building-software/'), false);
+  assert.equal(respond('https://studio.klabs.co.nz/css/rod-building-software.css', 'no-cors'), true);
 });
 
 test('topic pages: every published article in the topic, its intro as heading text and description, canonical, breadcrumb', () => {

@@ -1,5 +1,5 @@
 // TEMPORARY DIAGNOSTIC surface: this cache id is also shown in Settings → Account → Sync diagnostics.
-const APP_SHELL_VERSION='build148-v301';
+const APP_SHELL_VERSION='build148-v302';
 const CACHE_PREFIX='klabs-studio-app-shell-';
 const CACHE=`${CACHE_PREFIX}${APP_SHELL_VERSION}`;
 const LEGACY_CACHE_PREFIX='klabs-studio-build';
@@ -146,6 +146,8 @@ self.addEventListener('fetch',(event)=>{
 	if(!inScope(requestUrl))return;
 	// Q42b: the public Knowledge Base pages (/knowledge/...) are ordinary web pages, never answered with the app shell.
 	if(requestUrl.pathname.startsWith(`${SCOPE_PATH}knowledge/`))return;
+	// Q48: the public introduction page is an ordinary web page too.
+	if(requestUrl.pathname.startsWith(`${SCOPE_PATH}rod-building-software/`))return;
 
 	cacheFirst(event,event.request.mode==='navigate');
 });
