@@ -15,10 +15,13 @@ const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, 
 
 test('SEO head: unique title, description, canonical, robots, Open Graph', () => {
   const title = html.match(/<title>([^<]+)<\/title>/)[1];
-  assert.equal(title, 'Fishing Rod Building Software for Every Builder | K-Labs Studio');
-  assert.notEqual(title, read('index.html').match(/<title>([^<]+)<\/title>/)[1], 'differs from the homepage title');
+  assert.equal(title, 'Rod Building Tools for Hobbyists and Professionals | K-Labs Studio');
+  // The homepage keeps 'Fishing Rod Building Software'; this page targets tools for hobbyists and professionals, not the same query.
+  assert.equal(read('index.html').match(/<title>([^<]+)<\/title>/)[1], 'Fishing Rod Building Software | K-Labs Studio');
+  assert.doesNotMatch(html, /Fishing Rod Building Software/);
   const description = html.match(/<meta name="description" content="([^"]+)"/)[1];
   assert.ok(description.length >= 70 && description.length <= 160, `description ${description.length}`);
+  assert.match(description, /beginners, hobbyists and professionals/);
   assert.match(html, new RegExp(`<link rel="canonical" href="${URL_}" />`));
   assert.match(html, /<meta name="robots" content="index, follow" \/>/);
   assert.match(html, new RegExp(`<meta property="og:url" content="${URL_}" />`));
@@ -27,7 +30,7 @@ test('SEO head: unique title, description, canonical, robots, Open Graph', () =>
 
 test('readable without JavaScript: one H1, ordered H2/H3, no scripts besides structured data', () => {
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1);
-  assert.match(html, /<h1[^>]*>Fishing Rod Building Software for Every Builder<\/h1>/);
+  assert.match(html, /<h1[^>]*>Rod Building Tools for Hobbyists and Professionals<\/h1>/);
   const levels = [...html.matchAll(/<h([1-6])[ >]/g)].map((m) => +m[1]);
   for (let i = 1; i < levels.length; i++) assert.ok(levels[i] - levels[i - 1] <= 1, `heading jump h${levels[i - 1]} -> h${levels[i]}`);
   assert.ok(levels.filter((l) => l === 2).length >= 9);
