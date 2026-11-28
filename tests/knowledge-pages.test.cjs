@@ -262,7 +262,8 @@ test('article wording: clear, search-friendly titles and summaries; no stock fil
   const summaries = new Set();
   const filler = /\b(delve|unlock|elevate|seamless(?:ly)?|game[- ]changer|ultimate guide|comprehensive guide|in this article|whether you're|look no further|dive into|it's important to note|in today's|navigate the|tapestry|embark)\b/i;
   for (const a of [...kb.ARTICLES, ...fixture.articles]) {
-    assert.ok(a.title.length >= 20 && a.title.length <= 60, `${a.id} title length ${a.title.length}`);
+    // 65: allows the owner-specified title of SEO guide 1 (63 characters); keep titles short enough not to be cut off.
+    assert.ok(a.title.length >= 20 && a.title.length <= 65, `${a.id} title length ${a.title.length}`);
     assert.ok(a.summary.length >= 70 && a.summary.length <= 160, `${a.id} summary length ${a.summary.length}`);
     assert.ok(!titles.has(a.title) && !summaries.has(a.summary), a.id);
     titles.add(a.title); summaries.add(a.summary);

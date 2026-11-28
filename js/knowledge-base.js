@@ -3741,7 +3741,8 @@
         "what-information-should-i-collect-before-quoting-a-custom-rod",
         "how-should-i-compare-component-cost-and-selling-price",
         "what-should-a-rod-build-confirmation-include",
-        "how-should-i-prepare-a-customer-facing-invoice"
+        "how-should-i-prepare-a-customer-facing-invoice",
+        "how-to-price-a-custom-fishing-rod"
       ],
       "sections": [
         {
@@ -3845,7 +3846,8 @@
         "how-should-i-compare-component-cost-and-selling-price",
         "what-should-a-rod-build-confirmation-include",
         "how-should-i-record-a-customer-deposit",
-        "what-should-be-included-in-a-rod-specification-sheet"
+        "what-should-be-included-in-a-rod-specification-sheet",
+        "how-to-price-a-custom-fishing-rod"
       ],
       "sections": [
         {
@@ -5665,7 +5667,7 @@
       aliases:['How should I compare component cost and selling price','margin vs markup','markup vs margin','markup percentage','margin percentage','price for a target margin'],
       tags:['pricing','margin','markup','profit','cost','tax'],
       source:'Arithmetic. The worked figures are recalculated by K-Labs automated tests.',
-      related:[],
+      related:['how-to-price-a-custom-fishing-rod'],
       sections:[
         {heading:'The formulas',blocks:[
           {type:'list',items:['Profit = selling price − cost','Markup = profit ÷ cost × 100','Margin = profit ÷ selling price × 100']}
@@ -5683,6 +5685,277 @@
         {heading:'Leave tax out of both figures',blocks:[
           {type:'p',text:'Compare like with like. If the selling price includes a sales tax such as GST, take the tax out before working out margin or markup: at a 15% rate, a $69.00 tax-inclusive price is $60.00 before tax.'}
         ]}
+      ]
+    },
+    // Verified 29 Nov 2026 (SEO guide 1): every figure is recalculated by tests/knowledge-articles.test.cjs.
+    {
+      "id": "how-to-price-a-custom-fishing-rod",
+      "category": "faqs",
+      "status": "verified",
+      "updated": "2026-11-29",
+      "title": "How to Price a Custom Fishing Rod — Costs, Labour & Your Return",
+      "summary": "Price a custom rod from its parts list: count every component, set a selling price, then check Your Return and what it pays you per hour.",
+      "aliases": [
+        "how to price a custom rod",
+        "how much to charge for a custom fishing rod",
+        "custom rod pricing",
+        "rod building pricing",
+        "pricing a rod build",
+        "what should I charge for a custom rod",
+        "rod builder hourly rate",
+        "starting a rod building business"
+      ],
+      "tags": [
+        "pricing",
+        "cost",
+        "labour",
+        "return",
+        "profit",
+        "deposit",
+        "quote",
+        "business"
+      ],
+      "source": "Rod-building practice and arithmetic. Every worked figure is recalculated by K-Labs automated tests; statements about Studio are checked against Studio's code.",
+      "related": [
+        "how-should-i-compare-component-cost-and-selling-price",
+        "what-information-should-i-collect-before-quoting-a-custom-rod",
+        "how-should-i-record-a-customer-deposit",
+        "what-is-the-difference-between-a-quote-and-a-completed-build-record"
+      ],
+      "sections": [
+        {
+          "heading": "Start with what the rod costs you",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Every price starts from the parts list. Write down each component the rod needs, how many of it, and what you paid for one. A guide train is not one line: a stripper, six or seven running guides and a tip top are separate parts at separate prices, and the count changes with the blank length and the guide layout you choose."
+            },
+            {
+              "type": "p",
+              "text": "Use what you actually paid, including any freight you paid to get the parts to your bench. If you bought a pack of ten guides and the rod uses seven, cost the seven. That total is your direct cost: what this one rod consumed."
+            }
+          ]
+        },
+        {
+          "heading": "The parts beginners forget",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Thread, finish and epoxy. A rod uses only part of a spool or a kit, but those parts run out and need buying again. Give each rod a fair share.",
+                "The small hardware: winding check, hook keeper, butt cap or gimbal, trim rings.",
+                "Spares and mistakes: the guide foot you ground too far, the cork ring with a pit you had to replace.",
+                "Inbound freight on parts ordered for this customer."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Set a selling price you can stand behind",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "There is no formula that hands you the right price. Look at what comparable custom rods sell for in your area, how long your builds really take, and what this customer is asking for. A plain spinning rod and a rod with a cross wrap, custom decals and a split grip are not the same job, even on the same blank."
+            },
+            {
+              "type": "p",
+              "text": "Price the rod itself, before any delivery and before any sales tax. That figure is the one you control; delivery and tax are added to it, not hidden inside it."
+            }
+          ]
+        },
+        {
+          "heading": "Your Return: the figure to watch",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Your Return = selling price (before tax) − direct component cost"
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Your Return is what the rod leaves you to pay for your time, your workshop and your tax. It is a simple number, and that is its strength: you can see straight away whether a price leaves enough behind. If you want the same result as a percentage, the guide Margin and markup: what is the difference? explains both and why they never match."
+            }
+          ]
+        },
+        {
+          "heading": "What it pays you per hour",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "This is where the labour in the title comes in. Rather than charging labour as a separate line, divide Your Return by the hours the rod took. That gives you an effective hourly return, and it is the honest test of a price."
+            },
+            {
+              "type": "list",
+              "items": [
+                "Effective hourly return = Your Return ÷ build hours"
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Count all the hours you are at the bench or on the job: talking the customer through options, ordering parts, fitting the grip and seat, spacing and static-testing the guides, wrapping, each coat of finish, and the final check. Curing time does not count, but the visits to turn the rod and mix finish do. Time a few builds honestly; most builders find their first guess is short."
+            }
+          ]
+        },
+        {
+          "heading": "Why your return is not your profit",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Your Return comes before overheads and before income tax. Overheads are the costs that do not belong to one rod: the wrapper and dryer, tools, power, insurance, your website, fuel to the courier depot. Divide what they cost you in a year by the rods you build in a year and take that share off every rod."
+            },
+            {
+              "type": "p",
+              "text": "Then income tax applies to what remains, at whatever rate applies to you. Keep this separate in your head: a price that looks healthy as a return can be thin once a year of overheads is spread across it."
+            }
+          ]
+        },
+        {
+          "heading": "Delivery is a separate charge",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Freight and packaging are not part of the rod. Quote them as their own line so the customer sees them, and so a long-distance customer does not quietly eat into your return. A customer who collects pays nothing for delivery."
+            }
+          ]
+        },
+        {
+          "heading": "Tax, only if it applies to you",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "If you are registered for a sales tax such as GST, it is added on top of your price and passed on; it is never part of Your Return. If you are not registered, you do not charge it. Whether you need to register depends on where you are and what you earn, so check your own tax authority's rules rather than guessing."
+            }
+          ]
+        },
+        {
+          "heading": "Worked example 1: a two-piece light spinning rod",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Blank: $165.00",
+                "Reel seat: $38.00",
+                "Cork rear and fore grips: $32.00",
+                "Stripper guide: 1 × $14.50 = $14.50",
+                "Running guides: 7 × $7.20 = $50.40",
+                "Tip top: $9.80",
+                "Winding check: $3.50",
+                "Hook keeper: $2.80",
+                "Thread, finish and epoxy share: $12.00",
+                "Direct cost: $328.00"
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Priced at $650.00 before tax, Your Return is $650.00 − $328.00 = $322.00. The build took 9 hours, so the effective hourly return is $322.00 ÷ 9 = $35.78. As percentages, that is a 49.5% margin and a 98.2% markup."
+            }
+          ]
+        },
+        {
+          "heading": "Worked example 2: a surf rod priced too low",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Blank: $240.00",
+                "Reel seat: $45.00",
+                "EVA grips: $28.00",
+                "Stripper guide: $22.00",
+                "Second guide: $14.00",
+                "Running guides: 6 × $8.50 = $51.00",
+                "Tip top: $12.00",
+                "Gimbal butt cap: $18.00",
+                "Winding check: $4.00",
+                "Thread, finish and epoxy share: $15.00",
+                "Direct cost: $449.00"
+              ]
+            },
+            {
+              "type": "p",
+              "text": "A first-time builder prices it at $600.00 because that sounds like a lot for a rod. Your Return is $600.00 − $449.00 = $151.00, and over 11 hours that is $151.00 ÷ 11 = $13.73 an hour, before overheads. At $780.00 the return is $331.00, or $30.09 an hour. The bigger rod needs the bigger price simply because more money has gone into its parts."
+            }
+          ]
+        },
+        {
+          "heading": "Worked example 3: pricing from a target",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "You can work backwards from the return you want. For the spinning rod above, a target return of $360.00 gives a price of $328.00 + $360.00 = $688.00. For the surf rod, a 45% target margin gives $449.00 ÷ (1 − 0.45) = $816.36, which leaves a return of $367.36."
+            }
+          ]
+        },
+        {
+          "heading": "Worked example 4: overheads, tax, delivery and a deposit",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Say your overheads come to $2,400 a year and you build 40 rods: that is $60.00 a rod. The spinning rod's $322.00 return becomes $262.00 after overheads, or $29.11 an hour, and income tax is still to come."
+            },
+            {
+              "type": "p",
+              "text": "Now the customer total. With 15% GST the rod is $650.00 + $97.50 = $747.50. Freight of $18.00 and packaging of $6.00 make $24.00 of delivery, charged at $27.60 with GST. The total is $775.10, and a 30% deposit is $232.53, leaving $542.57 to pay. Your Return is still $322.00: tax and delivery pass through. Without GST the same rod and delivery total $674.00, and a 30% deposit is $202.20."
+            }
+          ]
+        },
+        {
+          "heading": "Quotes and deposits",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Put the price in a written quote before you order anything: the rod, the main components, the price, delivery, any tax and the deposit you need. Ask the right questions first; What to ask before quoting a custom rod lists them. Keep the version the customer accepted, because the finished rod may change along the way."
+            },
+            {
+              "type": "p",
+              "text": "Take a deposit before you buy parts for a custom build. Many builders ask for enough to cover the components, so a customer who walks away does not leave you holding a blank cut to their length. Recording a customer deposit on a rod build covers keeping the agreed deposit and the money received straight."
+            }
+          ]
+        },
+        {
+          "heading": "How to avoid undercharging",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Cost from the full parts list every time, not from memory.",
+                "Time your builds and check the hourly return before you send a quote.",
+                "Price custom work, such as cross wraps, inlays and decals, by the extra hours it takes.",
+                "Re-quote when the customer changes the specification; do not absorb it.",
+                "Check last month's prices against what parts cost you now."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "How Studio handles this",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                "Add each component to the build with its quantity and buy price; Studio totals the Components Cost.",
+                "Enter one Job Price, before tax. Studio shows Your Return straight under it, before overheads and income tax.",
+                "Or open Advanced Pricing, enter a Target Return or a Target Margin, and Apply the Job Price it proposes.",
+                "Choose Collection, or Courier / Shipping with Freight and Packaging. Studio adds delivery to the customer’s total at cost, plus tax where it applies, so it does not change Your Return.",
+                "If tax is set up in Settings, it is added to the Total Price; it can be switched off for a single build.",
+                "Turn on Deposit Required and set it as a percentage of the total or a dollar amount, then send the Customer Quote."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Hours are your own to track: divide the Your Return figure by them to get the hourly test above."
+            }
+          ]
+        },
+        {
+          "heading": "Try it in the demonstration",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Studio's demonstration builds a sample rod with fictional data, including the pricing and payments, without an account. Open the demonstration, choose Build a Rod, and watch the Components Cost, Job Price and Your Return work together."
+            }
+          ]
+        }
       ]
     }
   ]);
@@ -5854,16 +6127,28 @@
     body.appendChild(list);
   }
   // Link the named primary guidance where readers need it to apply the article.
+  // Inline links: each label is linked where it first appears in a paragraph of that article.
+  const ARTICLE_LINKS=Object.freeze({
+    'how-should-i-prepare-a-customer-facing-invoice':[
+      ['Inland Revenue’s taxable supply information guidance','https://www.ird.govt.nz/gst/tax-invoices-for-gst/how-tax-invoices-for-gst-work'],
+    ],
+    'how-to-price-a-custom-fishing-rod':[
+      ['Margin and markup: what is the difference?','/knowledge/how-should-i-compare-component-cost-and-selling-price/'],
+      ['What to ask before quoting a custom rod','/knowledge/what-information-should-i-collect-before-quoting-a-custom-rod/'],
+      ['Recording a customer deposit on a rod build','/knowledge/how-should-i-record-a-customer-deposit/'],
+      ['Open the demonstration','/?demo'],
+    ],
+  });
   function articleParagraph(articleId,text){
-    if(articleId!=='how-should-i-prepare-a-customer-facing-invoice')return [{text}];
-    const label='Inland Revenue’s taxable supply information guidance';
-    const start=text.indexOf(label);
-    if(start<0)return [{text}];
-    return [
-      {text:text.slice(0,start)},
-      {text:label,href:'https://www.ird.govt.nz/gst/tax-invoices-for-gst/how-tax-invoices-for-gst-work'},
-      {text:text.slice(start+label.length)},
-    ];
+    let parts=[{text}];
+    for(const [label,href] of ARTICLE_LINKS[articleId]||[]){
+      parts=parts.flatMap((part)=>{
+        const start=part.href?-1:part.text.indexOf(label);
+        if(start<0)return [part];
+        return [{text:part.text.slice(0,start)},{text:label,href},{text:part.text.slice(start+label.length)}];
+      });
+    }
+    return parts;
   }
   function renderArticle(host,state,body){
     const article=all.find((a)=>a.id===state.articleId);
