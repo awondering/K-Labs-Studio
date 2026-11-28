@@ -1013,18 +1013,34 @@ function taperSpiralWrapLengthMm(startDiameterMm,endDiameterMm,gripLengthMm,mate
   }
   return Math.max(0,total);
 }
-function gripCutAngleDegrees(circumferenceMm,coverWidthMm){
-  const circumference=Math.max(0.01,numberOrZero(circumferenceMm));
-  const width=Math.max(0.01,numberOrZero(coverWidthMm));
-  return (Math.atan2(width,circumference)*180)/Math.PI;
+// Square, flush finished end (the default: against a winding check or butt cap). Tape of width w wrapped in butted turns
+// round a grip of circumference C runs at angle beta to the grip end, with sin(beta) = w / C: adjacent turns touch across
+// the tape's full width w. For the tape's end to lie exactly on the grip end, the cut must meet the tape's long edges at
+// beta. So the cut runs sqrt(C^2 - w^2) along the tape (the taper) and is C long: it goes once round the grip end. Measured
+// from a cut straight across the tape it is 90 - beta degrees off square. Not possible when the tape is as wide as the
+// circumference. Tapered grips use the circumference at that end, where the cut sits.
+function gripSquareCutGeometry(circumferenceMm,coverWidthMm){
+  const circumference=numberOrZero(circumferenceMm);
+  const width=numberOrZero(coverWidthMm);
+  if(!(circumference>0) || !(width>0) || width>=circumference){
+    return {feasible:false,circumferenceMm:circumference,widthMm:width,helixDeg:NaN,offSquareDeg:NaN,taperMm:NaN,cutEdgeMm:NaN};
+  }
+  const helixDeg=(Math.asin(width/circumference)*180)/Math.PI;
+  return {
+    feasible:true,
+    circumferenceMm:circumference,
+    widthMm:width,
+    helixDeg,
+    offSquareDeg:90-helixDeg,
+    taperMm:Math.sqrt((circumference*circumference)-(width*width)),
+    cutEdgeMm:circumference,
+  };
 }
-function gripCutOffsetMm(cutAngleDeg,materialWidthMm){
-  const angle=Math.max(0,numberOrZero(cutAngleDeg));
-  const width=Math.max(0.01,numberOrZero(materialWidthMm));
-  return Math.tan((angle*Math.PI)/180)*width;
+function gripCutAngleDegrees(circumferenceMm,coverWidthMm){
+  return gripSquareCutGeometry(circumferenceMm,coverWidthMm).offSquareDeg;
 }
 function gripCutAngleLabel(cutAngleDeg){
-  return `${formatDecimal(cutAngleDeg,1)} deg off square`;
+  return Number.isFinite(cutAngleDeg)?`${formatDecimal(cutAngleDeg,1)} deg off square`:'Tape too wide for this grip';
 }
 function normalizeSpiralMethod(value){
   const next=String(value||'').trim().toLowerCase();
@@ -2185,60 +2201,90 @@ function bindDiameterCircumferenceInputs(){
   bindWorkshopToggleButtons($('workshopToolsPanel'),'#workshopDcWrapsMinus',()=>stepWraps(-1));
   bindWorkshopToggleButtons($('workshopToolsPanel'),'#workshopDcWrapsPlus',()=>stepWraps(1));
 }
+// A4 portrait with 14 mm margins leaves 182 x 269 mm. A 1:1 template is never scaled: one that is too wide for the page is
+// turned on its side, and one too long even then is given as measurements to mark by hand.
+const GRIP_TEMPLATE_MAX_WIDTH_MM=180;
+const GRIP_TEMPLATE_MAX_HEIGHT_MM=225;
+// One end's 1:1 cutting template, drawn as the tape lies on the bench: the tape runs left to right in the wrap direction, its
+// FINISH-SIDE edge on top and its START-SIDE edge (the edge toward the end where wrapping begins) underneath.
+// Start end: the tape begins at the cut and the long point comes first. Finish end: the tape ends at the cut. In both, the cut
+// runs from B on the finish-side edge to A on the start-side edge, the taper length further along the tape, so that wrapped
+// with butted turns the cut edge lies on the grip end (see gripSquareCutGeometry).
 function buildGripCutEndGuideSvg(options){
   const settings=options&&typeof options==='object'?options:{};
-  const title=String(settings.title||'START END').toUpperCase();
-  const angle=Math.max(0,numberOrZero(settings.cutAngleDeg));
-  const widthMm=Math.max(1,numberOrZero(settings.materialWidthMm));
-  const mirror=!!settings.mirror;
-  const cutOffsetMm=gripCutOffsetMm(angle,widthMm);
-  const segmentLengthMm=Math.max(84,cutOffsetMm+54);
-  const padX=10;
-  const padY=12;
-  const startX=padX+12;
-  const topY=padY+10;
-  const bottomY=topY+widthMm;
-  const endX=startX+segmentLengthMm;
-  const cutStartX=mirror?(startX+cutOffsetMm):startX;
-  const cutEndX=mirror?startX:(startX+cutOffsetMm);
-  const midLabelX=(cutStartX+cutEndX)/2;
-  const midLabelY=(topY+bottomY)/2;
-  const widthMarkerX=endX-7;
-  const arrowY=bottomY+9;
-  const arrowStartX=startX+6;
-  const arrowEndX=Math.min(endX-6,arrowStartX+36);
-  const sheetWidth=padX+segmentLengthMm+20;
-  const sheetHeight=bottomY+24;
-  const angleLabel=gripCutAngleLabel(angle);
-
-  return `
-    <svg class="cut-guide-svg" width="${formatDecimal(sheetWidth,2)}mm" height="${formatDecimal(sheetHeight,2)}mm" viewBox="0 0 ${formatDecimal(sheetWidth,2)} ${formatDecimal(sheetHeight,2)}" role="img" aria-label="${escapeHtml(title)} cut template">
-      <defs>
-        <marker id="arrowhead-${escapeHtml(String(title).toLowerCase().replace(/\s+/g,'-'))}" markerWidth="3.4" markerHeight="2.8" refX="3.2" refY="1.4" orient="auto" markerUnits="strokeWidth">
-          <path d="M0,0 L3.2,1.4 L0,2.8 Z" fill="#111" />
-        </marker>
-      </defs>
-      <rect x="0.3" y="0.3" width="${formatDecimal(sheetWidth-0.6,2)}" height="${formatDecimal(sheetHeight-0.6,2)}" class="guide-frame"/>
-      <text x="${formatDecimal(startX,2)}" y="${formatDecimal(topY-4.8,2)}" class="guide-title">${escapeHtml(title)}</text>
-
-      <line x1="${formatDecimal(startX,2)}" y1="${formatDecimal(topY,2)}" x2="${formatDecimal(endX,2)}" y2="${formatDecimal(topY,2)}" class="guide-edge"/>
-      <line x1="${formatDecimal(startX,2)}" y1="${formatDecimal(bottomY,2)}" x2="${formatDecimal(endX,2)}" y2="${formatDecimal(bottomY,2)}" class="guide-edge guide-edge--secondary"/>
-      <text x="${formatDecimal(startX,2)}" y="${formatDecimal(topY-1.1,2)}" class="guide-label">MATERIAL EDGE / REFERENCE EDGE</text>
-
-      <line x1="${formatDecimal(cutStartX,2)}" y1="${formatDecimal(topY,2)}" x2="${formatDecimal(cutEndX,2)}" y2="${formatDecimal(bottomY,2)}" class="guide-cut-line"/>
-      <text x="${formatDecimal(midLabelX+(mirror?-5:5),2)}" y="${formatDecimal(midLabelY-1.4,2)}" class="guide-label" text-anchor="${mirror?'end':'start'}">CUT LINE</text>
-
-      <line x1="${formatDecimal(widthMarkerX,2)}" y1="${formatDecimal(topY,2)}" x2="${formatDecimal(widthMarkerX,2)}" y2="${formatDecimal(bottomY,2)}" class="guide-width"/>
-      <line x1="${formatDecimal(widthMarkerX-2.1,2)}" y1="${formatDecimal(topY,2)}" x2="${formatDecimal(widthMarkerX+2.1,2)}" y2="${formatDecimal(topY,2)}" class="guide-width"/>
-      <line x1="${formatDecimal(widthMarkerX-2.1,2)}" y1="${formatDecimal(bottomY,2)}" x2="${formatDecimal(widthMarkerX+2.1,2)}" y2="${formatDecimal(bottomY,2)}" class="guide-width"/>
-      <text x="${formatDecimal(widthMarkerX-2.8,2)}" y="${formatDecimal((topY+bottomY)/2,2)}" class="guide-label" text-anchor="end">COVERING WIDTH</text>
-
-      <line x1="${formatDecimal(arrowStartX,2)}" y1="${formatDecimal(arrowY,2)}" x2="${formatDecimal(arrowEndX,2)}" y2="${formatDecimal(arrowY,2)}" class="guide-arrow" marker-end="url(#arrowhead-${escapeHtml(String(title).toLowerCase().replace(/\s+/g,'-'))})"/>
-      <text x="${formatDecimal(arrowStartX,2)}" y="${formatDecimal(arrowY-1.6,2)}" class="guide-label">WRAP DIRECTION</text>
-
-      <text x="${formatDecimal(startX,2)}" y="${formatDecimal(bottomY+16.2,2)}" class="guide-angle">${escapeHtml(title)} CUT ANGLE: ${escapeHtml(angleLabel)}</text>
-    </svg>
-  `;
+  const isFinish=settings.end==='finish';
+  const geometry=settings.geometry||{};
+  const formatLength=typeof settings.formatLength==='function'?settings.formatLength:(mm)=>`${formatDecimal(mm,1)} mm`;
+  if(!geometry.feasible)return {svg:'',orientation:'none',widthMm:0,heightMm:0};
+  const width=geometry.widthMm;
+  const taper=geometry.taperMm;
+  const n=(value)=>formatDecimal(value,3);
+  const keep=30;
+  const pad=6;
+  const drawingWidth=Math.max(taper+(2*pad)+keep+6,120);
+  const top=18;
+  const bottom=top+width;
+  const drawingHeight=bottom+36;
+  const xLeft=pad;
+  const xRight=drawingWidth-pad;
+  const pointB=[isFinish?xLeft+keep:xLeft+6,top];
+  const pointA=[pointB[0]+taper,bottom];
+  const id=isFinish?'finish':'start';
+  const waste=isFinish
+    ?`${n(pointB[0])},${n(top)} ${n(xRight)},${n(top)} ${n(xRight)},${n(bottom)} ${n(pointA[0])},${n(bottom)}`
+    :`${n(xLeft)},${n(top)} ${n(pointB[0])},${n(top)} ${n(pointA[0])},${n(bottom)} ${n(xLeft)},${n(bottom)}`;
+  const keepX=isFinish?(xLeft+pointB[0])/2:(pointA[0]+xRight)/2;
+  const wasteX=isFinish?(pointB[0]+xRight)/2:(xLeft+pointA[0])/2;
+  const text=(x,y,value,size,weight,anchor)=>`<text x="${n(x)}" y="${n(y)}" font-size="${size}" font-weight="${weight||400}" text-anchor="${anchor||'start'}" fill="#111" font-family="Arial, Helvetica, sans-serif">${escapeHtml(value)}</text>`;
+  const topLabel=isFinish?'FINISH-SIDE EDGE · meets the finish winding check / grip end':'FINISH-SIDE EDGE';
+  const bottomLabel=isFinish?'START-SIDE EDGE':'START-SIDE EDGE · against the winding check / butt cap';
+  const dimY=bottom+20;
+  const arrowY=bottom+27;
+  const body=[
+    `<defs><pattern id="gripWaste-${id}" patternUnits="userSpaceOnUse" width="2.4" height="2.4" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="2.4" stroke="#9a9a9a" stroke-width="0.35"/></pattern>`
+      +`<marker id="gripArrow-${id}" markerWidth="4" markerHeight="4" refX="3.6" refY="2" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L4,2 L0,4 Z" fill="#111"/></marker></defs>`,
+    text(xLeft,5.5,isFinish?'FINISH END · 1:1':'START END · 1:1',3.4,800),
+    text(xLeft,top-5.6,topLabel,2.4,700),
+    `<polygon class="gw-waste" points="${waste}" fill="url(#gripWaste-${id})" stroke="none"/>`,
+    `<line class="gw-edge" x1="${n(xLeft)}" y1="${n(top)}" x2="${n(xRight)}" y2="${n(top)}" stroke="#111" stroke-width="0.5"/>`,
+    `<line class="gw-edge" x1="${n(xLeft)}" y1="${n(bottom)}" x2="${n(xRight)}" y2="${n(bottom)}" stroke="#111" stroke-width="0.5"/>`,
+    `<line class="gw-cut" x1="${n(pointB[0])}" y1="${n(pointB[1])}" x2="${n(pointA[0])}" y2="${n(pointA[1])}" stroke="#111" stroke-width="0.7"/>`,
+    `<circle cx="${n(pointB[0])}" cy="${n(pointB[1])}" r="0.9" fill="#111"/><circle cx="${n(pointA[0])}" cy="${n(pointA[1])}" r="0.9" fill="#111"/>`,
+    text(pointB[0],top-1.6,'B',2.8,800,'middle'),
+    text(pointA[0],bottom+3.8,'A',2.8,800,'middle'),
+    text(xLeft,bottom+8.6,bottomLabel,2.4,700),
+    text(keepX,bottom+14,'KEEP',2.6,800,'middle'),
+    text(wasteX,bottom+14,'WASTE (hatched)',2.6,400,'middle'),
+    `<line x1="${n(pointB[0])}" y1="${n(dimY)}" x2="${n(pointA[0])}" y2="${n(dimY)}" stroke="#111" stroke-width="0.3"/>`,
+    `<line x1="${n(pointB[0])}" y1="${n(dimY-1.4)}" x2="${n(pointB[0])}" y2="${n(dimY+1.4)}" stroke="#111" stroke-width="0.3"/><line x1="${n(pointA[0])}" y1="${n(dimY-1.4)}" x2="${n(pointA[0])}" y2="${n(dimY+1.4)}" stroke="#111" stroke-width="0.3"/>`,
+    text((pointB[0]+pointA[0])/2,dimY-1.2,`B to A along the tape: ${formatLength(taper)}`,2.4,700,'middle'),
+    `<line x1="${n(xLeft)}" y1="${n(arrowY)}" x2="${n(xLeft+34)}" y2="${n(arrowY)}" stroke="#111" stroke-width="0.45" marker-end="url(#gripArrow-${id})"/>`,
+    text(xLeft+38,arrowY+0.9,'WRAP DIRECTION · the tape feeds onto the grip this way',2.4,400),
+    text(xLeft,bottom+33.5,`Cut B to A: ${formatDecimal(geometry.offSquareDeg,1)} deg off square, ${formatLength(geometry.cutEdgeMm)} long — once round the grip end.`,2.4,700),
+  ].join('');
+  let orientation='horizontal';
+  if(drawingWidth>GRIP_TEMPLATE_MAX_WIDTH_MM)orientation=drawingWidth<=GRIP_TEMPLATE_MAX_HEIGHT_MM?'vertical':'measure';
+  if(orientation==='measure')return {svg:'',orientation,widthMm:drawingWidth,heightMm:drawingHeight};
+  const vertical=orientation==='vertical';
+  const outerWidth=vertical?drawingHeight:drawingWidth;
+  const outerHeight=vertical?drawingWidth:drawingHeight;
+  const content=vertical?`<g transform="translate(${n(drawingHeight)} 0) rotate(90)">${body}</g>`:body;
+  const svg=`<svg class="cut-guide-svg" xmlns="http://www.w3.org/2000/svg" width="${n(outerWidth)}mm" height="${n(outerHeight)}mm" viewBox="0 0 ${n(outerWidth)} ${n(outerHeight)}" role="img" aria-label="${isFinish?'Finish':'Start'} end cut template, 1 to 1" data-end="${id}" data-orientation="${orientation}" data-width-mm="${n(width)}" data-cut="${n(pointB[0])},${n(pointB[1])},${n(pointA[0])},${n(pointA[1])}" data-edges="${n(top)},${n(bottom)}">${content}</svg>`;
+  return {svg,orientation,widthMm:outerWidth,heightMm:outerHeight};
+}
+function gripTemplateInstructionItems(template){
+  const both=template.startGeometry&&template.finishGeometry;
+  const startTaper=both?template.formatLength(template.startGeometry.taperMm):'';
+  return [
+    'Print at 100% / Actual Size (not “Fit to page”). Measure each 50 mm check line; if any is not 50 mm, do not use the sheet.',
+    'Decide which way you will wrap. The START-SIDE edge is the long edge of the tape nearer the end where you begin (the winding check or butt cap).',
+    'Lay the tape on the START END template with its START-SIDE edge on the START-SIDE line and the tape running in the WRAP DIRECTION. Either face may be up: use whichever puts that edge on the line.',
+    `Mark A and B on the tape and cut straight from B to A (${startTaper} along the tape). Discard the hatched waste.`,
+    'Start with the long point: hold the cut edge tight against the winding check or butt cap as you wrap. It should run exactly once round the grip. Wrap each turn edge to edge, with no gap and no overlap.',
+    'To finish: wrap until the FINISH-SIDE edge reaches the finish winding check or grip end and mark that point on the edge. Unwind one turn, lay the tape on the FINISH END template the same way up with your mark on B, and cut from B to A.',
+    'No printer? Mark it by measuring: B on the finish-side edge, then A on the start-side edge the B-to-A distance further along the tape in the wrap direction. Cut B to A.',
+    'These cuts are calculated for edge-to-edge turns and have not been bench tested. Try a paper strip or an offcut on the grip first.',
+  ];
 }
 function openGripCutTemplatePrint(){
   if(!gripCutTemplateSnapshot){
@@ -2246,6 +2292,9 @@ function openGripCutTemplatePrint(){
     return;
   }
   const template=gripCutTemplateSnapshot;
+  // Marking lengths: 0.1 mm, or 1/32 in when fractional inches are chosen.
+  const formatLength=(mm)=>formatWorkshopMeasurementValue(mm,template.unit,template.imperialDisplay,{decimalsMetric:1,decimalsImperial:3,fractionDenominator:32});
+  template.formatLength=formatLength;
   const summaryRows=[
     {label:'Grip Type',value:template.gripTypeLabel},
   ];
@@ -2260,28 +2309,28 @@ function openGripCutTemplatePrint(){
   summaryRows.push({label:'Material Required',value:template.requiredLengthText});
   summaryRows.push({label:'Allowance',value:template.allowanceText});
   summaryRows.push({label:'Start Cut Angle',value:gripCutAngleLabel(template.startCutAngle)});
-  if(template.profile==='tapered'){
-    summaryRows.push({label:'Finish Cut Angle',value:gripCutAngleLabel(template.finishCutAngle)});
-  }
+  summaryRows.push({label:'Start Cut, B to A',value:formatLength(template.startGeometry.taperMm)});
+  summaryRows.push({label:'Finish Cut Angle',value:gripCutAngleLabel(template.finishCutAngle)});
+  summaryRows.push({label:'Finish Cut, B to A',value:formatLength(template.finishGeometry.taperMm)});
+  summaryRows.push({label:'Finished Edge',value:'Square, flush with the winding check / butt cap'});
   summaryRows.push({label:'Date',value:template.dateText});
 
   const summaryHtml=summaryRows.map((row)=>`<div class="summary-row"><span>${escapeHtml(row.label)}</span><strong>${escapeHtml(row.value)}</strong></div>`).join('');
-  const startGuideSvg=buildGripCutEndGuideSvg({
-    title:'Start End',
-    cutAngleDeg:template.startCutAngle,
-    materialWidthMm:template.coverWidthMm,
-    mirror:false,
-  });
-  const finishGuideSvg=template.profile==='tapered'?buildGripCutEndGuideSvg({
-    title:'Finish End',
-    cutAngleDeg:template.finishCutAngle,
-    materialWidthMm:template.coverWidthMm,
-    mirror:true,
-  }):'';
+  const ends=[
+    {end:'start',title:'Start End Template (1:1)',geometry:template.startGeometry},
+    {end:'finish',title:'Finish End Template (1:1)',geometry:template.finishGeometry},
+  ].map((item)=>Object.assign(item,buildGripCutEndGuideSvg({end:item.end,geometry:item.geometry,formatLength})));
   const calibrationLengthLabel=template.unit==='imperial'?'50 mm / 1.969 in':'50 mm';
-  const calibrationLengthMm=50;
-  const calibrationLineHtml=`<div class="calibration"><p><strong>${escapeHtml(calibrationLengthLabel)} CHECK LINE</strong> <span>MEASURE THIS AFTER PRINTING</span></p><div class="calibration-line" style="width:${formatDecimal(calibrationLengthMm,2)}mm"></div></div>`;
-  const instructionsHtml=`<ol class="instructions"><li>Print at 100% / Actual Size.</li><li>Measure the calibration line before use; if it is wrong, do not use this template.</li><li>Align your material edge to the REFERENCE EDGE line.</li><li>Mark and cut on the labelled CUT LINE.</li><li>Follow the WRAP DIRECTION arrow when starting the wrap.</li><li>Material Required includes the entered allowance.</li></ol>`;
+  const calibrationLineHtml=`<div class="calibration"><p><strong>${escapeHtml(calibrationLengthLabel)} CHECK LINE</strong> <span>MEASURE THIS AFTER PRINTING</span></p><div class="calibration-line" style="width:50.00mm"></div></div>`;
+  const endNote=(item)=>{
+    if(item.orientation==='measure'){
+      return `<p class="template-measure">Too long to print at 1:1 on A4. Mark it by measuring: B on the FINISH-SIDE edge, then A on the START-SIDE edge ${escapeHtml(formatLength(item.geometry.taperMm))} further along the tape in the wrap direction. Cut B to A.</p>`;
+    }
+    return item.orientation==='vertical'?'<p class="template-note">Turned on its side to fit the page at full size.</p>':'';
+  };
+  const instructionItems=gripTemplateInstructionItems(template).map((item)=>`<li>${escapeHtml(item)}</li>`).join('');
+  const templatePrintHtml=ends.map((item,index)=>`<section class="block template${index===0?' template--first':''}" aria-label="${escapeHtml(item.title)}"><h2>${escapeHtml(item.title)}</h2>${calibrationLineHtml}${endNote(item)}${item.svg}</section>`).join('');
+  const templatePreviewHtml=ends.map((item)=>`<article class="grip-template-preview__guide"><h4>${escapeHtml(item.title)}</h4>${endNote(item)}${item.svg}</article>`).join('');
   const printHtml=`<!doctype html>
 <html lang="en">
 <head>
@@ -2290,80 +2339,53 @@ function openGripCutTemplatePrint(){
   <title>Grip Wrap Cut Template</title>
   <style>
     @page { size: A4 portrait; margin: 14mm; }
-    html,body{ margin:0; padding:0; background:#e8e8e8; color:#111; font-family: "Segoe UI", Arial, sans-serif; }
+    html,body{ margin:0; padding:0; background:#fff; color:#111; font-family: "Segoe UI", Arial, sans-serif; }
     body{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .preview-shell{ min-height:100dvh; padding:14px; display:grid; gap:12px; }
-    .preview-controls{ position:sticky; top:0; z-index:3; display:flex; gap:8px; justify-content:flex-end; align-items:center; background:#f3f3f3; border:1px solid #c7c7c7; border-radius:10px; padding:8px; }
-    .preview-btn{ border:1px solid #1b1b1b; background:#fff; color:#111; border-radius:8px; min-height:38px; padding:0 14px; font-size:12px; letter-spacing:.04em; text-transform:uppercase; font-weight:700; cursor:pointer; }
-    .preview-btn:hover,.preview-btn:focus-visible{ background:#f6f6f6; }
-    .preview-tip{ margin:0 auto 0 0; font-size:11px; color:#3a3a3a; }
-    .sheet{ width:100%; max-width:180mm; margin:0 auto; display:grid; gap:6mm; }
+    .sheet{ display:block; width:182mm; margin:0 auto; }
+    .block{ display:block; margin:0 0 5mm; break-inside:avoid; page-break-inside:avoid; }
+    .template--first{ break-before:page; page-break-before:always; }
     h1{ margin:0; font-size:19pt; letter-spacing:.01em; color:#1a1a1a; }
+    h2{ margin:0 0 2.5mm; font-size:10pt; text-transform:uppercase; letter-spacing:.08em; }
     .brand{ font-size:9.5pt; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#6a2228; }
-    .meta{ font-size:9.2pt; color:#202020; }
+    .meta{ margin-top:1mm; font-size:9.2pt; color:#202020; }
     .print-instruction{ font-size:8.8pt; font-weight:700; letter-spacing:.04em; text-transform:uppercase; border:1pt solid #1b1b1b; padding:2mm 2.6mm; }
-    .summary{ border:1pt solid #1f1f1f; padding:3mm; display:grid; gap:2mm; }
-    .summary-row{ display:flex; justify-content:space-between; align-items:baseline; gap:8mm; border-bottom:.4pt solid #bbb; padding-bottom:1.3mm; }
-    .summary-row:last-child{ border-bottom:none; padding-bottom:0; }
+    .summary{ border:1pt solid #1f1f1f; padding:3mm; }
+    .summary-row{ display:flex; justify-content:space-between; align-items:baseline; gap:8mm; border-bottom:.4pt solid #bbb; padding:0 0 1.2mm; margin:0 0 1.2mm; }
+    .summary-row:last-child{ border-bottom:none; padding-bottom:0; margin-bottom:0; }
     .summary-row span{ font-size:7.9pt; text-transform:uppercase; letter-spacing:.08em; color:#3f3f3f; }
-    .summary-row strong{ font-size:10pt; text-align:right; font-weight:700; color:#111; }
-    .calibration{ border:1pt solid #1f1f1f; padding:2.4mm 3mm; display:grid; gap:1.8mm; }
-    .calibration p{ margin:0; font-size:8.6pt; letter-spacing:.03em; text-transform:uppercase; display:flex; justify-content:space-between; gap:6mm; }
+    .summary-row strong{ font-size:9.6pt; text-align:right; font-weight:700; color:#111; }
+    .calibration{ border:1pt solid #1f1f1f; padding:2.4mm 3mm; margin:0 0 3mm; }
+    .calibration p{ margin:0 0 1.8mm; font-size:8.6pt; letter-spacing:.03em; text-transform:uppercase; display:flex; justify-content:space-between; gap:6mm; }
     .calibration p strong{ font-weight:800; }
     .calibration p span{ font-weight:600; color:#2a2a2a; }
     .calibration-line{ height:0; border-top:1.4pt solid #111; }
-    .guides{ display:grid; gap:4mm; }
-    .guide-panel{ border:1pt solid #1f1f1f; padding:2.8mm; }
-    .guide-panel h2{ margin:0 0 2mm; font-size:9.2pt; text-transform:uppercase; letter-spacing:.08em; }
-    .cut-guide-svg{ display:block; max-width:none; height:auto; }
-    .guide-frame{ fill:none; stroke:#d0d0d0; stroke-width:.35; }
-    .guide-edge{ stroke:#181818; stroke-width:.52; }
-    .guide-edge--secondary{ stroke:#6b6b6b; stroke-dasharray:1.1 1.1; }
-    .guide-cut-line{ stroke:#111; stroke-width:.7; }
-    .guide-width{ stroke:#111; stroke-width:.32; }
-    .guide-arrow{ stroke:#111; stroke-width:.42; }
-    .guide-title{ font-size:3.3px; font-weight:800; letter-spacing:.16px; fill:#111; }
-    .guide-label{ font-size:2.5px; letter-spacing:.08px; fill:#1a1a1a; }
-    .guide-angle{ font-size:2.9px; letter-spacing:.1px; font-weight:700; fill:#111; }
-    .instructions{ margin:0; padding-left:4.8mm; display:grid; gap:1.2mm; font-size:8.6pt; color:#161616; }
-    .instructions li{ line-height:1.32; }
-    @media print{
-      html,body{ background:#fff; }
-      .preview-shell{ padding:0; gap:0; }
-      .preview-controls{ display:none !important; }
-    }
+    .instructions{ margin:0; padding-left:5mm; font-size:8.8pt; color:#161616; }
+    .instructions li{ line-height:1.34; margin:0 0 1.2mm; }
+    .template-note,.template-measure{ margin:0 0 2.5mm; font-size:8.8pt; }
+    .template-measure{ border:1pt solid #1b1b1b; padding:2mm 2.6mm; font-weight:700; }
+    .cut-guide-svg{ display:block; max-width:none; }
+    .preview-controls{ position:sticky; top:0; z-index:3; display:flex; gap:8px; justify-content:flex-end; align-items:center; background:#f3f3f3; border:1px solid #c7c7c7; border-radius:10px; padding:8px; margin:0 0 12px; }
+    .preview-btn{ border:1px solid #1b1b1b; background:#fff; color:#111; border-radius:8px; min-height:38px; padding:0 14px; font-size:12px; letter-spacing:.04em; text-transform:uppercase; font-weight:700; cursor:pointer; }
+    @media print{ .preview-controls{ display:none !important; } }
   </style>
 </head>
 <body>
-  <div class="preview-shell">
-    <div class="preview-controls" aria-label="Template preview actions">
-      <p class="preview-tip">Inspect template, then print.</p>
-      <button id="previewPrintBtn" class="preview-btn" type="button">Print Template</button>
-      <button id="previewCloseBtn" class="preview-btn" type="button">Close / Back to Grip Wrap</button>
-    </div>
-    <main class="sheet">
-      <header>
-        <div class="brand">K-Labs Studio</div>
-        <h1>Grip Wrap Cut Template</h1>
-        <div class="meta">Use this workshop sheet to mark and cut wrap material ends before wrapping.</div>
-      </header>
-      <div class="print-instruction">PRINT AT 100% / ACTUAL SIZE</div>
-      <section class="summary" aria-label="Measurement summary">
-        ${summaryHtml}
-      </section>
-      ${calibrationLineHtml}
-      <section class="guides" aria-label="1 to 1 cut geometry guide">
-        <article class="guide-panel" aria-label="Start end cut template">
-          <h2>Start End Template (1:1)</h2>
-          ${startGuideSvg}
-        </article>
-        ${template.profile==='tapered'?`<article class="guide-panel" aria-label="Finish end cut template"><h2>Finish End Template (1:1)</h2>${finishGuideSvg}</article>`:''}
-      </section>
-      <section aria-label="Template instructions">
-        ${instructionsHtml}
-      </section>
-    </main>
+  <div class="preview-controls" aria-label="Template preview actions">
+    <button id="previewPrintBtn" class="preview-btn" type="button">Print Template</button>
+    <button id="previewCloseBtn" class="preview-btn" type="button">Close / Back to Grip Wrap</button>
   </div>
+  <main class="sheet">
+    <section class="block intro" aria-label="Grip wrap cut template summary">
+      <div class="brand">K-Labs Studio</div>
+      <h1>Grip Wrap Cut Template</h1>
+      <div class="meta">Cuts for a square, flush finish at each end of a spiral grip wrap. The templates are on the next page.</div>
+    </section>
+    <div class="block print-instruction">PRINT AT 100% / ACTUAL SIZE &mdash; NOT &ldquo;FIT TO PAGE&rdquo;</div>
+    <section class="block summary" aria-label="Measurement summary">${summaryHtml}</section>
+    <div class="block">${calibrationLineHtml}</div>
+    <section class="block" aria-label="Template instructions"><h2>How to use</h2><ol class="instructions">${instructionItems}</ol></section>
+    ${templatePrintHtml}
+  </main>
   <script>
     (function(){
       var printBtn=document.getElementById('previewPrintBtn');
@@ -2413,14 +2435,11 @@ function openGripCutTemplatePrint(){
         <main class="grip-template-preview__sheet">
           <div class="grip-template-preview__brand">K-Labs Studio</div>
           <h3>Grip Wrap Cut Template</h3>
-          <p class="grip-template-preview__instruction">Print at 100% / Actual Size.</p>
+          <p class="grip-template-preview__instruction">Print at 100% / Actual Size. The preview is scaled to fit your screen; the printed templates are full size.</p>
           <section class="grip-template-preview__summary" aria-label="Measurement summary">${summaryHtml}</section>
           ${calibrationLineHtml}
-          <section class="grip-template-preview__guides" aria-label="1 to 1 cut geometry guide">
-            <article class="grip-template-preview__guide"><h4>Start End Template (1:1)</h4>${startGuideSvg}</article>
-            ${template.profile==='tapered'?`<article class="grip-template-preview__guide"><h4>Finish End Template (1:1)</h4>${finishGuideSvg}</article>`:''}
-          </section>
-          <ol class="grip-template-preview__instructions">${instructionsHtml.replace(/^<ol class="instructions">|<\/ol>$/g,'')}</ol>
+          <ol class="grip-template-preview__instructions">${instructionItems}</ol>
+          <section class="grip-template-preview__guides" aria-label="1 to 1 cut geometry guide">${templatePreviewHtml}</section>
         </main>
       </div>
     </section>
@@ -2502,19 +2521,25 @@ function renderGripCoveringTool(){
   let startCutAngle=0;
   let finishCutAngle=0;
   let showFinishCutAngle=false;
+  let startGeometry=null;
+  let finishGeometry=null;
 
   if(state.profile==='tapered'){
     spiralWrapLengthMm=taperSpiralWrapLengthMm(state.startDiameterMm,state.endDiameterMm,state.lengthMm,state.coverWidthMm);
     const startCircumferenceMm=Math.PI*state.startDiameterMm;
     const endCircumferenceMm=Math.PI*state.endDiameterMm;
-    startCutAngle=gripCutAngleDegrees(startCircumferenceMm,state.coverWidthMm);
-    finishCutAngle=gripCutAngleDegrees(endCircumferenceMm,state.coverWidthMm);
+    startGeometry=gripSquareCutGeometry(startCircumferenceMm,state.coverWidthMm);
+    finishGeometry=gripSquareCutGeometry(endCircumferenceMm,state.coverWidthMm);
+    startCutAngle=startGeometry.offSquareDeg;
+    finishCutAngle=finishGeometry.offSquareDeg;
     showFinishCutAngle=true;
   }else{
     const circumferenceMm=Math.PI*state.straightDiameterMm;
     const perRevolutionLength=Math.sqrt((circumferenceMm*circumferenceMm)+(state.coverWidthMm*state.coverWidthMm));
     spiralWrapLengthMm=Math.max(0,revolutions*perRevolutionLength);
-    startCutAngle=gripCutAngleDegrees(circumferenceMm,state.coverWidthMm);
+    startGeometry=gripSquareCutGeometry(circumferenceMm,state.coverWidthMm);
+    finishGeometry=startGeometry;
+    startCutAngle=startGeometry.offSquareDeg;
     finishCutAngle=startCutAngle;
   }
 
@@ -2541,9 +2566,10 @@ function renderGripCoveringTool(){
   if(finishCutEl)finishCutEl.textContent=gripCutAngleLabel(finishCutAngle);
 
   if(angleDifferenceRow)angleDifferenceRow.hidden=!showFinishCutAngle;
-  if(angleDifferenceEl)angleDifferenceEl.textContent=`${formatDecimal(cutAngleDifference,1)} deg`;
+  if(angleDifferenceEl)angleDifferenceEl.textContent=Number.isFinite(cutAngleDifference)?`${formatDecimal(cutAngleDifference,1)} deg`:'\u2014';
 
-  const hasAngleOutput=state.lengthMm>0 && state.coverWidthMm>0 && Number.isFinite(startCutAngle) && startCutAngle>0;
+  // A template only when a square, flush cut exists at both ends (the tape is narrower than the grip's circumference).
+  const hasAngleOutput=state.lengthMm>0 && !!(startGeometry&&startGeometry.feasible) && !!(finishGeometry&&finishGeometry.feasible);
   if(printActions)printActions.hidden=!hasAngleOutput;
   gripCutTemplateSnapshot=hasAngleOutput?{
     profile:state.profile,
@@ -2556,6 +2582,8 @@ function renderGripCoveringTool(){
     coverWidthMm:state.coverWidthMm,
     startCutAngle,
     finishCutAngle,
+    startGeometry,
+    finishGeometry,
     coveringWidthText:formatWorkshopMeasurementValue(state.coverWidthMm,state.unit,state.imperialDisplay,CORE_MEASUREMENT_FORMAT),
     gripLengthText:formatWorkshopMeasurementValue(state.lengthMm,state.unit,state.imperialDisplay,CORE_MEASUREMENT_FORMAT),
     requiredLengthText:formatWorkshopMeasurementValue(requiredMm,state.unit,state.imperialDisplay,GRIP_MATERIAL_REQUIRED_DISPLAY_FORMAT),
@@ -19918,7 +19946,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('focus',()=>{refreshServerQuoteCounter();});
 // Q33 production fix: the release this code belongs to. index.html compares it with its own release the moment KLABS_UI is set.
-window.KLABS_UI_BUILD='build148-v299';
+window.KLABS_UI_BUILD='build148-v300';
 // An older page (before v279) has no such check; it names its release on the demo bar. Older page + this code: reload the whole release.
 (function checkShellRelease(){
   if(window.KLABS_SHELL_BUILD)return;
