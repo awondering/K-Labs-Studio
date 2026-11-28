@@ -18,6 +18,9 @@ const MANIFEST = 'knowledge/.generated-files';
 const LATEST = 6;
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const RESERVED = new Set(['category']);
+// Q48: the hand-written public introduction to Studio (not generated); listed in the sitemap and linked from every page.
+const INTRO_PAGE = '/rod-building-software/';
+const INTRO_UPDATED = '2026-11-29';
 
 const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const articleUrl = (article) => `${SECTION}${article.id}/`;
@@ -55,7 +58,7 @@ const topbar = `  <header class="topbar">
       <span class="brand-copy"><strong>K-Labs Studio</strong><small>KNOWLEDGE BASE</small></span>
     </a>
   </header>`;
-const footer = `    <p class="knowledge-public__studio">Written by K-Labs for rod builders. <a href="/">K-Labs Studio</a> is our custom rod building suite.</p>`;
+const footer = `    <p class="knowledge-public__studio">Written by K-Labs for rod builders. <a href="/">K-Labs Studio</a> is our custom rod building suite: <a href="${INTRO_PAGE}">see what it does</a>.</p>`;
 function breadcrumbLd(trail) {
   return { '@type': 'BreadcrumbList', itemListElement: trail.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${SITE}${url}` })) };
 }
@@ -207,7 +210,7 @@ ${footer}
 }
 
 function sitemap(articles, categories) {
-  const urls = [{ loc: `${SITE}/` }];
+  const urls = [{ loc: `${SITE}/` }, { loc: `${SITE}${INTRO_PAGE}`, lastmod: INTRO_UPDATED }];
   if (articles.length) {
     const newest = (list) => list.map((a) => a.updated).sort().pop();
     urls.push({ loc: `${SITE}${SECTION}`, lastmod: newest(articles) });
