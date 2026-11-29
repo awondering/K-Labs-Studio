@@ -832,14 +832,17 @@ test('Q49: the public homepage offers three choices: Explore Studio, the free Kn
   assert.match(fs.readFileSync(path.join(__dirname,'..','service-worker.js'),'utf8'),/if\(requestUrl\.pathname\.startsWith\(`\$\{SCOPE_PATH\}knowledge\/`\)\)return;/);
 });
 
-test('Q49 follow-up: an understated link to the Rod Building Tools page sits under the three homepage actions', () => {
+test('Q49 follow-up: an Explore Rod Building Tools button, styled exactly like Free Knowledge Base, under the homepage actions', () => {
   const entry=html.slice(html.indexOf('<div class="home-public-entry">'),html.indexOf('<p id="publicDemoUnavailable"'));
   assert.ok(entry.indexOf('id="publicSignInBtn"')<entry.indexOf('id="publicToolsLink"'),'after Sign In');
-  assert.match(entry,/<a id="publicToolsLink" class="home-public-entry__more" href="\/rod-building-software\/">Rod building tools for hobbyists and professionals<\/a>/);
+  assert.match(entry,/<a id="publicToolsLink" class="home-public-entry__secondary home-public-entry__knowledge" href="\/rod-building-software\/">EXPLORE ROD BUILDING TOOLS<\/a>/);
+  // Exactly the Knowledge Base button's classes, and no style of its own.
+  const kbClasses=entry.match(/<a id="publicKnowledgeLink" class="([^"]+)"/)[1];
+  assert.equal(entry.match(/<a id="publicToolsLink" class="([^"]+)"/)[1],kbClasses);
   assert.ok(fs.existsSync(path.join(__dirname,'..','rod-building-software','index.html')),'the existing page');
   assert.doesNotMatch(fs.readFileSync(path.join(__dirname,'..','js','public-entry.js'),'utf8'),/publicToolsLink/,'plain link, no script');
   const css=fs.readFileSync(path.join(__dirname,'..','css','studio.css'),'utf8');
-  assert.match(css,/\.home-public-entry__more \{\s*grid-column:1 \/ -1;[^}]*min-height:44px;/);
+  assert.doesNotMatch(css,/#publicToolsLink|home-public-entry__more/);
   // The service worker leaves the page to the network (Q48), so the link never opens the app shell.
   assert.match(fs.readFileSync(path.join(__dirname,'..','service-worker.js'),'utf8'),/startsWith\(`\$\{SCOPE_PATH\}rod-building-software\/`\)\)return;/);
 });
