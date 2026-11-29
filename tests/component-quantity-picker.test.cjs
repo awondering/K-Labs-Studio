@@ -46,6 +46,7 @@ test('one component, chosen at the default 1 and raised before adding, becomes o
   assert.equal(c.pendingComponentDraftRows.size,0,'the empty draft line is gone');
   assert.equal(run(c,'componentRowLineCost(quote.components[0])'),18,'cost is Buy x Qty');
   assert.equal(c.saves,1,'one save for the whole add');
+  assert.equal(c.workshopPendingActionText,'Added to build','the add confirmation waits for the autosave result');
   assert.equal(c.expandedComponentRowIndex,-1);
 });
 

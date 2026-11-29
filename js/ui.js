@@ -215,6 +215,8 @@ let workshopStatusFlashText='';
 let workshopStatusFlashPending=false;
 let workshopStatusFlashUntil=0;
 let workshopStatusFlashTimer=null;
+let workshopSaveError='';
+let workshopPendingActionText='';
 let quoteAutosaveTimer=null;
 let quoteAutosaveInFlight=false;
 let quoteNumberAllocationPromise=null;
@@ -375,7 +377,7 @@ function save(){
     workshopIndex:numberOrZero(state.workshopIndex)
   });
 }
-function saveQuoteCurrent(){Store.set(quoteCurrentStorageKey(),quote)}
+function saveQuoteCurrent(){return Store.set(quoteCurrentStorageKey(),quote)}
 function numberOrZero(value){const parsed=Number(value);return Number.isFinite(parsed)?parsed:0}
 function normalizeCurrency(value){
   const next=String(value||'').trim().toUpperCase();
@@ -4996,42 +4998,65 @@ function normalizeQuote(inputQuote){
 }
 function updateQuoteActionPriority(){
   const statusEl=$('workshopBuildActionsStatus');
+  const retryEl=$('workshopBuildSaveRetry');
+  if(retryEl && retryEl.dataset.bound!=='true'){
+    retryEl.dataset.bound='true';
+    retryEl.addEventListener('click',()=>runQuoteAutosave());
+  }
   // Q18: nothing in Demo Mode is saved or synced.
   if(statusEl && window.KLABS_ACCESS_STATE?.demo){
     statusEl.textContent='Demonstration — not saved';
     statusEl.classList.toggle('is-pending',false);
+    statusEl.classList.toggle('is-error',false);
+    if(retryEl)retryEl.hidden=true;
   }else if(statusEl){
     const syncStatus=window.KLABS_BUILD_SYNC?.getStatus?.();
+    const setStatus=(text,state)=>{
+      statusEl.textContent=text;
+      statusEl.classList.toggle('is-pending',state==='pending');
+      statusEl.classList.toggle('is-error',state==='error');
+      statusEl.setAttribute('role',state==='error'?'alert':'status');
+      statusEl.setAttribute('aria-live',state==='error'?'assertive':'polite');
+      if(retryEl){
+        retryEl.hidden=state!=='error' || !hasUnsavedQuoteChanges;
+        retryEl.disabled=!!quoteAutosaveInFlight;
+      }
+    };
+    if(workshopSaveError){
+      setStatus(workshopSaveError,'error');
+      return;
+    }
     if(syncStatus==='error'){
-      statusEl.textContent='NOT SYNCED — REVIEW REQUIRED';
-      statusEl.classList.toggle('is-pending',true);
+      setStatus('Not synced — review required','error');
       return;
     }
     const depositError=depositValidationMessage();
     if(depositError || quoteAutosaveInFlight || hasUnsavedQuoteChanges){
-      statusEl.textContent=depositError?'Not saved: correct the deposit requirement':'Saving locally...';
-      statusEl.classList.toggle('is-pending',true);
+      setStatus(depositError?'Not saved: correct the deposit requirement':'Saving…','pending');
+      return;
+    }
+    if(!findCurrentSavedBuildTarget()){
+      setStatus('Draft — not yet saved to build','');
       return;
     }
     // A failed sync (connection, session or server) is not a conflict: the build is safe on this device and is retried automatically.
     if(syncStatus==='failed'){
-      statusEl.textContent='Saved locally — sync will retry';
-      statusEl.classList.toggle('is-pending',true);
+      const flash=workshopStatusFlashText && workshopStatusFlashText!=='✓ Saved' && Date.now()<workshopStatusFlashUntil?`${workshopStatusFlashText} — `:'';
+      setStatus(`${flash}Saved on device — sync will retry`,'pending');
       return;
     }
     if(syncStatus==='pending'){
-      statusEl.textContent='Saved locally — syncing';
-      statusEl.classList.toggle('is-pending',true);
+      const flash=workshopStatusFlashText && workshopStatusFlashText!=='✓ Saved' && Date.now()<workshopStatusFlashUntil?`${workshopStatusFlashText} — `:'';
+      setStatus(`${flash}Saved on device — syncing`,'pending');
       return;
     }
     const hasFlash=workshopStatusFlashText && Date.now()<workshopStatusFlashUntil;
     if(hasFlash){
-      statusEl.textContent=workshopStatusFlashPending?workshopStatusFlashText:
-        `${workshopStatusFlashText} — ${syncStatus==='synced'?'synced':'saved locally'}`;
-      statusEl.classList.toggle('is-pending',workshopStatusFlashPending);
+      const syncLabel=syncStatus==='synced'?'Synced':'Saved on device';
+      const flashText=workshopStatusFlashText==='✓ Saved'?`✓ ${syncLabel}`:`${workshopStatusFlashText} — ${syncLabel}`;
+      setStatus(workshopStatusFlashPending?workshopStatusFlashText:flashText,workshopStatusFlashPending?'pending':'');
     }else{
-      statusEl.textContent=syncStatus==='synced'?'\u2713 Synced':'Saved locally';
-      statusEl.classList.toggle('is-pending',false);
+      setStatus(syncStatus==='synced'?'✓ Synced':'Saved on device','');
     }
   }
 }
@@ -5076,7 +5101,7 @@ async function persistCurrentQuoteRecord(){
     return null;
   }
   if(!quote.buildNumber){quote.buildNumber=nextBuildNumber();}
-  saveQuoteCurrent();
+  if(saveQuoteCurrent()===false)throw new Error('The local build could not be saved on this device.');
   const savedRef=persistBuildRecord(quote);
   if(savedRef){
     setActiveSavedBuildRef(savedRef.source,savedRef.index,savedRef.record);
@@ -5093,15 +5118,17 @@ async function runQuoteAutosave(){
   try{
     const savedRef=await persistCurrentQuoteRecord();
     if(!savedRef || !current())return;
-    markQuoteSaved();
+    markQuoteSaved({feedback:true});
   }catch(error){
     if(!current()){
       console.error('[K-Labs Studio] Quote autosave was interrupted by an account or build change:',error);
       return;
     }
     hasUnsavedQuoteChanges=true;
+    workshopPendingActionText='';
+    workshopSaveError='Build save failed — retry.';
     console.error('[K-Labs Studio] Quote autosave could not allocate or persist:',error);
-    flashWorkshopStatus('Connect to save and allocate a quote number',{pending:true,duration:2800});
+    updateQuoteActionPriority();
   }finally{
     if(current()){
       quoteAutosaveInFlight=false;
@@ -5123,8 +5150,15 @@ function markQuoteDirty(){
   updateQuoteActionPriority();
   scheduleQuoteAutosave();
 }
-function markQuoteSaved(){
+function markQuoteSaved(options){
   hasUnsavedQuoteChanges=false;
+  workshopSaveError='';
+  const settings=options||{};
+  if(settings.feedback){
+    const message=workshopPendingActionText||'✓ Saved';
+    workshopPendingActionText='';
+    flashWorkshopStatus(message,{duration:1800});
+  }
   updateQuoteActionPriority();
 }
 // Only dirty the active build from Workshop-tool edits when there's a real in-progress build/customer context (avoids phantom autosaved builds from standalone tool use).
@@ -10600,7 +10634,7 @@ function persistBuildRecord(currentQuote){
     if(!specificationValue(updatedRecord.id))updatedRecord.id=specificationValue(target.record&&target.record.id)||studioTaxonomyId('build');
     records.splice(target.index,1);
     records.unshift(updatedRecord);
-    Store.set(storageKey,records);
+    if(Store.set(storageKey,records)===false)throw new Error('The build could not be saved on this device.');
     reconcileCommittedBuildStock(previousRecord,updatedRecord);
     window.KLABS_BUILD_SYNC?.notifyBuildSaved?.(updatedRecord);
     return {source:'build',index:0,record:updatedRecord};
@@ -10608,7 +10642,7 @@ function persistBuildRecord(currentQuote){
   const record={...persistedQuote,createdAt:nowIso,savedAt:nowIso,updatedAt:nowIso};
   if(!specificationValue(record.id))record.id=studioTaxonomyId('build');
   records.unshift(record);
-  Store.set(storageKey,records);
+  if(Store.set(storageKey,records)===false)throw new Error('The build could not be saved on this device.');
   reconcileCommittedBuildStock(null,record);
   window.KLABS_BUILD_SYNC?.notifyBuildSaved?.(record);
   return {source:'build',index:0,record};
@@ -11932,6 +11966,7 @@ function applyChoiceSelection(selectedName,selectedId,pickerContext){
         :quote.components.findIndex((item)=>normalizeNameKey(item.category)===normalizeNameKey(selectedName));
       expandedComponentRowIndex=mergedIndex>=0?mergedIndex:expandedComponentRowIndex;
       if(newDraft){
+        workshopPendingActionText='Added to build';
         saveQuoteCurrent();
         pendingComponentDraftRows.delete(priorRow);
         expandedComponentRowIndex=-1;
@@ -11983,6 +12018,7 @@ function applyComponentSizeSelection(index,componentName,size,libraryComponentId
     applyComponentSizePriceToRow(quote.components[targetIndex],sizedRecord,selectedSize);
   }
   saveQuoteCurrent();
+  if(newDraft && !(options&&options.deferCollapse))workshopPendingActionText='Added to build';
   markQuoteDirty();
   if(newDraft && !(options&&options.deferCollapse)){
     pendingComponentDraftRows.delete(row);
@@ -12041,6 +12077,7 @@ function applyComponentSizeSelections(index,componentName,sizes,libraryComponent
   });
   quote.components=normalizeUniqueComponents(quote.components,{keepDraftRows:false}).filter((item)=>componentRowHasMeaningfulData(item));
   saveQuoteCurrent();
+  workshopPendingActionText='Added to build';
   markQuoteDirty();
   expandedComponentRowIndex=-1;
   renderQuoteComponents();
@@ -12125,6 +12162,7 @@ function addComponentPicksToBuild(draftIndex,picks){
     && !(draftIndex===-1 && componentRowIsEffectivelyEmpty(row))));
   if(!quote.components.length)quote.components=[defaultComponentRow()];
   saveQuoteCurrent();
+  workshopPendingActionText='Added to build';
   markQuoteDirty();
   expandedComponentRowIndex=expandedRowBefore?quote.components.indexOf(expandedRowBefore):-1;
   shouldAnimateComponentRows=fresh.length>0;
@@ -12751,6 +12789,7 @@ function removeComponentRow(index){
   }
   shouldAnimateComponentRows=true;
   saveQuoteCurrent();
+  workshopPendingActionText='Component removed';
   markQuoteDirty();
   hideComponentRowMenu();
   renderQuoteComponents();
