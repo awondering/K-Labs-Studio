@@ -21,7 +21,7 @@
      a blank Total Price, old payment buttons). If Studio's code is not this release, clear the cached files and reload
      once; if that does not help, say so plainly instead of showing a half-working screen. */
   (function () {
-    var BUILD = 'build148-v302';
+    var BUILD = 'build148-v303';
     window.KLABS_SHELL_BUILD = BUILD;
     function notice(text) {
       var show = function () {
@@ -226,6 +226,8 @@
           <button id="publicExploreBtn" class="home-enter-rod-button primary-action" type="button">
             <span class="home-public-entry__primary-label">EXPLORE STUDIO</span>
           </button>
+          <!-- Q49: the free Knowledge Base is a plain link to the public pages: no sign-in, subscription or demonstration. -->
+          <a id="publicKnowledgeLink" class="home-public-entry__secondary home-public-entry__knowledge" href="/knowledge/">FREE KNOWLEDGE BASE</a>
           <button id="publicSignInBtn" class="home-public-entry__signin" type="button">SIGN IN</button>
           <p id="publicDemoUnavailable" class="home-public-entry__notice" role="status" hidden>The demonstration could not open safely in this browser. Nothing was changed.</p>
         </div>
@@ -1573,7 +1575,7 @@
       </div>
     </div>
   </section>
-  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v302" hidden>
+  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v303" hidden>
     <div class="demo-dock__bar" role="status">
       <strong class="demo-dock__tag">DEMO</strong>
       <span id="demoModeMessage" class="demo-dock__message">Fictional data. Nothing here is saved, sent or synced.</span>

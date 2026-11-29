@@ -714,6 +714,8 @@ test('Q24: the public entry is Explore Studio (opens Demo Mode) and Sign In; Dem
   assert.ok(html.includes(`          <button id="publicExploreBtn" class="home-enter-rod-button primary-action" type="button">
             <span class="home-public-entry__primary-label">EXPLORE STUDIO</span>
           </button>
+          <!-- Q49: the free Knowledge Base is a plain link to the public pages: no sign-in, subscription or demonstration. -->
+          <a id="publicKnowledgeLink" class="home-public-entry__secondary home-public-entry__knowledge" href="/knowledge/">FREE KNOWLEDGE BASE</a>
           <button id="publicSignInBtn" class="home-public-entry__signin" type="button">SIGN IN</button>`));
   const css = fs.readFileSync(path.join(__dirname,'..','css','studio.css'),'utf8');
   const js = fs.readFileSync(path.join(__dirname,'..','js','public-entry.js'),'utf8');
@@ -812,4 +814,20 @@ test('Q18 Phase 5: the static Explore Mode screen, its fictional panels, script 
   assert.match(screen,/<button id="enterExploreDemoBtn" class="account-access-secondary" type="button">EXPLORE STUDIO<\/button>/);
   assert.match(screen,/<button id="accessSignOutBtn" class="account-access-signout" type="button">SIGN OUT<\/button>/);
   assert.match(source,/function showExploreDemo\(\) \{[\s\S]*?window\.KLABS_DEMO\.enter\(\);\s*\}/);
+});
+
+test('Q49: the public homepage offers three choices: Explore Studio, the free Knowledge Base, Sign In', () => {
+  const entry=html.slice(html.indexOf('<div class="home-public-entry">'),html.indexOf('<p id="publicDemoUnavailable"'));
+  const order=['id="publicExploreBtn"','id="publicKnowledgeLink"','id="publicSignInBtn"'].map((id)=>entry.indexOf(id));
+  assert.ok(order.every((i)=>i>0) && order[0]<order[1] && order[1]<order[2], `order ${order}`);
+  // A plain link: works before any script runs, needs no account, and is not routed through the demonstration.
+  assert.match(entry,/<a id="publicKnowledgeLink" class="home-public-entry__secondary home-public-entry__knowledge" href="\/knowledge\/">FREE KNOWLEDGE BASE<\/a>/);
+  const js=fs.readFileSync(path.join(__dirname,'..','js','public-entry.js'),'utf8');
+  assert.doesNotMatch(js,/publicKnowledgeLink/,'no script intercepts the link');
+  const css=fs.readFileSync(path.join(__dirname,'..','css','studio.css'),'utf8');
+  assert.match(css,/\.home-public-entry__knowledge \{\s*grid-column:1 \/ -1;[^}]*text-decoration:none;/);
+  // Signed-in builders keep their own entry; the whole public block (with this link) is hidden for them.
+  assert.match(css,/body:not\(\.klabs-logged-out\) \.home-public-entry \{\s*display:none;/);
+  // The service worker leaves /knowledge/ to the network, so the link opens the public pages, never the app shell.
+  assert.match(fs.readFileSync(path.join(__dirname,'..','service-worker.js'),'utf8'),/if\(requestUrl\.pathname\.startsWith\(`\$\{SCOPE_PATH\}knowledge\/`\)\)return;/);
 });

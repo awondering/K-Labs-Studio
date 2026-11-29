@@ -10616,6 +10616,15 @@ body:not(.klabs-logged-out) .home-public-entry {
   border-color:rgba(214,210,200,.3);
   background:#171b1d;
 }
+/* Q49: Free Knowledge Base, a link styled as the secondary button, on its own row between Explore Studio and Sign In. */
+.home-public-entry__knowledge {
+  grid-column:1 / -1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  text-decoration:none;
+}
 .home-public-entry__secondary:focus-visible,
 .home-public-entry__signin:focus-visible {
   outline:2px solid rgba(173,169,157,.65);

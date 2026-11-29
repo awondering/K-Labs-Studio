@@ -1,6 +1,7 @@
 // Q24: the visitor's way in from the public homepage (WebKit). Run with: PLAYWRIGHT_MODULE=/path/to/playwright node tests/public-explore-browser.cjs
 // Serves the repository locally with every outside request refused (no account service), at iPhone 13, iPhone SE and Mac
-// sizes. Checks: the homepage shows one Explore entry, EXPLORE STUDIO with no trial wording, and SIGN IN (no Discover
+// sizes. Checks: the homepage shows one Explore entry, EXPLORE STUDIO with no trial wording, FREE KNOWLEDGE BASE (Q49,
+// opens /knowledge/ directly) and SIGN IN (no Discover
 // K-Labs Studio); Explore Studio opens Demo Mode's choice, Build a Rod | Components Library, and each choice starts its own
 // demonstration on Studio's screens; Exit demo returns to the homepage; Sign In still opens the sign-in form (with
 // account creation) and Back returns home; nothing scrolls sideways.
@@ -18,7 +19,8 @@ const shots = process.env.EXPLORE_SHOTS || '';
 function serve() {
   const server = http.createServer((req, res) => {
     const url = new URL(req.url, 'http://x');
-    const p = url.pathname === '/' ? '/index.html' : decodeURIComponent(url.pathname);
+    // A folder address returns its index.html, as GitHub Pages serves /knowledge/.
+    const p = url.pathname.endsWith('/') ? `${decodeURIComponent(url.pathname)}index.html` : decodeURIComponent(url.pathname);
     const file = path.resolve(root, '.' + p);
     if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) { res.writeHead(404); return res.end(); }
     res.writeHead(200, { 'content-type': types[path.extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' });
@@ -44,15 +46,23 @@ async function run() {
       await home();
       const entry = await page.evaluate(() => {
         const box = document.querySelector('.home-public-entry');
-        const buttons = [...box.querySelectorAll('button')].filter((b) => b.getClientRects().length > 0);
+        const buttons = [...box.querySelectorAll('button, a')].filter((b) => b.getClientRects().length > 0);
         const explore = document.getElementById('publicExploreBtn').getBoundingClientRect();
         const signIn = document.getElementById('publicSignInBtn').getBoundingClientRect();
+        const kb = document.getElementById('publicKnowledgeLink').getBoundingClientRect();
         return { labels: buttons.map((b) => b.textContent.replace(/\s+/g, ' ').trim()), text: document.body.innerText, sideways: document.documentElement.scrollWidth > window.innerWidth + 1,
-          sameWidth: Math.abs(explore.width - signIn.width) <= 1, below: signIn.top >= explore.bottom };
+          sameWidth: Math.abs(explore.width - signIn.width) <= 1 && Math.abs(explore.width - kb.width) <= 1, below: kb.top >= explore.bottom && signIn.top >= kb.bottom,
+          kbHeight: kb.height, signInHeight: signIn.height };
       });
-      ck(`${name}: the homepage offers EXPLORE STUDIO, then SIGN IN - one Explore entry, no Discover`, JSON.stringify(entry.labels) === JSON.stringify(['EXPLORE STUDIO', 'SIGN IN']), entry.labels);
+      // Q49: three choices, Explore Studio first and largest, then the free Knowledge Base, then Sign In.
+      ck(`${name}: the homepage offers EXPLORE STUDIO, FREE KNOWLEDGE BASE, then SIGN IN - one Explore entry, no Discover`, JSON.stringify(entry.labels) === JSON.stringify(['EXPLORE STUDIO', 'FREE KNOWLEDGE BASE', 'SIGN IN']), entry.labels);
       ck(`${name}: no seven-day trial wording on the homepage`, !/7-day trial|seven-day trial|trial available/i.test(entry.text));
-      ck(`${name}: Sign In spans the row under Explore Studio and nothing scrolls sideways`, entry.sameWidth && entry.below && !entry.sideways, entry);
+      ck(`${name}: Knowledge Base and Sign In span the rows under Explore Studio, at least 44 px tall, and nothing scrolls sideways`, entry.sameWidth && entry.below && entry.kbHeight >= 44 && entry.signInHeight >= 44 && !entry.sideways, entry);
+      // The free Knowledge Base opens the public pages directly: no sign-in and no demonstration.
+      await Promise.all([page.waitForURL(`${base}knowledge/`), page.click('#publicKnowledgeLink')]);
+      const kbPage = await page.evaluate(() => ({ h1: document.querySelector('h1')?.textContent, auth: !!document.getElementById('authScreen'), demo: location.search.includes('demo') }));
+      ck(`${name}: Free Knowledge Base opens /knowledge/ without sign-in or the demonstration`, kbPage.h1 === 'Knowledge Base' && !kbPage.auth && !kbPage.demo, kbPage);
+      await home();
       if (shots) await page.screenshot({ path: path.join(shots, `home-${viewport.width}.png`) });
 
       // Explore Studio -> the demonstration choice -> Build a Rod.
