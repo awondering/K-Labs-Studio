@@ -10883,7 +10883,10 @@ function ensureChoicePicker(){
 
   sheet.addEventListener('click',(event)=>{
     const actionEl=event.target.closest('[data-sheet-action]');
-    if(actionEl && actionEl.getAttribute('data-sheet-action')==='close'){closeComponentSheet();}
+    if(actionEl && actionEl.getAttribute('data-sheet-action')==='close'){
+      cancelChoicePicker();
+      return;
+    }
     const sizeAddAction=event.target.closest('[data-choice-size-add]');
     if(sizeAddAction){
       event.preventDefault();
@@ -11079,7 +11082,7 @@ function ensureChoicePicker(){
 
   document.addEventListener('keydown',(event)=>{
     if(event.key==='Escape' && $('choicePickerSheet') && !$('choicePickerSheet').hidden){
-      closeComponentSheet();
+      cancelChoicePicker();
     }
   });
 }
@@ -12940,6 +12943,25 @@ function closeComponentSheet(){
   activeChoiceEditor={mode:'add',originalName:'',blankId:''};
   syncComponentPickerBackButton();
   unlockModalLayer({restoreFocus:true});
+}
+// Closing the build's staged component picker cancels only its empty draft row. A component already committed
+// to the build remains intact; staged quantities are cancelled with the picker state below. Programmatic closes
+// used by selection and navigation continue to call closeComponentSheet() directly.
+function cancelChoicePicker(){
+  const picker=activeChoicePicker;
+  const row=picker&&picker.type==='category'&&Number.isInteger(picker.index)&&picker.index>=0
+    ?quote.components[picker.index]:null;
+  if(row && componentRowIsEffectivelyEmpty(row)){
+    const emptyRows=quote.components.filter(componentRowIsEffectivelyEmpty);
+    emptyRows.forEach((draft)=>pendingComponentDraftRows.delete(draft));
+    const cleanup=pruneComponentDraftRows(-1);
+    persistComponentDraftCleanup(cleanup.changed);
+    if(cleanup.changed){
+      renderQuoteComponents();
+      updateQuoteSummary();
+    }
+  }
+  closeComponentSheet();
 }
 // Same library component (id, else component name) with the same Details text = one family; blanks never group.
 function componentRowFamilyKey(item){
