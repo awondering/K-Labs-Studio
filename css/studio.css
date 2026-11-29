@@ -1502,7 +1502,7 @@ body.component-sheet-open .workshop-back-to-top{
   grid-template-columns:minmax(0,1fr);
   gap:8px;
   align-items:start;
-  padding:12px;
+  padding:10px;
 }
 
 .quote-component-row__open{
@@ -1573,6 +1573,22 @@ body.component-sheet-open .workshop-back-to-top{
   justify-content:flex-end;
   gap:10px;
   min-width:0;
+}
+
+.quote-component-row__summary-action{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:36px;
+  padding:0 9px;
+  border:1px solid rgba(214,210,200,.18);
+  border-radius:8px;
+  color:#d2cbbd;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  white-space:nowrap;
 }
 
 .quote-component-row__disclosure{
@@ -2781,6 +2797,48 @@ textarea::placeholder{
   gap:6px;
 }
 
+#choicePickerSheet .component-sheet__header-actions{
+  flex:0 0 auto;
+}
+
+#choicePickerSheet .component-sheet__action{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:48px;
+  min-height:44px;
+  padding:0 10px;
+  border:1px solid rgba(214,210,200,.16);
+  border-radius:9px;
+  background:rgba(12,16,18,.92);
+  color:#ddd6c9;
+  font-size:11px;
+  font-weight:700;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+
+#choicePickerSheet .component-sheet__action[hidden]{
+  display:none;
+}
+
+#choicePickerSheet .component-sheet__action--cancel{
+  color:#f0dadd;
+}
+
+#choicePickerSheet .component-sheet__action:hover,
+#choicePickerSheet .component-sheet__action:focus-visible{
+  border-color:rgba(214,210,200,.38);
+  outline:none;
+}
+
+#choicePickerSheet .component-sheet__header h2{
+  font-size:13px;
+  line-height:1.25;
+  letter-spacing:.055em;
+  overflow-wrap:anywhere;
+}
+
 .component-sheet__header h2{
   margin:0;
   min-width:0;
@@ -2904,6 +2962,23 @@ textarea::placeholder{
   margin:0;
 }
 
+.component-sheet__option--sizes{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:8px;
+  min-height:54px;
+}
+
+.component-sheet__option-main{
+  display:block;
+  min-width:0;
+}
+
+.component-sheet__option--sizes .component-sheet__row-tools--label{
+  margin:0;
+}
+
 .component-sheet__option-title{
   display:block;
   color:#d4cec1;
@@ -2964,14 +3039,15 @@ textarea::placeholder{
 
 .component-pick{
   display:grid;
-  grid-template-columns:32px 26px 32px;
+  grid-template-columns:44px 28px 44px;
   align-items:center;
   gap:2px;
   padding-right:2px;
 }
 
 .component-pick__step{
-  height:34px;
+  height:44px;
+  min-width:44px;
   padding:0;
   border-radius:9px;
   border:1px solid rgba(214,210,200,.14);
@@ -3026,6 +3102,21 @@ textarea::placeholder{
   grid-template-columns:auto auto;
   gap:3px;
   align-items:center;
+}
+
+.component-sheet__row-tools--label{
+  padding:0 7px;
+  color:#b8b1a5;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.025em;
+  white-space:nowrap;
+}
+
+#choicePickerAddToBuild,
+#choicePickerSizeAdd,
+#choicePickerAdd{
+  min-height:44px;
 }
 
 .component-sheet__favorite{
@@ -7360,10 +7451,17 @@ textarea::-moz-selection,
 }
 
 #workshopScreen .quote-section__components-head{
+  display:flex;
+  align-items:center;
+  gap:8px;
   padding:0;
+  min-width:0;
 }
 
 #workshopScreen .quote-section__components-toggle{
+  flex:1 1 auto;
+  width:auto;
+  min-width:0;
   min-height:50px;
 }
 
@@ -7384,7 +7482,7 @@ textarea::-moz-selection,
 }
 
 #workshopScreen #addComponentBtn{
-  justify-self:start;
+  flex:0 0 auto;
   min-height:44px;
   padding:0 12px;
   background:var(--ds-surface);
@@ -12388,6 +12486,13 @@ body.klabs-read-only #app [data-write-action] { opacity:.5;pointer-events:none; 
   padding:0 8px 8px;
 }
 
+#quoteComponentsList .quote-component-row__editor-note{
+  margin:0;
+  color:#9da298;
+  font-size:10px;
+  line-height:1.35;
+}
+
 #quoteComponentsList .quote-component-row__fields{
   grid-template-columns:minmax(124px,1.5fr) minmax(0,1fr) minmax(0,1fr);
   gap:6px;
@@ -12413,6 +12518,18 @@ body.klabs-read-only #app [data-write-action] { opacity:.5;pointer-events:none; 
   max-width:none;
   min-height:44px;
   padding-inline:4px;
+}
+
+#quoteComponentsList .quote-component-picker__trigger{
+  min-height:44px;
+}
+
+.quote-component-picker__action{
+  color:#c8c0b2;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.035em;
+  text-transform:uppercase;
 }
 
 #quoteComponentsList .component-quantity{

@@ -25,7 +25,7 @@ function harness({failSave=false,records=[],picker}={}){
     $:(id)=>id==='choicePickerList'?list:id==='choicePickerSearch'?search:id==='choicePickerTitle'?{textContent:''}:null,
     document:{activeElement:{id:'opener',isConnected:true},querySelectorAll:()=>[],querySelector:()=>null},
     escapeHtml:(v)=>String(v),
-    openChoicePicker(type,index,opener){c.calls.push(['open',type,index,opener&&opener.id]);c.activeChoicePicker={type,index,stage:'category',categoryName:'',subcategoryName:'',brandName:''};},
+    openChoicePicker(type,index,opener,options){c.calls.push(['open',type,index,opener&&opener.id]);c.activeChoicePicker={type,index,isAddFlow:!!(options&&options.isAddFlow),stage:'category',categoryName:'',subcategoryName:'',brandName:''};},
     closeComponentSheet(){c.calls.push(['close']);c.activeChoicePicker={type:'category',index:-1,stage:'category',categoryName:'',subcategoryName:''};},
     syncComponentPickerBackButton(){},
     choicePickerTitle:()=>'Add Component',
@@ -136,6 +136,18 @@ test('create from an empty family preselects it and the saved record is listed t
   c.options=c.records.map((r)=>({name:r.name,id:r.id,isDrill:false,record:r}));
   c.renderComponentPickerCascadeOptions('');
   assert.match(c.list.innerHTML,/data-choice-id="new-id"/);
+});
+
+test('Create Component returns to the no-draft Add flow with staged picks intact',()=>{
+  const c=harness({picker:{type:'category',index:-1,isAddFlow:true,stage:'component',categoryName:'Guides',subcategoryName:'Fuji Tips',brandName:''}});
+  c.componentPickQuantities=new Map([['keep',{id:'old-id',name:'Existing Guide 8',size:'',quantity:2}]]);
+  c.startComponentCreateFromPicker();
+  assert.equal(get(c,'componentPickerReturnContext.isAddFlow'),true);
+  assert.deepEqual(JSON.parse(JSON.stringify(get(c,'componentPickerReturnContext.picks').get('keep'))),{id:'old-id',name:'Existing Guide 8',size:'',quantity:2});
+  c.commitStudioComponentDetails();
+  assert.equal(get(c,'activeChoicePicker.index'),-1);
+  assert.equal(get(c,'activeChoicePicker.isAddFlow'),true,'the returning picker still stages quantities instead of replacing a build row');
+  assert.deepEqual(JSON.parse(JSON.stringify(get(c,'componentPickQuantities').get('keep'))),{id:'old-id',name:'Existing Guide 8',size:'',quantity:2});
 });
 
 test('cancel returns to the same picker, creates nothing and keeps the build and filters',()=>{

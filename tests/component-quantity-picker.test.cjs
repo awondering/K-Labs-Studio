@@ -59,6 +59,28 @@ test('several sizes from one family, each at its own quantity, are added at once
     ['Aluminium Winding Check 12 mm','',1,4.5,8]]);
 });
 
+test('new staged flow adds together without a draft row and keeps an expanded build line in context',()=>{
+  const existing={category:'Custom Decal',libraryComponentId:'lib-decal',selectedSize:'Small',quantity:2,cost:5,unitPrice:15,description:'Gold'};
+  const empty=draft();
+  const c=harness([decal],[empty,existing]);
+  c.expandedComponentRowIndex=1;
+  const result=run(c,`addComponentPicksToBuild(-1,[
+    {id:'lib-decal',name:'Custom Decal',size:'Small',quantity:3},
+    {id:'lib-decal',name:'Custom Decal',size:'Large',quantity:1}
+  ])`);
+  assert.deepEqual(result,{added:1,increased:1});
+  assert.deepEqual(lines(c),[
+    ['Custom Decal','Large',1,4,12],
+    ['Custom Decal','Small',5,5,15]
+  ]);
+  assert.equal(c.quote.components.includes(empty),false,'the unused empty placeholder is removed');
+  assert.equal(c.expandedComponentRowIndex,1,'the prior edited row remains expanded after insertion');
+  assert.equal(c.quote.components[c.expandedComponentRowIndex],existing);
+  assert.equal(run(c,'quote.components.reduce((sum,row)=>sum+componentRowLineCost(row),0)'),29,'component Buy cost remains Buy Price × Quantity');
+  assert.equal(c.records[0].unitPrice,12,'adding a build line never mutates its library record');
+  assert.equal(c.saves,1,'all staged choices save once');
+});
+
 test('sizes of one component are separate lines; quantity 0 adds nothing',()=>{
   const c=harness([decal],[draft()]);
   run(c,"setComponentPickQuantity({id:'lib-decal',name:'Custom Decal',size:'Small'},1)");

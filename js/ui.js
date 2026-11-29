@@ -8332,6 +8332,7 @@ function startComponentCreateFromPicker(){
   const destination=resolveComponentPickerDestination(picker);
   const context={
     index:picker.index,
+    isAddFlow:!!picker.isAddFlow,
     ...destination,
     brandName:picker.brandName,
     query:search?search.value:'',
@@ -8361,7 +8362,7 @@ function returnToComponentPicker(savedRecord){
   studioScreenView='workflow';
   renderStudioScreenMode();
   const index=context.index<quote.components.length?context.index:-1;
-  openChoicePicker('category',index,context.opener&&context.opener.isConnected?context.opener:null);
+  openChoicePicker('category',index,context.opener&&context.opener.isConnected?context.opener:null,{isAddFlow:context.isAddFlow});
   activeChoicePicker.stage='component';
   // A saved record carries its own categoryId; its family is resolved inside that parent only.
   const restored=resolveComponentPickerDestination(savedRecord
@@ -10832,9 +10833,9 @@ function ensureChoicePicker(){
       <header class="component-sheet__header">
         <h2 id="choicePickerTitle">Select Item</h2>
         <div class="component-sheet__header-actions">
-          <button id="choicePickerBack" class="component-sheet__close" type="button" hidden aria-label="Back">&#8249;</button>
+          <button id="choicePickerBack" class="component-sheet__action" type="button" hidden>Back</button>
           <button id="choicePickerAdd" class="component-sheet__add component-sheet__add--header" type="button">Add Component</button>
-          <button class="component-sheet__close" type="button" data-sheet-action="close" aria-label="Close picker">&#215;</button>
+          <button class="component-sheet__action component-sheet__action--cancel" type="button" data-sheet-action="close">Cancel</button>
         </div>
       </header>
       <div class="component-sheet__body">
@@ -12045,6 +12046,7 @@ function applyComponentSizeSelections(index,componentName,sizes,libraryComponent
 function componentPickerUsesQuantities(context){
   const picker=context||activeChoicePicker;
   if(!picker || picker.type!=='category' || !Number.isInteger(picker.index))return false;
+  if(picker.isAddFlow)return true;
   const row=quote.components[picker.index];
   return !!row && (pendingComponentDraftRows.has(row) || componentRowIsEffectivelyEmpty(row));
 }
@@ -12085,7 +12087,9 @@ function componentLineMatchesPick(row,pick){
 function addComponentPicksToBuild(draftIndex,picks){
   const list=(picks||[]).filter((pick)=>pick && specificationValue(pick.name) && Number(pick.quantity)>0);
   if(!list.length)return {added:0,increased:0};
-  const draft=quote.components[draftIndex];
+  const hasDraftIndex=Number.isInteger(draftIndex)&&draftIndex>=0;
+  const draft=hasDraftIndex?quote.components[draftIndex]:null;
+  const expandedRowBefore=Number.isInteger(expandedComponentRowIndex)?quote.components[expandedComponentRowIndex]||null:null;
   const dropDraft=!!draft && (pendingComponentDraftRows.has(draft) || componentRowIsEffectivelyEmpty(draft));
   const records=componentLibraryRecords();
   const fresh=[];
@@ -12112,11 +12116,12 @@ function addComponentPicksToBuild(draftIndex,picks){
   });
   if(dropDraft)pendingComponentDraftRows.delete(draft);
   // Newest lines sit directly below + Add Component, in the order they were listed.
-  quote.components=fresh.concat(quote.components.filter((row)=>!(dropDraft && row===draft)));
+  quote.components=fresh.concat(quote.components.filter((row)=>!(dropDraft && row===draft)
+    && !(draftIndex===-1 && componentRowIsEffectivelyEmpty(row))));
   if(!quote.components.length)quote.components=[defaultComponentRow()];
   saveQuoteCurrent();
   markQuoteDirty();
-  expandedComponentRowIndex=-1;
+  expandedComponentRowIndex=expandedRowBefore?quote.components.indexOf(expandedRowBefore):-1;
   shouldAnimateComponentRows=fresh.length>0;
   renderQuoteComponents();
   updateQuoteSummary();
@@ -12162,7 +12167,7 @@ function renderComponentPickQuantityRows(query){
     const sizes=componentRecordSizeOptions(record);
     if(sizes.length>1){
       const chosen=componentPickSizeSummary(record);
-      return `<div class="component-sheet__row${chosen?' is-selected':''}" data-choice-row="${escapeHtml(item.name)}" data-choice-id="${escapeHtml(item.id||'')}"><button class="component-sheet__option" data-pick-sizes="${escapeHtml(item.id||'')}" data-pick-name="${escapeHtml(item.name)}" type="button" title="${escapeHtml(title)}"><span class="component-sheet__option-title">${escapeHtml(title)}</span><small class="component-sheet__option-meta">${escapeHtml(chosen||componentPickerLeafSecondaryText(record))}</small></button><span class="component-sheet__row-tools" aria-hidden="true">&#8250;</span></div>`;
+      return `<div class="component-sheet__row${chosen?' is-selected':''}" data-choice-row="${escapeHtml(item.name)}" data-choice-id="${escapeHtml(item.id||'')}"><button class="component-sheet__option component-sheet__option--sizes" data-pick-sizes="${escapeHtml(item.id||'')}" data-pick-name="${escapeHtml(item.name)}" type="button" title="${escapeHtml(title)}"><span class="component-sheet__option-main"><span class="component-sheet__option-title">${escapeHtml(title)}</span><small class="component-sheet__option-meta">${escapeHtml(chosen||componentPickerLeafSecondaryText(record))}</small></span><span class="component-sheet__row-tools component-sheet__row-tools--label" aria-hidden="true">Select sizes</span></button></div>`;
     }
     return componentPickRowMarkup({id:item.id||'',name:item.name,size:sizes[0]||''},title,componentPickerLeafSecondaryText(record));
   }).join('');
@@ -12213,12 +12218,11 @@ function syncComponentPickAddAction(){
   if(!action)return;
   const useQuantities=componentPickerUsesQuantities(activeChoicePicker);
   const totals=componentPickTotals();
-  const stage=activeChoicePicker.stage||'category';
-  action.hidden=!useQuantities || (!totals.lines && stage!=='component' && stage!=='size');
+  action.hidden=!useQuantities || !totals.lines;
   action.disabled=!totals.lines;
   const count=action.querySelector('.component-sheet__pick-count');
   if(count){
-    count.textContent=totals.items?String(totals.items):'';
+    count.textContent=totals.items?`(${totals.items})`:'';
     count.hidden=!totals.items;
   }
 }
@@ -12293,17 +12297,17 @@ function choiceOptionIsSelected(item){
 function choicePickerTitle(type,index){
   if(type==='blank')return 'Select Blank';
   if(type==='supplier')return 'Select Supplier';
-  if(type==='subcategory')return 'Select Subcategory';
+  if(type==='subcategory')return 'Choose Family';
   if(type==='component-size')return 'Select Size';
   if(type==='category'){
     const stage=activeChoicePicker.stage||'category';
-    if(stage==='subcategory')return `${activeChoicePicker.categoryName||'Category'} \u2013 Select Subcategory`;
-    if(stage==='size')return `${activeChoicePicker.sizeComponent||'Component'} \u2013 Select Sizes`;
+    if(stage==='subcategory')return `${activeChoicePicker.categoryName||'Category'} \u2013 Choose Family`;
+    if(stage==='size')return `${activeChoicePicker.sizeComponent||'Component'} \u2013 Sizes & Quantities`;
     if(stage==='component'){
       const scope=activeChoicePicker.subcategoryName||activeChoicePicker.categoryName||'';
-      return scope?`${scope} \u2013 Select Component`:'Select Component';
+      return scope?`${scope} \u2013 Choose Component`:'Choose Component';
     }
-    return 'Select Category';
+    return 'Choose Category';
   }
   return 'Select Component';
 }
@@ -12342,7 +12346,7 @@ function renderChoicePickerOptions(query){
   list.innerHTML=rowsMarkup;
   syncComponentSizePickerAddAction();
 }
-// Renders the Active Build "Add Component" cascade (Category -> Subcategory -> Component). Navigation
+// Renders the Active Build "Add Component" cascade (Category -> Family -> Component). Navigation
 // rows (data-choice-drill) advance the stage; only the final Component row commits a selection.
 function renderComponentPickerCascadeOptions(query){
   const list=$('choicePickerList');
@@ -12376,7 +12380,8 @@ function renderComponentPickerCascadeOptions(query){
     const displayName=stage==='component'
       ? componentDisplayIdentity({category:item.name},{record:item.record,includeSize:false,fallback:item.name})
       : item.name;
-    const chevron=item.isDrill?'<span class="component-sheet__row-tools" aria-hidden="true">&#8250;</span>':'';
+    const drillLabel=stage==='category'?'Choose family':'Open family';
+    const chevron=item.isDrill?`<span class="component-sheet__row-tools component-sheet__row-tools--label" aria-hidden="true">${drillLabel}</span>`:'';
     const drillAttr=item.isDrill?' data-choice-drill="true"':'';
     return `<div class="component-sheet__row${selected?' is-selected':''}" data-choice-row="${escapeHtml(item.name)}" data-choice-id="${escapeHtml(item.id||'')}"${drillAttr}><button class="component-sheet__option" data-choice-option="${escapeHtml(item.name)}" data-choice-id="${escapeHtml(item.id||'')}"${drillAttr} type="button" title="${escapeHtml(displayName)}"><span class="component-sheet__option-title">${escapeHtml(displayName)}</span>${secondary?`<small class="component-sheet__option-meta">${escapeHtml(secondary)}</small>`:''}</button>${chevron}</div>`;
   }).join('');
@@ -12621,12 +12626,12 @@ function componentRowSubcategoryFieldMarkup(item,index){
   const value=specificationValue(item&&item.subcategory);
   if(value && normalizeNameKey(value)===normalizeNameKey(item&&item.category))return '';
   if(!value && !componentRowSubcategoryNames(componentRowLibraryCategoryName(item),'').length)return '';
-  return `<label class="quote-component-field quote-component-field--description"><span>Subcategory</span><button class="quote-component-picker__trigger" data-component-action="open-subcategory-sheet" data-component-index="${index}" type="button" aria-haspopup="dialog"><span class="quote-component-picker__value">${escapeHtml(value||'Select subcategory')}</span><b>&#9662;</b></button></label>`;
+  return `<label class="quote-component-field quote-component-field--description"><span>Family</span><button class="quote-component-picker__trigger" data-component-action="open-subcategory-sheet" data-component-index="${index}" type="button" aria-haspopup="dialog"><span class="quote-component-picker__value">${escapeHtml(value||'Choose family')}</span><span class="quote-component-picker__action">Change</span></button></label>`;
 }
 function componentRowComponentFieldMarkup(item,index){
   const path=componentRowLibraryPath(item);
   const pathMarkup=path?`<small class="quote-component-picker__path">${escapeHtml(path)}</small>`:'';
-  return `<label class="quote-component-field quote-component-field--category"><span>Component</span><button class="quote-component-picker__trigger" data-component-action="open-component-sheet" data-component-index="${index}" type="button" aria-haspopup="dialog"><span class="quote-component-picker__value">${escapeHtml(item.category||'Choose component')}${pathMarkup}</span><b>&#9662;</b></button></label>`;
+  return `<label class="quote-component-field quote-component-field--category"><span>Component</span><button class="quote-component-picker__trigger" data-component-action="open-component-sheet" data-component-index="${index}" type="button" aria-haspopup="dialog"><span class="quote-component-picker__value">${escapeHtml(item.category||'Choose component')}${pathMarkup}</span><span class="quote-component-picker__action">Change</span></button></label>`;
 }
 // Empty Details collapses to a quiet add control so no blank row is shown.
 function componentRowDetailsFieldMarkup(item,index){
@@ -12644,10 +12649,10 @@ function componentRowSizeFieldMarkup(item,index){
   const hasMasterSizes=componentRecordSizeOptions(componentLibraryRecordForRow(item)).length>0;
   if(!size && !hasMasterSizes)return '';
   const action=hasMasterSizes?` data-component-action="open-size-sheet" data-component-index="${index}"`:' disabled';
-  return `<label class="quote-component-field quote-component-field--size quote-component-field--description"><span>Size</span><button class="quote-component-picker__trigger" type="button"${action} aria-haspopup="dialog"><span class="quote-component-picker__value">${escapeHtml(size||'Select size')}</span><b>&#9662;</b></button></label>`;
+  return `<label class="quote-component-field quote-component-field--size quote-component-field--description"><span>Size</span><button class="quote-component-picker__trigger" type="button"${action} aria-haspopup="dialog"><span class="quote-component-picker__value">${escapeHtml(size||'Choose size')}</span><span class="quote-component-picker__action">${hasMasterSizes?'Change':'Fixed'}</span></button></label>`;
 }
 function componentRowEditorMarkup(item,index){
-  return `<div class="quote-component-row__editor"><div class="quote-component-row__fields">${componentRowComponentFieldMarkup(item,index)}${componentRowSubcategoryFieldMarkup(item,index)}${componentRowDetailsFieldMarkup(item,index)}${componentRowAddDetailsMarkup(item,index)}${componentRowSizeFieldMarkup(item,index)}<div class="quote-component-field quote-component-field--quantity"><span>Quantity</span><div class="component-quantity"><button class="component-quantity__step" data-component-action="quantity-decrement" data-component-index="${index}" type="button" aria-label="Decrease quantity">&minus;</button><input class="component-quantity__value" data-component-index="${index}" data-component-key="quantity" type="number" inputmode="numeric" min="1" step="1" value="${componentRowQuantity(item)}" aria-label="Quantity" /><button class="component-quantity__step" data-component-action="quantity-increment" data-component-index="${index}" type="button" aria-label="Increase quantity">+</button></div></div><label class="quote-component-field quote-component-field--cost"><span>Buy Price</span><input data-component-index="${index}" data-component-key="cost" type="number" min="0" step="0.01" value="${numberOrZero(item.cost)}" /></label><label class="quote-component-field quote-component-field--cost"><span>Sell Price</span><input data-component-index="${index}" data-component-key="unitPrice" type="number" min="0" step="0.01" ${componentSellPriceInputAttributes(item)} /></label></div><div class="quote-component-row__actions"><button class="ghost-action" data-component-action="close-row" data-component-index="${index}" type="button">Done</button><button class="ghost-action quote-component-row__library" data-component-action="update-library-component" data-component-index="${index}" type="button" aria-label="Update Library Component"${libraryUpdatesInFlight.has(item)?' aria-disabled="true" aria-busy="true"':''}>Update Library</button><button class="ghost-action quote-component-row__delete" data-component-action="request-delete-row" data-component-index="${index}" type="button" aria-label="Delete Component">Delete</button></div>${libraryUpdateStatusMarkup(item,index)}</div>`;
+  return `<div class="quote-component-row__editor"><p class="quote-component-row__editor-note">Changes save to this build as you edit. Update Library changes future picks only.</p><div class="quote-component-row__fields">${componentRowComponentFieldMarkup(item,index)}${componentRowSubcategoryFieldMarkup(item,index)}${componentRowDetailsFieldMarkup(item,index)}${componentRowAddDetailsMarkup(item,index)}${componentRowSizeFieldMarkup(item,index)}<div class="quote-component-field quote-component-field--quantity"><span>Quantity</span><div class="component-quantity"><button class="component-quantity__step" data-component-action="quantity-decrement" data-component-index="${index}" type="button" aria-label="Decrease quantity">&minus;</button><input class="component-quantity__value" data-component-index="${index}" data-component-key="quantity" type="number" inputmode="numeric" min="1" step="1" value="${componentRowQuantity(item)}" aria-label="Quantity" /><button class="component-quantity__step" data-component-action="quantity-increment" data-component-index="${index}" type="button" aria-label="Increase quantity">+</button></div></div><label class="quote-component-field quote-component-field--cost"><span>Buy Price</span><input data-component-index="${index}" data-component-key="cost" type="number" min="0" step="0.01" value="${numberOrZero(item.cost)}" /></label><label class="quote-component-field quote-component-field--cost"><span>Sell Price</span><input data-component-index="${index}" data-component-key="unitPrice" type="number" min="0" step="0.01" ${componentSellPriceInputAttributes(item)} /></label></div><div class="quote-component-row__actions"><button class="ghost-action quote-component-row__save" data-component-action="close-row" data-component-index="${index}" type="button">Save Changes</button><button class="ghost-action quote-component-row__library" data-component-action="update-library-component" data-component-index="${index}" type="button" aria-label="Update Library Component"${libraryUpdatesInFlight.has(item)?' aria-disabled="true" aria-busy="true"':''}>Update Library</button><button class="ghost-action quote-component-row__delete" data-component-action="request-delete-row" data-component-index="${index}" type="button" aria-label="Delete Component">Delete</button></div>${libraryUpdateStatusMarkup(item,index)}</div>`;
 }
 function hideComponentRowMenu(){
   document.querySelectorAll('[data-component-row-menu]').forEach((menu)=>{menu.hidden=true;});
@@ -12881,6 +12886,7 @@ function openChoicePicker(type,index,openerEl,options){
   ensureChoicePicker();
   activeChoicePicker={
     type,index,
+    isAddFlow:!!(options&&options.isAddFlow),
     sizeComponent:String((options&&options.sizeComponent)||''),
     sizeComponentId:String((options&&options.sizeComponentId)||''),
     stage:type==='category'?'category':'',
@@ -12935,7 +12941,7 @@ function closeComponentSheet(){
   sheet.hidden=true;
   unbindChoicePickerViewportHandlers();
   if($('choicePickerAdd'))$('choicePickerAdd').hidden=false;
-  activeChoicePicker={type:'category',index:-1,stage:'category',categoryName:'',subcategoryName:''};
+  activeChoicePicker={type:'category',index:-1,isAddFlow:false,stage:'category',categoryName:'',subcategoryName:''};
   activeChoicePickerSizeSelections=new Set();
   componentPickQuantities=new Map();
   syncComponentSizePickerAddAction();
@@ -12999,14 +13005,14 @@ function renderQuoteComponents(){
     return `
       <article class="quote-component-row${animateClass}${expandedComponentRowIndex===i?' is-expanded':''}" data-component-row-index="${i}" aria-label="Build cost item ${i+1}">
         <div class="quote-component-row__summary">
-          <button class="quote-component-row__open" data-component-action="open-row" data-component-index="${i}" type="button" aria-expanded="${expandedComponentRowIndex===i?'true':'false'}" aria-label="${expandedComponentRowIndex===i?'Collapse':'Expand'} component details for ${escapeHtml(componentRowItemLabel(item))}">
+          <button class="quote-component-row__open" data-component-action="open-row" data-component-index="${i}" type="button" aria-expanded="${expandedComponentRowIndex===i?'true':'false'}" aria-label="${expandedComponentRowIndex===i?'Close editor for':'Edit'} ${escapeHtml(componentRowItemLabel(item))}">
             <span class="quote-component-row__summary-copy">
               <strong class="quote-component-row__summary-item">${escapeHtml(itemLabel)}</strong>
               ${metaParts.length?`<span class="quote-component-row__summary-meta">${metaParts.map((part)=>`<span>${escapeHtml(part)}</span>`).join('')}</span>`:''}
             </span>
             <span class="quote-component-row__summary-trailing">
               ${componentRowCostLabel(item)?`<span class="quote-component-row__summary-cost">${escapeHtml(componentRowCostLabel(item))}</span>`:''}
-              <span class="quote-component-row__disclosure" aria-hidden="true">&#8250;</span>
+              <span class="quote-component-row__summary-action">${expandedComponentRowIndex===i?'Close':'Edit'}</span>
             </span>
           </button>
         </div>
@@ -13036,13 +13042,13 @@ function renderQuoteComponents(){
     return `
       <article class="quote-component-row quote-component-group${animateClass}${open?' is-expanded':''}" data-component-group="${escapeHtml(key)}" aria-label="${escapeHtml(title)}, ${members.length} items">
         <div class="quote-component-row__summary">
-          <button class="quote-component-row__open" data-component-action="toggle-group" data-component-group="${escapeHtml(key)}" type="button" aria-expanded="${open?'true':'false'}" aria-label="${open?'Hide':'Show'} the ${members.length} items in ${escapeHtml(title)}">
+          <button class="quote-component-row__open" data-component-action="toggle-group" data-component-group="${escapeHtml(key)}" type="button" aria-expanded="${open?'true':'false'}" aria-label="${open?'Hide':'Show'} sizes in ${escapeHtml(title)}">
             <span class="quote-component-row__summary-copy">
               <strong class="quote-component-row__summary-item">${escapeHtml(title)}</strong>
               <span class="quote-component-group__sizes">${escapeHtml(componentFamilySizeSummary(members))}</span>
             </span>
             <span class="quote-component-row__summary-trailing">
-              <span class="quote-component-row__disclosure" aria-hidden="true">&#8250;</span>
+              <span class="quote-component-row__summary-action">${open?'Hide':'Show'} sizes</span>
             </span>
           </button>
         </div>
@@ -13064,10 +13070,6 @@ function renderQuoteComponents(){
       requestDeleteComponentRow(i);
     });
   });
-  const addComponentBtn=$('addComponentBtn');
-  if(addComponentBtn){
-    addComponentBtn.hidden=expandedComponentRowIndex>=0;
-  }
   shouldAnimateComponentRows=false;
   // A row opening/closing changes the "is something being edited" state the back-to-top
   // control must hide for, independent of any scroll change.
@@ -17916,6 +17918,10 @@ function bindWorkshopQuoteBuilder(){
       }
       if(action==='open-row' || action==='close-row'){
         const i=Number(actionButton.getAttribute('data-component-index'));
+        if(action==='close-row'){
+          saveQuoteCurrent();
+          markQuoteDirty();
+        }
         toggleComponentRow(i,{focusDescription:false,revealComponentsHeader:action==='close-row'});
         return;
       }
@@ -17972,42 +17978,9 @@ function bindWorkshopQuoteBuilder(){
     addComponentBtn.addEventListener('click',(event)=>{
       // Keep Add Component independent of disclosure activation.
       event.stopPropagation();
-      // Expand Components so the new draft row is visible once the picker closes.
+      // Keep the section open beneath the picker; no build row exists until choices are committed.
       expandWorkshopCollapsibleSection('workshopComponentsBody');
-      // + Add Component opens the existing Active Build Select Category picker on a fresh draft row.
-      // Reuse a pending empty draft if one exists; otherwise append one. The cascade's category,
-      // subcategory, component, saved-size, pricing and stock logic is fully preserved.
-      let draftIndex=quote.components.findIndex((item)=>componentRowIsEffectivelyEmpty(item));
-      let changed=false;
-      if(draftIndex>=0){
-        const prune=pruneComponentDraftRows(draftIndex);
-        draftIndex=prune.preserveIndex;
-        changed=prune.changed;
-        if(draftIndex>0){
-          // Newest component always sits directly below + ADD COMPONENT.
-          const [reusedDraft]=quote.components.splice(draftIndex,1);
-          quote.components.unshift(reusedDraft);
-          draftIndex=0;
-          changed=true;
-        }
-        if(draftIndex>=0 && quote.components[draftIndex]){
-          pendingComponentDraftRows.add(quote.components[draftIndex]);
-        }
-      }else{
-        const prune=pruneComponentDraftRows(-1);
-        changed=prune.changed;
-        // Newest component always sits directly below + ADD COMPONENT.
-        quote.components.unshift(defaultComponentRow());
-        draftIndex=0;
-        pendingComponentDraftRows.add(quote.components[draftIndex]);
-        shouldAnimateComponentRows=true;
-        changed=true;
-      }
-      expandedComponentRowIndex=draftIndex;
-      persistComponentDraftCleanup(changed);
-      renderQuoteComponents();
-      updateQuoteSummary();
-      openChoicePicker('category',draftIndex,document.activeElement);
+      openChoicePicker('category',-1,addComponentBtn,{isAddFlow:true});
     });
   }
   const toggleStatusBtn=$('toggleCurrentBuildStatusBtn');
@@ -19968,7 +19941,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('focus',()=>{refreshServerQuoteCounter();});
 // Q33 production fix: the release this code belongs to. index.html compares it with its own release the moment KLABS_UI is set.
-window.KLABS_UI_BUILD='build148-v306';
+window.KLABS_UI_BUILD='build148-v307';
 // An older page (before v279) has no such check; it names its release on the demo bar. Older page + this code: reload the whole release.
 (function checkShellRelease(){
   if(window.KLABS_SHELL_BUILD)return;
