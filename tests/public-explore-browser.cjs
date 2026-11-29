@@ -55,13 +55,20 @@ async function run() {
           kbHeight: kb.height, signInHeight: signIn.height };
       });
       // Q49: three choices, Explore Studio first and largest, then the free Knowledge Base, then Sign In.
-      ck(`${name}: the homepage offers EXPLORE STUDIO, FREE KNOWLEDGE BASE, then SIGN IN - one Explore entry, no Discover`, JSON.stringify(entry.labels) === JSON.stringify(['EXPLORE STUDIO', 'FREE KNOWLEDGE BASE', 'SIGN IN']), entry.labels);
+      ck(`${name}: the homepage offers EXPLORE STUDIO, FREE KNOWLEDGE BASE, then SIGN IN - one Explore entry, no Discover`, JSON.stringify(entry.labels) === JSON.stringify(['EXPLORE STUDIO', 'FREE KNOWLEDGE BASE', 'SIGN IN', 'EXPLORE ROD BUILDING TOOLS']), entry.labels);
       ck(`${name}: no seven-day trial wording on the homepage`, !/7-day trial|seven-day trial|trial available/i.test(entry.text));
       ck(`${name}: Knowledge Base and Sign In span the rows under Explore Studio, at least 44 px tall, and nothing scrolls sideways`, entry.sameWidth && entry.below && entry.kbHeight >= 44 && entry.signInHeight >= 44 && !entry.sideways, entry);
       // The free Knowledge Base opens the public pages directly: no sign-in and no demonstration.
       await Promise.all([page.waitForURL(`${base}knowledge/`), page.click('#publicKnowledgeLink')]);
       const kbPage = await page.evaluate(() => ({ h1: document.querySelector('h1')?.textContent, auth: !!document.getElementById('authScreen'), demo: location.search.includes('demo') }));
       ck(`${name}: Free Knowledge Base opens /knowledge/ without sign-in or the demonstration`, kbPage.h1 === 'Knowledge Base' && !kbPage.auth && !kbPage.demo, kbPage);
+      await home();
+      // Q49 follow-up: the quiet link under the actions opens the existing Rod Building Tools page.
+      const toolsLink = await page.evaluate(() => { const r = document.getElementById('publicToolsLink').getBoundingClientRect(); const k = document.getElementById('publicKnowledgeLink'); const kr = k.getBoundingClientRect(); const s = document.getElementById('publicSignInBtn').getBoundingClientRect(); const a = getComputedStyle(document.getElementById('publicToolsLink')), b = getComputedStyle(k); const same = ['font-size','font-weight','letter-spacing','color','background-image','border-top-color','border-radius','min-height'].every((p) => a.getPropertyValue(p) === b.getPropertyValue(p)); return { h: r.height, sameSize: Math.abs(r.height - kr.height) <= 1 && Math.abs(r.width - kr.width) <= 1, sameStyle: same, below: r.top >= s.bottom, inView: r.bottom <= innerHeight, sideways: document.documentElement.scrollWidth > innerWidth + 1 }; });
+      await Promise.all([page.waitForURL(`${base}rod-building-software/`), page.click('#publicToolsLink')]);
+      const toolsPage = await page.evaluate(() => document.querySelector('h1')?.textContent);
+      ck(`${name}: EXPLORE ROD BUILDING TOOLS matches the Free Knowledge Base button (size and style), sits under Sign In and opens /rod-building-software/`, toolsLink.h >= 44 && toolsLink.sameSize && toolsLink.sameStyle && toolsLink.below && !toolsLink.sideways && toolsPage === 'Rod Building Tools for Hobbyists and Professionals', { toolsLink, toolsPage });
+      console.log('     tools link in first view:', toolsLink.inView);
       await home();
       if (shots) await page.screenshot({ path: path.join(shots, `home-${viewport.width}.png`) });
 
