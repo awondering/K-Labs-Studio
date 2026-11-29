@@ -10625,6 +10625,26 @@ body:not(.klabs-logged-out) .home-public-entry {
   text-align:center;
   text-decoration:none;
 }
+/* Q49 follow-up: a quiet text link to /rod-building-software/, below Sign In; the Knowledge Base footer's link style. */
+.home-public-entry__more {
+  grid-column:1 / -1;
+  justify-self:center;
+  display:block;
+  box-sizing:border-box;
+  min-height:44px;
+  padding:12px 6px;
+  color:#ada99d;
+  font-size:12px;
+  letter-spacing:.04em;
+  line-height:1.4;
+  text-align:center;
+  text-decoration:underline;
+  text-decoration-color:rgba(173,169,157,.4);
+  text-underline-offset:.25em;
+}
+.home-public-entry__more::after { content:' ›' / ''; }
+.home-public-entry__more:hover { color:#eee8dd; }
+.home-public-entry__more:focus-visible,
 .home-public-entry__secondary:focus-visible,
 .home-public-entry__signin:focus-visible {
   outline:2px solid rgba(173,169,157,.65);
