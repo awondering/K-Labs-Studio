@@ -346,7 +346,7 @@ let workshopLandingReturnFocusTool='';
 let layoutEntryOrigin='';
 // Snapshot of activeSavedBuildRef taken at entry, so the return control targets that exact build even if the active ref moves on.
 let layoutEntryBuildRef=null;
-// Origin of the current build workflow view: 'customer' (opened from Customer Finder detail/history), 'builds' (opened from Active Builds list), or ''
+// Return destination for the current workflow: customer history, Home, the Builds/Active Jobs list, Studio, or legacy/empty.
 let workflowReturnOrigin='';
 let workflowCustomerReturnKey='';
 function clearLayoutEntryOrigin(){
@@ -357,6 +357,12 @@ function clearLayoutEntryOrigin(){
 function clearWorkflowCustomerOrigin(){
   workflowReturnOrigin='';
   workflowCustomerReturnKey='';
+}
+function workflowReturnOriginFromScreen(origin){
+  const screenId=String(origin&&origin.screenId||'');
+  if(screenId==='homeScreen')return 'home';
+  if(screenId==='buildsScreen')return 'builds';
+  return 'studio';
 }
 
 function save(){
@@ -2096,22 +2102,14 @@ function prepareWorkshopLandingEntry(){
 // Single Studio-entry pathway: preserves whatever active build/landing context already exists (see onScreenChange), never forces a fresh draft.
 function enterStudio(){
   preserveWorkshopQuoteOnEntry=false;
-  // Navigating to the Studio tab always lands on its root, so the Active Builds tile stays reachable after a build
-  // was opened. Only the displayed screen is reset - activeSavedBuildRef/quote are untouched, and an unsaved
-  // New Build draft (no activeSavedBuildRef) still resumes where it left off.
-  if(activeSavedBuildRef && studioScreenView==='workflow'){
-    showStudioLanding();
-  }
+  // Return to the Studio view already in progress; the active build and its editor stay in context.
   goScreen('workshopScreen');
 }
-// Bottom-nav Studio tab ONLY (distinct from enterStudio(), used by contextual "back to Studio" controls,
-// which intentionally resume an in-progress build/view).
-// Tapping the bottom tab must always land on the Studio root, clearing whatever nested view was open
-// (Components category/subcategory/component, Taxonomy, or an open Customer/Build workflow) - no saved
-// data is touched, only which screen/section is currently displayed.
+// Bottom-nav Studio tab ONLY (distinct from enterStudio(), used by contextual "back to Studio" controls).
+// Preserve an open build workflow across tab switches; library and taxonomy subviews return to the Studio root.
 function enterStudioFromBottomNav(){
   preserveWorkshopQuoteOnEntry=false;
-  if(studioScreenView!=='landing'){
+  if(studioScreenView!=='landing' && studioScreenView!=='workflow'){
     showStudioLanding();
   }
   goScreen('workshopScreen');
@@ -2120,9 +2118,6 @@ function enterStudioFromBottomNav(){
 // Deliberately does not clear activeSavedBuildRef/quote so contextual workflows (e.g. Edit Guide Layout) can still identify the build.
 function openActiveBuildsList(){
   closeCurrentBuildActionsMenu();
-  if(studioScreenView==='workflow'){
-    showStudioLanding();
-  }
   goScreen('buildsScreen');
 }
 function openWorkshopTool(tool){
@@ -5170,8 +5165,16 @@ function renderStudioScreenMode(){
   if(taxonomy)taxonomy.hidden=!showTaxonomy;
   const hasActiveBuildRef=!!activeSavedBuildRef;
   const isCustomerOrigin=workflowReturnOrigin==='customer';
-  if(returnBtn)returnBtn.hidden=!(showWorkflow && hasActiveBuildRef && !isCustomerOrigin);
-  if(customersReturnBtn)customersReturnBtn.hidden=!(showWorkflow && (isCustomerOrigin || (!hasActiveBuildRef && !!specificationValue(quote&&quote.customerName))));
+  const hasScreenOrigin=['home','builds','studio'].includes(workflowReturnOrigin);
+  const hasLegacyCustomerOrigin=!workflowReturnOrigin && !hasActiveBuildRef && !!specificationValue(quote&&quote.customerName);
+  if(returnBtn){
+    returnBtn.hidden=!(showWorkflow && (hasScreenOrigin || (hasActiveBuildRef && !isCustomerOrigin)));
+    const label=workflowReturnOrigin==='home'?'HOME':workflowReturnOrigin==='builds'?(buildsStatusFilter==='quote'?'QUOTES':'ACTIVE JOBS'):'STUDIO';
+    const labelEl=returnBtn.querySelector('span:last-child');
+    if(labelEl)labelEl.textContent=label;
+    returnBtn.setAttribute('aria-label',`Return to ${label==='HOME'?'Home':label==='ACTIVE JOBS'?'Active Jobs':label==='QUOTES'?'Quotes':'Studio'}`);
+  }
+  if(customersReturnBtn)customersReturnBtn.hidden=!(showWorkflow && (isCustomerOrigin || hasLegacyCustomerOrigin));
 }
 function resetStudioScreenScrollMemory(){
   if(window.KLABS_NAV && typeof window.KLABS_NAV.forgetScreenScroll==='function'){
@@ -9655,9 +9658,11 @@ async function startFreshQuoteForCustomer(record,options){
   closeCurrentBuildActionsMenu();
   clearActiveSavedBuildRef();
   clearLayoutEntryOrigin();
-  if(settings.origin==='customer'){
-    workflowReturnOrigin='customer';
-    workflowCustomerReturnKey=String(settings.customerKey||normalizeNameKey(record&&record.customerName)||'');
+  if(['customer','home','builds','studio'].includes(settings.origin)){
+    workflowReturnOrigin=settings.origin;
+    workflowCustomerReturnKey=settings.origin==='customer'
+      ?String(settings.customerKey||normalizeNameKey(record&&record.customerName)||'')
+      :'';
   }else{
     clearWorkflowCustomerOrigin();
   }
@@ -13600,6 +13605,7 @@ function updateCustomerFinderIntentUi(){
   if(back)back.hidden=true;
 }
 function handleCustomerSelectionForNewBuild(customerKey,customerName){
+  const returnOrigin=workflowReturnOriginFromScreen(customerFinderOrigin);
   const key=String(customerKey||'');
   const matches=allSavedEntries().filter((entry)=>customerFinderMatchesKey(key,entry&&entry.record&&entry.record.customerName));
   matches.sort((left,right)=>{
@@ -13611,7 +13617,7 @@ function handleCustomerSelectionForNewBuild(customerKey,customerName){
   const jobType=customerFinderNewJobType;
   closeCustomerFinderSheet();
   runNewBuildStartAction(async()=>{
-    if(await startFreshQuoteForCustomer(sourceRecord,{jobType}))flashWorkshopStatus('Customer linked');
+    if(await startFreshQuoteForCustomer(sourceRecord,{jobType,origin:returnOrigin}))flashWorkshopStatus('Customer linked');
   });
 }
 function handleAddCustomerForNewBuild(){
@@ -13619,9 +13625,10 @@ function handleAddCustomerForNewBuild(){
     setCustomerFinderNewBuildStep('add');
     return;
   }
+  const returnOrigin=workflowReturnOriginFromScreen(customerFinderOrigin);
   closeCustomerFinderSheet();
   runNewBuildStartAction(async()=>{
-    await startFreshQuoteForCustomer({});
+    await startFreshQuoteForCustomer({},{origin:returnOrigin});
   });
 }
 function setCustomerFinderCreateButtonState(saved){
@@ -13657,6 +13664,7 @@ function handleCreateCustomerFromNewBuildForm(){
 function commitCreateCustomerFromNewBuildForm(){
   // A second tap must never write a second record while the first save is still settling.
   if(customerFinderCreateInFlight)return false;
+  const returnOrigin=workflowReturnOriginFromScreen(customerFinderOrigin);
   const draft=customerFinderDraftFromForm();
   if(!specificationValue(draft.customerName)){
     setCustomerFinderNameValidation('Enter a customer name to continue.');
@@ -13693,7 +13701,7 @@ function commitCreateCustomerFromNewBuildForm(){
     }
     const jobType=customerFinderIntent==='new-build'?customerFinderNewJobType:'build';
     runNewBuildStartAction(async()=>{
-      if(await startFreshQuoteForCustomer(savedCustomer,{jobType}))flashWorkshopStatus('Customer saved');
+      if(await startFreshQuoteForCustomer(savedCustomer,{jobType,origin:returnOrigin}))flashWorkshopStatus('Customer saved');
     });
   },220);
   return true;
@@ -14954,8 +14962,16 @@ function applyWorkshopBuildOverview(){
   const customersReturnBtn=$('customerFinderReturnBtn');
   const hasActiveBuildRef=!!activeSavedBuildRef;
   const isCustomerOrigin=workflowReturnOrigin==='customer';
-  if(returnBtn)returnBtn.hidden=!(studioScreenView==='workflow' && hasActiveBuildRef && !isCustomerOrigin);
-  if(customersReturnBtn)customersReturnBtn.hidden=!(studioScreenView==='workflow' && (isCustomerOrigin || (!hasActiveBuildRef && !!customerName)));
+  const hasScreenOrigin=['home','builds','studio'].includes(workflowReturnOrigin);
+  const hasLegacyCustomerOrigin=!workflowReturnOrigin && !hasActiveBuildRef && !!customerName;
+  if(returnBtn){
+    returnBtn.hidden=!(studioScreenView==='workflow' && (hasScreenOrigin || (hasActiveBuildRef && !isCustomerOrigin)));
+    const label=workflowReturnOrigin==='home'?'HOME':workflowReturnOrigin==='builds'?(buildsStatusFilter==='quote'?'QUOTES':'ACTIVE JOBS'):'STUDIO';
+    const labelEl=returnBtn.querySelector('span:last-child');
+    if(labelEl)labelEl.textContent=label;
+    returnBtn.setAttribute('aria-label',`Return to ${label==='HOME'?'Home':label==='ACTIVE JOBS'?'Active Jobs':label==='QUOTES'?'Quotes':'Studio'}`);
+  }
+  if(customersReturnBtn)customersReturnBtn.hidden=!(studioScreenView==='workflow' && (isCustomerOrigin || hasLegacyCustomerOrigin));
   if(titleEl){
     titleEl.textContent=hasIdentity?(customerName&&buildName?`${customerName} — ${buildName}`:(customerName||buildName)):'Studio';
   }
@@ -17623,8 +17639,16 @@ function bindWorkshopQuoteBuilder(){
   if(activeBuildReturnBtn && activeBuildReturnBtn.getAttribute('data-active-build-return-bound')!=='true'){
     activeBuildReturnBtn.setAttribute('data-active-build-return-bound','true');
     activeBuildReturnBtn.addEventListener('click',()=>{
-      clearWorkflowCustomerOrigin();
       preserveWorkshopQuoteOnEntry=false;
+      if(workflowReturnOrigin==='builds'){
+        goScreen('buildsScreen');
+        return;
+      }
+      if(workflowReturnOrigin==='home'){
+        goScreen('homeScreen');
+        return;
+      }
+      clearWorkflowCustomerOrigin();
       showStudioLanding();
       window.KLABS_NAV?.forgetScreenScroll?.('workshopScreen');
       window.scrollTo(0,0);

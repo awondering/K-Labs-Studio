@@ -17,7 +17,7 @@ function fn(name){
   const start=source.slice(Math.max(0,at-6),at)==='async '?at-6:at;
   return source.slice(start,source.indexOf('\n}',at)+2);
 }
-const FUNCTIONS=['normalizeJobType','normalizeJobKind','isComponentsJob','quotePricePending','normalizeNewJobRequest','applyCustomerFieldsToQuoteFromRecord','runNewBuildStartAction','startNewQuoteFlow','startNewBuildFlow',
+const FUNCTIONS=['normalizeJobType','normalizeJobKind','isComponentsJob','quotePricePending','normalizeNewJobRequest','applyCustomerFieldsToQuoteFromRecord','workflowReturnOriginFromScreen','runNewBuildStartAction','startNewQuoteFlow','startNewBuildFlow',
   'startNewRepairFlow','startNewComponentsFlow','startFreshQuoteForCustomer','handleCustomerSelectionForNewBuild','commitCreateCustomerFromNewBuildForm'];
 
 function sandbox({unsavedDraft=false,confirm='start',savedJobs=[]}={}){
@@ -27,6 +27,7 @@ function sandbox({unsavedDraft=false,confirm='start',savedJobs=[]}={}){
     window:{setTimeout:(f)=>{log.timers.push(f);return 1;}},
     quote:{jobType:'build'},hasUnsavedQuoteChanges:unsavedDraft,quoteStartInFlight:false,
     customerFinderIntent:'browse',customerFinderNewBuildStep:'actions',customerFinderNewJobType:'build',customerFinderCreateInFlight:false,
+    customerFinderOrigin:null,
     workflowReturnOrigin:'',workflowCustomerReturnKey:'',preserveWorkshopQuoteOnEntry:false,
     quoteHasMeaningfulDraft:()=>unsavedDraft,
     openConfirmDialog:(spec,cb)=>{log.confirms.push(spec);cb(confirm);},
