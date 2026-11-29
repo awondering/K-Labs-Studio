@@ -21,6 +21,30 @@ const RESERVED = new Set(['category']);
 // Q48: the hand-written public introduction to Studio (not generated); listed in the sitemap and linked from every page.
 const INTRO_PAGE = '/rod-building-software/';
 const INTRO_UPDATED = '2026-11-29';
+// Q50: on the public pages only (not Studio's in-app reader), articles about a Workshop tool link to the chapter of the
+// existing Workshop demonstration that shows it. /?demo&tour=workshop&chapter=N is the demonstration's own chapter
+// address (js/demo-director.js: requestedTour/requestedChapter); it plays that chapter without the introduction.
+const WORKSHOP_DEMO_CHAPTERS = ['Spacing', 'Orientation', 'Placement', 'Straight grip', 'Tapered grip', 'Diameter', 'KR layout', 'Thread design'];
+const DEMO_LINKS = {
+  'how-do-i-determine-guide-spacing-on-a-spinning-rod': [1, 'See Studio calculate guide spacing'],
+  'how-do-i-determine-guide-spacing-on-a-casting-rod': [1, 'See Studio calculate guide spacing'],
+  'what-is-a-spiral-wrapped-casting-rod': [2, 'Watch the spiral layout demonstration'],
+  'how-do-i-choose-left-or-right-spiral-orientation': [2, 'Watch the spiral layout demonstration'],
+  'what-is-an-offset-stripper-guide': [2, 'Watch the guide orientation demonstration, offset stripper included'],
+  'how-do-i-use-a-grip-wrap-calculator': [4, 'See the Grip Wrap Calculator'],
+  'how-should-i-measure-a-tapered-grip': [5, 'See the Grip Wrap Calculator on a tapered grip'],
+  'how-do-i-convert-circumference-to-diameter': [6, 'See Diameter & Circumference in Studio'],
+  'what-is-the-kr-concept-guide-system': [7, 'Watch the KR Guide Layout demonstration'],
+  'diamond-cross-wrap-layout': [8, 'Explore Thread Design Studio'],
+};
+const demoUrl = (chapter) => `/?demo&tour=workshop&chapter=${chapter}`;
+function demoInvitation(article) {
+  const link = DEMO_LINKS[article.id];
+  if (!link) return '';
+  const [chapter, label] = link;
+  return `      <p class="knowledge-demo-link"><a href="${escapeHtml(demoUrl(chapter))}">${escapeHtml(label)}</a><span>Studio's Workshop demonstration, from its ${escapeHtml(WORKSHOP_DEMO_CHAPTERS[chapter - 1])} chapter. Fictional data, no account needed.</span></p>
+`;
+}
 
 const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const articleUrl = (article) => `${SECTION}${article.id}/`;
@@ -57,6 +81,7 @@ const topbar = `  <header class="topbar">
       <img src="/assets/logo.svg" alt="K-Labs" class="brand-mark" />
       <span class="brand-copy"><strong>K-Labs Studio</strong><small>KNOWLEDGE BASE</small></span>
     </a>
+    <a class="knowledge-back-to-studio" href="/">Back to Studio</a>
   </header>`;
 const footer = `    <p class="knowledge-public__studio">Written by K-Labs for rod builders. <a href="/">K-Labs Studio</a> is our custom rod building suite: <a href="${INTRO_PAGE}">see what it does</a>.</p>`;
 function breadcrumbLd(trail) {
@@ -123,7 +148,7 @@ ${article.sections.map((s) => `      <section class="knowledge-article__section"
         <h2 class="knowledge-article__heading">${escapeHtml(s.heading)}</h2>
 ${s.blocks.map((b) => block(b, article.id, articleParagraph)).join('\n')}
       </section>`).join('\n')}
-${related.length ? `      <section class="knowledge-article__section">
+${demoInvitation(article)}${related.length ? `      <section class="knowledge-article__section">
         <h2 class="knowledge-article__heading">Related articles</h2>
         <div class="knowledge-related">
 ${related.map((r) => `          <a class="knowledge-related__card" href="${articleUrl(r)}">${escapeHtml(r.title)}</a>`).join('\n')}
@@ -272,7 +297,7 @@ function write(root, files) {
   }
 }
 
-module.exports = { SITE, SECTION, MANIFEST, generate, write, escapeHtml, humanDate };
+module.exports = { SITE, SECTION, MANIFEST, generate, write, escapeHtml, humanDate, DEMO_LINKS, WORKSHOP_DEMO_CHAPTERS, demoUrl };
 
 if (require.main === module) {
   const root = path.join(__dirname, '..');

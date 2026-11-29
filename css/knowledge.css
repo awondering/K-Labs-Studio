@@ -78,3 +78,17 @@
 .knowledge-public .knowledge-more:hover,.knowledge-public .knowledge-more:focus-visible{color:var(--ds-text-strong)}
 .knowledge-public__studio{margin:var(--ds-space-3) 0 0;padding-top:calc(var(--ds-space-6) + 2px);border-top:1px solid var(--edge);font-size:13px;line-height:1.5;color:var(--titanium)}
 .knowledge-public__studio a{color:var(--ds-text-strong)}
+
+/* Q50: Back to Studio, at the right of the brand bar on every public page; visible without scrolling on a phone. */
+.knowledge-public .topbar{gap:var(--ds-space-4)}
+.knowledge-public .knowledge-back-to-studio{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 var(--ds-space-5);
+  border:var(--ds-stroke);border-radius:var(--ds-radius-md);background:var(--ds-surface-soft);color:var(--ds-text-strong);
+  font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.knowledge-public .knowledge-back-to-studio:is(:hover,:focus-visible){border-color:var(--kl-red-edge)}
+.knowledge-public .knowledge-back-to-studio:focus-visible{outline:2px solid var(--ds-text-strong);outline-offset:2px}
+/* Q50: one quiet invitation to the matching Workshop demonstration chapter, on articles about a Studio tool. */
+.knowledge-demo-link{display:grid;gap:var(--ds-space-1);margin:0;padding:var(--ds-space-4) var(--ds-space-5) var(--ds-space-4) var(--ds-space-6);
+  border-left:2px solid var(--kl-red-base);border-radius:0 var(--ds-radius-md) var(--ds-radius-md) 0;background:var(--ds-surface-soft)}
+.knowledge-demo-link a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;color:var(--ds-text-strong);text-underline-offset:.2em}
+.knowledge-demo-link a::after{content:' ›' / '';color:var(--titanium);margin-left:var(--ds-space-1)}
+.knowledge-demo-link span{font-size:13px;line-height:1.5;color:var(--titanium)}
