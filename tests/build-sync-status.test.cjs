@@ -10,12 +10,13 @@ const end=source.indexOf('\nfunction ',start+1);
 const code=source.slice(start,end);
 
 function run(status,flash='',options={}){
-  const element={textContent:'',classList:{toggle(name,value){element.pending=value;}}};
+  const element={textContent:'',attrs:{},classList:{toggle(name,value){element.pending=value;}},setAttribute(name,value){element.attrs[name]=value;}};
+  const retry={hidden:true,disabled:false,dataset:{},addEventListener(){}};
   const context=vm.createContext({
     window:{KLABS_BUILD_SYNC:{getStatus:()=>status}},
-    $:()=>element,workshopStatusFlashText:flash,workshopStatusFlashUntil:Date.now()+10000,
+    $:(id)=>id==='workshopBuildActionsStatus'?element:retry,workshopStatusFlashText:flash,workshopStatusFlashUntil:Date.now()+10000,
     workshopStatusFlashPending:false,quoteAutosaveInFlight:!!options.saving,hasUnsavedQuoteChanges:!!options.dirty,
-    depositValidationMessage:()=>options.depositError||'',Date,
+    workshopSaveError:options.error||'',findCurrentSavedBuildTarget:()=>({record:{id:'build-1'}}),depositValidationMessage:()=>options.depositError||'',Date,
   });
   vm.runInContext(code,context);
   context.updateQuoteActionPriority();
@@ -23,14 +24,14 @@ function run(status,flash='',options={}){
 }
 
 test('sync errors and pending sync cannot be hidden by a local saved flash',()=>{
-  assert.equal(run('error','Saved').textContent,'NOT SYNCED — REVIEW REQUIRED');
-  assert.equal(run('pending','Saved').textContent,'Saved locally — syncing');
+  assert.equal(run('error','Saved').textContent,'Not synced — review required');
+  assert.equal(run('pending','✓ Saved').textContent,'Saved on device — syncing');
   assert.equal(run('synced').textContent,'✓ Synced');
-  assert.equal(run('local').textContent,'Saved locally');
-  assert.equal(run('failed','Saved').textContent,'Saved locally — sync will retry','a connection or session failure is not a review-required conflict');
+  assert.equal(run('local').textContent,'Saved on device');
+  assert.equal(run('failed','✓ Saved').textContent,'Saved on device — sync will retry','a connection or session failure is not a review-required conflict');
 });
 test('unsaved draft and validation errors take precedence over a prior synced state or flash',()=>{
-  assert.equal(run('synced','Saved',{dirty:true}).textContent,'Saving locally...');
+  assert.equal(run('synced','✓ Saved',{dirty:true}).textContent,'Saving…');
   assert.equal(run('pending','Saved',{depositError:'invalid'}).textContent,'Not saved: correct the deposit requirement');
-  assert.equal(run('local','Saved').textContent,'Saved — saved locally');
+  assert.equal(run('local','Saved').textContent,'Saved — Saved on device');
 });

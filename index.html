@@ -21,7 +21,7 @@
      a blank Total Price, old payment buttons). If Studio's code is not this release, clear the cached files and reload
      once; if that does not help, say so plainly instead of showing a half-working screen. */
   (function () {
-    var BUILD = 'build148-v308';
+    var BUILD = 'build148-v309';
     window.KLABS_SHELL_BUILD = BUILD;
     function notice(text) {
       var show = function () {
@@ -1119,7 +1119,8 @@
               <button id="confirmBuildBtn" class="primary-action workshop-build-actions-confirm" type="button" hidden>Confirm Build</button>
               <div class="workshop-build-actions-row">
                 <div class="workshop-build-actions-row-end">
-                  <strong id="workshopBuildActionsStatus" class="quote-actions-status" aria-live="polite">✓ Saved</strong>
+                  <strong id="workshopBuildActionsStatus" class="quote-actions-status" role="status" aria-live="polite" aria-atomic="true">Draft — not yet saved to build</strong>
+                  <button id="workshopBuildSaveRetry" class="quote-actions-save-retry" type="button" hidden>Retry save</button>
                   <div class="workshop-build-actions-menu-wrap">
                     <button id="currentBuildActionsMenuBtn" class="ghost-action saved-build-card__menu-toggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Build actions">&hellip;</button>
                     <div id="currentBuildActionsMenu" class="saved-build-card__menu workshop-build-actions-menu" role="menu" aria-label="Build actions menu" hidden>
@@ -1577,7 +1578,7 @@
       </div>
     </div>
   </section>
-  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v308" hidden>
+  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v309" hidden>
     <div class="demo-dock__bar" role="status">
       <strong class="demo-dock__tag">DEMO</strong>
       <span id="demoModeMessage" class="demo-dock__message">Fictional data. Nothing here is saved, sent or synced.</span>
