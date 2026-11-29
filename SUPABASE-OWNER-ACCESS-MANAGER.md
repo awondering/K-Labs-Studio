@@ -179,3 +179,22 @@ The additive migration is [`supabase/migrations/20261110000003_owner_admin_all_a
 After approval, apply the complete migration in Supabase SQL Editor. Verify its three management RPCs remain `SECURITY DEFINER`, are executable only by `authenticated` (with runtime owner checks), and that the new `admin_revoke_builder_access` appears in the function list. Then, using a disposable non-production project/account, verify grants and revocations for paid and grandfathered states, retained trial dates, and owner denial for block/deletion. Do not mutate production customer accounts as a test.
 
 Only after the migration is confirmed should v205 be committed, pushed and deployed. The service-worker cache is `build148-v205`.
+
+## Q52 owner access register (v310)
+
+After owner release approval, apply [the Q52 register migration](supabase/migrations/20261130000000_owner_access_register.sql)
+once, after Q40 and Q45. Then deploy the matching `owner-admin` Edge Function and publish the v310 app shell.
+The migration changes the signatures for complimentary mutations. Older clients and Edge code fail closed for
+those mutations until the matching versions are available. Existing account access and billing continue to use
+their existing rules during this window.
+
+The migration updates database functions and execute permissions in one transaction. It does not rewrite
+entitlements, audit history, notification history, billing records or business data. The database validates the
+owner, target, current entitlement and Stripe paid-through status before a complimentary mutation. The confirmed
+fixed-duration expiry is measured from the database preview time and can be saved for five minutes. Existing
+Q45 notification delivery remains after the database transaction commits.
+
+Verify in a non-production project with synthetic owner and builder accounts. Confirm that an ordinary account
+cannot read the register or invoke its mutations, and that an eligible builder can be granted and revoked without
+altering business records. Confirm that paid, grandfathered and missing-entitlement rows refuse complimentary
+changes. Verify the matching shell and Edge Function before testing any owner action.

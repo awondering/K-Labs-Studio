@@ -37,7 +37,7 @@ async function main() {
   `);
   await db.exec(`insert into auth.users(id, email, email_confirmed_at) values ('${O}', 'owner@example.test', now()), ('${E}', 'e@example.test', now())`);
   const setup = ['SUPABASE-BUILD-SYNC.sql', 'SUPABASE-COMPONENT-SYNC.sql', 'SUPABASE-COMPONENT-SIZES.sql', 'SUPABASE-SETTINGS-SYNC.sql', 'SUPABASE-QUOTE-NUMBER-ALLOCATOR.sql'];
-  const all = fs.readdirSync(path.join(root, 'supabase/migrations')).sort().map((f) => `supabase/migrations/${f}`);
+  const all = fs.readdirSync(path.join(root, 'supabase/migrations')).sort().map((f) => `supabase/migrations/${f}`).filter((f) => f <= Q45);
   assert.equal(all.at(-1), Q45, 'the Q45 migration sorts last, after the Q40 owner migration');
   for (const f of [...setup, ...all.slice(0, -1)]) await db.exec(sql(f));
   await db.exec(sql(SEED).replaceAll('OWNER_USER_ID', O));

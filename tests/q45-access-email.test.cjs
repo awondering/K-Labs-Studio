@@ -86,8 +86,9 @@ async function harness(o = {}) {
   return { send, calls, sent, store, notice };
 }
 
-const grant = (extra = {}) => ({ action: 'set_complimentary', targetUserId: targetId, expiresAt: END, reason: 'Synthetic: workshop partner', ...extra });
-const revoke = { action: 'revoke_access', targetUserId: targetId, reason: 'Synthetic: grant period complete' };
+const REVISION = '2026-11-30T01:02:03.123456+00:00';
+const grant = (extra = {}) => ({ action: 'set_complimentary', targetUserId: targetId, expiresAt: END, expectedRevision: REVISION, reason: 'Synthetic: workshop partner', ...extra });
+const revoke = { action: 'revoke_access', targetUserId: targetId, expectedRevision: REVISION, reason: 'Synthetic: grant period complete' };
 
 test('grant with an end date: access saved first, then ONE email to the builder\'s own address with the exact date and Studio link', async () => {
   const h = await harness();
@@ -115,7 +116,7 @@ test('grant with an end date: access saved first, then ONE email to the builder\
   assert.equal(h.store.get(noticeId).status, 'accepted');
   assert.equal(h.store.get(noticeId).provider_message_id, 'msg_1');
   const change = h.calls.find((c) => c.name === 'admin_set_complimentary_access');
-  assert.deepEqual(change.args, { p_target_user_id: targetId, p_expires_at: END, p_reason: 'Synthetic: workshop partner' });
+  assert.deepEqual(change.args, { p_target_user_id: targetId, p_expires_at: END, p_reason: 'Synthetic: workshop partner', p_expected_revision: REVISION, p_duration_days: null, p_starts_at: null });
 });
 
 test('grant with no end date says access has no scheduled end date', async () => {
@@ -324,4 +325,19 @@ test('an unexpected error while emailing after the change still reports the acce
   assert.equal(body.accessSaved, true);
   assert.match(body.message, /^Access saved\. The email to the builder was NOT sent: The email step stopped unexpectedly\./);
   assert.equal(h.sent.length, 0);
+});
+
+test('duration and precise entitlement revision reach the database; old or incomplete requests are refused', async () => {
+  const h = await harness();
+  const startsAt = '2026-12-24T11:00:00.000Z';
+  const expiresAt = '2026-12-31T11:00:00.000Z';
+  assert.equal((await h.send(grant({ expectedRevision: undefined }))).status, 400);
+  assert.equal((await h.send(grant({ expiresAt: undefined }))).status, 400);
+  assert.ok(!h.calls.some((call) => call.name === 'admin_set_complimentary_access'));
+  assert.equal((await h.send(grant({ startsAt, expiresAt, durationDays: 7 }))).status, 200);
+  const { args } = h.calls.find((call) => call.name === 'admin_set_complimentary_access');
+  assert.equal(args.p_expected_revision, REVISION);
+  assert.equal(args.p_duration_days, 7);
+  assert.equal(args.p_starts_at, startsAt);
+  assert.equal(args.p_expires_at, expiresAt);
 });

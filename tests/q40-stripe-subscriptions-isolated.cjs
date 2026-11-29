@@ -32,7 +32,7 @@ async function main() {
   // An account that existed before entitlements (grandfathered by the backfill).
   await db.exec(`insert into auth.users(id, email, email_confirmed_at) values ('${U.G}', 'g@example.test', now())`);
   const setup = ['SUPABASE-BUILD-SYNC.sql', 'SUPABASE-COMPONENT-SYNC.sql', 'SUPABASE-COMPONENT-SIZES.sql', 'SUPABASE-SETTINGS-SYNC.sql', 'SUPABASE-QUOTE-NUMBER-ALLOCATOR.sql'];
-  const migrations = fs.readdirSync(path.join(root, 'supabase/migrations')).sort().map((f) => `supabase/migrations/${f}`).filter((f) => f !== MIGRATION);
+  const migrations = fs.readdirSync(path.join(root, 'supabase/migrations')).sort().map((f) => `supabase/migrations/${f}`).filter((f) => f !== MIGRATION && f <= 'supabase/migrations/20261129000000_q45_access_notifications.sql');
   for (const f of [...setup, ...migrations]) await db.exec(sql(f));
   for (const id of [U.A, U.B, U.C, U.N]) await db.exec(`insert into auth.users(id, email, email_confirmed_at) values ('${id}', '${id.slice(0, 1)}@example.test', now())`);
   const reset = () => db.exec('reset role');
