@@ -12676,6 +12676,16 @@ body.klabs-read-only #app [data-write-action] { opacity:.5;pointer-events:none; 
   font-size:clamp(8px, 2.45vw, 12px);
   letter-spacing:0;
 }
+/* Q60: on phones the reference column is too narrow for three legible buttons, so the length and seat position share
+   the first row and Seat Reference takes its own full-width row beneath them; the grips row is unchanged. */
+@media (max-width:600px){
+  #workshopScreen .build-details__rod-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  #workshopScreen .build-details__rod-grid > .build-details__finished-length{grid-column:span 3}
+  #workshopScreen .build-details__seat-row{display:contents}
+  #workshopScreen .build-details__seat-row > .build-details__seat-position{grid-column:span 3}
+  #workshopScreen .build-details__seat-row > .build-details__seat-ref{grid-column:1 / -1}
+  #workshopScreen #studioWorkflowPanel .build-details__seat-ref .quote-job-type__option{font-size:12px}
+}
 #workshopScreen .build-details__grip-note{
   font-size:10px;
   line-height:1.3;

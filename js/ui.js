@@ -17431,7 +17431,9 @@ function rodLayoutSeatRefLabels(){
   return {rear:'Rear of seat',centre:'Centre of seat',front:'Front of seat'};
 }
 function rodLayoutSeatRefChoice(current){
-  return `<div class="quote-job-type__options rod-layout__choice" role="group" aria-label="Where on the reel seat the position is measured">${Object.entries(rodLayoutSeatRefLabels()).map(([value,label])=>`<button type="button" class="quote-job-type__option" data-layout-seat-ref="${value}" aria-pressed="${current===value?'true':'false'}">${label}</button>`).join('')}</div>`;
+  // Q60: the column is headed "Seat Reference", so the buttons show the short word; the full label stays as the name.
+  const short={rear:'Rear',centre:'Centre',front:'Front'};
+  return `<div class="quote-job-type__options rod-layout__choice" role="group" aria-label="Where on the reel seat the position is measured">${Object.entries(rodLayoutSeatRefLabels()).map(([value,label])=>`<button type="button" class="quote-job-type__option" data-layout-seat-ref="${value}" aria-pressed="${current===value?'true':'false'}" aria-label="${label}" title="${label}">${short[value]||label}</button>`).join('')}</div>`;
 }
 function rodLayoutReadout(model){
   if(!rodLayoutSelection)return '';
@@ -20067,7 +20069,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('focus',()=>{refreshServerQuoteCounter();});
 // Q33 production fix: the release this code belongs to. index.html compares it with its own release the moment KLABS_UI is set.
-window.KLABS_UI_BUILD='build148-v318';
+window.KLABS_UI_BUILD='build148-v319';
 // An older page (before v279) has no such check; it names its release on the demo bar. Older page + this code: reload the whole release.
 (function checkShellRelease(){
   if(window.KLABS_SHELL_BUILD)return;
