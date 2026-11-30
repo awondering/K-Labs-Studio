@@ -23,7 +23,14 @@
         <!--[if mso]><table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
           <tr>
-            <td style="padding:0 6px 18px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;line-height:16px;font-weight:600;letter-spacing:0.32em;text-transform:uppercase;color:#ada99d;">K-Labs Studio</td>
+            <td style="padding:0 6px 18px;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td width="40" style="width:40px;padding:0 14px 0 0;"><img src="https://studio.klabs.co.nz/assets/email/k-labs-studio-mark-144.png" width="40" height="40" alt="" style="display:block;width:40px;height:40px;border:0;outline:none;text-decoration:none;border-radius:9px;"></td>
+                  <td style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;line-height:16px;font-weight:600;letter-spacing:0.32em;text-transform:uppercase;color:#ada99d;">K-Labs Studio</td>
+                </tr>
+              </table>
+            </td>
           </tr>
           <tr>
             <td class="kl-card" bgcolor="#0d1012" style="background-color:#0d1012;border:1px solid #242a2d;border-radius:16px;padding:36px 34px;">
@@ -37,7 +44,7 @@
                 </tr>
               </table>
               <p style="margin:0 0 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:16px;line-height:1.6;color:#ddd6c9;font-size:14px;color:#9a9c94;margin:0 0 16px;">The button signs you in and opens Studio.</p>
-              <p style="margin:0 0 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:16px;line-height:1.6;color:#ddd6c9;font-size:13px;line-height:1.55;color:#9a9c94;margin:0;">If the button doesn’t work, copy this link into your browser:<br><a href="{{ .ConfirmationURL }}" target="_blank" style="color:#cfc8ba;text-decoration:underline;word-break:break-all;">{{ .ConfirmationURL }}</a></p>
+              <p style="margin:0 0 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:16px;line-height:1.6;color:#ddd6c9;font-size:13px;line-height:1.55;color:#9a9c94;margin:0;">If the button doesn’t work, copy this link into your browser. It opens Supabase, the service that manages K-Labs Studio sign-ins, which then returns you to studio.klabs.co.nz:<br><a href="{{ .ConfirmationURL }}" target="_blank" style="color:#cfc8ba;text-decoration:underline;word-break:break-all;">{{ .ConfirmationURL }}</a></p>
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0 20px;"><tr><td style="border-top:1px solid #242a2d;font-size:0;line-height:0;height:1px;">&nbsp;</td></tr></table>
               <p style="margin:0 0 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:16px;line-height:1.6;color:#ddd6c9;font-size:14px;line-height:1.6;color:#9a9c94;margin:0;">If you didn’t try to sign in, you can ignore this email. Don’t forward it: the link signs in to your account.</p>
             </td>

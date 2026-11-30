@@ -11,6 +11,9 @@ const path = require('node:path');
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'supabase', 'templates');
 const STUDIO_URL = 'https://studio.klabs.co.nz/';
+// Q53: the canonical mark (assets/logo.svg) as a hosted PNG, because most email clients do not show SVG. 144 px shown at 40 px.
+const LOGO_URL = 'https://studio.klabs.co.nz/assets/email/k-labs-studio-mark-144.png';
+const LOGO_SIZE = 40;
 
 // Studio's identity (css/theme.css): satin black, panel, gunmetal edge, warm off-white and titanium, deep red.
 const C = {
@@ -29,9 +32,13 @@ const TEMPLATES = [
     file: 'confirm-signup.html', dashboard: 'Confirm sign up', subjectField: 'mailer_subjects_confirmation', contentField: 'mailer_templates_confirmation_content',
     subject: 'Confirm your K-Labs Studio account',
     preheader: 'Confirm your email address to finish creating your account.',
-    heading: 'Confirm your email',
-    paragraphs: [`Thanks for creating a K-Labs Studio account. Confirm that ${addr('.Email')} is your email address to finish setting it up.`],
-    action: { label: 'Confirm email', note: 'The button confirms your address and opens Studio.' },
+    heading: 'Confirm your email address',
+    // Q53: say plainly who is writing and why, before asking for a click.
+    paragraphs: [
+      'Thanks for signing up to K-Labs Studio, the custom rod building suite at studio.klabs.co.nz.',
+      `Please confirm that ${addr('.Email')} is your email address to finish setting up your account.`,
+    ],
+    action: { label: 'Confirm email address', note: 'The button confirms your address and opens Studio.' },
     security: 'If you didn’t create a K-Labs Studio account, you can ignore this email.',
     reason: 'You received this email because this address was used to create a K-Labs Studio account.',
     variables: ['.ConfirmationURL', '.Email'],
@@ -116,7 +123,7 @@ function codeBlock() {
 function render(t) {
   const action = t.code ? codeBlock() : `${button(t.action.label)}
               ${p(t.action.note, `font-size:14px;color:${C.muted};margin:0 0 16px;`)}
-              ${p(`If the button doesn’t work, copy this link into your browser:<br><a href="{{ .ConfirmationURL }}" target="_blank" style="color:${C.link};text-decoration:underline;word-break:break-all;">{{ .ConfirmationURL }}</a>`, `font-size:13px;line-height:1.55;color:${C.muted};margin:0;`)}`;
+              ${p(`If the button doesn’t work, copy this link into your browser. It opens Supabase, the service that manages K-Labs Studio sign-ins, which then returns you to studio.klabs.co.nz:<br><a href="{{ .ConfirmationURL }}" target="_blank" style="color:${C.link};text-decoration:underline;word-break:break-all;">{{ .ConfirmationURL }}</a>`, `font-size:13px;line-height:1.55;color:${C.muted};margin:0;`)}`;
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -142,7 +149,14 @@ function render(t) {
         <!--[if mso]><table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
           <tr>
-            <td style="padding:0 6px 18px;font-family:${FONT};font-size:12px;line-height:16px;font-weight:600;letter-spacing:0.32em;text-transform:uppercase;color:${C.titanium};">K-Labs Studio</td>
+            <td style="padding:0 6px 18px;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td width="${LOGO_SIZE}" style="width:${LOGO_SIZE}px;padding:0 14px 0 0;"><img src="${LOGO_URL}" width="${LOGO_SIZE}" height="${LOGO_SIZE}" alt="" style="display:block;width:${LOGO_SIZE}px;height:${LOGO_SIZE}px;border:0;outline:none;text-decoration:none;border-radius:9px;"></td>
+                  <td style="font-family:${FONT};font-size:12px;line-height:16px;font-weight:600;letter-spacing:0.32em;text-transform:uppercase;color:${C.titanium};">K-Labs Studio</td>
+                </tr>
+              </table>
+            </td>
           </tr>
           <tr>
             <td class="kl-card" bgcolor="${C.panel}" style="background-color:${C.panel};border:1px solid ${C.edge};border-radius:16px;padding:36px 34px;">
@@ -186,7 +200,9 @@ ${rows}
 - Links use \`{{ .ConfirmationURL }}\`, which Supabase builds with the redirect Studio requested
   (\`${STUDIO_URL}\`, the Site URL and allowed redirect), so every link returns to Studio.
 - Reauthentication sends a code (\`{{ .Token }}\`) rather than a link.
-- No images, web fonts, scripts or external files. The only other link is ${STUDIO_URL}.
+- One image: the canonical K-Labs Studio mark, hosted at ${LOGO_URL} (from \`assets/logo.svg\`). Deploy Studio
+  before installing these templates so the image is live. If images are blocked, the K-Labs Studio wordmark beside it still shows.
+- No web fonts, scripts or other external files. The only other link is ${STUDIO_URL}.
 - Email click tracking must stay **off** for the sending domain: Supabase notes that tracking rewrites links and the
   rewritten links do not work.
 `;
@@ -206,4 +222,4 @@ if (require.main === module) {
   console.log(`Auth emails: wrote ${Object.keys(files).length} files to supabase/templates/.`);
 }
 
-module.exports = { TEMPLATES, COLORS: C, STUDIO_URL, generate, render };
+module.exports = { TEMPLATES, COLORS: C, STUDIO_URL, LOGO_URL, generate, render };
