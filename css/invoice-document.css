@@ -129,7 +129,10 @@
     white-space: nowrap;
   }
   .invoice-preview__toolbar button { text-transform: none; letter-spacing: 0; }
-  .invoice-preview__actions { width: 100%; max-width: 440px; align-self: center; }
+  .invoice-preview__actions { width: 100%; max-width: 440px; align-self: center; flex-wrap: wrap; }
+  .invoice-preview__actions button[hidden] { display: none; }
+  .invoice-preview__email-status { margin: 0 12px; text-align: center; font-size: 13px; }
+  .invoice-preview__email-status:empty { display: none; }
   .invoice-preview__actions button { flex: 1 1 auto; padding: 4px; letter-spacing: 0; }
   .invoice-preview__actions [data-invoice-preview-action="close"] { flex: 0 0 44px; }
   .invoice-preview__counter { min-width: 80px; text-align: center; font-size: 13px; white-space: nowrap; }

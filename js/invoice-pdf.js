@@ -220,14 +220,17 @@
     });
   }
 
-  function prepare(node, button) {
+  function prepare(node, printButton, emailButton) {
     const serial = ++generation;
     const markup = node.outerHTML;
     prepared = null;
-    button.disabled = true;
-    button.textContent = 'Preparing PDF...';
+    if (printButton) {
+      printButton.disabled = true;
+      printButton.textContent = 'Preparing PDF...';
+    }
+    if (emailButton) emailButton.disabled = true;
     const copy = node.cloneNode(true);
-    create(copy).then((blob) => {
+    return create(copy).then((blob) => {
       if (serial !== generation) return;
       if (!blob || blob.type !== 'application/pdf' || !blob.size) throw new Error('The PDF could not be created.');
       const draft = !!copy.querySelector('.invoice-document__draft');
@@ -235,37 +238,52 @@
       const file = copy.getAttribute('data-invoice-file') || '';
       const name = !draft && /^[A-Za-z0-9-]+$/.test(file) ? `${file}.pdf` : statement ? 'Payment-Statement.pdf' : draft ? 'Draft-Invoice.pdf' : 'Invoice.pdf';
       prepared = { markup, blob, name, file: typeof File === 'function' ? new File([blob], name, { type: 'application/pdf' }) : null };
-      button.disabled = false;
-      button.textContent = 'PDF';
+      if (printButton) {
+        printButton.disabled = false;
+        printButton.textContent = 'PDF';
+      }
+      if (emailButton) emailButton.disabled = false;
     }).catch((error) => {
       if (serial !== generation) return;
       console.error('[K-Labs Studio] PDF preparation failed:', error);
-      button.disabled = false;
-      button.textContent = 'PDF';
+      if (printButton) {
+        printButton.disabled = false;
+        printButton.textContent = 'PDF';
+      }
+      if (emailButton) emailButton.disabled = false;
       prepared = { markup, error };
     });
   }
 
-  function share(node) {
+  function share(node, { downloadOnly = false } = {}) {
     if (!prepared || prepared.markup !== node.outerHTML) {
       throw new Error('The PDF is not ready. Close and reopen the preview.');
     }
     if (prepared.error) throw new Error('The PDF could not be prepared. Close and reopen the preview to try again.', { cause: prepared.error });
     const { file, blob, name } = prepared;
-    if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-      return navigator.share({ files: [file], title: name }).catch((error) => {
-        if (error.name !== 'AbortError') throw error;
+    let shareable = false;
+    if (!downloadOnly && file && typeof navigator.share === 'function' && typeof navigator.canShare === 'function') {
+      try { shareable = navigator.canShare({ files: [file] }); }
+      catch { /* File sharing is unavailable. Offer the download instead. */ }
+    }
+    if (shareable) {
+      return navigator.share({ files: [file], title: name }).then(() => 'shared', (error) => {
+        if (error.name === 'AbortError') return 'cancelled';
+        throw error;
       });
     }
-    const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
+    if (!('download' in link) || typeof URL.createObjectURL !== 'function') {
+      throw new Error('Use the PDF action to save a copy on this device.');
+    }
+    const url = URL.createObjectURL(blob);
     link.href = url;
     link.download = name;
     document.body.appendChild(link);
     link.click();
     link.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 60000);
-    return Promise.resolve();
+    return Promise.resolve('downloaded');
   }
 
   window.KLABS_INVOICE_PDF = { isStandaloneIOS, prepare, share };
