@@ -493,3 +493,13 @@
   .admin-notice-list li{grid-template-columns:minmax(0,1fr)}
   .admin-notice__retry{grid-column:1;grid-row:auto;width:100%}
 }
+/* Q58: Full Name and Country line in each register row. */
+.admin-builder-row__profile{
+  overflow-wrap:anywhere;
+  color:#d5cfc3;
+  font-size:12px;
+}
+.admin-builder-row__profile[data-missing="true"]{
+  color:rgba(214,210,200,.56);
+  font-style:italic;
+}

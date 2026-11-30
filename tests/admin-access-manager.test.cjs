@@ -191,7 +191,7 @@ test('the Access Manager exposes entitlement dates and billing limitations witho
   assert.match(css,/@media \(max-width:520px\)[\s\S]*?\.admin-access-toolbar/);
   assert.match(css,/min-height:44px/);
   assert.match(css,/#adminAccessScreen\.active~#offlineReadyStatus\s*\{\s*display:none;\s*\}/);
-  assert.match(worker,/const APP_SHELL_VERSION='build148-v316';/);
+  assert.match(worker,/const APP_SHELL_VERSION='build148-v317';/);
 });
 
 test('browser code never uses an email or client-supplied role as administrator authority',()=>{
@@ -430,7 +430,7 @@ test('active trial extension changes only the expiry and keeps existing trial hi
   assert.match(extension.args.p_trial_expires_at,/^2026-11-20T/);
   assert.equal(extension.args.p_reason,'Approved trial extension');
   assert.equal(h.calls.some((call)=>call.name==='start_account_trial'),false);
-  assert.match(h.document.getElementById('adminBuilderDates').children[4].children[1].textContent,/2026/);
+  assert.match(h.document.getElementById('adminBuilderDates').children[6].children[1].textContent,/2026/); // Q58: Full name and Country now lead the detail list.
   assert.match(h.document.getElementById('adminAuditList').children[0].children[0].textContent,/extend trial/i);
 });
 
@@ -543,4 +543,41 @@ test('owner administration keeps privileged Auth API and service-role use server
   assert.doesNotMatch(panel,/SERVICE_ROLE_KEY|service_role/i);
   assert.match(html,/Type the current email to confirm/);
   assert.match(html,/offline copies cannot be remotely revoked/i);
+});
+
+test('Q58: the register shows Full Name and Country in each row and in the account detail',async()=>{
+  const h=adminHarness(true,{
+    builder_user_id:'named-builder', email:'aroha@example.invalid', email_confirmed:true, account_created_at:'2026-11-30T00:00:00Z',
+    access_state:'paid', access_source:'stripe', access_expires_at:'2027-01-01T00:00:00Z', can_write:true,
+    full_name:'Aroha Te Rangi', country_code:'NZ'
+  });
+  h.window.KLABS_PROFILE={countryName:(code)=>({NZ:'New Zealand'})[code]||''};
+  await h.window.KLABS_ADMIN_ACCESS.onAuthStateChanged({user:{id:'owner-user'}});
+  await h.window.KLABS_ADMIN_ACCESS.open();
+  const row=h.document.getElementById('adminBuilderList').children[0].children[0];
+  assert.equal(row.children[0].textContent,'aroha@example.invalid');
+  assert.equal(row.children[2].className,'admin-builder-row__profile');
+  assert.equal(row.children[2].textContent,'Aroha Te Rangi · New Zealand');
+  assert.equal(row.children[2].dataset.missing,'false');
+  await row.listeners.click();
+  const dates=h.document.getElementById('adminBuilderDates').children.map((item)=>item.children.map((c)=>c.textContent).join(': '));
+  assert.ok(dates.includes('Full name: Aroha Te Rangi'),dates);
+  assert.ok(dates.includes('Country: New Zealand'),dates);
+  assert.ok(dates.includes('Access source: Stripe subscription'),dates);
+});
+
+test('Q58: accounts without details still list normally and say the details were not provided',async()=>{
+  const h=adminHarness(true,{
+    builder_user_id:'legacy-builder', email:'legacy@example.invalid', email_confirmed:true,
+    access_state:'complimentary', access_source:'complimentary', can_write:true, full_name:null, country_code:null
+  });
+  await h.window.KLABS_ADMIN_ACCESS.onAuthStateChanged({user:{id:'owner-user'}});
+  await h.window.KLABS_ADMIN_ACCESS.open();
+  const row=h.document.getElementById('adminBuilderList').children[0].children[0];
+  assert.equal(row.children[2].textContent,'Name and country not provided');
+  assert.equal(row.children[2].dataset.missing,'true');
+  await row.listeners.click();
+  const dates=h.document.getElementById('adminBuilderDates').children.map((item)=>item.children.map((c)=>c.textContent).join(': '));
+  assert.ok(dates.includes('Full name: Not provided')&&dates.includes('Country: Not provided'),dates);
+  assert.match(html,/id="adminBuilderSearch"[^>]*placeholder="Email or name"/);
 });

@@ -21,7 +21,7 @@
      a blank Total Price, old payment buttons). If Studio's code is not this release, clear the cached files and reload
      once; if that does not help, say so plainly instead of showing a half-working screen. */
   (function () {
-    var BUILD = 'build148-v316';
+    var BUILD = 'build148-v317';
     window.KLABS_SHELL_BUILD = BUILD;
     function notice(text) {
       var show = function () {
@@ -93,6 +93,15 @@
   <button id="authShowSignUp" class="auth-link-button" type="button">New here? Create account</button>
 
   <form id="authSignUpForm" class="auth-form" hidden novalidate>
+    <label>
+      Full name
+      <input id="signUpFullName" type="text" autocomplete="name" autocapitalize="words" maxlength="120" required>
+    </label>
+    <div class="auth-country-field country-picker">
+      <label for="signUpCountry">Country</label>
+      <input id="signUpCountry" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" required>
+      <ul id="signUpCountryList" class="country-picker__list" hidden></ul>
+    </div>
     <label>
       Email
       <input id="signUpEmail" type="email" autocomplete="email" autocapitalize="none">
@@ -1349,6 +1358,22 @@
           </span>
           <b class="settings-disclosure__chevron" aria-hidden="true">▾</b>
         </summary>
+        <form id="settingsProfileForm" class="settings-account-card__row settings-profile" hidden novalidate>
+          <strong class="settings-billing__title">Your details</strong>
+          <p id="settingsProfileMissing" class="settings-field-note settings-profile__missing" hidden>Add your full name and country to complete your account. Your Studio access is not affected.</p>
+          <label class="settings-profile__field">Full name
+            <input id="settingsProfileName" type="text" autocomplete="name" autocapitalize="words" maxlength="120">
+          </label>
+          <div class="settings-profile__field country-picker">
+            <label for="settingsProfileCountry">Country</label>
+            <input id="settingsProfileCountry" type="text" autocomplete="off" autocapitalize="words" spellcheck="false">
+            <ul id="settingsProfileCountryList" class="country-picker__list" hidden></ul>
+          </div>
+          <div class="settings-profile__actions">
+            <p id="settingsProfileStatus" class="settings-field-note" role="status" aria-live="polite"></p>
+            <button id="settingsProfileSave" class="ghost-action settings-context-action" type="submit">SAVE DETAILS</button>
+          </div>
+        </form>
         <div class="settings-account-card__row settings-billing" hidden>
           <strong class="settings-billing__title">Subscription</strong>
           <div id="settingsBillingPanel" class="billing-panel"></div>
@@ -1405,7 +1430,7 @@
       <div class="admin-access-toolbar">
         <form id="adminBuilderSearchForm" class="admin-access-search">
           <label for="adminBuilderSearch">Search registered builders</label>
-          <input id="adminBuilderSearch" type="search" autocomplete="off" placeholder="Email address" />
+          <input id="adminBuilderSearch" type="search" autocomplete="off" placeholder="Email or name" />
           <button class="ghost-action" type="submit">SEARCH</button>
         </form>
         <div class="admin-access-filter">
@@ -1588,7 +1613,7 @@
       </div>
     </div>
   </section>
-  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v316" hidden>
+  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v317" hidden>
     <div class="demo-dock__bar" role="status">
       <strong class="demo-dock__tag">DEMO</strong>
       <span id="demoModeMessage" class="demo-dock__message">Fictional data. Nothing here is saved, sent or synced.</span>
@@ -1641,6 +1666,7 @@
   <script src="js/demo-mode.js"></script>
   <script src="js/build-tab-lock.js"></script>
   <script src="js/billing.js"></script>
+  <script src="js/account-profile.js"></script>
   <script src="js/public-entry.js"></script>
   <script src="js/vendor/supabase-2.119.0.js"></script>
  <script src="js/supabase-config.js"></script>

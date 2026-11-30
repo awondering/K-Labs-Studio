@@ -1,5 +1,5 @@
 // TEMPORARY DIAGNOSTIC surface: this cache id is also shown in Settings → Account → Sync diagnostics.
-const APP_SHELL_VERSION='build148-v316';
+const APP_SHELL_VERSION='build148-v317';
 const CACHE_PREFIX='klabs-studio-app-shell-';
 const CACHE=`${CACHE_PREFIX}${APP_SHELL_VERSION}`;
 const LEGACY_CACHE_PREFIX='klabs-studio-build';
@@ -23,6 +23,7 @@ const APP_SHELL_ASSETS=[
 	'js/demo-director.js',
 	'js/build-tab-lock.js',
 	'js/billing.js',
+	'js/account-profile.js',
 	'js/public-entry.js',
 	'js/vendor/supabase-2.119.0.js',
 	'js/vendor/pdfmake/pdfmake-0.2.20.min.js',

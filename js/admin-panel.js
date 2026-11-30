@@ -146,13 +146,18 @@
       const email = document.createElement("strong");
       email.className = "admin-builder-row__email";
       email.textContent = builder.email || "Email unavailable";
+      // Q58: Full Name and Country, as given at signup or later in Settings.
+      const profile = document.createElement("span");
+      profile.className = "admin-builder-row__profile";
+      profile.textContent = profileLine(builder);
+      profile.dataset.missing = String(!builder.full_name || !builder.country_code);
       const summary = document.createElement("span");
       summary.className = "admin-builder-row__summary";
       summary.textContent = builderSummary(builder);
       const created = document.createElement("small");
       const emailState = builder.email_confirmed ? "" : " · Email unverified";
       created.textContent = `Registered ${formatDate(builder.account_created_at, false)}${emailState}`;
-      item.append(email, summary, created);
+      item.append(email, summary, profile, created);
       item.addEventListener("click", () => selectBuilder(builder));
       wrapper.append(item);
       list.append(wrapper);
@@ -227,6 +232,16 @@
     byId("adminComplimentaryDateField").hidden = true;
   }
 
+  function countryLabel(code) {
+    if (!code) return "";
+    return window.KLABS_PROFILE?.countryName(code) || String(code).toUpperCase();
+  }
+
+  function profileLine(builder) {
+    const parts = [builder.full_name, countryLabel(builder.country_code)].filter(Boolean);
+    return parts.length ? parts.join(" · ") : "Name and country not provided";
+  }
+
   function renderBuilderDetail(builder) {
     if (state.selected?.builder_user_id !== builder.builder_user_id ||
         state.selected.entitlement_revision !== builder.entitlement_revision) resetComplimentaryForm();
@@ -242,6 +257,8 @@
 
     const dates = byId("adminBuilderDates");
     dates.replaceChildren();
+    appendDefinition(dates, "Full name", builder.full_name || "Not provided");
+    appendDefinition(dates, "Country", countryLabel(builder.country_code) || "Not provided");
     appendDefinition(dates, "Registered", formatDate(builder.account_created_at, true));
     appendDefinition(dates, "Effective access", builder.blocked ? "Blocked" : builder.can_write ? "Studio access" : "No Studio access");
     appendDefinition(dates, "Email verification", builder.email_confirmed ? "Verified" : "Pending verification");
