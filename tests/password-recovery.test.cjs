@@ -248,6 +248,6 @@ test('no link: the normal launch restores the session exactly as before', async 
 });
 
 test('sign-up keeps its confirmation redirect', () => {
-  assert.match(source, /const options = klabsAuthRedirectOptions\("emailRedirectTo"\);/);
+  assert.match(source, /const options = \{ \.\.\.\(klabsAuthRedirectOptions\("emailRedirectTo"\) \|\| \{\}\), data: \{ full_name: fullName, country_code: countryCode \} \};/ /* Q58: redirect kept, sign-up data added */);
   assert.match(source, /resetPasswordForEmail\(email, klabsAuthRedirectOptions\("redirectTo"\)\)/);
 });

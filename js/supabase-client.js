@@ -167,6 +167,7 @@ function klabsApplyAuthState(session) {
     app.style.display = "";
     document.body.classList.remove("klabs-logged-out");
     if (accountEmail) accountEmail.textContent = session.user?.email || "Signed in";
+    window.KLABS_PROFILE?.renderSettings(session.user);
     const readOnly = window.KLABS_ACCESS_STATE?.can_write === false;
     document.body.classList.toggle("klabs-read-only", readOnly);
     const notice = document.getElementById("readOnlyAccessNotice");
@@ -191,6 +192,7 @@ function klabsApplyAuthState(session) {
     const notice = document.getElementById("readOnlyAccessNotice");
     if (notice) notice.hidden = true;
     if (accountEmail) accountEmail.textContent = "Signed out";
+    window.KLABS_PROFILE?.renderSettings(null);
   }
 
   // Q17: a view-only launch whose sign-in could not be renewed makes no Supabase calls - no sync, no owner check -
@@ -300,6 +302,17 @@ function klabsAuthRedirectOptions(name) {
 
 let klabsSignUpPending = false;
 
+// Q58: Create Account asks for Full Name and Country (searchable, New Zealand by default). Both are required.
+let klabsSignUpCountry = null;
+function klabsSignUpCountryPicker() {
+  if (!klabsSignUpCountry && window.KLABS_PROFILE) {
+    const input = document.getElementById("signUpCountry");
+    const list = document.getElementById("signUpCountryList");
+    if (input && list) klabsSignUpCountry = window.KLABS_PROFILE.attachPicker(input, list, window.KLABS_PROFILE.DEFAULT_COUNTRY);
+  }
+  return klabsSignUpCountry;
+}
+
 // mode: "signin" | "signup" | "password" (Q43: setting a password from an emailed link; setup is "recovery" or "invite").
 function klabsShowAuthMode(mode, setup = "", email = "") {
   const signUp = mode === "signup";
@@ -307,6 +320,7 @@ function klabsShowAuthMode(mode, setup = "", email = "") {
   document.getElementById("authForm").hidden = signUp || password;
   document.getElementById("authShowSignUp").hidden = signUp || password;
   document.getElementById("authSignUpForm").hidden = !signUp;
+  if (signUp) klabsSignUpCountryPicker();
   const newPasswordForm = document.getElementById("authNewPasswordForm");
   if (newPasswordForm) newPasswordForm.hidden = !password;
   const back = document.getElementById("authBackHome");
@@ -450,7 +464,16 @@ async function klabsSignUp() {
   const confirm = document.getElementById("signUpConfirm").value;
   const message = document.getElementById("authMessage");
   const button = document.getElementById("authSignUp");
+  const profile = window.KLABS_PROFILE;
+  const fullName = profile ? profile.cleanName(document.getElementById("signUpFullName").value) : "";
+  const countryCode = klabsSignUpCountryPicker()?.value || "";
 
+  // Q58: no account is created without a full name and a country from the list.
+  const profileProblem = profile ? profile.validate(fullName, countryCode) : "Could not load the sign-up form. Reload and try again.";
+  if (profileProblem) {
+    message.textContent = profileProblem;
+    return;
+  }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     message.textContent = "Enter a valid email address.";
     return;
@@ -470,7 +493,8 @@ async function klabsSignUp() {
   button.setAttribute("aria-busy", "true");
 
   try {
-    const options = klabsAuthRedirectOptions("emailRedirectTo");
+    // Q58: stored with the new Auth user as its sign-up data; informational only (never sets price or currency).
+    const options = { ...(klabsAuthRedirectOptions("emailRedirectTo") || {}), data: { full_name: fullName, country_code: countryCode } };
     const { data, error } = await window.KLABS_SUPABASE_CLIENT.auth.signUp({ email, password, options });
 
     if (error) {

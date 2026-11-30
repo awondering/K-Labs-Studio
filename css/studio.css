@@ -14404,3 +14404,114 @@ body.klabs-read-only #app [data-write-action] { opacity:.5;pointer-events:none; 
   position:absolute;
   inset:-5px 0;
 }
+
+/* Q58 Registration Name & Country: searchable country field (Create Account and Settings → Account → Your details). */
+.country-picker{position:relative}
+.country-picker__list{
+  position:absolute;
+  left:0;
+  right:0;
+  top:100%;
+  z-index:80;
+  max-height:min(264px,42vh);
+  margin:6px 0 0;
+  padding:4px;
+  list-style:none;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  border:1px solid rgba(216,210,197,.2);
+  border-radius:14px;
+  background:linear-gradient(180deg,rgba(17,21,23,.99),rgba(10,12,14,.99));
+  box-shadow:0 14px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05);
+}
+.country-picker__list[hidden]{display:none}
+.country-picker__list [role=option],
+.country-picker__empty{
+  display:flex;
+  align-items:center;
+  min-height:44px;
+  padding:0 12px;
+  border-radius:10px;
+  color:#e4ded2;
+  font-size:15px;
+  letter-spacing:0;
+  text-transform:none;
+  cursor:pointer;
+}
+.country-picker__empty{color:rgba(214,208,196,.6);cursor:default}
+.country-picker__list [role=option][aria-selected="true"],
+.country-picker__list [role=option]:hover{
+  background:rgba(var(--kl-red-rgb),.18);
+  color:#fff;
+}
+
+#authScreen .auth-country-field{
+  width:min(100%,420px);
+  margin-bottom:18px;
+}
+#authScreen .auth-country-field > label{
+  width:100%;
+  margin-bottom:0;
+}
+
+#settingsScreen .settings-account-card__row.settings-profile{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:10px;
+  margin:4px 0 14px;
+}
+#settingsScreen .settings-profile[hidden]{display:none}
+#settingsScreen .settings-profile .settings-profile__missing{margin:0;color:#e9d9c4}
+#settingsScreen .settings-profile__field{
+  display:grid;
+  gap:5px;
+  font-size:10px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:rgba(214,208,196,.72);
+  font-weight:700;
+}
+#settingsScreen .settings-profile__field > label{font:inherit;letter-spacing:inherit;color:inherit}
+#settingsScreen .settings-profile__field input{
+  width:100%;
+  min-height:44px;
+  box-sizing:border-box;
+  padding:10px 12px;
+  border:1px solid rgba(216,210,197,.16);
+  border-radius:12px;
+  background:linear-gradient(180deg,#0f1213,#0a0c0d);
+  color:#f1eee7;
+  font-family:inherit;
+  font-size:16px;
+  letter-spacing:0;
+  text-transform:none;
+  font-weight:400;
+  outline:none;
+}
+#settingsScreen .settings-profile__field input:focus{
+  border-color:rgba(var(--kl-red-rgb),.62);
+  box-shadow:0 0 0 1px rgba(var(--kl-red-rgb),.22);
+}
+#settingsScreen .settings-profile__actions{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:10px;
+}
+#settingsScreen .settings-profile__actions .settings-field-note{flex:1 1 auto;margin:0;text-align:right}
+#settingsScreen .settings-profile__actions .settings-context-action{min-height:44px}
+@media (min-width:700px){
+  #settingsScreen .settings-account-card__row.settings-profile{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #settingsScreen .settings-profile > .settings-billing__title,
+  #settingsScreen .settings-profile > .settings-profile__missing,
+  #settingsScreen .settings-profile > .settings-profile__actions{grid-column:1 / -1}
+}
+/* The generic `.settings-card div` rule (css/components.css) adds row padding, a divider and space-between; the
+   Your details fields and actions are not setting rows. */
+#settingsScreen .settings-profile div.settings-profile__field,
+#settingsScreen .settings-profile div.settings-profile__actions{
+  padding:0;
+  border-bottom:0;
+}
+#settingsScreen .settings-profile div.settings-profile__field{justify-content:normal}
+#settingsScreen .settings-profile div.settings-profile__actions{justify-content:flex-end}
