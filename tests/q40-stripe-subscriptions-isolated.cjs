@@ -464,6 +464,67 @@ async function main() {
     assert.equal((await access(P)).can_write, true);
   });
 
+  await ck('owner monitoring reports actionable signals without changing billing or access', async () => {
+    await db.exec('truncate public.stripe_events, public.billing_subscriptions');
+    const fixtures = [
+      ['healthy', 'paid', '30 days'],
+      ['short', 'paid', '1 day'],
+      ['manual', 'complimentary', null],
+      ['missing', null, null],
+      ['blocked', 'paid', '30 days'],
+      ['expired', 'expired', '-1 day'],
+      ['failed', 'expired', '-1 day'],
+    ];
+    for (const [index, [name, state, expiry]] of fixtures.entries()) {
+      const id = `dfdfdfdf-0000-4000-8000-00000000000${index}`;
+      await db.query('insert into auth.users(id, email) values ($1, $2)', [id, `${name}@example.test`]);
+      await db.query(`insert into public.billing_subscriptions(user_id, stripe_customer_id,
+          stripe_subscription_id, status, paid_through, renewal_state)
+        values ($1, $2, $3, $4, now() + $5::interval, $6)`,
+      [id, `cus_${name}`, `sub_${name}`, name === 'failed' ? 'past_due' : 'active',
+        ['expired', 'failed'].includes(name) ? '-1 day' : '30 days', name === 'failed' ? 'failed' : null]);
+      if (state) {
+        await db.query(`update public.account_entitlements set access_state = $2,
+          access_expires_at = now() + $3::interval where user_id = $1`, [id, state, expiry]);
+      } else {
+        await db.query('delete from public.account_entitlements where user_id = $1', [id]);
+      }
+      if (name === 'blocked') {
+        await db.query("insert into public.klabs_access_blocks(user_id, blocked_by, reason) values ($1, $1, 'fixture')", [id]);
+      }
+    }
+    await db.exec(`insert into public.stripe_events(event_id, event_type, result, received_at) values
+      ('evt_decline', 'invoice.payment_failed', 'no_access', now()),
+      ('evt_action', 'invoice.payment_action_required', 'access_ended', now()),
+      ('evt_rejected', 'checkout.session.completed', 'customer_mismatch', now()),
+      ('evt_old', 'invoice.payment_failed', 'no_access', now() - interval '25 hours'),
+      ('evt_paid', 'invoice.paid', 'access_granted', now())`);
+    const report = sql('supabase/operations/q40-payment-access-monitoring.sql');
+    const snapshot = () => db.exec(`select * from public.billing_subscriptions order by user_id;
+      select * from public.stripe_events order by event_id;
+      select * from public.account_entitlements order by user_id;
+      select * from public.klabs_access_blocks order by user_id;`);
+    const before = await snapshot();
+    const rows = (await db.exec(report)).flatMap(result => result.rows);
+    assert.deepEqual(rows.map(row => [row.signal, row.stripe_event_id ?? row.stripe_subscription_id, row.detail].join(':')).sort(), [
+      'current_payment_issue:sub_failed:failed',
+      'invoice_payment_action_required:evt_action:access_ended',
+      'invoice_payment_failed:evt_decline:no_access',
+      'paid_access_review:sub_blocked:account_blocked',
+      'paid_access_review:sub_missing:entitlement_missing',
+      'paid_access_review:sub_short:entitlement_does_not_cover_paid_period',
+      'webhook_review:evt_rejected:customer_mismatch',
+    ]);
+    assert.deepEqual(await snapshot(), before);
+    await as(U.A);
+    try {
+      await assert.rejects(db.exec(report), /permission denied/);
+    } finally {
+      await db.exec('rollback');
+      await reset();
+    }
+  });
+
   console.log(`q40 stripe subscriptions isolated: ${passed} checks passed`);
 }
 
