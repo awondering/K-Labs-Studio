@@ -21,7 +21,7 @@
      a blank Total Price, old payment buttons). If Studio's code is not this release, clear the cached files and reload
      once; if that does not help, say so plainly instead of showing a half-working screen. */
   (function () {
-    var BUILD = 'build148-v312';
+    var BUILD = 'build148-v313';
     window.KLABS_SHELL_BUILD = BUILD;
     function notice(text) {
       var show = function () {
@@ -683,9 +683,9 @@
         <section id="workshopToolSpiral" class="guide-setup-orientation" aria-label="Guide Orientation">
           <div class="spiral-rod-style">
             <span class="spiral-control-label">Rod Style</span>
-            <div class="spiral-rod-style__options" role="group" aria-label="Rod style">
-              <button class="ghost-action" type="button" data-spiral-rod-style="spinning" aria-pressed="false">Spinning</button>
-              <button class="ghost-action" type="button" data-spiral-rod-style="casting" aria-pressed="false">Casting</button>
+            <div class="spiral-rod-style__options ds-segmented" role="group" aria-label="Rod style">
+              <button class="ghost-action ds-segmented__option" type="button" data-spiral-rod-style="spinning" aria-pressed="false">Spinning</button>
+              <button class="ghost-action ds-segmented__option" type="button" data-spiral-rod-style="casting" aria-pressed="false">Casting</button>
             </div>
           </div>
 
@@ -930,21 +930,21 @@
             </button>
             <div id="buildRodSpecsPartA" class="build-details__rod-specs">
             <div class="quote-grid__full build-details__group"><h3>Rod</h3></div>
-            <div class="quote-grid__full build-details__finished-length">
-              <label><span>Finished Rod Length <em id="quoteSpecFinishedRodLengthUnit" class="build-details__unit">mm</em></span><input id="quoteSpecFinishedRodLength" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 3962.4" aria-describedby="quoteSpecFinishedRodLengthNote" /></label>
-              <small id="quoteSpecFinishedRodLengthNote" class="build-details__length-note" aria-live="polite"></small>
-            </div>
-            <div class="quote-grid__full build-details__seat-row">
-              <label class="build-details__seat-position"><span>Reel Seat Position &mdash; From Butt <em id="quoteSpecReelSeatPositionUnit" class="build-details__unit">mm</em></span><input id="quoteSpecReelSeatPosition" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 350" aria-describedby="quoteSpecReelSeatRefNote" /></label>
-              <div class="build-details__seat-ref">
-                <small id="quoteSpecReelSeatRefNote" class="build-details__grip-note">Measured from the rod butt to the&hellip;</small>
-                <div id="quoteSpecReelSeatRef"></div>
+            <div class="quote-grid__full build-details__rod-grid">
+              <label class="build-details__finished-length"><span>Finished Rod Length <em id="quoteSpecFinishedRodLengthUnit" class="build-details__unit">mm</em></span><input id="quoteSpecFinishedRodLength" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 3962.4" aria-describedby="quoteSpecFinishedRodLengthNote" /></label>
+              <div class="build-details__seat-row">
+                <label class="build-details__seat-position"><span>Reel Seat Position &mdash; From Butt <em id="quoteSpecReelSeatPositionUnit" class="build-details__unit">mm</em></span><input id="quoteSpecReelSeatPosition" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 350" aria-describedby="quoteSpecReelSeatRefNote" /></label>
+                <div class="build-details__seat-ref">
+                  <span id="quoteSpecReelSeatRefNote">Seat Reference</span>
+                  <div id="quoteSpecReelSeatRef"></div>
+                </div>
               </div>
-            </div>
-            <div class="quote-grid__full build-details__grips">
-              <label><span>Rear Grip</span><input id="quoteSpecRearGripLength" type="text" placeholder="e.g. 280 mm" /></label>
-              <label><span>Lower Grip</span><input id="quoteSpecGripBelowReelSeatLength" type="text" placeholder="e.g. 90 mm" /><small class="build-details__grip-note">Grip below reel seat</small></label>
-              <label><span>Fore Grip</span><input id="quoteSpecForeGripLength" type="text" placeholder="e.g. 70 mm" /></label>
+              <div class="build-details__grips">
+                <label><span>Rear Grip</span><input id="quoteSpecRearGripLength" type="text" placeholder="e.g. 280 mm" /></label>
+                <label><span>Lower Grip</span><input id="quoteSpecGripBelowReelSeatLength" type="text" placeholder="e.g. 90 mm" /><small class="build-details__grip-note">Grip below reel seat</small></label>
+                <label><span>Fore Grip</span><input id="quoteSpecForeGripLength" type="text" placeholder="e.g. 70 mm" /></label>
+              </div>
+              <small id="quoteSpecFinishedRodLengthNote" class="build-details__length-note" aria-live="polite"></small>
             </div>
             </div>
             <label id="quoteWorkshopNotesField" class="quote-grid__full"><span>Workshop Notes &middot; Private</span><textarea id="quoteSpecBuilderNotes" rows="3" placeholder="Internal workshop notes"></textarea></label>
@@ -1588,7 +1588,7 @@
       </div>
     </div>
   </section>
-  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v312" hidden>
+  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v313" hidden>
     <div class="demo-dock__bar" role="status">
       <strong class="demo-dock__tag">DEMO</strong>
       <span id="demoModeMessage" class="demo-dock__message">Fictional data. Nothing here is saved, sent or synced.</span>

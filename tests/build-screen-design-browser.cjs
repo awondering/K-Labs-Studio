@@ -167,30 +167,45 @@ async function main(){
           await page.screenshot({path:path.join(process.env.BSD_SHOTS,`${size}-${stage}-bottom.png`)});
         }
       }
-      // Rod specification: a compact Finished Rod Length, and Reel Seat Position — From Butt on one row with Rear / Centre / Front.
-      await setState(page,'quote');await page.waitForTimeout(150);
-      const spec=await page.evaluate(()=>{
+      // Q26: the measurement and grip rows share three columns across the phone and desktop.
+      await setState(page,'quote');
+      await page.evaluate(()=>{
         expandWorkshopCollapsibleSection('workshopBuildSpecsBody',{instant:true});
         const toggle=document.getElementById('buildRodSpecsToggle');
         if(toggle&&toggle.getClientRects().length&&toggle.getAttribute('aria-expanded')!=='true')toggle.click();
+      });
+      const measureRodSpec=()=>page.evaluate(()=>{
         const r=(el)=>{const b=el.getBoundingClientRect();return {t:Math.round(b.top),b:Math.round(b.bottom),l:Math.round(b.left),r:Math.round(b.right),w:Math.round(b.width),h:Math.round(b.height)};};
-        const length=document.getElementById('quoteSpecFinishedRodLength');const seat=document.getElementById('quoteSpecReelSeatPosition');
-        const track=document.querySelector('#quoteSpecReelSeatRef .quote-job-type__options');
-        document.getElementById('buildRodSpecsPartA').scrollIntoView({block:'start'});
-        return {length:r(length),seat:r(seat),track:track?r(track):null,row:r(document.querySelector('.build-details__seat-row')),
-          seatLabel:document.querySelector('.build-details__seat-position > span').textContent.replace(/\s+/g,' ').trim(),
-          lengthUnit:document.getElementById('quoteSpecFinishedRodLengthUnit').textContent,seatUnit:document.getElementById('quoteSpecReelSeatPositionUnit').textContent,
-          refs:[...document.querySelectorAll('#quoteSpecReelSeatRef [data-layout-seat-ref]')].map((b)=>b.getAttribute('data-layout-seat-ref')),
+        const fields=['quoteSpecFinishedRodLength','quoteSpecReelSeatPosition'];
+        const track=document.querySelector('#quoteSpecReelSeatRef .rod-layout__choice');
+        const first=[...fields.map(id=>r(document.getElementById(id))),r(track)];
+        const grips=['quoteSpecRearGripLength','quoteSpecGripBelowReelSeatLength','quoteSpecForeGripLength'].map(id=>r(document.getElementById(id)));
+        const choiceButtons=[...track.querySelectorAll('[data-layout-seat-ref]')];
+        return {first,grips,refs:choiceButtons.map(b=>b.getAttribute('data-layout-seat-ref')),
+          fits:choiceButtons.every(b=>b.scrollWidth<=b.clientWidth+1),
+          units:['quoteSpecFinishedRodLengthUnit','quoteSpecReelSeatPositionUnit'].map(id=>document.getElementById(id).textContent),
           overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth};
       });
-      ck(`${size}: Finished Rod Length is a compact field (${size==='mac'?'<=150px':'<=170px'}) showing its unit`,
-        spec.length.w<=(size==='mac'?150:170)&&spec.length.w>=100&&spec.lengthUnit==='mm',spec.length);
-      ck(`${size}: Reel Seat Position — From Butt shows its unit and keeps Rear / Centre / Front`,
-        /^Reel Seat Position — From Butt mm$/.test(spec.seatLabel)&&spec.seatUnit==='mm'&&JSON.stringify(spec.refs)==='["rear","centre","front"]',spec);
-      ck(`${size}: the reel seat field matches the segmented control's height`,spec.track&&Math.abs(spec.seat.h-spec.track.h)<=1,spec);
-      if(size==='mac')ck(`${size}: the reel seat distance and reference sit on one row`,spec.track&&Math.abs(spec.seat.b-spec.track.b)<=1&&spec.track.l>spec.seat.r,spec);
-      else ck(`${size}: the reel seat row wraps cleanly inside the card (one row when it fits)`,spec.track&&spec.track.r<=spec.row.r+1&&!spec.overflow&&(spec.track.l>spec.seat.r?Math.abs(spec.seat.b-spec.track.b)<=1:spec.track.t>=spec.seat.b),spec);
-      if(process.env.BSD_SHOTS){await page.waitForTimeout(150);await page.screenshot({path:path.join(process.env.BSD_SHOTS,`${size}-spec.png`)});}
+      const checkRodSpec=async(label)=>{
+        await page.waitForTimeout(150);
+        const spec=await measureRodSpec();
+        ck(`${label}: two aligned rows with reel-seat distance before the reference`,
+          spec.first.every((field,i)=>Math.abs(field.l-spec.grips[i].l)<=1 &&
+            Math.abs(field.w-spec.grips[i].w)<=1 && Math.abs(field.b-spec.first[0].b)<=1 &&
+            field.h>=44 && spec.grips[i].t>field.b) &&
+          spec.first[2].l>spec.first[1].l && spec.grips.every(grip=>grip.t===spec.grips[0].t && grip.h>=44),spec);
+        ck(`${label}: the existing units and three references remain visible and fit`,
+          JSON.stringify(spec.refs)==='["rear","centre","front"]' &&
+          JSON.stringify(spec.units)==='["mm","mm"]' && spec.fits && !spec.overflow,spec);
+      };
+      await checkRodSpec(size);
+      if(size==='iphone'){
+        const viewport=page.viewportSize();
+        await page.setViewportSize({width:320,height:viewport.height});
+        await checkRodSpec('320px');
+        await page.setViewportSize(viewport);
+      }
+      if(process.env.BSD_SHOTS){await page.screenshot({path:path.join(process.env.BSD_SHOTS,`${size}-spec.png`)});}
       // Q23 GST cleanup: the rate chip opens this build's rate (an override shows on the chip); tax off hides the tax
       // wording and amounts; Deposit Required still opens its deposit fields. Everything is put back afterwards.
       await setState(page,'quote');await page.waitForTimeout(150);
