@@ -56,7 +56,7 @@ test('greeting first, no profile block or postal address, single signature at bo
 
 test('quote wording does not imply acceptance',()=>{
   const body=build({status:'quote',quote:{depositEnabled:true}});
-  assert.match(body,/proposed custom rod build and quotation/);
+  assert.match(body,/Here is your quote for a custom rod build with K-Labs/);
   assert.doesNotMatch(body,/has been confirmed|is complete/);
   assert.match(body,/Deposit required: \$200\.00/);
   assert.match(body,/Estimated completion: D:2026-12-01/);

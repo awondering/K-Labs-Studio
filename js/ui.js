@@ -16385,7 +16385,9 @@ function customerEmailLines(){
         ?`Your components order${withBusiness} has been confirmed. Below is a summary of your order.`
         :isComplete
         ?`Your components order${withBusiness} is complete. Below is a summary of the components supplied.`
-        :`Thank you for your enquiry. Below are the components you asked for${pricePending?'; pricing will be confirmed shortly':' and their quotation'}.`)
+        :(pricePending
+          ?'Thank you for your components enquiry. We will confirm pricing shortly.'
+          :'Thank you for your enquiry. Here is your components quote.'))
       :docLabels.key==='active'
       ?(isRepair
         ?`Your rod repair${withBusiness} has been confirmed. Below is a summary of the agreed work.`
@@ -16397,8 +16399,8 @@ function customerEmailLines(){
         ?`Your rod repair${withBusiness} is complete. Below is a summary of the work carried out.`
         :`Your custom ${businessName?businessName+' ':''}fishing rod is complete. Below is a summary of your finished build.`)
       :(isRepair
-        ?'Thank you for your enquiry. Below is the proposed work and quotation for your rod repair.'
-        :`Thank you for your interest in a custom rod build${withBusiness}. Below is your proposed custom rod build and quotation.`),
+        ?'Thank you for your enquiry. Here is your quote for the proposed rod repair.'
+        :`Thank you for your enquiry. Here is your quote for a custom rod build${withBusiness}.`),
     '',
     `${docLabels.jobNoun} — ${reference}`,
     '',
@@ -16437,8 +16439,11 @@ function customerEmailLines(){
   if(buildNotes)lines.push('', isRepair?'Repair Description':isComponents?'Order Notes':'Build Notes', ...buildNotes.split(/\r\n|\r|\n/));
   const fulfilment=customerFulfilmentSection();
   if(fulfilment){
-    lines.push('', fulfilment.heading);
-    if(fulfilment.charge>0)lines.push(`Delivery (included in total): ${currencyWithCode(fulfilment.charge)}`);
+    const hasQuoteAddress=docLabels.key==='quote'&&!fulfilment.collection&&fulfilment.lines.length>0;
+    const hasCharge=fulfilment.charge>0;
+    lines.push('', hasQuoteAddress&&!hasCharge?'Delivery address':fulfilment.heading);
+    if(hasCharge)lines.push(`Delivery (included in total): ${currencyWithCode(fulfilment.charge)}`);
+    if(hasQuoteAddress&&hasCharge)lines.push('', 'Delivery address');
     lines.push(...fulfilment.lines);
   }
   if(balanceDue && !pricePending && businessProfileHasPaymentDetails()){
@@ -20062,7 +20067,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('focus',()=>{refreshServerQuoteCounter();});
 // Q33 production fix: the release this code belongs to. index.html compares it with its own release the moment KLABS_UI is set.
-window.KLABS_UI_BUILD='build148-v311';
+window.KLABS_UI_BUILD='build148-v312';
 // An older page (before v279) has no such check; it names its release on the demo bar. Older page + this code: reload the whole release.
 (function checkShellRelease(){
   if(window.KLABS_SHELL_BUILD)return;

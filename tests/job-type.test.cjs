@@ -101,7 +101,7 @@ test('customer document labels per job type and status',()=>{
 
 test('repair emails use repair wording, headings and subjects; builds unchanged',()=>{
   const body=(s,t)=>ctx(s,t).customerEmailLines().join('\n');
-  assert.match(body('quote','repair'),/Thank you for your enquiry\. Below is the proposed work and quotation for your rod repair\./);
+  assert.match(body('quote','repair'),/Thank you for your enquiry\. Here is your quote for the proposed rod repair\./);
   assert.match(body('active','repair'),/Your rod repair with K-Labs has been confirmed\. Below is a summary of the agreed work\./);
   assert.match(body('complete','repair'),/Your rod repair with K-Labs is complete\. Below is a summary of the work carried out\./);
   for(const s of ['quote','active','complete']){
