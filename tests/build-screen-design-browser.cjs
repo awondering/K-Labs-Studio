@@ -184,16 +184,23 @@ async function main(){
         return {first,grips,refs:choiceButtons.map(b=>b.getAttribute('data-layout-seat-ref')),
           fits:choiceButtons.every(b=>b.scrollWidth<=b.clientWidth+1),
           units:['quoteSpecFinishedRodLengthUnit','quoteSpecReelSeatPositionUnit'].map(id=>document.getElementById(id).textContent),
-          overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth};
+          overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth,vw:innerWidth};
       });
       const checkRodSpec=async(label)=>{
         await page.waitForTimeout(150);
         const spec=await measureRodSpec();
-        ck(`${label}: two aligned rows with reel-seat distance before the reference`,
-          spec.first.every((field,i)=>Math.abs(field.l-spec.grips[i].l)<=1 &&
-            Math.abs(field.w-spec.grips[i].w)<=1 && Math.abs(field.b-spec.first[0].b)<=1 &&
-            field.h>=44 && spec.grips[i].t>field.b) &&
-          spec.first[2].l>spec.first[1].l && spec.grips.every(grip=>grip.t===spec.grips[0].t && grip.h>=44),spec);
+        // Q60: phones (600px and narrower) give Seat Reference its own full-width row under length and seat position.
+        const phone=spec.vw<=600;
+        ck(phone?`${label}: length and seat position share a row, Seat Reference full width beneath, then the grips`
+          :`${label}: two aligned rows with reel-seat distance before the reference`,
+          phone
+            ?(Math.abs(spec.first[0].b-spec.first[1].b)<=1 && spec.first[1].l>spec.first[0].r && spec.first[0].h>=44 && spec.first[1].h>=44 &&
+              spec.first[2].t>spec.first[0].b && Math.abs(spec.first[2].l-spec.grips[0].l)<=4 && Math.abs(spec.first[2].r-spec.grips[2].r)<=4 &&
+              spec.grips.every(grip=>grip.t>spec.first[2].b && grip.t===spec.grips[0].t && grip.h>=44))
+            :(spec.first.every((field,i)=>Math.abs(field.l-spec.grips[i].l)<=1 &&
+              Math.abs(field.w-spec.grips[i].w)<=1 && Math.abs(field.b-spec.first[0].b)<=1 &&
+              field.h>=44 && spec.grips[i].t>field.b) &&
+              spec.first[2].l>spec.first[1].l && spec.grips.every(grip=>grip.t===spec.grips[0].t && grip.h>=44)),spec);
         ck(`${label}: the existing units and three references remain visible and fit`,
           JSON.stringify(spec.refs)==='["rear","centre","front"]' &&
           JSON.stringify(spec.units)==='["mm","mm"]' && spec.fits && !spec.overflow,spec);
