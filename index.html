@@ -21,7 +21,7 @@
      a blank Total Price, old payment buttons). If Studio's code is not this release, clear the cached files and reload
      once; if that does not help, say so plainly instead of showing a half-working screen. */
   (function () {
-    var BUILD = 'build148-v309';
+    var BUILD = 'build148-v310';
     window.KLABS_SHELL_BUILD = BUILD;
     function notice(text) {
       var show = function () {
@@ -1417,24 +1417,28 @@
             </summary>
             <div class="admin-status-picker__options" role="group" aria-labelledby="adminBuilderStatusLabel">
               <button type="button" data-admin-status="all">All statuses</button>
-              <button type="button" data-admin-status="trial_eligible">Trial eligible</button>
+              <button type="button" data-admin-status="trial_eligible">No access</button>
               <button type="button" data-admin-status="trial">Active trial</button>
               <button type="button" data-admin-status="expired">Expired</button>
               <button type="button" data-admin-status="complimentary">Complimentary</button>
               <button type="button" data-admin-status="grandfathered">Grandfathered</button>
               <button type="button" data-admin-status="paid">Paid access</button>
               <button type="button" data-admin-status="blocked">Blocked</button>
+              <button type="button" data-admin-status="owner">Owner</button>
+              <button type="button" data-admin-status="unknown">Unknown</button>
             </div>
           </details>
           <select id="adminBuilderStatusFilter" hidden aria-hidden="true" tabindex="-1">
             <option value="all">All statuses</option>
-            <option value="trial_eligible">Trial eligible</option>
+            <option value="trial_eligible">No access</option>
             <option value="trial">Active trial</option>
             <option value="expired">Expired</option>
             <option value="complimentary">Complimentary</option>
             <option value="grandfathered">Grandfathered</option>
             <option value="paid">Paid access</option>
             <option value="blocked">Blocked</option>
+            <option value="owner">Owner</option>
+            <option value="unknown">Unknown</option>
           </select>
         </div>
       </div>
@@ -1454,26 +1458,32 @@
         </div>
         <dl id="adminBuilderDates" class="admin-builder-dates"></dl>
 
-        <div class="admin-billing-note">
-          <strong>Billing</strong>
-          <p>Paid access status and expiry are shown above when present. Payment history, renewals and cancellations are not available here; billing is not connected.</p>
-        </div>
-
         <div id="adminManageAccess" class="admin-manage-access">
           <h3>Access changes</h3>
           <p>Every change requires a reason and is recorded in the access audit log. Customer records are retained.</p>
 
           <div id="adminComplimentaryControls" class="admin-action-card" hidden>
             <label>
-              Complimentary access expiry
+              Complimentary access duration
+              <select id="adminComplimentaryDuration">
+                <option value="">Choose duration</option>
+                <option value="7">7 days</option>
+                <option value="14">14 days</option>
+                <option value="30">30 days</option>
+                <option value="date">Choose date</option>
+                <option value="none">No expiry</option>
+              </select>
+            </label>
+            <label id="adminComplimentaryDateField" hidden>
+              Access ends on
               <input id="adminComplimentaryExpiry" type="date" />
-              <small>Leave blank for indefinite access.</small>
+              <small>Access ends at the end of this date in your device’s time zone.</small>
             </label>
             <label>
               Reason
               <textarea id="adminComplimentaryReason" rows="2" maxlength="500" placeholder="Required audit reason"></textarea>
             </label>
-            <button id="adminGrantComplimentaryBtn" class="admin-action-primary" type="button">GRANT / RESTORE COMPLIMENTARY ACCESS</button>
+            <button id="adminGrantComplimentaryBtn" class="admin-action-primary" type="button">REVIEW COMPLIMENTARY GRANT</button>
           </div>
 
           <div id="adminTrialControls" class="admin-action-card" hidden>
@@ -1493,7 +1503,7 @@
               Reason
               <textarea id="adminRevokeReason" rows="2" maxlength="500" placeholder="Required audit reason"></textarea>
             </label>
-            <button id="adminRevokeComplimentaryBtn" class="admin-action-danger" type="button">REVOKE ACCESS</button>
+            <button id="adminRevokeComplimentaryBtn" class="admin-action-danger" type="button">REVOKE COMPLIMENTARY ACCESS</button>
           </div>
 
           <div id="adminBlockControls" class="admin-action-card" hidden>
@@ -1578,7 +1588,7 @@
       </div>
     </div>
   </section>
-  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v309" hidden>
+  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v310" hidden>
     <div class="demo-dock__bar" role="status">
       <strong class="demo-dock__tag">DEMO</strong>
       <span id="demoModeMessage" class="demo-dock__message">Fictional data. Nothing here is saved, sent or synced.</span>

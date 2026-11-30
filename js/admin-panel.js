@@ -7,6 +7,8 @@
     selected: null,
     offset: 0,
     loading: false,
+    listRequest: 0,
+    listFilters: null,
     hasMore: false
   };
 
@@ -48,7 +50,7 @@
 
   function statusLabel(status) {
     return ({
-      trial_eligible: "Trial eligible",
+      trial_eligible: "No access",
       trial: "Active trial",
       expired: "Expired",
       owner: "Owner",
@@ -56,11 +58,13 @@
       complimentary: "Complimentary",
       paid: "Paid access",
       blocked: "Blocked"
-    })[status] || "Unavailable";
+    })[status] || "Unknown";
   }
 
   function hideAdmin() {
     state.owner = false;
+    state.listRequest++;
+    state.loading = false;
     state.userId = "";
     state.builders = [];
     state.selected = null;
@@ -110,21 +114,27 @@
     }
   }
 
-  function builderSummary(builder) {
-    if (builder.blocked) return `Blocked · ${statusLabel(builder.access_state)}`;
-    const date = builder.access_state === "trial"
-      ? `Trial ends ${formatDate(builder.trial_expires_at, true)}`
-      : ["complimentary", "paid"].includes(builder.access_state) && builder.access_expires_at
-        ? `Access ends ${formatDate(builder.access_expires_at, true)}`
-        : builder.access_state === "trial_eligible" ? "No trial started" : "No expiry";
-    return `${statusLabel(builder.access_state)} · ${date}`;
+  function accessExpiry(builder) {
+    if (builder.access_state === "expired" && builder.access_expires_at) return builder.access_expires_at;
+    return builder.access_source === "trial" || builder.access_state === "trial"
+      ? builder.trial_expires_at
+      : builder.access_expires_at;
   }
 
-  function renderBuilders(append) {
+  function builderSummary(builder) {
+    const status = statusLabel(builder.blocked ? "blocked" : builder.access_state);
+    const expiry = accessExpiry(builder);
+    if (builder.entitlement_missing && builder.access_state !== "owner") return `${status} · Missing entitlement · Review`;
+    if (expiry) return `${status} · ${builder.access_state === "expired" ? "Ended" : "Ends"} ${formatDate(expiry, true)}`;
+    if (["owner", "complimentary", "grandfathered", "paid"].includes(builder.access_state)) return `${status} · No expiry`;
+    return status;
+  }
+
+  function renderBuilders(appendFrom) {
     const list = byId("adminBuilderList");
     if (!list) return;
-    if (!append) list.replaceChildren();
-    for (const builder of state.builders.slice(append ? state.offset - PAGE_SIZE : 0)) {
+    if (appendFrom === 0) list.replaceChildren();
+    for (const builder of state.builders.slice(appendFrom)) {
       const wrapper = document.createElement("div");
       wrapper.setAttribute("role", "listitem");
       const item = document.createElement("button");
@@ -153,43 +163,50 @@
   }
 
   async function loadBuilders(reset) {
-    if (!state.owner || state.loading) return;
+    if (!state.owner || (!reset && (state.loading || !state.hasMore))) return;
+    const request = ++state.listRequest;
     if (reset) {
       state.offset = 0;
       state.builders = [];
       state.hasMore = false;
+      state.listFilters = {
+        p_search: byId("adminBuilderSearch")?.value.trim() || "",
+        p_status: byId("adminBuilderStatusFilter")?.value || "all"
+      };
     }
     state.loading = true;
     const requestUserId = state.userId;
     setStatus("adminAccessError", "");
     setStatus("adminBuilderListStatus", "Loading registered builders...");
+    const offset = state.offset;
     try {
-      const search = byId("adminBuilderSearch")?.value.trim() || "";
-      const status = byId("adminBuilderStatusFilter")?.value || "all";
       const { data, error } = await supabase().rpc("admin_list_builders", {
-        p_search: search,
-        p_status: status,
+        ...state.listFilters,
         p_limit: PAGE_SIZE,
-        p_offset: state.offset
+        p_offset: offset
       });
       if (error) throw error;
-      if (!state.owner || state.userId !== requestUserId) return;
+      if (!state.owner || state.userId !== requestUserId || request !== state.listRequest) return;
       const batch = Array.isArray(data) ? data : [];
       state.builders = reset ? batch : state.builders.concat(batch);
       state.offset += batch.length;
       state.hasMore = batch.length === PAGE_SIZE;
-      renderBuilders(!reset);
+      renderBuilders(offset);
       if (state.selected) {
         const refreshed = state.builders.find((item) => item.builder_user_id === state.selected.builder_user_id);
         if (refreshed) await selectBuilder(refreshed);
         else clearSelectedBuilder();
       }
     } catch (error) {
-      if (!state.owner || state.userId !== requestUserId) return;
+      if (!state.owner || state.userId !== requestUserId || request !== state.listRequest) return;
+      if (reset) {
+        renderBuilders(0);
+        clearSelectedBuilder();
+      }
       setStatus("adminAccessError", error?.message || "Could not load registered builders.");
       console.error("[K-Labs Studio] Builder access list failed:", error);
     } finally {
-      state.loading = false;
+      if (request === state.listRequest) state.loading = false;
     }
   }
 
@@ -203,7 +220,16 @@
     list.append(row);
   }
 
+  function resetComplimentaryForm() {
+    for (const id of ["adminComplimentaryDuration", "adminComplimentaryExpiry", "adminComplimentaryReason", "adminRevokeReason"]) {
+      byId(id).value = "";
+    }
+    byId("adminComplimentaryDateField").hidden = true;
+  }
+
   function renderBuilderDetail(builder) {
+    if (state.selected?.builder_user_id !== builder.builder_user_id ||
+        state.selected.entitlement_revision !== builder.entitlement_revision) resetComplimentaryForm();
     state.selected = builder;
     byId("adminBuilderList")?.querySelectorAll(".admin-builder-row").forEach((item) => {
       item.setAttribute("aria-pressed", String(item.dataset.builderId === builder.builder_user_id));
@@ -217,17 +243,28 @@
     const dates = byId("adminBuilderDates");
     dates.replaceChildren();
     appendDefinition(dates, "Registered", formatDate(builder.account_created_at, true));
-    appendDefinition(dates, "Effective access", builder.blocked ? "Blocked" : builder.can_write ? "Can make changes" : "Read-only");
+    appendDefinition(dates, "Effective access", builder.blocked ? "Blocked" : builder.can_write ? "Studio access" : "No Studio access");
     appendDefinition(dates, "Email verification", builder.email_confirmed ? "Verified" : "Pending verification");
-    appendDefinition(dates, "Trial eligibility", builder.trial_available ? "Available; not started" : "Not available");
-    appendDefinition(dates, "Trial started", formatDate(builder.trial_started_at, true));
-    appendDefinition(dates, "Trial expires", formatDate(builder.trial_expires_at, true));
-    appendDefinition(dates, "Access expires", formatDate(builder.access_expires_at, true));
+    const source = ({
+      owner: "Owner", complimentary: "Manual complimentary grant", grandfathered: "Grandfathered",
+      stripe: "Stripe subscription", trial: "Legacy trial", none: "None"
+    })[builder.access_source] || "Unknown";
+    appendDefinition(dates, "Access source", source);
+    const expiry = accessExpiry(builder);
+    if (expiry) appendDefinition(dates, "Access end date", formatDate(expiry, true));
+    else if (["owner", "complimentary", "grandfathered", "paid"].includes(builder.access_state)) {
+      appendDefinition(dates, "Access end date", "No expiry");
+    }
+    if (builder.stripe_paid_through) appendDefinition(dates, "Stripe paid through", formatDate(builder.stripe_paid_through, true));
+    if (builder.entitlement_missing && builder.access_state !== "owner") appendDefinition(dates, "Review", "Entitlement record missing");
 
-    const protectedOwner = builder.builder_user_id === state.userId;
-    byId("adminComplimentaryControls").hidden = false;
-    byId("adminTrialControls").hidden = builder.access_state !== "trial";
-    byId("adminRevokeControls").hidden = !["trial", "complimentary", "grandfathered", "paid"].includes(builder.access_state);
+    const protectedOwner = builder.builder_user_id === state.userId || builder.access_state === "owner";
+    const canManage = builder.can_manage_complimentary === true && !protectedOwner;
+    byId("adminComplimentaryControls").hidden = !canManage;
+    byId("adminGrantComplimentaryBtn").textContent = builder.access_state === "complimentary"
+      ? "Review expiry change" : "Review complimentary grant";
+    byId("adminTrialControls").hidden = builder.access_state !== "trial" || protectedOwner;
+    byId("adminRevokeControls").hidden = !canManage || builder.access_state !== "complimentary";
     byId("adminBlockControls").hidden = protectedOwner || builder.blocked;
     byId("adminUnblockControls").hidden = protectedOwner || !builder.blocked;
     byId("adminDeleteControls").hidden = protectedOwner;
@@ -479,28 +516,77 @@
       });
   });
 
-  byId("adminGrantComplimentaryBtn")?.addEventListener("click", (event) => {
-    let expiresAt;
-    try {
-      expiresAt = endOfSelectedDay(byId("adminComplimentaryExpiry").value);
-    } catch (error) {
-      setStatus("adminChangeStatus", error?.message || "Choose a valid expiry date.");
+  byId("adminComplimentaryDuration")?.addEventListener("change", (event) => {
+    byId("adminComplimentaryDateField").hidden = event.currentTarget.value !== "date";
+  });
+
+  byId("adminGrantComplimentaryBtn")?.addEventListener("click", async (event) => {
+    const button = event.currentTarget;
+    const builder = state.selected;
+    if (!state.owner || !builder?.can_manage_complimentary || button.disabled) return;
+    const duration = byId("adminComplimentaryDuration").value;
+    const date = byId("adminComplimentaryExpiry").value;
+    const reason = byId("adminComplimentaryReason").value.trim();
+    if (!reason) {
+      setStatus("adminChangeStatus", "Enter a reason for the access history.");
       return;
     }
-    // Q45: through the owner-admin Edge Function, which saves the change and then emails the builder from the server.
-    return performOwnerAction(event.currentTarget, {
-      action: "set_complimentary",
-      targetUserId: state.selected?.builder_user_id,
-      expiresAt,
-      reason: byId("adminComplimentaryReason").value.trim()
-    }, `Grant or restore complimentary access for ${state.selected?.email}? If their complimentary access changes, they are emailed.`, "Access saved.");
+    button.disabled = true;
+    try {
+      let expiresAt = null;
+      let startsAt = null;
+      let durationDays = null;
+      if (["7", "14", "30"].includes(duration)) {
+        durationDays = Number(duration);
+        setStatus("adminChangeStatus", "Calculating expiry…");
+        const { data, error } = await supabase().rpc("admin_preview_complimentary_duration", { p_days: durationDays });
+        if (error) throw error;
+        ({ starts_at: startsAt, expires_at: expiresAt } = data?.[0] || {});
+        if (!startsAt || !expiresAt) throw new Error("Could not verify the expiry. Try again.");
+      } else if (duration === "date" && date) {
+        expiresAt = endOfSelectedDay(date);
+      } else if (duration !== "none") {
+        throw new Error(duration === "date" ? "Choose an expiry date." : "Choose an access duration.");
+      }
+      if (state.selected !== builder) return;
+      if (byId("adminComplimentaryDuration").value !== duration ||
+          byId("adminComplimentaryExpiry").value !== date ||
+          byId("adminComplimentaryReason").value.trim() !== reason) {
+        setStatus("adminChangeStatus", "Review the updated access details again.");
+        return;
+      }
+      const expiry = expiresAt
+        ? `${formatDate(expiresAt, true)} local time (exact expiry ${new Date(expiresAt).toISOString()})`
+        : "No expiry";
+      const title = builder.access_state === "complimentary" ? "Change complimentary access" : "Grant complimentary access";
+      setStatus("adminChangeStatus", "");
+      await performOwnerAction(button, {
+        action: "set_complimentary",
+        targetUserId: builder.builder_user_id,
+        expectedRevision: builder.entitlement_revision,
+        expiresAt, durationDays, startsAt, reason
+      }, `${title} for ${builder.email}?\n\nExpires: ${expiry}\n\nThe builder is emailed if their access changes.`, "Access saved.");
+    } catch (error) {
+      if (state.selected === builder) setStatus("adminChangeStatus", error?.message || "Could not verify the expiry.");
+    } finally {
+      button.disabled = false;
+    }
   });
+
   byId("adminRevokeComplimentaryBtn")?.addEventListener("click", (event) => {
+    const builder = state.selected;
+    if (!builder?.can_manage_complimentary || builder.access_state !== "complimentary") return;
+    const reason = byId("adminRevokeReason").value.trim();
+    if (!reason) {
+      setStatus("adminChangeStatus", "Enter a reason for the access history.");
+      return;
+    }
     return performOwnerAction(event.currentTarget, {
       action: "revoke_access",
-      targetUserId: state.selected?.builder_user_id,
-      reason: byId("adminRevokeReason").value.trim()
-    }, `Revoke access for ${state.selected?.email}? Their records are kept, but hidden from them until their access is restored. If they had complimentary access, they are emailed.`, "Access saved.");
+      targetUserId: builder.builder_user_id,
+      expectedRevision: builder.entitlement_revision,
+      reason
+    }, `Revoke complimentary access for ${builder.email}? Their records are kept, and they are emailed.`, "Access saved.");
   });
   byId("adminExtendTrialBtn")?.addEventListener("click", (event) => {
     let expiresAt;

@@ -21,7 +21,7 @@ const FAKE_SUPABASE = `(function(){
   var session={access_token:'synthetic',refresh_token:'synthetic',expires_in:3600,expires_at:4102444800,token_type:'bearer',
     user:{id:'aaaaaaaa-0000-4000-8000-0000000000a1',email:'owner@example.test',email_confirmed_at:'2026-01-01T00:00:00Z',aud:'authenticated',role:'authenticated'}};
   var builder={builder_user_id:'bbbbbbbb-0000-4000-8000-0000000000b2',email:'a.very-long.builder-address.for-layout@example-custom-rods.test',
-    account_created_at:'2026-10-10T00:00:00Z',access_state:'trial_eligible',can_write:false,trial_available:false,trial_started_at:null,trial_expires_at:null,access_expires_at:null,blocked:false};
+    account_created_at:'2026-10-10T00:00:00Z',access_state:'trial_eligible',can_manage_complimentary:true,entitlement_revision:'2026-10-10T00:00:00Z',can_write:false,trial_available:false,trial_started_at:null,trial_expires_at:null,access_expires_at:null,blocked:false};
   var audit=[],notes=[];
   function query(state){
     var b={};
@@ -105,14 +105,15 @@ async function run() {
     for (const [size, viewport] of [['iPhone 13', { width: 390, height: 844 }], ['iPhone SE', { width: 320, height: 568 }], ['Mac', { width: 1280, height: 860 }]]) {
       for (const providerFails of [true, false]) {
         const label = `${size} (${providerFails ? 'email service fails' : 'email accepted'})`;
-        const context = await browser.newContext({ viewport, serviceWorkers: 'block' });
+        const context = await browser.newContext({ viewport, timezoneId: 'Pacific/Auckland', serviceWorkers: 'block' });
         const outside = [];
         await context.route(/.*/, (r) => { const u = r.request().url(); if (u.startsWith(base)) return r.continue(); outside.push(u); return r.abort(); });
         await context.addInitScript((c) => { window.__q45 = c; }, { providerFails });
         const page = await context.newPage();
         const errors = [];
         page.on('pageerror', (e) => errors.push(e.message));
-        page.on('dialog', (d) => d.accept());
+        const confirmations = [];
+        page.on('dialog', (d) => { confirmations.push(d.message()); return d.accept(); });
         await page.goto(base);
         await page.waitForFunction(() => typeof window.KLABS_UI === 'object' && window.KLABS_ADMIN_ACCESS?.isOwner?.() === true, null, { timeout: 30000 });
         // Settings → Open Access Manager, once the owner check has settled (it runs again as the session applies).
@@ -126,6 +127,7 @@ async function run() {
         await page.waitForSelector('#adminComplimentaryControls:not([hidden])');
         const empty = await page.textContent('#adminNotificationStatus');
         ck(`${label}: Access emails starts empty`, empty === 'No access emails yet.', empty);
+        await page.selectOption('#adminComplimentaryDuration', 'date');
         await page.fill('#adminComplimentaryExpiry', '2026-12-31');
         await page.fill('#adminComplimentaryReason', 'Synthetic layout check');
         await page.click('#adminGrantComplimentaryBtn');
@@ -134,7 +136,8 @@ async function run() {
         const calls = await page.evaluate(() => window.__q45calls);
         const grant = calls.find((c) => c.action === 'set_complimentary');
         ck(`${label}: Grant goes to the owner-admin server function with the chosen end date, never a direct database change`,
-          grant && grant.fn === 'owner-admin' && /^2026-12-3\d|^2027-01-01/.test(grant.body.expiresAt) && !calls.some((c) => /admin_set_complimentary_access|admin_revoke_builder_access/.test(c.rpc || '')), grant);
+          grant && grant.fn === 'owner-admin' && grant.body.expiresAt === '2026-12-31T10:59:59.999Z' && !calls.some((c) => /admin_set_complimentary_access|admin_revoke_builder_access/.test(c.rpc || '')), grant);
+        ck(`${label}: confirmation shows the exact custom expiry`, confirmations[0]?.includes(grant.body.expiresAt), confirmations);
         const v = await page.evaluate(() => {
           const li = document.querySelector('#adminNotificationList li');
           const retry = li.querySelector('.admin-notice__retry');

@@ -343,15 +343,28 @@ export function createOwnerAdminHandler({
         case "revoke_access": {
           const id = requiredUserId(body.targetUserId);
           const reason = requiredReason(body.reason);
+          // Keep the database timestamp as text so the revision retains PostgreSQL's microseconds.
+          const revision = body.expectedRevision;
+          if (typeof revision !== "string" || !Number.isFinite(Date.parse(revision))) {
+            throw new Error("Refresh the account before changing complimentary access.");
+          }
+          if (body.action === "set_complimentary" && body.expiresAt !== null &&
+              (typeof body.expiresAt !== "string" || !body.expiresAt.trim())) {
+            throw new Error("Confirm the expiry date or explicitly choose No expiry.");
+          }
           const changed = body.action === "set_complimentary"
             ? await rpc("admin_set_complimentary_access", {
               p_target_user_id: id,
               p_expires_at: optionalExpiry(body.expiresAt),
-              p_reason: reason
+              p_reason: reason,
+              p_expected_revision: revision,
+              p_duration_days: body.durationDays ?? null,
+              p_starts_at: optionalExpiry(body.startsAt)
             })
             : await rpc("admin_revoke_builder_access", {
               p_target_user_id: id,
-              p_reason: reason
+              p_reason: reason,
+              p_expected_revision: revision
             });
           // The change has committed. From here on, nothing reports it as failed.
           const notice = changed?.notification_id ? await deliverAfterChange(changed.notification_id) : null;

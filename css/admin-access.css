@@ -3,6 +3,7 @@
 #adminAccessScreen[hidden],
 #adminBuilderDetail[hidden],
 .admin-action-card[hidden],
+.admin-action-card label[hidden],
 #adminLoadMoreBtn[hidden]{
   display:none!important;
 }
@@ -13,8 +14,7 @@
 }
 .settings-admin-entry__body p,
 .admin-access-screen .subtle,
-.admin-manage-access>p,
-.admin-billing-note p{
+.admin-manage-access>p{
   color:rgba(214,210,200,.68);
   font-size:12px;
   line-height:1.5;
@@ -147,6 +147,7 @@
 .admin-access-search input,
 .admin-access-filter select,
 .admin-action-card input,
+.admin-action-card select,
 .admin-action-card textarea{
   box-sizing:border-box;
   width:100%;
@@ -163,6 +164,7 @@
 .admin-access-filter select:focus,
 .admin-invite-form input:focus,
 .admin-action-card input:focus,
+.admin-action-card select:focus,
 .admin-action-card textarea:focus{
   outline:2px solid rgba(169,165,153,.48);
   outline-offset:1px;
@@ -356,7 +358,6 @@
   font-size:12px;
   overflow-wrap:anywhere;
 }
-.admin-billing-note,
 .admin-action-card{
   display:grid;
   gap:9px;
@@ -365,7 +366,6 @@
   border-radius:8px;
   background:rgba(4,6,7,.42);
 }
-.admin-billing-note strong,
 .admin-manage-access h3,
 .admin-audit-section h3{
   margin:0;
@@ -373,7 +373,6 @@
   font-size:12px;
   letter-spacing:.04em;
 }
-.admin-billing-note p,
 .admin-manage-access>p{
   margin:0;
 }

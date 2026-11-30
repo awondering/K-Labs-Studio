@@ -46,7 +46,7 @@ async function main() {
   // The owner existed before entitlements were introduced (grandfathered by the backfill), like production.
   await db.exec(`insert into auth.users(id, email, email_confirmed_at) values ('${A.owner}', 'owner@example.test', now())`);
   const setup = ['SUPABASE-BUILD-SYNC.sql', 'SUPABASE-COMPONENT-SYNC.sql', 'SUPABASE-COMPONENT-SIZES.sql', 'SUPABASE-SETTINGS-SYNC.sql', 'SUPABASE-QUOTE-NUMBER-ALLOCATOR.sql'];
-  const live = fs.readdirSync(path.join(root, 'supabase/migrations')).sort().map((f) => `supabase/migrations/${f}`).filter((f) => ![STAGE_A, STAGE_B, OWNER].includes(f));
+  const live = fs.readdirSync(path.join(root, 'supabase/migrations')).sort().map((f) => `supabase/migrations/${f}`).filter((f) => ![STAGE_A, STAGE_B, OWNER].includes(f) && f <= 'supabase/migrations/20261129000000_q45_access_notifications.sql');
   for (const f of [...setup, ...live]) await db.exec(sql(f));
   // Later sign-ups, as audited.
   await db.exec(`
