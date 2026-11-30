@@ -263,7 +263,7 @@ test('pending: the email draft gives no total, deposit or bank details, and says
   assert.match(text,/^Total: To be confirmed$/m);
   assert.doesNotMatch(text,/Deposit|Balance remaining|Payment Details|Bank account|00-0000/);
   assert.doesNotMatch(text,/\$\d/);
-  assert.match(text,/pricing will be confirmed shortly/);
+  assert.match(text,/We will confirm pricing shortly/);
   assert.doesNotMatch(text,/rod build/i);
 });
 
@@ -275,6 +275,7 @@ test('priced quote: the real total and no deposit wording, even if an old deposi
   assert.match(doc,/<span>Total Price including GST<\/span><strong>\$25\.00 [A-Z]{3}<\/strong>/);
   assert.doesNotMatch(doc,/Deposit/);
   const text=c.customerEmailLines().join('\n');
+  assert.match(text,/Here is your components quote/);
   assert.match(text,/^Total including GST: \$25\.00 [A-Z]{3}$/m);
   assert.doesNotMatch(text,/Deposit required|Balance remaining|Once the deposit has been received/);
 });

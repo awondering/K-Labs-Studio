@@ -6,9 +6,9 @@ const assert=require('node:assert/strict');
 const {loadRecordFunctions}=require('./helpers/job-record-loader.cjs');
 
 const el=()=>({value:'',checked:false,hidden:false,textContent:'',classList:{contains:()=>false,toggle(){}},setAttribute(){},getAttribute:()=>null});
-const c=loadRecordFunctions(['normalizeQuote','roundMoney','numberOrZero','customerPaymentLabels','customerPaymentStatus','customerTaxName','customerTotalLabel','paidInFullAcknowledgement','customerEmailLines'],{
+const c=loadRecordFunctions(['normalizeQuote','roundMoney','numberOrZero','customerPaymentLabels','customerPaymentStatus','customerTaxName','customerTotalLabel','paidInFullAcknowledgement','customerEmailLines','emailCurrentQuote'],{
   $:el,document:{querySelector:()=>null,querySelectorAll:()=>[],getElementById:el},Store:{get:(k,f)=>f,set:()=>true},
-  window:{KLABS_ACCOUNT_ID:'acct'},activeAccountKey:()=>'acct',formatDateDisplay:(v)=>String(v),formatCustomerEmailLongDate:(d)=>String(d),
+  window:{KLABS_ACCOUNT_ID:'acct',location:{}},activeAccountKey:()=>'acct',formatDateDisplay:(v)=>String(v),formatCustomerEmailLongDate:(d)=>String(d),
   businessProfile:{businessName:'Synthetic Rods',contactName:'Sam Test',phone:'000 000',email:'shop@example.invalid',
     paymentAccountName:'Synthetic Rods Ltd',paymentAccountNumber:'00-0000-0000000-00'},
 });
@@ -60,4 +60,35 @@ for(const [jobType,work] of [['repair','repair'],['build','build']]){
 test('Components order emails are untouched (never deposit wording or the new request)',()=>{
   const text=email(job('build',{jobKind:'components',labourRate:0,labourHours:0}));
   assert.doesNotMatch(text,/Deposit required|deposit has been received|Please reply to confirm/);
+});
+
+
+test('quote draft keeps its subject, customer address and live pricing while grouping the shipping address',()=>{
+  c.quote=c.normalizeQuote(job('repair',{
+    ...DEPOSIT_ON,email:'pat+repairs@example.invalid',fulfilmentMethod:'shipping',
+    addressLine1:'15 River Road',addressLine2:'Unit 4',suburbLocality:'Harbour',
+    cityTown:'Tauranga',postcode:'3110',country:'New Zealand',freightCharge:20,
+  }));
+  const math=c.depositMaths();
+  const before=JSON.stringify(c.quote);
+  c.emailCurrentQuote({fromPreview:true});
+  const mailto=new URL(c.window.location.href);
+  const body=mailto.searchParams.get('body');
+  assert.equal(math.deliveryCharge,20);
+  assert.equal(math.total,405);
+  assert.equal(decodeURIComponent(mailto.pathname),'pat+repairs@example.invalid');
+  assert.equal(mailto.searchParams.get('subject'),'Synthetic Rods Rod Repair Quote — Q-EMAIL');
+  assert.match(body,/Here is your quote for the proposed rod repair/);
+  assert.match(body,/\nDelivery\nDelivery \(included in total\): \$20\.00 NZD\n\nDelivery address\n15 River Road\nUnit 4\nHarbour\nTauranga, 3110\nNew Zealand\n/);
+  for(const [label,value] of [['Total including GST',math.total],['Deposit required',math.depositAmount],['Balance remaining',math.remainingBalance]]){
+    assert.ok(body.includes(`${label}: ${c.currencyWithCode(value)}`));
+  }
+  assert.doesNotMatch(body,/amount due|invoice/i);
+  assert.equal(JSON.stringify(c.quote),before);
+});
+
+test('free shipping groups the address without a charge or duplicate delivery heading',()=>{
+  const text=email(job('build',{fulfilmentMethod:'shipping',addressLine1:'15 River Road',cityTown:'Tauranga',country:'New Zealand'}));
+  assert.match(text,/\nDelivery address\n15 River Road\nTauranga\nNew Zealand\n/);
+  assert.doesNotMatch(text,/\nDelivery\n|Delivery \(included in total\)/);
 });

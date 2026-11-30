@@ -92,7 +92,7 @@ for(const [status,title] of STATUSES){
     const body=lines.join('\n');
     const partsAt=body.indexOf('- 3 × Two Part Clear Coat');
     const notesAt=body.indexOf('\nBuild Notes\n');
-    const deliveryAt=body.indexOf('\nDelivery\n');
+    const deliveryAt=body.search(/\nDelivery(?: address)?\n/);
     assert.ok(partsAt>=0&&notesAt>partsAt&&deliveryAt>notesAt);
     assert.ok(body.includes(`\nBuild Notes\n${NOTE}\n`),'multiline note and blank lines are preserved');
     assert.ok(!body.includes('Customer Notes'));
