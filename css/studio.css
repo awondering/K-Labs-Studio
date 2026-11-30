@@ -14385,3 +14385,22 @@ body.klabs-read-only #app [data-write-action] { opacity:.5;pointer-events:none; 
 }
 
 
+
+/* Settings touch targets (v316): every Settings action is at least 44px tall, matching Measurement Units, Log Out and
+   Open Access Manager. Save buttons were 30px, Date Format choices 38px and Export Studio Data 40px. */
+#settingsScreen .settings-context-action,
+#settingsScreen .settings-preference-card .settings-choice-button,
+#settingsScreen #studioRecoveryExportBtn{
+  min-height:44px;
+}
+
+/* Section headers open each Settings card: an invisible overlay extends the tap area 5px above and below (36px -> 46px)
+   into the card padding, so no card changes size or look. */
+#settingsScreen .settings-disclosure__summary{
+  position:relative;
+}
+#settingsScreen .settings-disclosure__summary::after{
+  content:"";
+  position:absolute;
+  inset:-5px 0;
+}
