@@ -15886,7 +15886,7 @@ function invoiceDocumentMarkup(invoice,payments,statement,preview=false){
     <footer class="invoice-document__footer"><strong>${escapeHtml(invoice.businessName)}</strong><div>${(invoice.businessLines||[]).map((item)=>`<span>${escapeHtml(item)}</span>`).join('')}${invoice.tax?.registration?`<span>${escapeHtml(invoice.tax.registration)}</span>`:''}</div></footer>
   </article>`;
 }
-function refreshInvoicePreview(){
+function refreshInvoicePreview({statement=false}={}){
   const sheet=$('invoicePreviewSheet');
   const source=$('invoicePreviewBody')?.querySelector('.invoice-document');
   const pages=sheet?.querySelector('.invoice-preview__columns');
@@ -15914,9 +15914,21 @@ function refreshInvoicePreview(){
   sheet.invoicePreviewPage=0;
   sheet.invoicePreviewActual=false;
   updateInvoicePreview();
-  if(window.KLABS_INVOICE_PDF?.isStandaloneIOS()){
-    window.KLABS_INVOICE_PDF.prepare(source,sheet.querySelector('[data-invoice-preview-action="print"]'));
-  }
+  const pdf=window.KLABS_INVOICE_PDF;
+  const printButton=sheet.querySelector('[data-invoice-preview-action="print"]');
+  const emailButton=sheet.querySelector('[data-invoice-preview-action="email"]');
+  const draftButton=sheet.querySelector('[data-invoice-preview-action="email-draft"]');
+  const issued=quote.issuedInvoice;
+  const canEmail=!!pdf && !statement && !!issued?.number && source.dataset.invoiceNumber===issued.number
+    && source.dataset.invoiceIssued==='true' && !window.KLABS_ACCESS_STATE?.demo
+    && !document.body.classList.contains('klabs-offline-session');
+  sheet.invoiceEmail=canEmail?{build:quote,issued,source,recipient:String(quote.email||'').trim(),downloadOnly:false}:null;
+  emailButton.hidden=!canEmail;
+  emailButton.textContent='Email Invoice PDF';
+  draftButton.hidden=true;
+  sheet.querySelector('.invoice-preview__email-status').textContent='';
+  const preparePrint=pdf?.isStandaloneIOS()?printButton:null;
+  if(preparePrint||canEmail)pdf.prepare(source,preparePrint,canEmail?emailButton:null);
 }
 function updateInvoicePreview(){
   const sheet=$('invoicePreviewSheet');
@@ -15947,10 +15959,11 @@ function updateInvoicePreview(){
   sheet.querySelector('[data-invoice-preview-action="next"]').disabled=sheet.invoicePreviewPage>=count-1;
   sheet.querySelector('[data-invoice-preview-action="zoom"]').textContent=sheet.invoicePreviewActual?'Fit page':'Enlarge / Actual size';
 }
-function openInvoicePreview(){
+function openInvoicePreview({statement=false}={}){
   if(!quote.issuedInvoice && blockedByPendingPricing('preparing a customer invoice'))return;
   let sheet=$('invoicePreviewSheet');
-  if(sheet && !sheet.hidden)return;
+  const alreadyOpen=!!sheet && !sheet.hidden;
+  if(alreadyOpen && !statement)return;
   if(!sheet){
     sheet=document.createElement('div');
     sheet.id='invoicePreviewSheet';
@@ -15961,7 +15974,8 @@ function openInvoicePreview(){
         <div class="invoice-preview__toolbar"><div class="invoice-preview__pagination"><button class="ghost-action" type="button" data-invoice-preview-action="previous" aria-label="Previous page">Previous</button><span class="invoice-preview__counter" aria-live="polite"></span><button class="ghost-action" type="button" data-invoice-preview-action="next" aria-label="Next page">Next</button></div><button class="ghost-action" type="button" data-invoice-preview-action="zoom">Enlarge / Actual size</button></div>
         <div class="invoice-preview__viewport"><div class="invoice-preview__page"><div class="invoice-preview__paper"><article class="invoice-document invoice-preview__columns"></article></div></div></div>
         <div id="invoicePreviewBody" hidden></div>
-        <div class="invoice-preview__actions"><button class="ghost-action" type="button" data-invoice-preview-action="close">Close</button><button class="primary-action" type="button" data-invoice-preview-action="issue">Issue Invoice</button><button class="ghost-action" type="button" data-invoice-preview-action="remove" hidden>Remove Invoice</button><button class="ghost-action" type="button" data-invoice-preview-action="print">PDF</button></div>
+        <p class="invoice-preview__email-status" role="status"></p>
+        <div class="invoice-preview__actions"><button class="ghost-action" type="button" data-invoice-preview-action="close">Close</button><button class="primary-action" type="button" data-invoice-preview-action="issue">Issue Invoice</button><button class="ghost-action" type="button" data-invoice-preview-action="remove" hidden>Remove Invoice</button><button class="ghost-action" type="button" data-invoice-preview-action="print">PDF</button><button class="primary-action" type="button" data-invoice-preview-action="email" hidden>Email Invoice PDF</button><button class="ghost-action" type="button" data-invoice-preview-action="email-draft" hidden>Open Email Draft</button></div>
       </section>`;
     document.body.appendChild(sheet);
     sheet.addEventListener('click',(event)=>{
@@ -15969,6 +15983,7 @@ function openInvoicePreview(){
       if(!action)return;
       const selected=action.getAttribute('data-invoice-preview-action');
       if(selected==='print')printInvoicePreview();
+      else if(selected==='email'||selected==='email-draft')emailInvoicePreview(sheet,selected==='email-draft');
       else if(selected==='issue')issueCustomerInvoice();
       else if(selected==='remove')removeIssuedInvoice();
       else if(selected==='previous'||selected==='next'){
@@ -15993,27 +16008,19 @@ function openInvoicePreview(){
     if(window.ResizeObserver)new ResizeObserver(updateInvoicePreview).observe(sheet.querySelector('.invoice-preview__viewport'));
   }
   $('invoicePreviewBody').innerHTML=quote.issuedInvoice
-    ?invoiceDocumentMarkup(issuedInvoiceForDisplay(),quote.payments||[],false):customerInvoicePreviewMarkup();
+    ?invoiceDocumentMarkup(issuedInvoiceForDisplay(),quote.payments||[],statement):customerInvoicePreviewMarkup();
   const issue=sheet.querySelector('[data-invoice-preview-action="issue"]');
   if(issue)issue.hidden=!!quote.issuedInvoice;
   const remove=sheet.querySelector('[data-invoice-preview-action="remove"]');
-  if(remove)remove.hidden=!quote.issuedInvoice;
+  if(remove)remove.hidden=!quote.issuedInvoice||statement;
   sheet.hidden=false;
-  lockModalLayer(document.activeElement);
-  refreshInvoicePreview();
+  if(!alreadyOpen)lockModalLayer(document.activeElement);
+  refreshInvoicePreview({statement});
   sheet.querySelector('.component-sheet__close').focus();
 }
 function openPaymentStatement(){
   if(!quote.issuedInvoice){openInfoDialog('Payment Statement','Issue an invoice before opening its payment statement.');return;}
-  openInvoicePreview();
-  $('invoicePreviewBody').innerHTML=invoiceDocumentMarkup(issuedInvoiceForDisplay(),quote.payments||[],true);
-  refreshInvoicePreview();
-  const issue=$('invoicePreviewSheet').querySelector('[data-invoice-preview-action="issue"]');
-  if(issue)issue.hidden=true;
-  const remove=$('invoicePreviewSheet').querySelector('[data-invoice-preview-action="remove"]');
-  if(remove)remove.hidden=true;
-  const print=$('invoicePreviewSheet').querySelector('[data-invoice-preview-action="print"]');
-  if(print)print.hidden=false;
+  openInvoicePreview({statement:true});
 }
 // Q32: removes the issued invoice from this build (payments, prices and the rest of the build stay). The builder can then
 // correct the build and issue a new invoice through the normal Issue Invoice. Saved like any edit, so it syncs.
@@ -16087,6 +16094,57 @@ async function issueCustomerInvoice(){
       }
     }catch(error){openInfoDialog('Invoice Not Confirmed',error.message);}
   });
+}
+function emailInvoicePreview(sheet, openDraft){
+  if(sheet.hidden || window.KLABS_ACCESS_STATE?.demo || document.body.classList.contains('klabs-offline-session'))return;
+  const context=sheet.invoiceEmail;
+  const status=sheet.querySelector('.invoice-preview__email-status');
+  const draftButton=sheet.querySelector('[data-invoice-preview-action="email-draft"]');
+  const button=sheet.querySelector('[data-invoice-preview-action="email"]');
+  if(!context || context.build!==quote || context.issued!==quote.issuedInvoice ||
+     context.source!==$('invoicePreviewBody')?.querySelector('.invoice-document') ||
+     context.recipient!==String(quote.email||'').trim()){
+    draftButton.hidden=true;
+    status.textContent='The invoice preview is out of date. Close it and open it again.';
+    return;
+  }
+  if(!/^[^\s@,;<>]+@[^\s@,;<>]+$/.test(context.recipient)){
+    status.textContent='Add a customer email address to the build, then reopen the invoice.';
+    return;
+  }
+  if(openDraft){
+    if(draftButton.hidden)return;
+    const number=invoiceDisplayNumber(context.issued);
+    const subject=number?`Invoice ${number}`:'Invoice';
+    // The PDF is downloaded separately. A mailto draft cannot carry the file.
+    const body='Hello,\n\nPlease find the invoice for your order.\n\nKind regards';
+    window.location.href=`mailto:${encodeURIComponent(context.recipient)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    return;
+  }
+  if(button.disabled)return;
+  status.textContent='';
+  draftButton.hidden=true;
+  button.disabled=true;
+  // Preparation has already finished, so the native share starts in the tap gesture.
+  try{
+    return window.KLABS_INVOICE_PDF.share(context.source,{downloadOnly:context.downloadOnly}).then((result)=>{
+      if(sheet.hidden || sheet.invoiceEmail!==context)return;
+      if(result==='downloaded'){
+        status.textContent='Save the PDF, then attach it to the email draft before sending.';
+        draftButton.hidden=false;
+      }
+    }).catch(()=>{
+      if(sheet.hidden || sheet.invoiceEmail!==context)return;
+      context.downloadOnly=true;
+      button.textContent='Download Invoice PDF';
+      status.textContent='File sharing failed. Download the PDF to attach it manually.';
+    }).finally(()=>{
+      if(sheet.invoiceEmail===context)button.disabled=false;
+    });
+  }catch(error){
+    button.disabled=false;
+    status.textContent=error.message||'Could not create the PDF. Please try again.';
+  }
 }
 function printInvoicePreview(){
   const body=$('invoicePreviewBody');
@@ -20004,7 +20062,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('focus',()=>{refreshServerQuoteCounter();});
 // Q33 production fix: the release this code belongs to. index.html compares it with its own release the moment KLABS_UI is set.
-window.KLABS_UI_BUILD='build148-v310';
+window.KLABS_UI_BUILD='build148-v311';
 // An older page (before v279) has no such check; it names its release on the demo bar. Older page + this code: reload the whole release.
 (function checkShellRelease(){
   if(window.KLABS_SHELL_BUILD)return;

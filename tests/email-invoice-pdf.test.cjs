@@ -1,0 +1,179 @@
+const assert = require('node:assert/strict');
+const { test } = require('node:test');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const path = require('node:path');
+const pdfMake = require('../js/vendor/pdfmake/pdfmake-0.2.20.min.js');
+
+pdfMake.addVirtualFileSystem(require('../js/vendor/pdfmake/vfs_fonts.js'));
+const source = (name) => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
+const ui = source('js/ui.js');
+const emailAction = ui.slice(ui.indexOf('function emailInvoicePreview('), ui.indexOf('function printInvoicePreview('));
+const pdfScript = source('js/invoice-pdf.js');
+
+function harness({ fileSupport = true, result = 'share' } = {}) {
+  const invoice = { number: 'invoice-original', displayNumber: 'INV-1042', total: 115 };
+  const quote = { issuedInvoice: invoice, email: 'buyer+rods@example.test', payments: [{ amount: 25 }] };
+  const block = (textContent) => ({ textContent });
+  const row = (label, value) => ({
+    querySelector: (key) => block(key === 'dt' ? label : value),
+    classList: { contains: () => false }
+  });
+  const footer = { querySelector: () => block('Example Rods'), querySelectorAll: () => [] };
+  const documentNode = {
+    outerHTML: '<article>issued invoice</article>',
+    cloneNode() { return this; },
+    getAttribute: () => 'Invoice-INV-1042',
+    querySelector: (selector) => ({
+      '.invoice-document__heading h3': block('Invoice'),
+      '.invoice-document__brand span': block('Example Rods'),
+      '.invoice-document__empty': block('No payments recorded'),
+      '.invoice-document__footer': footer
+    })[selector],
+    querySelectorAll: (selector) => ({
+      '.invoice-document__address p': [block('Synthetic Buyer'), block(quote.email)],
+      '.invoice-document__metadata div': [row('Invoice number', invoice.displayNumber)],
+      '.invoice-document__amount-row': [
+        row('Delivery (included in total)', '10.00 NZD'), row('GST (15%)', '15.00 NZD'),
+        row('Total including GST', '115.00 NZD'), row('Balance', '90.00 NZD')
+      ],
+      '.invoice-document__payments tr': [{ querySelectorAll: () => [
+        block('Payment'), block('Date'), block('Amount')
+      ] }, { querySelectorAll: () => [block('Deposit'), block('2026-11-30'), block('25.00 NZD')] }]
+    })[selector] || []
+  };
+  const email = { disabled: false };
+  const draft = { hidden: true };
+  const status = { textContent: '' };
+  const sheet = {
+    invoiceEmail: { build: quote, issued: invoice, source: documentNode, recipient: quote.email, downloadOnly: false },
+    querySelector: (selector) => ({
+      '.invoice-preview__email-status': status,
+      '[data-invoice-preview-action="email"]': email,
+      '[data-invoice-preview-action="email-draft"]': draft
+    })[selector]
+  };
+  const downloads = [];
+  const shares = [];
+  let definition;
+  let blob;
+  const window = {
+    location: {},
+    setTimeout(fn, delay) { return delay === 60000 ? null : setTimeout(fn, delay); },
+    clearTimeout,
+    pdfMake: {
+      createPdf(data) {
+        definition = data;
+        return pdfMake.createPdf(data);
+      }
+    }
+  };
+  const document = {
+    body: { appendChild() {}, classList: { contains: () => false } },
+    head: { appendChild: (script) => script.onload() },
+    createElement(type) {
+      if (type === 'script') return {};
+      if (type === 'canvas') return { getContext: () => ({ measureText: (text) => ({ width: text.length * 8 }) }) };
+      return { download: '', remove() {}, click() { downloads.push({ filename: this.download, blob }); } };
+    }
+  };
+  const context = vm.createContext({
+    window, document, quote, Blob, File: fileSupport ? File : undefined, console,
+    navigator: {
+      canShare: result === 'no Web Share API' ? undefined : ({ files }) => {
+        if (result === 'canShare throws') throw new TypeError('Files unsupported');
+        return result !== 'unsupported' && files[0].type === 'application/pdf';
+      },
+      share: async (payload) => {
+        shares.push(payload);
+        if (result === 'cancel') throw new DOMException('Cancelled', 'AbortError');
+        if (result === 'fail') throw new Error('Could not share');
+      }
+    },
+    URL: { createObjectURL(value) { blob = value; return 'blob:invoice'; }, revokeObjectURL() {} },
+    $: () => ({ querySelector: () => documentNode }),
+    invoiceDisplayNumber: (issued) => issued.displayNumber
+  });
+  vm.runInContext(pdfScript + '\n' + emailAction, context);
+  return {
+    sheet, quote, email, draft, status, window, downloads, shares, documentNode,
+    prepare: () => window.KLABS_INVOICE_PDF.prepare(documentNode, null, email),
+    action: (openDraft = false) => context.emailInvoicePreview(sheet, openDraft),
+    definition: () => definition
+  };
+}
+
+test('email shares the actual issued PDF with the original invoice figures and leaves the build unchanged', async () => {
+  const view = harness();
+  const before = structuredClone(view.quote);
+  const preparation = view.prepare();
+  assert.equal(view.email.disabled, true);
+  await preparation;
+  const action = view.action();
+  view.action();
+  assert.equal(view.shares.length, 1, 'share starts directly in the click gesture');
+  await action;
+  const [file] = view.shares[0].files;
+  assert.equal(file.name, 'Invoice-INV-1042.pdf');
+  assert.equal(file.type, 'application/pdf');
+  assert.match(Buffer.from(await file.arrayBuffer()).subarray(0, 8).toString(), /^%PDF-/);
+  const definition = JSON.stringify(view.definition());
+  for (const text of ['INV-1042', 'Synthetic Buyer', '10.00 NZD', '15.00 NZD', '115.00 NZD', '90.00 NZD', '25.00 NZD']) {
+    assert.ok(definition.includes(text), text);
+  }
+  assert.deepEqual(view.quote, before);
+  assert.deepEqual(view.downloads, []);
+  assert.equal(view.window.location.href, undefined);
+});
+
+for (const options of [{ result: 'unsupported' }, { result: 'no Web Share API' }, { result: 'canShare throws' }, { fileSupport: false }]) {
+  test(`download and customer-addressed draft with ${options.result || 'no File constructor'}`, async () => {
+    const view = harness(options);
+    await view.prepare();
+    await view.action();
+    assert.equal(view.downloads.length, 1);
+    assert.equal(view.downloads[0].filename, 'Invoice-INV-1042.pdf');
+    assert.equal(view.downloads[0].blob.type, 'application/pdf');
+    assert.equal(view.shares.length, 0);
+    assert.match(view.status.textContent, /attach it to the email draft/i);
+    assert.equal(view.window.location.href, undefined);
+    view.action(true);
+    const [recipient, params] = view.window.location.href.slice('mailto:'.length).split('?');
+    assert.equal(decodeURIComponent(recipient), view.quote.email);
+    assert.equal(new URLSearchParams(params).get('subject'), 'Invoice INV-1042');
+    assert.doesNotMatch(new URLSearchParams(params).get('body'), /attached/i);
+    assert.equal(view.downloads.length, 1);
+  });
+}
+
+test('cancelled shares do nothing and a failed native share offers the same PDF as a download', async () => {
+  const cancelled = harness({ result: 'cancel' });
+  await cancelled.prepare();
+  await cancelled.action();
+  assert.deepEqual(cancelled.downloads, []);
+  assert.equal(cancelled.draft.hidden, true);
+  const failed = harness({ result: 'fail' });
+  await failed.prepare();
+  await failed.action();
+  assert.match(failed.status.textContent, /attach it manually/);
+  assert.equal(failed.downloads.length, 0);
+  await failed.action();
+  assert.equal(failed.downloads.length, 1);
+  assert.equal(failed.shares.length, 1);
+  assert.equal(failed.draft.hidden, false);
+});
+
+test('recipient changes, missing addresses and removed invoices prevent email or download', async () => {
+  for (const scenario of ['changed', 'missing', 'removed']) {
+    const view = harness({ result: 'unsupported' });
+    if (scenario === 'missing') view.quote.email = view.sheet.invoiceEmail.recipient = '';
+    await view.prepare();
+    if (scenario === 'changed') view.quote.email = 'another@example.test';
+    if (scenario === 'removed') view.quote.issuedInvoice = null;
+    await view.action();
+    assert.match(view.status.textContent, /out of date|Add a customer email address/);
+    assert.equal(view.downloads.length, 0);
+    view.action(true);
+    assert.equal(view.window.location.href, undefined);
+  }
+});

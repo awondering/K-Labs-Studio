@@ -13,7 +13,7 @@ function extract(name) {
   return source.slice(start, end);
 }
 const functions = ['customerPaymentLabels', 'invoiceDocumentMarkup', 'invoiceDisplayNumber', 'readableInvoiceNumberForJob', 'issuedInvoiceRecordsForReadableNumber', 'refreshInvoicePreview', 'updateInvoicePreview',
-  'openInvoicePreview', 'openPaymentStatement', 'printInvoicePreview'].map(extract).join('\n');
+  'openInvoicePreview', 'openPaymentStatement', 'printInvoicePreview', 'emailInvoicePreview'].map(extract).join('\n');
 const invoice = {
   number: `INV-${'a'.repeat(32)}-${Buffer.from('12345678-1234-1234-1234-123456789012').toString('hex')}`,
   issuedDate: '2026-11-11', businessName: 'K-Labs',
@@ -42,7 +42,7 @@ async function main() {
     await page.goto('http://invoice.test/');
     await page.evaluate(data => {
       window.syntheticInvoice = data;
-      window.quote = { issuedInvoice: data, payments: data.payments };
+      window.quote = { issuedInvoice: data, payments: data.payments, email: 'buyer+invoice@example.test' };
       window.$ = id => document.getElementById(id);
       window.roundMoney = n => Math.round(n * 100) / 100;
       window.numberOrZero = n => Number(n) || 0;
@@ -63,10 +63,10 @@ async function main() {
     await page.addScriptTag({ url: '/js/invoice-pdf.js' });
     await page.addScriptTag({ content: functions });
 
-    async function sharedPdf() {
-      const button = page.locator('[data-invoice-preview-action="print"]');
+    async function sharedPdf(action = 'print') {
+      const button = page.locator(`[data-invoice-preview-action="${action}"]`);
       await button.waitFor({ state: 'visible' });
-      await page.waitForFunction(() => !document.querySelector('[data-invoice-preview-action="print"]').disabled);
+      await page.waitForFunction((name) => !document.querySelector(`[data-invoice-preview-action="${name}"]`).disabled, action);
       await button.click();
       await page.waitForFunction(() => window.sharedBytes || window.pdfFailure);
       const failure = await page.evaluate(() => window.pdfFailure || '');
@@ -109,6 +109,18 @@ async function main() {
     assert.doesNotMatch(result.text, /DRAFT|NOT ISSUED/);
     assert.match(result.text, /GST Number: SYNTHETIC/, 'Footer must be on the A4 page');
 
+    const emailPdf = await sharedPdf('email');
+    assert.equal(emailPdf.name, result.name);
+    assert.equal(emailPdf.text, result.text, 'Email shares the same customer PDF as the PDF action');
+    await page.evaluate(() => { navigator.canShare = () => false; });
+    const downloadEvent = page.waitForEvent('download');
+    await page.locator('[data-invoice-preview-action="email"]').click();
+    const downloaded = await downloadEvent;
+    assert.equal(downloaded.suggestedFilename(), emailPdf.name);
+    assert.match(await page.locator('.invoice-preview__email-status').textContent(), /attach it to the email draft/);
+    assert.ok(await page.locator('[data-invoice-preview-action="email-draft"]').isVisible());
+    await page.evaluate(() => { navigator.canShare = ({ files }) => files[0].type === 'application/pdf'; });
+
     await page.evaluate(() => {
       quote.issuedInvoice = null;
       window.customerInvoicePreviewMarkup = () => invoiceDocumentMarkup(
@@ -118,6 +130,7 @@ async function main() {
     });
     result = await sharedPdf();
     assert.equal(result.name, 'Draft-Invoice.pdf');
+    assert.ok(await page.locator('[data-invoice-preview-action="email"]').isHidden());
     assert.equal(result.pages.length, 1);
     assert.match(result.text, /DRAFT.*NOT ISSUED/);
     assert.doesNotMatch(result.text, /Invoice number|Issue date/);
@@ -131,6 +144,7 @@ async function main() {
     });
     result = await sharedPdf();
     assert.equal(result.name, 'Payment-Statement.pdf');
+    assert.ok(await page.locator('[data-invoice-preview-action="email"]').isHidden());
     assert.ok(result.pages.length > 1);
     assert.match(result.text, /Payment\s+Statement/);
     assert.doesNotMatch(result.text, /DRAFT.*NOT ISSUED/);
@@ -207,7 +221,7 @@ async function main() {
       openInvoicePreview();
       window.pdfFailure = '';
     });
-    await page.waitForFunction(() => !document.querySelector('[data-invoice-preview-action="print"]').disabled);
+    await page.waitForFunction((name) => !document.querySelector(`[data-invoice-preview-action="${name}"]`).disabled, action);
     await page.locator('[data-invoice-preview-action="print"]').click();
     assert.match(await page.evaluate(() => window.pdfFailure), /close and reopen/i);
     console.log(`PASS: ${engine} standalone PDF share: issued, draft, multipage statement and A4.`);
