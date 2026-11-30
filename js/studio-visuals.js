@@ -43,9 +43,9 @@
     g.setAttribute('role', 'button');
     g.setAttribute('aria-label', `Guide ${index + 1}`);
     g.innerHTML = `
-      <circle class="rod-marker__halo" cx="0" cy="0" r="16"></circle>
-      <circle class="rod-marker__core" cx="0" cy="0" r="7"></circle>
-      <circle class="rod-marker__dot" cx="0" cy="0" r="3"></circle>
+      <circle class="rod-marker__halo" cx="0" cy="0" r="18"></circle>
+      <circle class="rod-marker__core" cx="0" cy="0" r="9"></circle>
+      <circle class="rod-marker__dot" cx="0" cy="0" r="3.5"></circle>
     `;
     g.style.transformBox = 'fill-box';
     g.style.transformOrigin = 'center center';
@@ -127,42 +127,80 @@
     });
   }
 
+  // Q59: the tip-top sits at the tip end of the blank (position 0). It is drawn as an open ring so it never reads as a guide.
+  let tipTop = null;
+  function ensureTipTop() {
+    if (tipTop && tipTop.isConnected) return tipTop;
+    const ns = 'http://www.w3.org/2000/svg';
+    tipTop = document.createElementNS(ns, 'g');
+    tipTop.classList.add('rod-tip-top');
+    tipTop.setAttribute('aria-label', 'Tip-top at the tip');
+    tipTop.setAttribute('transform', `translate(${TRACK.right} ${TRACK.y})`);
+    tipTop.innerHTML = '<circle class="rod-tip-top__ring" cx="0" cy="0" r="8"></circle>';
+    markerLayer.insertBefore(tipTop, markerLayer.firstChild);
+    return tipTop;
+  }
+
+  function hideMarker(marker) {
+    marker.style.display = 'none';
+    marker.setAttribute('aria-hidden', 'true');
+    marker.setAttribute('tabindex', '-1');
+    marker.classList.remove('rod-marker--active', 'rod-marker--selected');
+  }
+
+  function showMarker(marker) {
+    marker.style.display = '';
+    marker.removeAttribute('aria-hidden');
+    marker.setAttribute('tabindex', '0');
+  }
+
+  // Each guide sits at its own calculated distance from the tip, to one scale for the whole blank shown: the tip at the
+  // right-hand end, the stripper (the last row, furthest from the tip) at the left, butt side. The scale is the
+  // stripper's calculated position, so every guide stays on the blank in proportion even when the guides cannot reach
+  // the target exactly. Unused markers are removed from view.
+  function positionsFor(r, state) {
+    const rows = Array.isArray(r && r.rows) ? r.rows : [];
+    const guideCount = Math.max(0, Math.min(numberOrZero(state && state.guideCount) || rows.length, rows.length));
+    const active = rows.slice(0, guideCount).filter((row) => Number.isFinite(Number(row.cum)) && Number(row.cum) >= 0);
+    const span = active.reduce((max, row) => Math.max(max, Number(row.cum)), 0);
+    return active.map((row) => ({
+      row,
+      ratio: span > 0 ? clamp(Number(row.cum) / span, 0, 1) : 0,
+      x: TRACK.right - (TRACK.right - TRACK.left) * (span > 0 ? clamp(Number(row.cum) / span, 0, 1) : 0),
+    }));
+  }
+
   function update(r, state) {
     if (!ensureElements() || !r || !Array.isArray(r.rows)) return;
 
-    const guideCount = Math.max(0, Math.min(numberOrZero(state && state.guideCount) || r.rows.length, r.rows.length));
-    const targetStripper = numberOrZero(state && state.targetStripper) || r.actual || 1;
-    const activeRows = r.rows.slice(0, guideCount);
+    const placed = positionsFor(r, state);
+    ensureTipTop();
+    ensurePool(placed.length);
 
-    ensurePool(activeRows.length);
-
-    activeRows.forEach((row, index) => {
-      const ratio = clamp(row.cum / targetStripper, 0, 1);
-      // App-wide convention is butt left, tip right: tip-measured positions run leftward from the right edge.
-      const x = TRACK.right - (TRACK.right - TRACK.left) * ratio;
-      const wobble = index === 0 ? -2 : index === activeRows.length - 1 ? 1 : 0;
-      const y = TRACK.y + wobble;
+    placed.forEach(({ row, x }, index) => {
       const marker = markers[index];
-      marker.hidden = false;
+      showMarker(marker);
       marker.dataset.guideIndex = String(index);
+      marker.dataset.positionMm = String(row.cum);
+      marker.classList.toggle('rod-marker--stripper', index === placed.length - 1);
       const measurementText = window.KLABS_MEASUREMENTS && typeof window.KLABS_MEASUREMENTS.formatValue === 'function'
         ? window.KLABS_MEASUREMENTS.formatValue(row.cum)
         : `${row.cum.toFixed(1)} mm`;
-      marker.setAttribute('aria-label', `Guide ${row.g}: ${measurementText}`);
+      marker.setAttribute('aria-label', `Guide ${row.g}${index === placed.length - 1 ? ' (stripper)' : ''}: ${measurementText} from the tip`);
       marker.setAttribute('aria-pressed', String(index === activeIndex));
-      setMarkerTransform(marker, x, y);
+      setMarkerTransform(marker, x, TRACK.y);
     });
 
-    for (let i = activeRows.length; i < markers.length; i++) {
-      markers[i].hidden = true;
-    }
+    for (let i = placed.length; i < markers.length; i++) hideMarker(markers[i]);
 
-    if (activeIndex >= activeRows.length) {
+    if (activeIndex >= placed.length) {
       setActiveIndex(-1);
     } else {
       setActiveIndex(activeIndex);
     }
   }
 
+  window.StudioVisuals.positionsFor = positionsFor;
+  window.StudioVisuals.TRACK = TRACK;
   window.StudioVisuals.update = update;
 })();

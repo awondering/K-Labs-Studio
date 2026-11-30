@@ -40,7 +40,7 @@
  * through the same way inside their frames (ftap, fshow, funtil). Replay and chapters reload ?demo&tour=workshop&chapter=N. */
 (function () {
   "use strict";
-  const DEMO_BUILD = "build148-v317";
+  const DEMO_BUILD = "build148-v318";
   // Milliseconds. key: every typed character; beat: before and after every action, and between chapters; a caption is
   // read for captionBase + captionPerChar per character; scroll: reading down a document; view: the longest wait for a
   // control to come fully into view.
@@ -575,13 +575,34 @@
   // every scrolling area that holds it, and nothing of Studio's (a bar, another sheet) lies over it - the visitor shield
   // and the dock aside.
   const HIGHLIGHT = "data-demo-highlight";
+  // Q59: the highlight ring reaches 6 px outside the control (css/studio.css: 2 px outline offset, 4 px glow).
+  const RING = 6;
+  // The screen left clear for Studio: below the dock, above Studio's floating bottom bar when it is shown.
+  // With a control, the bar counts only where it actually lies over that control (a sheet can sit above the bar).
+  function clearSpace(el) {
+    const dock = byId("demoModeBar");
+    const bar = document.querySelector(".bottom-nav");
+    const top = dock && !dock.hidden ? Math.max(0, dock.getBoundingClientRect().bottom) : 0;
+    const height = window.innerHeight || 0;
+    if (!bar || !visible(bar) || window.getComputedStyle(bar).visibility === "hidden") return { top, bottom: height };
+    const barBox = bar.getBoundingClientRect();
+    if (el && typeof document.elementsFromPoint === "function") {
+      const r = el.getBoundingClientRect();
+      if (r.bottom + RING <= barBox.top) return { top, bottom: height };
+      const y = Math.min(height - 1, Math.max(barBox.top + 1, Math.min(r.bottom, barBox.bottom) - 1));
+      const onTop = document.elementsFromPoint(r.left + r.width / 2, y).find((node) => node.id !== "demoShield" && !node.closest("[data-demo-player]"));
+      if (!onTop || !bar.contains(onTop)) return { top, bottom: height };
+    }
+    return { top, bottom: Math.min(height, barBox.top) };
+  }
   function fullyInView(el) {
     const r = el.getBoundingClientRect();
     if (!(r.width > 0 || r.height > 0)) return false;
-    const dock = byId("demoModeBar");
-    const top = dock && !dock.hidden ? Math.max(0, dock.getBoundingClientRect().bottom) : 0;
+    const { top, bottom } = clearSpace(el);
     const inside = (box) => r.top >= box.top - 1 && r.bottom <= box.bottom + 1 && r.left >= box.left - 1 && r.right <= box.right + 1;
-    if (!inside({ top, bottom: window.innerHeight || 0, left: 0, right: window.innerWidth || 0 })) return false;
+    // Q59: the highlight ring (outline and glow) must show too, and the bottom bar counts as covering whatever lies
+    // under it even where the corner sample points miss it.
+    if (!inside({ top: top + RING, bottom: bottom - RING, left: 0, right: window.innerWidth || 0 })) return false;
     for (let parent = el.parentElement; parent && parent !== document.body && parent !== document.documentElement; parent = parent.parentElement) {
       const style = window.getComputedStyle(parent);
       if (/auto|scroll|hidden|clip/.test(`${style.overflowX} ${style.overflowY}`) && !inside(parent.getBoundingClientRect())) return false;
@@ -628,6 +649,13 @@
   async function bringIntoView(el) {
     if (fullyInView(el)) return;
     measureBottomBar();
+    // Q59: a section taller than the clear space is shown from its top, just below the dock, so its heading and start
+    // are never left under the dock; the visitor (and any later step) reaches the rest by scrolling.
+    const space = clearSpace();
+    if (el.getBoundingClientRect().height + 2 * RING > space.bottom - space.top) {
+      await scrollUntilInView(el, "start");
+      return;
+    }
     if (await scrollUntilInView(el, "nearest")) return;
     await scrollUntilInView(el, "center");
   }
