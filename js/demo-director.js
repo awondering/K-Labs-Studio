@@ -40,7 +40,7 @@
  * through the same way inside their frames (ftap, fshow, funtil). Replay and chapters reload ?demo&tour=workshop&chapter=N. */
 (function () {
   "use strict";
-  const DEMO_BUILD = "build148-v313";
+  const DEMO_BUILD = "build148-v314";
   // Milliseconds. key: every typed character; beat: before and after every action, and between chapters; a caption is
   // read for captionBase + captionPerChar per character; scroll: reading down a document; view: the longest wait for a
   // control to come fully into view.
@@ -71,6 +71,8 @@
   // untilText(selector, text), scroll(selector) and hold(ms) on a key moment. Q24 adds select(field, option) for one of
   // Studio's lists, choose(name) for a category, family or size in the component library, and pickQty(component,
   // quantity) for a component's quantity there; the picker stays open until Add to Build is tapped.
+  const stageContinue = (n) => `#layoutScreen [data-guide-stage-continue="${n}"]`;
+  const orientation = (attribute, value) => `#workshopToolSpiral [data-${attribute}="${value}"]`;
   const JOURNEY = freeze([
     { title: "Enquiry", steps: [
       ["caption", "New enquiry: Jordan Ellis wants a snapper spin rod."],
@@ -108,6 +110,20 @@
       ["type", "#quoteSpecRearGripLength", "75 mm"],
       ["type", "#quoteSpecGripBelowReelSeatLength", "75 mm"],
       ["type", "#quoteSpecForeGripLength", "100 mm"],
+      ["caption", "Set up seven guides for this spinning rod."],
+      ["tap", "#editGuideLayoutBtn"],
+      ["until", "#layoutScreen.active"],
+      ["edit", "guideCount", "7"],
+      ["edit", "firstGuide", "100"],
+      ["edit", "targetStripper", "1120"],
+      ["tap", stageContinue(0)],
+      ["caption", "Spinning orientation puts the guides underneath."],
+      ["tap", orientation("spiral-rod-style", "spinning")],
+      ["tap", stageContinue(1)],
+      ["show", "#studioRodContainer", 1800],
+      ["tap", "#layoutSaveToBuildBtn"],
+      ["until", "#workshopScreen.active"],
+      ["untilText", "#guideSpecCount", "7"],
     ] },
     { title: "Components", steps: [
       ["caption", "Pick the parts from your component library."],
@@ -119,6 +135,8 @@
       // Two identical 75 mm grips: the quantity is set in the library, then one line at Qty 2, costed at twice the unit price.
       ["caption", "Two 75 mm EVA grips: set Qty 2, then Add to Build."],
       ["pick", ["Grips", "EVA Grips", "EVA Grip 75 mm"], 2],
+      ["caption", "Add the 100 mm EVA fore grip as a separate part."],
+      ["pick", ["Grips", "EVA Grips", "EVA Grip 100 mm"], 1],
       ["caption", "Then the winding check and thread."],
       ["pick", ["Winding Checks", "Grip Winding Checks", "Aluminium Winding Check 16 mm"]],
       ["pick", ["Thread", "Nylon", "NCP Nylon Thread A Black"]],
@@ -130,6 +148,12 @@
       ["caption", "Set the Job Price, before GST. Your Return updates live."],
       ["type", "#quoteTotal", "780"],
       ["show", ["#quoteTotalField", "#quoteEarningsSummary"], 1500],
+      ["caption", "Turn GST off to see the total without tax."],
+      ["tap", "#quoteIncludeGst:checked"],
+      ["show", "#quoteTotalPriceRow", 1200],
+      ["caption", "Turn GST back on for this quote."],
+      ["tap", "#quoteIncludeGst:not(:checked)"],
+      ["show", ["#quoteGstField", "#quoteTotalPriceRow"], 1600],
       // Advanced pricing only proposes a price: it opens on Return $ with the current return filled in, then a margin is
       // typed. The demo closes it without applying, so the Job Price stays as typed.
       ["caption", "Advanced Pricing: a Target Return, in dollars."],
@@ -360,8 +384,6 @@
   // its card and a selector in the tool's own page.
   const KR = "#workshopToolKrGuide";
   const THREAD = "#workshopToolThreadStudio";
-  const stageContinue = (n) => `#layoutScreen [data-guide-stage-continue="${n}"]`;
-  const orientation = (attribute, value) => `#workshopToolSpiral [data-${attribute}="${value}"]`;
   const ORIENTATION_VIEW = ["#workshopSpiralMethodNote", "#workshopSpiralVisualCanvas"];
   const toolBack = (card) => `${card} [data-workshop-tool-back]`;
   const WORKSHOP_JOURNEY = freeze([

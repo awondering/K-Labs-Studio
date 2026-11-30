@@ -83,6 +83,7 @@ function stage({ search = '?demo', nearestFails = [], coveredOnce = [], localDay
   // the job's status changing, the invoice being issued).
   const show = (key, on) => { get(key).hidden = !on; };
   const reactions = {
+    '#layoutSaveToBuildBtn': () => { get('#guideSpecCount').textContent = '7'; },
     '#viewQuoteBtn': () => show('#viewQuoteSheet', true),
     '#viewQuoteCloseBtn': () => show('#viewQuoteSheet', false),
     '#confirmBuildBtn': () => show('#confirmSheet', true),
@@ -177,6 +178,7 @@ function stage({ search = '?demo', nearestFails = [], coveredOnce = [], localDay
     constructor(...args) { if (args.length) super(...args); else super(...localDay); }
   } : Date;
   const context = vm.createContext({ window, document, Event: class { constructor(type, o) { this.type = type; Object.assign(this, o); } },
+    FocusEvent: class { constructor(type) { this.type = type; } },
     InputEvent: class { constructor(type, o) { this.type = type; Object.assign(this, o); } }, Promise, Error, Date: ClockDate, String, Number, Math, Object, Array, JSON, Set, Map, setImmediate, console: window.console });
   vm.runInContext(directorSource, context);
   let inStep = 0;
@@ -245,13 +247,38 @@ test('the build is named as it is created: no Rename step anywhere in the demons
   assert.equal(JSON.stringify(enquiry.find(([kind]) => kind === 'name')), JSON.stringify(['name', "7' Snapper Spin"]));
 });
 
-test('Components: two identical 75 mm EVA grips are one line at Qty 2, set in the library before Add to Build', () => {
+test('Components: the rear and fore grips stay on separate lines with their own quantities', () => {
   const steps = Array.from(player(stage()).journey[2].steps);
   const pick = steps.findIndex(([kind, path]) => kind === 'pick' && path[2] === 'EVA Grip 75 mm');
   assert.ok(pick >= 0);
   assert.equal(JSON.stringify(steps[pick]), JSON.stringify(['pick', ['Grips', 'EVA Grips', 'EVA Grip 75 mm'], 2]));
   assert.equal(steps.filter(([kind]) => kind === 'qty').length, 0, 'no second visit to the line to change the quantity');
-  assert.equal(steps.filter(([kind, path]) => kind === 'pick' && /Grip/.test(path[2] || '')).length, 1, 'one grip line, not two');
+  const grips=steps.filter(([kind, path]) => kind === 'pick' && /EVA Grip \d+ mm/.test(path[2] || ''));
+  assert.deepEqual(JSON.parse(JSON.stringify(grips.map(([,path,qty])=>[path[2],qty]))),
+    [['EVA Grip 75 mm',2],['EVA Grip 100 mm',1]]);
+});
+
+test('Q27 sets up a spinning guide layout on the build and restores GST before opening the quote',()=>{
+  const journey=player(stage()).journey;
+  const spec=JSON.parse(JSON.stringify(journey[1].steps));
+  const at=(steps,kind,selector)=>steps.findIndex(step=>step[0]===kind&&step[1]===selector);
+  assert.deepEqual(spec.filter(([kind])=>kind==='edit').map(([,field,value])=>[field,value]),
+    [['guideCount','7'],['firstGuide','100'],['targetStripper','1120']]);
+  const guideSteps=[
+    at(spec,'tap','#editGuideLayoutBtn'),
+    at(spec,'tap','#layoutScreen [data-guide-stage-continue="0"]'),
+    at(spec,'tap','#workshopToolSpiral [data-spiral-rod-style="spinning"]'),
+    at(spec,'tap','#layoutScreen [data-guide-stage-continue="1"]'),
+    at(spec,'tap','#layoutSaveToBuildBtn'),
+    at(spec,'untilText','#guideSpecCount')
+  ];
+  assert.ok(guideSteps.every((step,i)=>step>=0&&(i===0||step>guideSteps[i-1])),guideSteps);
+  const pricing=JSON.parse(JSON.stringify(journey[3].steps));
+  const off=at(pricing,'tap','#quoteIncludeGst:checked');
+  const on=at(pricing,'tap','#quoteIncludeGst:not(:checked)');
+  const delivery=at(pricing,'tap','[data-fulfilment-method="shipping"]');
+  assert.ok(off>=0&&off<on&&on<delivery);
+  assert.ok(pricing.slice(off,on).some(([kind,selector])=>kind==='show'&&selector==='#quoteTotalPriceRow'));
 });
 
 test('Q18 2A: the director works the real Studio controls in workflow order: customer, spec, components, pricing, quote', () => {
@@ -291,7 +318,8 @@ test('Q18 2A: the director works the real Studio controls in workflow order: cus
     for (const id of selector.matchAll(/#([A-Za-z0-9]+)/g)) assert.ok(html.includes(`id="${id[1]}"`) || ui.includes(`id="${id[1]}"`) || ui.includes(`'${id[1]}'`), `${selector} exists`);
     for (const attr of selector.matchAll(/\[([a-z-]+)="([^"]+)"\]/g)) {
       // Studio writes some of these from a value (data-invoice-issued="${!preview}"): the attribute itself must exist.
-      assert.ok(html.includes(`${attr[1]}="${attr[2]}"`) || ui.includes(`${attr[1]}="${attr[2]}"`) || ui.includes(`id:'${attr[2]}'`) || ui.includes(`${attr[1]}="\${`), `${selector} exists`);
+      assert.ok(html.includes(`${attr[1]}="${attr[2]}"`) || ui.includes(`${attr[1]}="${attr[2]}"`) || ui.includes(`id:'${attr[2]}'`) || ui.includes(`${attr[1]}="\${`) ||
+        (attr[1]==='data-guide-stage-continue' && /^[01]$/.test(attr[2]) && ui.includes("next.setAttribute('data-guide-stage-continue',String(index))")), `${selector} exists`);
     }
   }
   // Components come from the demonstration library by category, subcategory and name - and the parts are ordinary.
@@ -631,11 +659,10 @@ test('Q18 Phase 3: one steady typing speed throughout and the same short beat be
   assert.deepEqual([...gaps].filter((g) => g !== pace.key && g !== 0), [], `typing gaps ${[...gaps]}`);
 });
 
-test('Q18 Phase 3: the whole demonstration runs about 3 to 3.5 minutes, with key moments held 1-2 s', async () => {
+test('Q27: the expanded demonstration runs about four minutes, with key moments held 1-2 s', async () => {
   const h = await playThrough();
   // The virtual clock leaves out Studio's own work and the browser's scrolling, which the real run adds on top.
-  // Q23 final correction adds a short Advanced Pricing moment, so the upper bound is now exactly 3.5 minutes.
-  assert.ok(h.clock() >= 165000 && h.clock() <= 210000, `about 3-3.5 minutes of playback (${h.clock()} ms virtual)`);
+  assert.ok(h.clock() >= 195000 && h.clock() <= 255000, `about four minutes of playback (${h.clock()} ms virtual)`);
   const flat = flatJourney(h);
   const holds = flat.filter(({ step }) => step[0] === 'hold').map(({ step }) => step[1]).concat(flat.filter(({ step }) => step[0] === 'show').map(({ step }) => step[2]));
   assert.ok(holds.length >= 5 && holds.every((ms) => ms >= 600 && ms <= 2000), `short holds only ${holds}`);
@@ -650,7 +677,7 @@ test('Q18 Phase 3: the courier choice is shown and held, then Courier, Freight, 
   const freight = at((s) => s[0] === 'type' && s[1] === '#quoteFreight');
   const packaging = at((s) => s[0] === 'type' && s[1] === '#quotePackaging');
   // Pricing redesign: the Total price (with delivery) replaces the separate delivery total and customer total line.
-  const total = at((s) => s[0] === 'show' && s[1] === '#quoteTotalPriceRow');
+  const total = pricing.findIndex((s,i) => i > packaging && s[0] === 'show' && s[1] === '#quoteTotalPriceRow');
   const onTop = at((s) => s[0] === 'caption' && /on top/i.test(s[1]));
   const profit = at((s) => s[0] === 'show' && Array.isArray(s[1]) && s[1].includes('#quoteTotalPriceRow') && s[1].includes('#quoteEarningsSummary'));
   assert.ok(choice >= 0 && choice < courier && courier < freight && freight < packaging && packaging < total && total < onTop && onTop < profit, JSON.stringify({ choice, courier, freight, packaging, total, onTop, profit }));

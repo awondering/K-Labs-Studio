@@ -5,14 +5,14 @@
  * email (example.com) is fictional. The records were produced by Studio's own save functions
  * (seedStarterComponentsLibrary) so they match the current record format exactly. Keys ending in ":" are per-account
  * and receive the demonstration account id when seeded. "anchor" is the date the data was written for: dates are
- * shifted to keep the same distance from today when the demonstration opens. The six parts the demonstration builds
- * with (the 7'0" Medium Spin blank, Medium Spin Guide Set, DPS 18, EVA Grip 75 mm (used at Qty 2), Aluminium Winding
+ * shifted to keep the same distance from today when the demonstration opens. The seven parts the demonstration builds
+ * with (the 7'0" Medium Spin blank, Medium Spin Guide Set, DPS 18, EVA Grip 75 mm (Qty 2), EVA Grip 100 mm (Qty 1), Aluminium Winding
  * Check 16 mm and NCP Nylon Thread A Black) carry realistic New Zealand cost and sell prices instead of the starter
- * placeholders. EVA Grip 75 mm is a demonstration-only record. Q24: the taxonomy has one brand, Fuji, which the
+ * placeholders. The EVA grip lengths are demonstration-only records. Q24: the taxonomy has one brand, Fuji, which the
  * Components Library demonstration chooses on the component form. */
 window.KLABS_DEMO_DATA = {
  // Phase 3 review: the build of the demonstration files (checked by js/public-entry.js before anything is shown).
- build: "build148-v313",
+ build: "build148-v314",
  anchor: "2026-11-20",
  store: {
  "klabs-workshop-component-taxonomy:": {
@@ -1846,6 +1846,26 @@ window.KLABS_DEMO_DATA = {
    "notes": "Demonstration record: a 75 mm EVA grip section. Two make a split rear grip.",
    "specifications": "EVA Grips; 75 mm EVA grip section.",
    "cost": 11,
+   "sizeOptions": []
+  },
+  {
+   "id": "comp-demo-eva-grip-100",
+   "name": "EVA Grip 100 mm",
+   "categoryId": "",
+   "category": "Grips",
+   "subcategory": "EVA Grips",
+   "supplier": "Mud Hole",
+   "brand": "",
+   "variant": "",
+   "description": "",
+   "customerLabel": "",
+   "unit": "",
+   "unitCost": 14,
+   "unitPrice": 21,
+   "stockOnHand": 12,
+   "notes": "Demonstration record: a 100 mm EVA fore grip.",
+   "specifications": "EVA Grips; 100 mm EVA fore grip section.",
+   "cost": 14,
    "sizeOptions": []
   },
   {

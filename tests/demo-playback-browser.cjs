@@ -24,7 +24,7 @@ let passed = 0;
 const ck = (name, cond, detail) => { assert.ok(cond, `${name}${detail === undefined ? '' : ' ' + JSON.stringify(detail)}`); passed++; console.log('PASS', name); };
 
 // The parts the demonstration picks, with the demonstration library's cost prices (js/demo-data.js).
-const PART_COSTS = { "7'0\" Medium Spin 6-10 kg": 168, 'Medium Spin Guide Set': 74, 'DPS 18': 28, 'EVA Grip 75 mm': 22, 'Aluminium Winding Check 16 mm': 6, 'NCP Nylon Thread A Black': 8 };
+const PART_COSTS = { "7'0\" Medium Spin 6-10 kg": 168, 'Medium Spin Guide Set': 74, 'DPS 18': 28, 'EVA Grip 75 mm': 22, 'EVA Grip 100 mm': 14, 'Aluminium Winding Check 16 mm': 6, 'NCP Nylon Thread A Black': 8 };
 const DELIVERY = { freight: 18, packaging: 12 };
 // The Job Price typed in chapter 4, excluding GST (pricing redesign; Q23 typed $899 including GST).
 const ROD_PRICE_EXCL = 780;
@@ -293,10 +293,11 @@ async function fullPlayback(browser, base, label, contextOptions, touch, shots) 
   // sample agrees with quoteMaths().
   await waitChapter(page, 4, 120000);
   const samples = [];
-  const deadline = Date.now() + 30000;
+  const deadline = Date.now() + 45000;
   while (Date.now() < deadline) {
     const f = await figures(page);
     f.view = await page.evaluate(() => ({
+      gstIncluded: document.getElementById('quoteIncludeGst').checked,
       advanced: document.getElementById('quoteAdvancedToggle').getAttribute('aria-expanded') === 'true',
       method: document.querySelector('button[data-advanced-method][aria-pressed="true"]')?.getAttribute('data-advanced-method') || '',
       target: document.getElementById('quoteAdvancedTarget').value, proposed: document.getElementById('quoteAdvancedProposed').textContent,
@@ -305,6 +306,15 @@ async function fullPlayback(browser, base, label, contextOptions, touch, shots) 
     if (/couriered, not collected/.test(await page.evaluate(() => document.getElementById('demoCaption').textContent))) break;
     await page.waitForTimeout(120);
   }
+  const taxOff = samples.findIndex((sample) => !sample.view.gstIncluded && near(sample.maths.gst, 0));
+  ck(`${label}: GST goes off and returns to the quote rate before delivery`,
+    taxOff >= 0 && samples.slice(taxOff + 1).some(sample => sample.view.gstIncluded && sample.maths.gst > 0));
+  const guides = await page.evaluate(() => {
+    const spec = quote.guideSpecification;
+    return { count: spec.guideCount, first: spec.firstGuideMm, stripper: spec.targetStripperMm, style: spec.rodStyle, method: spec.spiralMethod };
+  });
+  ck(`${label}: the spinning setup was saved to the build`, guides.count === 7 && guides.first === 100 &&
+    guides.stripper === 1120 && guides.style === 'spinning' && guides.method === 'standard', guides);
   // Pricing redesign: the short Advanced pricing moment opens on Return $ with the current return filled in, then a 40%
   // margin proposes parts / 0.6 (a margin on the price excl. GST). It is closed without applying: the price never moves.
   const byReturn = samples.find((s) => s.view.advanced && s.view.method === 'return' && /^\d+\.\d\d$/.test(s.view.target));
@@ -339,7 +349,9 @@ async function fullPlayback(browser, base, label, contextOptions, touch, shots) 
   await waitChapter(page, 5, 120000);
   const priced = await figures(page);
   checkFigures(`${label} pricing`, priced);
-  ck(`${label}: the six parts came from the demonstration library at its prices`, priced.parts.length === 6 && priced.parts.every((p) => PART_COSTS[p.name] === p.cost && p.libraryId.startsWith('comp-')) && near(priced.maths.materialCost, PARTS_COST), priced.parts);
+  ck(`${label}: the seven parts came from the demonstration library at its prices`, priced.parts.length === 7 && priced.parts.every((p) => PART_COSTS[p.name] === p.cost && p.libraryId.startsWith('comp-')) && near(priced.maths.materialCost, PARTS_COST), priced.parts);
+  const foreGrip = priced.parts.find((p) => p.name === 'EVA Grip 100 mm');
+  ck(`${label}: the fore grip is a separate 100 mm line at Qty 1`, !!foreGrip && foreGrip.qty === 1 && foreGrip.cost === 14, foreGrip);
   const grip = priced.parts.find((p) => p.name === 'EVA Grip 75 mm');
   ck(`${label}: two identical 75 mm EVA grips are one line at Qty 2, costed at 2 x the unit price`, !!grip && grip.qty === 2 && grip.unitCost === 11 && near(grip.cost, 2 * grip.unitCost), grip);
   ck(`${label}: no labour is added (Q23)`, near(priced.maths.labourCost, 0) && Number(priced.hours) === 0, [priced.rate, priced.hours, priced.maths.labourCost]);
