@@ -585,6 +585,40 @@ body.component-sheet-open .workshop-back-to-top{
   cursor:pointer;
 }
 
+/* Q59: tip-top ring at the tip end, and the butt/tip key under the blank. */
+.rod-tip-top__ring{
+  fill:none;
+  stroke:#ddd6c9;
+  stroke-width:3;
+  opacity:.9;
+}
+
+.rod-blank-visual__ends{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 2px;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:rgba(214,210,200,.42);
+}
+
+.rod-blank-visual__end--tip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+
+.rod-blank-visual__tip-key{
+  width:7px;
+  height:7px;
+  border:1.5px solid #ddd6c9;
+  border-radius:50%;
+  opacity:.9;
+}
+
 .rod-marker__halo{
   fill:rgba(var(--kl-red-rgb),.14);
   opacity:.22;

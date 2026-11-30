@@ -21,7 +21,7 @@
      a blank Total Price, old payment buttons). If Studio's code is not this release, clear the cached files and reload
      once; if that does not help, say so plainly instead of showing a half-working screen. */
   (function () {
-    var BUILD = 'build148-v317';
+    var BUILD = 'build148-v318';
     window.KLABS_SHELL_BUILD = BUILD;
     function notice(text) {
       var show = function () {
@@ -673,6 +673,10 @@
             <ellipse cx="962" cy="90" rx="18" ry="14" fill="#050607" opacity="0.92" />
             <g id="rodBlankMarkerLayer"></g>
           </svg>
+          <div class="rod-blank-visual__ends" aria-hidden="true">
+            <span class="rod-blank-visual__end rod-blank-visual__end--butt">Butt &middot; stripper</span>
+            <span class="rod-blank-visual__end rod-blank-visual__end--tip">Tip-top <i class="rod-blank-visual__tip-key"></i></span>
+          </div>
         </section>
 
         <section class="guide-spacing-panel" aria-label="Guides" aria-live="polite">
@@ -1613,7 +1617,7 @@
       </div>
     </div>
   </section>
-  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v317" hidden>
+  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v318" hidden>
     <div class="demo-dock__bar" role="status">
       <strong class="demo-dock__tag">DEMO</strong>
       <span id="demoModeMessage" class="demo-dock__message">Fictional data. Nothing here is saved, sent or synced.</span>
