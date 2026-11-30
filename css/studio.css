@@ -7701,6 +7701,7 @@ html:not(.klabs-demo){scroll-padding-bottom:calc(108px + var(--safe-bottom,0px))
      Fulfilment, reel seat "measured to"); never red;
    - calculated values: read-only results, not input boxes.
    iPhone keeps 44px touch targets; Mac stays restrained rather than stretched. Existing tokens only. */
+#workshopToolSpiral .ds-segmented,
 #workshopScreen #studioWorkflowPanel :is(.ds-segmented,.quote-job-type__options){
   display:inline-flex;
   flex-wrap:wrap;
@@ -7714,6 +7715,7 @@ html:not(.klabs-demo){scroll-padding-bottom:calc(108px + var(--safe-bottom,0px))
   border-radius:999px;
   background:rgba(255,255,255,.02);
 }
+#workshopToolSpiral .ds-segmented__option,
 #workshopScreen #studioWorkflowPanel :is(.ds-segmented__option,.quote-job-type__option){
   position:relative;
   flex:0 0 auto;
@@ -7733,11 +7735,13 @@ html:not(.klabs-demo){scroll-padding-bottom:calc(108px + var(--safe-bottom,0px))
   white-space:nowrap;
   cursor:pointer;
 }
+#workshopToolSpiral .ds-segmented__option[aria-pressed="true"],
 #workshopScreen #studioWorkflowPanel :is(.ds-segmented__option,.quote-job-type__option)[aria-pressed="true"]{
   border-color:color-mix(in srgb,var(--titanium) 55%,transparent);
   background:color-mix(in srgb,var(--titanium) 16%,transparent);
   color:var(--ds-text-strong);
 }
+#workshopToolSpiral .ds-segmented__option:focus-visible,
 #workshopScreen #studioWorkflowPanel :is(.ds-segmented__option,.quote-job-type__option):focus-visible{
   outline:2px solid var(--titanium);
   outline-offset:2px;
@@ -7745,30 +7749,10 @@ html:not(.klabs-demo){scroll-padding-bottom:calc(108px + var(--safe-bottom,0px))
 #workshopScreen #studioWorkflowPanel .quote-job-type{display:grid;gap:6px}
 /* The "Build" / "Repair" group title repeated the page eyebrow directly above it. */
 #workshopScreen #studioWorkflowPanel #buildDetailsGroupRow{display:none}
-/* Finished Rod Length: a compact measurement field (its note keeps the full width below it). */
-#workshopScreen #studioWorkflowPanel .build-details__finished-length > label{max-width:150px}
 #workshopScreen #studioWorkflowPanel .build-details__unit{
   color:var(--titanium);
   font-weight:700;
   letter-spacing:.04em;
-}
-/* Reel Seat Position — From Butt: the distance and the Rear / Centre / Front reference on one row, wrapping when
-   narrow. The field matches the segmented track's height (38px Mac, 46px iPhone). */
-#workshopScreen #studioWorkflowPanel .build-details__seat-row{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:flex-end;
-  gap:var(--ds-space-2) var(--ds-space-4);
-}
-#workshopScreen #studioWorkflowPanel .build-details__seat-position{flex:0 0 auto;width:auto;max-width:100%}
-#workshopScreen #studioWorkflowPanel .build-details__seat-position span{white-space:nowrap}
-#workshopScreen #studioWorkflowPanel :is(.build-details__seat-position,.build-details__finished-length > label) input{width:100%;min-width:0;box-sizing:border-box}
-#workshopScreen #studioWorkflowPanel .build-details__seat-position input{width:150px;min-height:38px;height:38px}
-#workshopScreen #studioWorkflowPanel .build-details__seat-ref{display:grid;gap:4px;flex:0 1 auto;min-width:0}
-@media (max-width:640px){
-  #workshopScreen #studioWorkflowPanel .build-details__finished-length > label{max-width:none;width:min(100%,170px)}
-  #workshopScreen #studioWorkflowPanel .build-details__seat-position input{width:170px;max-width:100%}
-  #workshopScreen #studioWorkflowPanel .build-details__seat-position input{min-height:46px;height:46px}
 }
 /* Empty status lines in the pricing grid left blank rows between fields. */
 #workshopScreen #workshopPricingFields > p:empty{display:none}
@@ -9593,24 +9577,15 @@ html:not(.klabs-demo){scroll-padding-bottom:calc(108px + var(--safe-bottom,0px))
   border-bottom:1px solid rgba(214,210,200,.1);
 }
 
-#workshopToolSpiral .spiral-rod-style__options{
+#workshopToolSpiral .spiral-rod-style__options.ds-segmented{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:6px;
+  justify-self:stretch;
 }
 
-#workshopToolSpiral .spiral-rod-style__options .ghost-action{
-  min-height:44px;
-  padding:0 8px;
-  border-radius:9px;
-  font-size:9px;
-  letter-spacing:.08em;
-}
-
-#workshopToolSpiral .spiral-rod-style__options .ghost-action.active{
-  border-color:rgba(var(--kl-red-rgb),.75);
-  background:rgba(var(--kl-red-rgb),.18);
-  color:#fff0eb;
+#workshopToolSpiral .spiral-rod-style__options .ds-segmented__option{
+  min-height:38px;
+  padding-inline:4px;
 }
 
 .spiral-primary-band{
@@ -12617,36 +12592,65 @@ body.klabs-read-only #app [data-write-action] { opacity:.5;pointer-events:none; 
 .studio-components-list__row--component .studio-components-price{padding:0;border:0;background:transparent;border-radius:0;margin:0;font-size:11px}
 .studio-components-list__row--component .studio-components-list__menu-trigger{border:0;background:transparent;width:44px;min-width:44px;align-self:stretch}
 
-/* Build Details: Rear / Lower / Fore grip lengths in one equal row, stacked when narrow. */
-#workshopScreen .build-details__grips{
+/* Rod measurements share three columns. Reel-seat distance remains immediately before its reference. */
+#workshopScreen .build-details__rod-grid{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
   gap:var(--ds-space-2);
+  align-items:end;
+  width:min(100%, 600px);
+  min-width:0;
+}
+#workshopScreen .build-details__seat-row,
+#workshopScreen .build-details__grips{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:inherit;
+  grid-column:span 2;
+  align-items:end;
+  min-width:0;
+}
+#workshopScreen .build-details__grips{
+  grid-column:1 / -1;
+  grid-template-columns:repeat(3,minmax(0,1fr));
   align-items:start;
 }
-#workshopScreen .build-details__grips label{min-width:0}
-#workshopScreen .rod-layout__choice .quote-job-type__option,
-#workshopScreen .build-details__grips input{
-  min-height:44px;
-  padding-inline:var(--ds-space-3);
-  border-radius:var(--ds-radius-sm);
+#workshopScreen .build-details__rod-grid > .build-details__length-note{grid-column:1 / -1}
+#workshopScreen .build-details__rod-grid label,
+#workshopScreen .build-details__seat-ref{min-width:0}
+#workshopScreen .build-details__seat-ref{
+  display:grid;
+  gap:4px;
+}
+#workshopScreen #studioWorkflowPanel .build-details__rod-grid input{
   box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  min-height:44px;
+  padding-inline:6px;
+}
+#workshopScreen #studioWorkflowPanel .build-details__seat-ref .rod-layout__choice{
+  display:grid;
+  width:100%;
+  box-sizing:border-box;
+  gap:0;
+}
+#workshopScreen #studioWorkflowPanel .build-details__seat-ref .quote-job-type__option{
+  min-width:0;
+  min-height:38px;
+  padding:0;
+  font-size:clamp(8px, 2.45vw, 12px);
+  letter-spacing:0;
 }
 #workshopScreen .build-details__grip-note{
   font-size:10px;
   line-height:1.3;
   color:rgba(214,210,200,.62);
 }
-@media (max-width:359px){
-  #workshopScreen .build-details__grips{grid-template-columns:minmax(0,1fr)}
-}
-
-#workshopScreen .build-details__finished-length{
-  display:grid;
-  gap:4px;
-}
-#workshopScreen .build-details__finished-length input{
+#workshopScreen .rod-layout__choice .quote-job-type__option{
   min-height:44px;
+  padding-inline:var(--ds-space-3);
+  border-radius:var(--ds-radius-sm);
   box-sizing:border-box;
 }
 #workshopScreen .build-details__finished-length input[aria-invalid="true"]{

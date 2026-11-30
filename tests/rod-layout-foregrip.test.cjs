@@ -44,7 +44,7 @@ test('grip inputs are ordered Rear, Lower, Fore',()=>{
   assert.match(html,/<span>Rear Grip<\/span>/);
 });
 
-test('seat reference buttons reuse Studio choice controls and share the grip field dimensions',()=>{
+test('seat reference and rod style share the segmented shape; measurements use an aligned grid',()=>{
   const c=vm.createContext({});
   vm.runInContext(`${fn('rodLayoutSeatRefLabels')}\n${fn('rodLayoutSeatRefChoice')}`,c);
   const markup=c.rodLayoutSeatRefChoice('centre');
@@ -52,10 +52,19 @@ test('seat reference buttons reuse Studio choice controls and share the grip fie
   const buttons=[...markup.matchAll(/class="quote-job-type__option" data-layout-seat-ref="([^"]+)" aria-pressed="([^"]+)"/g)];
   assert.deepEqual(buttons.map(([,ref,active])=>[ref,active]),[['rear','false'],['centre','true'],['front','false']]);
   assert.match(css,/\.quote-job-type__options\.rod-layout__choice\{\s*grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
-  const dimensions=/\.rod-layout__choice \.quote-job-type__option,\s*#workshopScreen \.build-details__grips input\{([^}]+)\}/.exec(css)?.[1]||'';
-  assert.match(dimensions,/min-height:44px/);
-  assert.match(dimensions,/border-radius:var\(--ds-radius-sm\)/);
-  assert.match(css,/\.quote-job-type__option\[aria-pressed="true"\]\{[^}]*linear-gradient/);
+  assert.match(css,/\.build-details__rod-grid\{[^}]*grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/s);
+  assert.match(css,/\.build-details__grips\{\s*grid-column:1 \/ -1;\s*grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/s);
+  const rodGrid=html.slice(html.indexOf('class="quote-grid__full build-details__rod-grid"'),html.indexOf('id="quoteWorkshopNotesField"'));
+  const fields=['quoteSpecFinishedRodLength','quoteSpecReelSeatPosition','quoteSpecReelSeatRef',
+    'quoteSpecRearGripLength','quoteSpecGripBelowReelSeatLength','quoteSpecForeGripLength'];
+  for(let i=0;i<fields.length;i++){
+    const position=rodGrid.indexOf(`id="${fields[i]}"`);
+    assert.ok(position>=0 && (!i || position>rodGrid.indexOf(`id="${fields[i-1]}"`)),fields[i]);
+  }
+  assert.match(html,/class="spiral-rod-style__options ds-segmented"/);
+  assert.match(css,/#workshopToolSpiral \.ds-segmented__option,\s*#workshopScreen #studioWorkflowPanel :is\(\.ds-segmented__option,\.quote-job-type__option\)\{[^}]*border-radius:999px/s);
+  assert.match(css,/\.build-details__rod-grid input\{[^}]*min-height:44px/s);
+  assert.match(html,/aria-describedby="quoteSpecFinishedRodLengthNote"/);
 });
 
 test('blank and zero foregrip omit the foregrip item without prompts or NaN',()=>{
