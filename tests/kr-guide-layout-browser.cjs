@@ -6,7 +6,7 @@ const fs=require('node:fs');
 const http=require('node:http');
 const path=require('node:path');
 const playwright=require(process.env.PLAYWRIGHT_MODULE);
-const {installBrowserServiceWorker}=require('./browser-service-worker.cjs');
+const {installBrowserServiceWorker,LOCAL_FIXTURE_CSP}=require('./browser-service-worker.cjs');
 const root=path.join(__dirname,'..');
 const types={'.html':'text/html','.js':'application/javascript','.css':'text/css','.svg':'image/svg+xml','.json':'application/json','.png':'image/png'};
 let passed=0;
@@ -16,7 +16,7 @@ function serve(){
   const server=http.createServer((req,res)=>{
     const p=new URL(req.url,'http://x').pathname;const file=path.resolve(root,'.'+(p==='/'?'/index.html':decodeURIComponent(p)));
     if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);return res.end();}
-    res.writeHead(200,{'content-type':types[path.extname(file)]||'application/octet-stream','cache-control':'no-store'});res.end(fs.readFileSync(file));
+    res.writeHead(200,{'content-type':types[path.extname(file)]||'application/octet-stream','cache-control':'no-store','content-security-policy':LOCAL_FIXTURE_CSP});res.end(fs.readFileSync(file));
   });
   return new Promise((resolve,reject)=>{
     server.once('error',reject);
@@ -25,7 +25,7 @@ function serve(){
 }
 async function boot(browser,base,viewport,sw){
   const context=await browser.newContext({viewport,serviceWorkers:sw?'allow':'block'});
-  await context.route('**/*',(route)=>new URL(route.request().url()).origin===base?route.continue():route.abort('blockedbyclient'));
+  if(!sw)await context.route('**/*',(route)=>new URL(route.request().url()).origin===base?route.continue():route.abort('blockedbyclient'));
   const page=await context.newPage();const errors=[];page.on('pageerror',(e)=>errors.push(e.message));
   await page.goto(base+'/',{waitUntil:'load'});
   for(const f of SCRIPTS)await page.addScriptTag({url:`${base}/js/${f}`});
@@ -166,9 +166,11 @@ async function main(){
     ({context,page,errors}=await boot(browser,base,{width:390,height:844},true));
     await installBrowserServiceWorker(page,['/kr-guide-layout/index.html','/js/kr-guide-layout-host.js'],'build148-v320');
     ck('Service worker precaches the KR document and host script',true);
+    await context.setOffline(true);
+    await page.reload({waitUntil:'load',timeout:15000});
+    await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller),null,{timeout:10000});
     for(const s of SCRIPTS)await page.addScriptTag({url:`${base}/js/${s}`});
     await page.evaluate(()=>{window.KLABS_ACCOUNT_ID='aaaaaaaa-0000-0000-0000-000000000001';document.body.classList.remove('klabs-logged-out','klabs-auth-resolving');});
-    await context.setOffline(true);
     await openKr(page);
     ck('Offline: the tool opens from the service-worker cache and calculates',await fr(page).locator('.row').count()===10&&(await fr(page).locator('.row[data-i="4"] input').inputValue())==='556.3');
     await closeKr(page);await setPref(page,'fractional-inch');await openKr(page);

@@ -6,7 +6,7 @@ const fs=require('node:fs');
 const http=require('node:http');
 const path=require('node:path');
 const playwright=require(process.env.PLAYWRIGHT_MODULE);
-const {installBrowserServiceWorker}=require('./browser-service-worker.cjs');
+const {installBrowserServiceWorker,LOCAL_FIXTURE_CSP}=require('./browser-service-worker.cjs');
 const root=path.join(__dirname,'..');
 const types={'.html':'text/html','.js':'application/javascript','.css':'text/css','.svg':'image/svg+xml','.json':'application/json','.png':'image/png'};
 const A='aaaaaaaa-0000-0000-0000-000000000001',B='bbbbbbbb-0000-0000-0000-000000000002';
@@ -18,7 +18,7 @@ function serve(){
     const url=new URL(req.url,'http://x');const p=url.pathname==='/'?'/index.html':decodeURIComponent(url.pathname);
     const file=path.resolve(root,'.'+p);
     if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);return res.end();}
-    res.writeHead(200,{'content-type':types[path.extname(file)]||'application/octet-stream','cache-control':'no-store'});res.end(fs.readFileSync(file));
+    res.writeHead(200,{'content-type':types[path.extname(file)]||'application/octet-stream','cache-control':'no-store','content-security-policy':LOCAL_FIXTURE_CSP});res.end(fs.readFileSync(file));
   });
   return new Promise((resolve,reject)=>{
     server.once('error',reject);
@@ -29,7 +29,7 @@ const SCRIPTS=['config.js','storage.js','guide-layout.js','thread-wrap.js','guid
 
 async function boot(browser,base,viewport,opts={}){
   const context=await browser.newContext({viewport,serviceWorkers:opts.sw?'allow':'block'});
-  await context.route('**/*',(route)=>new URL(route.request().url()).origin===base?route.continue():route.abort('blockedbyclient'));
+  if(!opts.sw)await context.route('**/*',(route)=>new URL(route.request().url()).origin===base?route.continue():route.abort('blockedbyclient'));
   const page=await context.newPage();
   const errors=[];page.on('pageerror',(e)=>errors.push(e.message));
   await page.goto(base+'/',{waitUntil:'load'});
@@ -121,9 +121,11 @@ async function main(){
     ({context,page,errors}=await boot(browser,base,{width:390,height:844},{sw:true}));
     await installBrowserServiceWorker(page,['/thread-studio/index.html','/js/thread-studio-host.js'],'build148-v320');
     ck('Service worker precaches the studio document and host script',true);
+    await context.setOffline(true);
+    await page.reload({waitUntil:'load',timeout:15000});
+    await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller),null,{timeout:10000});
     for(const f of SCRIPTS)await page.addScriptTag({url:`${base}/js/${f}`});
     await page.evaluate((a)=>{window.KLABS_ACCOUNT_ID=a;document.body.classList.remove('klabs-logged-out','klabs-auth-resolving');},A);
-    await context.setOffline(true);
     await open(page);
     await frame(page).locator('[data-act=gallery]').waitFor();
     ck('Offline: the studio opens from the service-worker cache and is usable',await frame(page).locator('[data-act=gallery]').count()===1);
