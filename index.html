@@ -21,7 +21,7 @@
      a blank Total Price, old payment buttons). If Studio's code is not this release, clear the cached files and reload
      once; if that does not help, say so plainly instead of showing a half-working screen. */
   (function () {
-    var BUILD = 'build148-v322';
+    var BUILD = 'build148-v323';
     window.KLABS_SHELL_BUILD = BUILD;
     function notice(text) {
       var show = function () {
@@ -647,6 +647,7 @@
           </div>
         </article>
 
+        <p id="guideSpacingWarning" class="price-flow__error" role="status" hidden></p>
         <section id="studioRodContainer" class="rod-blank-visual" aria-label="Rod blank visual">
           <div class="rod-blank-visual__head">
             <p class="eyebrow">Rod Blank</p>
@@ -679,7 +680,7 @@
           </div>
         </section>
 
-        <section class="guide-spacing-panel" aria-label="Guides" aria-live="polite">
+        <section id="guideSpacingPanel" class="guide-spacing-panel" aria-label="Guides" aria-live="polite">
           <div class="guide-spacing-panel__head"><span>Guides</span><small>Position from tip (<span data-guide-position-unit>mm</span>) &middot; Rotation from reel side (0&deg;)</small><div class="guide-spacing-panel__toggles"><button id="guideSpacingToggle" class="ghost-action guide-spacing-toggle" type="button" aria-label="Show spacing column" aria-pressed="false">Show spacing</button><button id="workshopSpiralOffsetsToggle" class="ghost-action guide-spacing-toggle" type="button" aria-pressed="false">SHOW OFFSETS</button></div></div>
           <div class="guide-spacing-columns" aria-hidden="true"><span>Guide</span><span data-guide-position-column>Position</span><span data-guide-spacing-column hidden>Spacing</span><span>Orientation</span><span class="guide-spacing-columns__chevron-space"></span></div>
           <div class="guide-spacing-list" id="guideSpacingCards"></div>
@@ -741,7 +742,7 @@
             <button id="workshopSpiralCopyBtn" class="ghost-action spiral-reset-action" type="button" title="Copy each guide's position, rotation, and surface offset to the clipboard">Copy All Offsets</button>
           </div>
 
-          <section class="spiral-mapper-visual" aria-label="Guide orientation view">
+          <section id="guideOrientationView" class="spiral-mapper-visual" aria-label="Guide orientation view">
             <div class="spiral-mapper-visual__head">
               <span>Orientation View</span>
               <strong id="workshopSpiralVisualDirection">LEFT TRANSITION</strong>
@@ -1617,7 +1618,7 @@
       </div>
     </div>
   </section>
-  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v322" hidden>
+  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v323" hidden>
     <div class="demo-dock__bar" role="status">
       <strong class="demo-dock__tag">DEMO</strong>
       <span id="demoModeMessage" class="demo-dock__message">Fictional data. Nothing here is saved, sent or synced.</span>
