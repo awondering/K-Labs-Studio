@@ -2,7 +2,7 @@
  *
  * The director works the real Studio screens the way a person would - it taps real buttons and types into real fields,
  * one character at a time - so Studio's own handlers, checks, pricing (quoteMaths) and saving run exactly as in normal
- * use. It never writes data, works out figures or changes screens directly. Every change happens inside one director
+ * use. It never writes data, works out figures or bypasses Studio navigation. Every change happens inside one director
  * step (KLABS_DEMO.claimDirector in js/demo-mode.js); outside it - and while the visitor has paused the demonstration -
  * the demo Store refuses all writes, and the visitor shield turns away the visitor's own taps and typing, so the
  * visitor watches and only the player's controls respond.
@@ -40,7 +40,7 @@
  * through the same way inside their frames (ftap, fshow, funtil). Replay and chapters reload ?demo&tour=workshop&chapter=N. */
 (function () {
   "use strict";
-  const DEMO_BUILD = "build148-v319";
+  const DEMO_BUILD = "build148-v320";
   // Milliseconds. key: every typed character; beat: before and after every action, and between chapters; a caption is
   // read for captionBase + captionPerChar per character; scroll: reading down a document; view: the longest wait for a
   // control to come fully into view.
@@ -205,8 +205,7 @@
     ] },
     { title: "Workshop", steps: [
       ["caption", "Into the workshop. The job waits in Active Jobs."],
-      ["tap", "[data-nav=\"workshopScreen\"]"],
-      ["tap", "[data-studio-action=\"open-builds\"]"],
+      ["openActiveJobs"],
       ["until", "#buildsScreen.active"],
       ["caption", "Open Jordan's job."],
       ["tap", "#buildsScreen [data-build-action=\"open\"]"],
@@ -968,11 +967,19 @@
   async function runStep(step) {
     const [kind, a, b] = step;
     if (kind === "caption") {
-      captionNow = a;
-      if (!skipping) setCaption(a);
+      if (!skipping) {
+        captionNow = a;
+        setCaption(a);
+      }
       return wait(PACE.captionBase + a.length * PACE.captionPerChar);
     }
     if (kind === "tap") return tap(a);
+    if (kind === "openActiveJobs") {
+      // The Studio tab keeps the current build open, so its landing actions are hidden here.
+      await gate();
+      window.KLABS_UI.openActiveBuildsList();
+      return wait(PACE.beat);
+    }
     if (kind === "type") return type(a, b);
     if (kind === "date") return setDate(a, b);
     if (kind === "open") {
@@ -1023,13 +1030,17 @@
   }
   async function play(director, startAt) {
     await director.run(async () => {
+      skipping = startAt > 0;
+      showChapter(startAt);
+      if (skipping) {
+        captionNow = skippingTo(journey[startAt].title, startAt + 1);
+        setCaption(captionNow);
+      }
       await wait(PACE.beat);
       for (let i = 0; i < journey.length; i++) {
         skipping = i < startAt;
-        showChapter(i);
-        if (skipping) setCaption(skippingTo(journey[startAt].title, startAt + 1));
+        if (!skipping) showChapter(i);
         for (const step of journey[i].steps) await watched(step);
-        skipping = false;
         await wait(PACE.beat);
       }
       // Let Studio finish saving the last change before the write window closes.
@@ -1083,7 +1094,11 @@
     playPause.addEventListener("click", () => { if (playerState === "finished") restartAt(1); else togglePause(); });
     replay.addEventListener("click", () => restartAt(1));
     Object.entries(CHAPTER_ATTRIBUTE).forEach(([name, attribute]) => document.querySelectorAll(`[${attribute}]`).forEach((button) => {
-      button.addEventListener("click", () => restartAt(Number(button.getAttribute(attribute)), name));
+      button.addEventListener("click", () => {
+        const chapter = Number(button.getAttribute(attribute));
+        if (name === tour && chapter === chapterIndex + 1 && playerState !== "finished") return;
+        restartAt(chapter, name);
+      });
     }));
     watchDockHeight(dock);
     let started = false;

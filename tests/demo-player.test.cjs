@@ -165,7 +165,8 @@ function stage({ search = '?demo', nearestFails = [], coveredOnce = [], localDay
     // writeCount: how many changes the demo Store has accepted (a test can add some while a pause is settling).
     KLABS_DEMO: { exit() { log.push(['exit']); }, enterUrl: () => '/?demo', writeCount: () => busy.writes },
     // Studio's own "still saving" signal (an autosave in hand); a test can hold it busy.
-    KLABS_UI: { readRecoveryDraft: () => ({ quote: { id: 'build-1' } }), hasUnsavedEdits: () => busy.studio > 0 && busy.studio-- > 0,
+    KLABS_UI: { openActiveBuildsList() { log.push(['open-active-jobs']); get('#buildsScreen.active').hidden = false; },
+      readRecoveryDraft: () => ({ quote: { id: 'build-1' } }), hasUnsavedEdits: () => busy.studio > 0 && busy.studio-- > 0,
       // The new build is named as it is created (no Rename on screen); the heading then shows the name.
       nameCurrentBuild: (name) => { log.push(['name', name]); get('#quoteBuilderTitle').textContent = `Jordan Ellis — ${name}`; return true; } },
     ResizeObserver: class { observe() {} },
@@ -467,7 +468,7 @@ test('Q18 2B: steps 6-10 on the real controls in workflow order - accept, deposi
   marks.depositForm = at(tapOf('#quoteRecordPaymentBtn'));
   marks.depositAmount = at((s) => s[0] === 'type' && s[1] === '#quoteBalanceReceivedAmount' && s[2] === '300');
   marks.depositSave = at(tapOf('#quoteBalanceReceivedSave'));
-  marks.activeJobs = at(tapOf('[data-studio-action="open-builds"]'));
+  marks.activeJobs = at((s) => s[0] === "openActiveJobs");
   marks.openJob = at(tapOf('#buildsScreen [data-build-action="open"]'));
   marks.notes = at((s) => s[0] === 'type' && s[1] === '#quoteSpecBuilderNotes');
   marks.balanceForm = at(tapOf('#quoteRecordPaymentBtn'), marks.notes);
@@ -935,6 +936,24 @@ test('Q24: ?tour=components&chapter=N plays that chapter without the introductio
   const tooFar = stage({ search: '?demo&tour=components&chapter=9' });
   player(tooFar).open(tooFar.director);
   assert.equal(tooFar.get('#demoIntro').hidden, false, 'there is no ninth Components chapter');
+});
+
+test('Q61: a Chapter 9 jump prepares Chapter 8 through Active Jobs and does not restart on reselect', async () => {
+  const h = stage({ search: '?demo&chapter=9' });
+  h.get('[data-studio-action="open-builds"]').hidden = true;
+  h.get('#buildsScreen.active').hidden = true;
+  player(h).open(h.director);
+  assert.equal(h.get('#demoChapterLabel').textContent, '9/10 Final payment');
+  assert.match(h.get('#demoCaption').textContent, /^Skipping ahead to chapter 9/);
+  h.chapterButtons[8].click();
+  assert.deepEqual(h.replaced, []);
+  await settle(h, () => finished(h));
+  const list = h.log.findIndex(([event]) => event === 'open-active-jobs');
+  const notes = h.log.findIndex(([event, id]) => event === 'input' && id === '#quoteSpecBuilderNotes');
+  const final = h.log.findIndex(([event, value]) => event === 'caption' && value === 'Rod finished. Jordan pays the balance.');
+  assert.ok(list >= 0 && list < notes && notes < final);
+  assert.equal(h.log.filter(([event, id]) => event === 'click' && id === '#quoteBalanceReceivedSave').length, 2);
+  assert.deepEqual(h.replaced, []);
 });
 
 test('Q24: pausing the Components Library holds it and closes the write window; Play carries on', async () => {
