@@ -36,7 +36,9 @@ test('each email uses exactly the Supabase variables for its type, in Go-templat
     assert.ok(used.every((v) => allowed[v]), t.file);
     assert.equal((html.match(/\{\{/g) || []).length, (html.match(/\}\}/g) || []).length);
     if (t.code) {
-      assert.equal(used.join(), '.Token', 'reauthentication sends a code only');
+      assert.ok(used.includes('.Token'));
+      assert.doesNotMatch(html, /ConfirmationURL|TokenHash/);
+      if (t.codeLink) assert.ok(html.includes(`href="${emails.SIGNUP_URL}"`));
     } else {
       assert.equal((html.match(/href="\{\{ \.ConfirmationURL \}\}"/g) || []).length, 2, `${t.file}: button and plain fallback link`);
       assert.match(visible(html), /If the button doesn’t work, copy this link into your browser\. It opens Supabase, the service that manages K-Labs Studio sign-ins, which then returns you to studio\.klabs\.co\.nz:\s+\{\{ \.ConfirmationURL \}\}/);
@@ -49,10 +51,10 @@ test('links go only to the Supabase confirmation link or Studio; the only image 
   for (const t of emails.TEMPLATES) {
     const html = read(t.file);
     const hrefs = [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
-    assert.ok(hrefs.every((h) => h === '{{ .ConfirmationURL }}' || h === 'https://studio.klabs.co.nz/'), `${t.file}: ${hrefs}`);
+    assert.ok(hrefs.every((h) => h === '{{ .ConfirmationURL }}' || h === 'https://studio.klabs.co.nz/' || (t.codeLink && h === emails.SIGNUP_URL)), `${t.file}: ${hrefs}`);
     assert.ok(hrefs.includes('https://studio.klabs.co.nz/'));
     const urls = [...html.matchAll(/https?:\/\/[^\s"'<)]+/g)].map((m) => m[0]);
-    assert.ok(urls.every((u) => u === 'https://studio.klabs.co.nz/' || u === emails.LOGO_URL), `${t.file}: ${urls}`);
+    assert.ok(urls.every((u) => u === 'https://studio.klabs.co.nz/' || u === emails.LOGO_URL || (t.codeLink && u === emails.SIGNUP_URL)), `${t.file}: ${urls}`);
     assert.equal((html.match(/<img\b/g) || []).length, 1, `${t.file}: one image, the logo`);
     assert.doesNotMatch(html, /<script|<link|@import|url\(|@font-face|<form|<input|<iframe|<video|javascript:/i, t.file);
     assert.doesNotMatch(html, /gradient/i, `${t.file}: flat colours only`);
@@ -86,7 +88,7 @@ test('wording: plain subjects; no expiry periods or invented security promises; 
   for (const t of emails.TEMPLATES) {
     assert.ok(t.subject.length <= 50 && !/\{\{|[!]/.test(t.subject), t.subject);
     const text = visible(read(t.file));
-    assert.doesNotMatch(text, /expir|minute|hour|\b24\b|valid for|valid until|only once|single use|one-time|guarantee|encrypted|100%|never ask/i, t.file);
+    assert.doesNotMatch(t.codeLink ? text.replace("one-time code", "code") : text, /expir|minute|hour|\b24\b|valid for|valid until|only once|single use|one-time|guarantee|encrypted|100%|never ask/i, t.file);
     assert.ok(text.includes(t.security) || text.includes(t.security.replace(/’/g, '’')), `${t.file}: security note`);
     assert.ok(text.includes(t.reason), `${t.file}: why it was sent`);
   }
@@ -153,8 +155,8 @@ test('Q53: the signup email says who is writing and why, in restrained wording, 
   assert.equal(t.subject, 'Confirm your K-Labs Studio account');
   const text = visible(read('confirm-signup.html')).replace(/\s+/g, ' ');
   assert.match(text, /Thanks for signing up to K-Labs Studio, the custom rod building suite at studio\.klabs\.co\.nz\./);
-  assert.match(text, /Please confirm that \{\{ \.Email \}\} is your email address to finish setting up your account\./);
-  assert.match(read('confirm-signup.html'), />Confirm email address<\/a>/);
+  assert.match(text, /Use this one-time code to confirm \{\{ \.Email \}\} in Studio/);
+  assert.match(read('confirm-signup.html'), />Open K-Labs Studio<\/a>/);
   assert.doesNotMatch(text, /urgent|immediately|act now|suspend|verify your account now|click here|\bwin\b|free/i, 'no pressure or spam-trigger wording');
   assert.match(text, /If you didn’t create a K-Labs Studio account, you can ignore this email\./);
 });

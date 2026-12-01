@@ -89,7 +89,7 @@ test('sign-up validates name and country before calling Supabase, then sends the
   // The existing email, password and verification messages are unchanged.
   assert.match(body, /Enter a valid email address\./);
   assert.match(body, /Password must be at least 6 characters\./);
-  assert.match(body, /Check your email \(" \+ email \+ "\) for a verification link\./);
+  assert.match(body, /klabsShowConfirmation\(email\)/);
 });
 
 test('Settings lets existing accounts add their details without re-registering; country never reaches billing', () => {

@@ -6,26 +6,29 @@ const vm=require('node:vm');
 const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
 const source=fs.readFileSync(path.join(__dirname,'..','js','supabase-client.js'),'utf8');
 
-function harness({signIn,signUp}){
+function harness({signIn,signUp,search="",verifyOtp=async()=>({}),resend=async()=>({})}){
   const els={};
   const make=(id,extra={})=>(els[id]={id,value:'',textContent:'',style:{},attrs:{},listeners:{},
     setAttribute(k,v){this.attrs[k]=v;},removeAttribute(k){delete this.attrs[k];},
-    addEventListener(n,f){this.listeners[n]=f;},...extra});
-  ['authEmail','authPassword','authMessage','authSignIn','authForgotPassword','authTogglePassword','authScreen','app','authForm','authSignUpForm','authShowSignUp','authShowSignIn','signUpEmail','signUpPassword','signUpConfirm','authSignUp'].forEach((id)=>make(id));
+    addEventListener(n,f){this.listeners[n]=f;},focus(){this.focused=true;},...extra});
+  ['authEmail','authPassword','authMessage','authSignIn','authForgotPassword','authTogglePassword','authScreen','app','authForm','authSignUpForm','authShowSignUp','authShowSignIn','signUpEmail','signUpPassword','signUpConfirm','authSignUp','signUpFullName','signUpCountry','signUpCountryList','authConfirmationForm','authConfirmationTitle','authConfirmationEmail','authConfirmationCode','authConfirmEmail','authResendConfirmation','authShowConfirmation','authConfirmationSignIn'].forEach((id)=>make(id));
   const calls=[];
   const sandbox={
     calls,els,
-    console,
+    console,URLSearchParams,
     window:{
+      KLABS_PROFILE:{cleanName:(name)=>name.trim(),validate:()=>"",attachPicker:()=>({value:"NZ"}),renderSettings(){}},
       supabase:{createClient:()=>({auth:{
         signInWithPassword:(creds)=>{calls.push(creds);return signIn(creds);},
         signUp:(args)=>{calls.push({signUp:args});return signUp(args);},
+        verifyOtp:(args)=>{calls.push({verifyOtp:args});return verifyOtp(args);},
+        resend:(args)=>{calls.push({resend:args});return resend(args);},
         getSession:async()=>({data:{session:null}}),
         signOut:async()=>({}),
       }})},
       KLABS_SUPABASE:{url:'u',publishableKey:'k'},
       scrollTo(){},
-      location:{protocol:'https:',origin:'https://awondering.github.io',pathname:'/K-Labs-Studio/index.html'},
+      location:{protocol:'https:',origin:'https://awondering.github.io',pathname:'/K-Labs-Studio/index.html',search},
     },
     document:{
       body:{classList:{add(){},remove(){}}},
@@ -124,7 +127,10 @@ test('signup: single in-flight call, verification notice, no claim of existing a
   assert.equal(h.calls.length,1);
   assert.equal(h.calls[0].signUp.options.emailRedirectTo,'https://awondering.github.io/K-Labs-Studio/');
   release({data:{user:{identities:[]},session:null},error:null});await flush();await flush();
-  assert.match(h.els.authMessage.textContent,/not verified/);
+  assert.equal(h.els.authSignUpForm.hidden,true);
+  assert.equal(h.els.authConfirmationForm.hidden,false);
+  assert.equal(h.els.authConfirmationEmail.value,'a@b.co');
+  assert.equal(h.els.authConfirmationTitle.focused,true);
   assert.doesNotMatch(h.els.authMessage.textContent,/already exists/);
   assert.equal(h.els.signUpPassword.value,'');
   assert.equal(h.els.authSignUp.attrs['aria-busy'],undefined);
@@ -146,4 +152,40 @@ test('toggle buttons switch forms',()=>{
   assert.equal(h.els.authForm.hidden,true);assert.equal(h.els.authSignUpForm.hidden,false);
   h.els.authShowSignIn.listeners.click();
   assert.equal(h.els.authForm.hidden,false);assert.equal(h.els.authSignUpForm.hidden,true);
+});
+
+
+test('opening the email landing URL cannot consume a code; submission uses Supabase verification',async()=>{
+  const h=harness({search:'?confirm-signup=1',verifyOtp:async()=>({data:{session:{user:{id:'test'}}}})});
+  let opened=0;
+  h.sandbox.klabsCheckLogin=async()=>{opened++;};
+  await flush();
+  assert.equal(h.els.authConfirmationForm.hidden,false);
+  assert.deepEqual(h.calls,[]);
+  h.els.authConfirmationEmail.value='a@b.co';
+  h.els.authConfirmationCode.value='012345';
+  h.els.authConfirmationForm.listeners.submit({preventDefault(){}});
+  await flush();
+  assert.equal(h.calls.length,1);
+  assert.deepEqual(JSON.parse(JSON.stringify(h.calls[0])),{verifyOtp:{email:'a@b.co',token:'012345',type:'email'}});
+  assert.equal(opened,1);
+  assert.equal(h.els.authConfirmationCode.value,'');
+});
+
+test('invalid or used signup code stays on recovery; resend is neutral and rate limited',async()=>{
+  const h=harness({verifyOtp:async()=>({error:{code:'otp_expired'}}),resend:async()=>({error:{status:400,message:'User not found'}})});
+  h.els.authShowConfirmation.listeners.click();
+  h.els.authConfirmationEmail.value='a@b.co';
+  h.els.authConfirmationCode.value='123456';
+  h.els.authConfirmationForm.listeners.submit({preventDefault(){}});
+  await flush();
+  assert.match(h.els.authMessage.textContent,/invalid, expired or already used/);
+  h.els.authResendConfirmation.listeners.click();
+  await flush();
+  assert.equal(h.calls[1].resend.type,'signup');
+  assert.match(h.els.authMessage.textContent,/If this address needs confirmation/);
+  assert.equal(h.els.authConfirmationCode.value,'');
+  h.els.authResendConfirmation.listeners.click();
+  assert.equal(h.calls.length,2);
+  assert.match(h.els.authMessage.textContent,/wait a minute/);
 });
