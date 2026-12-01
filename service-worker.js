@@ -86,9 +86,13 @@ function installAppShell(){
 		const url=new URL(assetPath,SCOPE_URL);
 		const fetchUrl=new URL(url.toString());
 		fetchUrl.searchParams.set('shell',APP_SHELL_VERSION);
-		return fetch(new Request(fetchUrl.toString(),{cache:'reload'})).then((response)=>{
+		return fetch(new Request(fetchUrl.toString(),{cache:'reload'})).then(async(response)=>{
 			if(!response || response.status!==200)throw new Error(`App shell file ${assetPath||'index'} could not be downloaded.`);
-			return [url.toString(),response];
+			// Fetch resolves at the headers. Drain each body now so it cannot hold a connection
+			// while other assets are queued. Cache only after every body has arrived.
+			const cacheResponse=response.clone();
+			await response.arrayBuffer();
+			return [url.toString(),cacheResponse];
 		});
 	})).then((downloaded)=>caches.open(CACHE).then((cache)=>Promise.all(downloaded.map(([key,response])=>cache.put(key,response)))));
 }

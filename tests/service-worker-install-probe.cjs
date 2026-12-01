@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const http = require('node:http');
 const path = require('node:path');
+const vm = require('node:vm');
 const { installBrowserServiceWorker } = require('./browser-service-worker.cjs');
 
 const root = path.resolve(__dirname, '..');
@@ -26,12 +27,75 @@ self.addEventListener('fetch', event => {
 });
 `;
 
+// Model a browser connection pool whose slots stay occupied until the response bodies are read.
+async function probeBackpressure(source, expectedCount) {
+  const queue = [];
+  const cached = new Map();
+  let available = 3;
+  let completed = 0;
+  let install;
+  const drainQueue = () => {
+    while (available && queue.length) {
+      available--;
+      const { request, resolve } = queue.shift();
+      const response = new Response(request.url);
+      const read = response.arrayBuffer.bind(response);
+      response.arrayBuffer = async () => {
+        const bytes = await read();
+        completed++;
+        available++;
+        drainQueue();
+        return bytes;
+      };
+      resolve(response);
+    }
+  };
+  vm.runInNewContext(source, {
+    self: {
+      registration: { scope: 'https://studio.example/' },
+      addEventListener(name, listener) { if (name === 'install') install = listener; },
+      skipWaiting() {},
+    },
+    URL, Request,
+    fetch: (request) => new Promise((resolve) => {
+      queue.push({ request, resolve });
+      drainQueue();
+    }),
+    caches: { open: async () => ({
+      async put(url, response) {
+        assert.equal(completed, expectedCount, 'all response bodies must arrive before caching the release');
+        cached.set(url, await response.text());
+      },
+    }) },
+  });
+  let installation;
+  install({ waitUntil(promise) { installation = promise; } });
+  let timer;
+  try {
+    await Promise.race([
+      installation,
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error(
+          `Connection pool stalled: ${completed} bodies read, ${queue.length} requests queued`
+        )), 1000);
+      }),
+    ]);
+  } finally {
+    clearTimeout(timer);
+  }
+  assert.equal(cached.size, expectedCount);
+  assert.ok(cached.get('https://studio.example/kr-guide-layout/index.html').includes('?shell='));
+  console.log(`PASS: precache drained and stored all ${expectedCount} assets with three available connections`);
+}
+
 async function main() {
   const source = await fs.readFile(path.join(root, 'service-worker.js'), 'utf8');
   const version = /const APP_SHELL_VERSION='([^']+)'/.exec(source)[1];
   const manifest = source.match(/const APP_SHELL_ASSETS=\[([\s\S]*?)\];/)[1];
   const shellPaths = [...manifest.matchAll(/^\s*'([^']*)',?$/gm)].map((match) => '/' + match[1]);
   await Promise.all(shellPaths.map((asset) => fs.access(path.join(root, asset === '/' ? 'index.html' : asset))));
+  await probeBackpressure(source, shellPaths.length);
+  if (process.argv.includes('--model-only')) return;
 
   const requests = [];
   const server = http.createServer(async (req, res) => {

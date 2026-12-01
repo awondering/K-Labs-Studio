@@ -16,7 +16,7 @@ class FakeRequest{
     this.cache=options.cache||input.cache||'default';
   }
 }
-const response=(body,status=200)=>({status,type:'basic',body,clone(){return response(body,status);}});
+const response=(body,status=200)=>({status,type:'basic',body,async arrayBuffer(){return new TextEncoder().encode(body).buffer;},clone(){return response(body,status);}});
 
 function harness(){
   const listeners={};
