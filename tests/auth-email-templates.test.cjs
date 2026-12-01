@@ -40,8 +40,9 @@ test('each email uses exactly the Supabase variables for its type, in Go-templat
       assert.doesNotMatch(html, /ConfirmationURL|TokenHash/);
       if (t.codeLink) assert.ok(html.includes(`href="${emails.SIGNUP_URL}"`));
     } else {
-      assert.equal((html.match(/href="\{\{ \.ConfirmationURL \}\}"/g) || []).length, 2, `${t.file}: button and plain fallback link`);
-      assert.match(visible(html), /If the button doesn’t work, copy this link into your browser\. It opens Supabase, the service that manages K-Labs Studio sign-ins, which then returns you to studio\.klabs\.co\.nz:\s+\{\{ \.ConfirmationURL \}\}/);
+      assert.equal((html.match(/href="\{\{ \.ConfirmationURL \}\}"/g) || []).length, 1, `${t.file}: secure button only`);
+      assert.doesNotMatch(visible(html), /ConfirmationURL|TokenHash|copy this link/i, t.file);
+      assert.ok(visible(html).includes(t.action.recovery), `${t.file}: replacement instructions`);
     }
   }
   assert.ok(read('change-email.html').includes('{{ .NewEmail }}'));
@@ -88,7 +89,7 @@ test('wording: plain subjects; no expiry periods or invented security promises; 
   for (const t of emails.TEMPLATES) {
     assert.ok(t.subject.length <= 50 && !/\{\{|[!]/.test(t.subject), t.subject);
     const text = visible(read(t.file));
-    assert.doesNotMatch(t.codeLink ? text.replace("one-time code", "code") : text, /expir|minute|hour|\b24\b|valid for|valid until|only once|single use|one-time|guarantee|encrypted|100%|never ask/i, t.file);
+    assert.doesNotMatch(t.codeLink ? text.replace("one-time code", "code") : text, /expires in|minute|hour|\b24\b|valid for|valid until|only once|single use|one-time|guarantee|encrypted|100%|never ask/i, t.file);
     assert.ok(text.includes(t.security) || text.includes(t.security.replace(/’/g, '’')), `${t.file}: security note`);
     assert.ok(text.includes(t.reason), `${t.file}: why it was sent`);
   }
@@ -109,12 +110,13 @@ test('flow wording matches Studio as deployed: reset and invitation open Studio 
   assert.match(fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8'), /<button id="authForgotPassword" type="button">Forgot password\?<\/button>/);
 });
 
-test('rendered with synthetic data: every variable filled, long addresses and links wrap', () => {
+test('rendered with synthetic data: addresses wrap and tokens stay out of visible URLs', () => {
   for (const t of emails.TEMPLATES) {
     const out = renderWith(read(t.file));
     assert.doesNotMatch(out, /\{\{|\}\}/, t.file);
     if (t.variables.includes('.Email')) assert.ok(out.includes(`word-break:break-word;overflow-wrap:anywhere;">${SYNTHETIC['.Email']}</span>`), t.file);
-    if (!t.code) assert.match(out, /word-break:break-all;">https:\/\/example-project\.supabase\.co/);
+    assert.doesNotMatch(visible(out), /example-project\.supabase\.co|auth\/v1\/verify|token=SYNTHETIC/, t.file);
+    if (!t.code) assert.ok(out.includes(`href="${SYNTHETIC['.ConfirmationURL']}"`), t.file);
     if (t.code) assert.match(out, /letter-spacing:0\.3em;color:#f1eee7;">123456<\/td>/);
   }
 });
