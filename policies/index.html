@@ -12,13 +12,21 @@
   <link rel="stylesheet" href="../css/layout.css" />
   <link rel="stylesheet" href="../css/studio.css" />
   <link rel="stylesheet" href="../css/knowledge.css" />
+  <style>
+    .studio-policies a:any-link { color: var(--ds-text-strong); }
+    .studio-policies .knowledge-crumbs { gap: var(--ds-space-2) var(--ds-space-6); }
+    .studio-policies .knowledge-crumbs a:any-link { color: var(--titanium); }
+    .studio-policies .knowledge-crumbs a:is(:hover, :focus-visible) { color: var(--ds-text-strong); }
+    .studio-policies .knowledge-article__section a { text-underline-offset: .2em; }
+  </style>
 </head>
-<body class="knowledge-public">
+<body class="knowledge-public studio-policies">
   <header class="topbar">
     <a class="brand-lockup" href="../">
       <img src="../assets/logo.svg" alt="" class="brand-mark" />
       <span class="brand-copy"><strong>K-Labs Studio</strong></span>
     </a>
+    <a class="knowledge-back-to-studio" href="../">Back to Studio</a>
   </header>
   <main class="knowledge-public__main">
     <article class="knowledge-article">
@@ -26,15 +34,16 @@
       <nav class="knowledge-crumbs" aria-label="Studio policies">
         <a href="#terms">Terms of Service</a>
         <a href="#privacy">Privacy Policy</a>
-        <a href="#subscriptions">Subscriptions and refunds</a>
+        <a href="#subscriptions">Subscriptions and Cancellation</a>
         <a href="#calculations">Rod calculations</a>
+        <a href="#contact">Contact</a>
       </nav>
 
       <section class="knowledge-article__section" aria-labelledby="terms">
         <h2 id="terms" class="knowledge-article__heading">Terms of Service</h2>
         <p>K-Labs provides Studio from Waitakaruru, Thames, Waikato, New Zealand, for planning rod builds, managing job records and preparing customer documents.</p>
         <p>Keep your sign-in details secure and use Studio only for work you are authorised to carry out. Use customer and business information only where you have permission or another lawful basis to do so. You retain the rights you hold in the records you enter. We use those records to provide Studio, including saving, syncing and displaying them for your account.</p>
-        <p>Check your prices, tax, measurements and customer documents before using or sending them. Keep copies of important records using Studio’s data export. For support or to report a problem, use the <a href="https://klabs.co.nz/contact-page/">K-Labs contact form</a> or call <a href="tel:+64275544660">+64 27 554 4660</a>.</p>
+        <p>Check your prices, tax, measurements and customer documents before using or sending them. Keep copies of important records using Studio’s data export.</p>
         <p>These terms preserve your rights and remedies under applicable law, including the New Zealand Consumer Guarantees Act where it applies.</p>
       </section>
 
@@ -43,21 +52,25 @@
         <p>K-Labs handles personal information when you use Studio. We use your name and country to identify your account, and your email and sign-in details to create, verify and protect it. These details are required to register. If you subscribe, we use subscription and payment status to manage access. We use the business and job records you enter to provide build, quoting, document and sync features. Customer names, contact details and delivery addresses are optional.</p>
         <p>Studio stores account and sync information in Supabase and can store signed-in work on your device. Stripe handles subscription checkout and billing. Enter card details on Stripe’s hosted pages. Email providers help deliver verification and account messages. Resend sends access grant and revocation notices and stores message data in the United States. Other service providers may also process information outside New Zealand. Sign out on shared devices and store exports securely.</p>
         <p>If you use Studio to record another person’s information, make sure they receive any privacy notice required for your use of it. You can share this policy with them. They can contact K-Labs about information supplied by a builder. K-Labs remains responsible for any notice it is required to give.</p>
-        <p>To ask for access to or correction of your personal information, request account closure, or raise a privacy concern, use the <a href="https://klabs.co.nz/contact-page/">K-Labs contact form</a> and mark your message for privacy. Leave customer details and card information out of your first message.</p>
         <p>Cancelling a subscription leaves your account and records in place. If you want to close your account, contact us and export any records you need first. Account deletion removes your sign-in and linked cloud records. Copies may remain in backups, offline on your devices or in files you exported. We may retain information as needed to meet legal obligations or resolve disputes.</p>
       </section>
 
       <section class="knowledge-article__section" aria-labelledby="subscriptions">
-        <h2 id="subscriptions" class="knowledge-article__heading">Subscriptions, cancellation and refunds</h2>
+        <h2 id="subscriptions" class="knowledge-article__heading">Subscriptions and Cancellation</h2>
         <p>Studio offers recurring monthly and annual subscriptions. Review the price, currency and billing interval shown in Stripe Checkout before paying. Your plan renews automatically at the price, currency and interval shown at checkout unless you cancel before renewal. Paid access starts when Studio receives payment confirmation from Stripe.</p>
-        <p>To stop renewal, use <strong>Manage billing</strong> in Studio and confirm cancellation before the renewal date. If you cannot access Manage billing, <a href="https://klabs.co.nz/contact-page/">contact K-Labs</a> for help. Access continues until the end of the period you have paid for. If a renewal payment fails, access ends at the paid-through date unless Stripe confirms a new paid period. Cancellation does not delete your saved Studio records. Export any records you need before paid access ends.</p>
-        <p>Cancelling renewal does not automatically refund the current period. <a href="https://klabs.co.nz/contact-page/">Contact K-Labs</a> about an incorrect charge, a service problem or an applicable right to withdraw. Refunds and other remedies are available where required by applicable law.</p>
+        <p>To stop renewal, use <strong>Manage billing</strong> in Studio and confirm cancellation before the renewal date. If you cannot access Manage billing, see Contact K-Labs Studio below for help. Access continues until the end of the period you have paid for. If a renewal payment fails, access ends at the paid-through date unless Stripe confirms a new paid period. Cancellation does not delete your saved Studio records. Export any records you need before paid access ends.</p>
+        <p>Subscriptions are non-refundable for a change of mind or unused subscription time, except where applicable law requires otherwise. This does not limit any mandatory consumer rights, including any right to withdraw, receive a refund or obtain another remedy.</p>
       </section>
 
       <section class="knowledge-article__section" aria-labelledby="calculations">
         <h2 id="calculations" class="knowledge-article__heading">Rod calculation guidance and liability</h2>
         <p>Studio’s guide layouts, spacing, wrap lengths and cut templates are planning aids. Results depend on your measurements, units, blank, components and build method. They do not certify a finished rod or its safe load.</p>
         <p>Check the output against the blank and component makers’ guidance. Verify placement and fit on the actual blank before cutting, gluing or wrapping. Use appropriate bench and load tests before relying on the finished rod. These limits on what the calculations can establish do not limit any rights or remedies you have under applicable law.</p>
+      </section>
+      <section class="knowledge-article__section" aria-labelledby="contact">
+        <h2 id="contact" class="knowledge-article__heading">Contact K-Labs Studio</h2>
+        <p>Use the <a href="https://klabs.co.nz/contact-page/">K-Labs contact form</a> or call <a href="tel:+64275544660">+64 27 554 4660</a> for support, billing help, a disputed charge, a service problem or an applicable right to withdraw.</p>
+        <p>Use the same form to ask for access to or correction of your personal information, request account closure, or raise a privacy concern. Mark your message for privacy and leave customer details and card information out of your first message.</p>
       </section>
     </article>
   </main>
