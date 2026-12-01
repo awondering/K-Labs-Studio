@@ -15835,7 +15835,7 @@ function issuedInvoiceForDisplay(issued=quote&&quote.issuedInvoice){
     number:issued.number,...(issued.displayNumber?{displayNumber:issued.displayNumber}:{}),issuedDate:issued.issuedDate,
     buildId:issued.buildId,businessName:issued.businessName,brand:issued.brand,
     currency:issued.currency||current.currency,total:issued.total,
-    tax:samePrice?current.tax:issued.tax,
+    tax:issued.tax,
     delivery:samePrice?current.delivery:roundMoney(numberOrZero(issued.delivery)),
     payments:JSON.parse(JSON.stringify(Array.isArray(quote.payments)?quote.payments:[]))};
 }
@@ -20069,7 +20069,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('focus',()=>{refreshServerQuoteCounter();});
 // Q33 production fix: the release this code belongs to. index.html compares it with its own release the moment KLABS_UI is set.
-window.KLABS_UI_BUILD='build148-v320';
+window.KLABS_UI_BUILD='build148-v321';
 // An older page (before v279) has no such check; it names its release on the demo bar. Older page + this code: reload the whole release.
 (function checkShellRelease(){
   if(window.KLABS_SHELL_BUILD)return;
