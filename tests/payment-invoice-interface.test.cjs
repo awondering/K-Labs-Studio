@@ -159,10 +159,24 @@ test('invoice preview takes focus, closes with Escape and avoids duplicate modal
   assert.equal(sheet.hidden,true);
   assert.equal(unlocks,1);
 });
-test('an issued customer document is printed using the shared stylesheet',()=>{
+test('issued preview, print and standalone PDF source retain issued tax when settings change at the same total',()=>{
   const {context,quote}=harness();
   quote.issuedInvoice=context.buildInvoiceSnapshot();
-  const markup=context.invoiceDocumentMarkup(quote.issuedInvoice,quote.issuedInvoice.payments,false);
+  const stored=JSON.stringify(quote.issuedInvoice);
+  context.activeTaxName=()=>'VAT';
+  context.activeTaxRegistrationLabel=()=>'VAT Number';
+  context.businessProfile.gstNumber='456';
+  const originalMath=context.depositMaths;
+  context.depositMaths=()=>({...originalMath(),gst:416.67,taxRate:20});
+  const shown=context.issuedInvoiceForDisplay();
+  assert.deepEqual(JSON.parse(JSON.stringify(shown.tax)),JSON.parse(stored).tax);
+  assert.equal(shown.total,2500);
+  const markup=context.invoiceDocumentMarkup(shown,quote.payments,false);
+  assert.match(markup,/GST \(15%\)<\/dt><dd>326\.09 NZD/);
+  assert.match(markup,/Total including GST<\/dt><dd>2500\.00 NZD/);
+  assert.match(markup,/GST Number: 123/);
+  assert.doesNotMatch(markup,/VAT|416\.67 NZD/);
+  assert.equal(JSON.stringify(quote.issuedInvoice),stored);
   const frame={setAttribute(){},addEventListener(name,fn){this.onLoad=fn;},remove(){this.removed=true;}};
   let printed=false,focusRestored=false,afterPrint;
   frame.contentWindow={document:{querySelector(selector){return selector.startsWith('link')?{sheet:{}}:{complete:true,naturalWidth:128};}},
@@ -184,6 +198,15 @@ test('an issued customer document is printed using the shared stylesheet',()=>{
   afterPrint();
   assert.equal(frame.removed,true);
   assert.equal(focusRestored,true);
+  assert.ok(frame.srcdoc.includes(markup), 'print uses the issued preview markup');
+
+  let pdfSource;
+  context.window.KLABS_INVOICE_PDF={
+    isStandaloneIOS:()=>true,
+    share(node){pdfSource=node.outerHTML;return Promise.resolve();}
+  };
+  context.printInvoicePreview();
+  assert.equal(pdfSource,markup,'standalone PDF receives the same issued preview');
 });
 test('printing a draft preserves the warning without issuing or writing an invoice',()=>{
   const {context,quote}=harness();
@@ -288,4 +311,18 @@ test('after a price change the issued invoice keeps the amount invoiced (and its
   assert.equal(shown.total,2000);
   assert.equal(shown.tax.amount,260.87);
   assert.equal(shown.payments.length,quote.payments.length);
+});
+
+
+test('an issued invoice without tax stays untaxed after tax is enabled at the same total',()=>{
+  const {context,quote}=harness();
+  context.quoteTaxAvailable=()=>false;
+  quote.issuedInvoice=context.buildInvoiceSnapshot();
+  context.quoteTaxAvailable=()=>true;
+  const shown=context.issuedInvoiceForDisplay();
+  assert.equal(shown.tax,null);
+  assert.equal(shown.total,2500);
+  const markup=context.invoiceDocumentMarkup(shown,quote.payments,false);
+  assert.doesNotMatch(markup,/Total including|GST \(15%\)/);
+  assert.match(context.customerInvoicePreviewMarkup(),/GST \(15%\)/,'unissued previews still use current tax');
 });
