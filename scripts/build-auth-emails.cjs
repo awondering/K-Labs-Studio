@@ -51,7 +51,7 @@ const TEMPLATES = [
     preheader: 'Choose a new password for your K-Labs Studio account.',
     heading: 'Reset your password',
     paragraphs: [`We received a request to reset the password for ${addr('.Email')}.`],
-    action: { label: 'Choose new password', note: 'The button opens Studio, where you can choose your new password.' },
+    action: { label: 'Choose new password', note: 'The button opens Studio, where you can choose your new password.', recovery: 'If this link has expired or does not work, open Studio and choose Forgot password to request a new email.' },
     security: 'If you didn’t ask to reset your password, you can ignore this email. Your password stays the same unless you choose a new one.',
     reason: 'You received this email because a password reset was requested for this address.',
     variables: ['.ConfirmationURL', '.Email'],
@@ -62,7 +62,7 @@ const TEMPLATES = [
     preheader: 'Accept your invitation and create your password.',
     heading: 'You’re invited',
     paragraphs: [`You’ve been invited to join K-Labs Studio, the custom rod building suite, as ${addr('.Email')}.`],
-    action: { label: 'Accept invitation', note: 'The button opens Studio, where you create your password to finish setting up your account.' },
+    action: { label: 'Accept invitation', note: 'The button opens Studio, where you create your password to finish setting up your account.', recovery: 'If this invitation has expired or does not work, ask the person who invited you to send a new invitation.' },
     security: 'If you weren’t expecting this invitation, you can ignore this email.',
     reason: 'You received this email because an invitation to K-Labs Studio was sent to this address.',
     variables: ['.ConfirmationURL', '.Email'],
@@ -73,7 +73,7 @@ const TEMPLATES = [
     preheader: 'Confirm the change to your account’s email address.',
     heading: 'Confirm your email change',
     paragraphs: [`A request was made to change the email address for a K-Labs Studio account from ${addr('.Email')} to ${addr('.NewEmail')}.`],
-    action: { label: 'Confirm change', note: 'The button confirms this request and opens Studio.' },
+    action: { label: 'Confirm change', note: 'The button confirms this request and opens Studio.', recovery: 'If this link has expired or does not work, contact K-Labs through the Studio website for help with the email change.' },
     security: 'If you didn’t request this change, don’t open the link. To protect your account, use Forgot password on the Studio sign-in screen to set a new password.',
     reason: 'You received this email because an email address change was requested for a K-Labs Studio account that uses this address.',
     variables: ['.ConfirmationURL', '.Email', '.NewEmail'],
@@ -84,7 +84,7 @@ const TEMPLATES = [
     preheader: 'Use this link to sign in to K-Labs Studio.',
     heading: 'Sign in to K-Labs Studio',
     paragraphs: [`Use the button below to sign in as ${addr('.Email')}.`],
-    action: { label: 'Sign in', note: 'The button signs you in and opens Studio.' },
+    action: { label: 'Sign in', note: 'The button signs you in and opens Studio.', recovery: 'If this link has expired or does not work, sign in to Studio with your password or choose Forgot password.' },
     security: 'If you didn’t try to sign in, you can ignore this email. Don’t forward it: the link signs in to your account.',
     reason: 'You received this email because a sign-in link was requested for this address.',
     variables: ['.ConfirmationURL', '.Email'],
@@ -124,10 +124,10 @@ function codeBlock() {
 
 function render(t) {
   const codeLink = t.codeLink ? `${button('Open K-Labs Studio', t.codeLink)}
-              ${p('The link opens studio.klabs.co.nz. Enter the code there, or use the Check your email screen you already have open.', `font-size:14px;color:${C.muted};`)}` : '';
+              ${p('The button opens Studio. Enter the code there or on the Check your email screen. If the code has expired, choose Resend confirmation email in Studio.', `font-size:14px;color:${C.muted};`)}` : '';
   const action = t.code ? codeBlock() + codeLink : `${button(t.action.label)}
               ${p(t.action.note, `font-size:14px;color:${C.muted};margin:0 0 16px;`)}
-              ${p(`If the button doesn’t work, copy this link into your browser. It opens Supabase, the service that manages K-Labs Studio sign-ins, which then returns you to studio.klabs.co.nz:<br><a href="{{ .ConfirmationURL }}" target="_blank" style="color:${C.link};text-decoration:underline;word-break:break-all;">{{ .ConfirmationURL }}</a>`, `font-size:13px;line-height:1.55;color:${C.muted};margin:0;`)}`;
+              ${p(t.action.recovery, `font-size:13px;line-height:1.55;color:${C.muted};margin:0;`)}`;
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -203,14 +203,14 @@ ${rows}
 
 - Signup confirmation uses a one-time code and a plain link to ${SIGNUP_URL}. Opening the link cannot
   confirm the account. Keep the existing Confirm sign up template until the Studio confirmation screen is deployed,
-  then replace only Confirm sign up. Verify with an owner-controlled signup and resend. Keep click tracking off.
-- Other email links use \`{{ .ConfirmationURL }}\`, which Supabase builds with the redirect Studio requested.
-  Reauthentication sends a code.
+  then install the new Confirm sign up template. Verify with an owner-controlled signup and resend.
+- Other email action buttons use \`{{ .ConfirmationURL }}\` in the button destination only. Supabase validates the
+  link and returns to Studio. Each email explains how to request a replacement. Reauthentication sends a code.
 - Check the current Email OTP expiration in Supabase Authentication > Sign In / Providers > Email.
   This is shared with recovery, invitations and other email links. The signup fix does not extend it.
 - One image: the canonical K-Labs Studio mark, hosted at ${LOGO_URL} (from \`assets/logo.svg\`). Deploy Studio
   before installing these templates so the image is live. If images are blocked, the K-Labs Studio wordmark beside it still shows.
-- No web fonts, scripts or other external files. The only other link is ${STUDIO_URL}.
+- No web fonts, scripts or other external files. The footer links to ${STUDIO_URL}.
 - Email click tracking must stay **off** for the sending domain: Supabase notes that tracking rewrites links and the
   rewritten links do not work.
 `;

@@ -17,13 +17,13 @@ Install in Supabase → Authentication → Emails → Templates. For each email,
 
 - Signup confirmation uses a one-time code and a plain link to https://studio.klabs.co.nz/?confirm-signup=1. Opening the link cannot
   confirm the account. Keep the existing Confirm sign up template until the Studio confirmation screen is deployed,
-  then replace only Confirm sign up. Verify with an owner-controlled signup and resend. Keep click tracking off.
-- Other email links use `{{ .ConfirmationURL }}`, which Supabase builds with the redirect Studio requested.
-  Reauthentication sends a code.
+  then install the new Confirm sign up template. Verify with an owner-controlled signup and resend.
+- Other email action buttons use `{{ .ConfirmationURL }}` in the button destination only. Supabase validates the
+  link and returns to Studio. Each email explains how to request a replacement. Reauthentication sends a code.
 - Check the current Email OTP expiration in Supabase Authentication > Sign In / Providers > Email.
   This is shared with recovery, invitations and other email links. The signup fix does not extend it.
 - One image: the canonical K-Labs Studio mark, hosted at https://studio.klabs.co.nz/assets/email/k-labs-studio-mark-144.png (from `assets/logo.svg`). Deploy Studio
   before installing these templates so the image is live. If images are blocked, the K-Labs Studio wordmark beside it still shows.
-- No web fonts, scripts or other external files. The only other link is https://studio.klabs.co.nz/.
+- No web fonts, scripts or other external files. The footer links to https://studio.klabs.co.nz/.
 - Email click tracking must stay **off** for the sending domain: Supabase notes that tracking rewrites links and the
   rewritten links do not work.
