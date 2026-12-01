@@ -1,0 +1,80 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { test } = require('node:test');
+const vm = require('node:vm');
+
+const read = (file) => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+const policies = read('policies/index.html');
+const app = read('index.html');
+
+test('public policy page includes every section and uses the canonical Studio logo', () => {
+  for (const id of ['terms', 'privacy', 'subscriptions', 'calculations']) {
+    assert.match(policies, new RegExp(`<h2 id="${id}"`));
+  }
+  assert.match(policies, /<img src="\.\.\/assets\/logo\.svg"/);
+  assert.doesNotMatch(policies, /<script|<form/);
+  for (const [, href] of policies.matchAll(/href="\.\.\/([^"#]+)"/g)) {
+    assert.ok(read(href), href);
+  }
+});
+
+test('signup and rod tools link to the relevant sections without navigating away from their current state', () => {
+  const signup = app.match(/<form id="authSignUpForm"[\s\S]*?<\/form>/)?.[0] || '';
+  for (const id of ['terms', 'privacy']) {
+    assert.match(signup, new RegExp(`href="policies/#${id}" target="_blank" rel="noopener noreferrer"`));
+    assert.ok(signup.indexOf(`policies/#${id}`) < signup.indexOf('id="authSignUp"'));
+  }
+  assert.match(signup, /By creating an account, you agree to the .*Terms of Service/);
+  assert.doesNotMatch(signup, /type="checkbox"/);
+  for (const screen of ['workshopLandingScreen', 'layoutScreen']) {
+    const section = app.slice(app.indexOf(`id="${screen}"`), app.indexOf('</section>', app.indexOf(`id="${screen}"`)));
+    assert.match(section, /href="policies\/#calculations" target="_blank" rel="noopener noreferrer"/, screen);
+  }
+  assert.match(app, /href="policies\/">Studio Policies<\/a>/);
+});
+
+test('policy describes paid-period cancellation without an absolute refund exclusion', () => {
+  assert.match(policies, /Access continues until the end of the period you have paid for/);
+  assert.match(policies, /Refunds and other remedies are available where required by applicable law/);
+  assert.match(policies, /renew[s]? automatically.*cancel before renewal/);
+  assert.match(policies, /applicable right to withdraw/);
+  assert.doesNotMatch(policies, /all payments are non-refundable|no refunds/i);
+});
+
+function billingHarness() {
+  function node(tag) {
+    return {
+      tag, attrs: {}, children: [], textContent: '', dataset: {}, classList: { add() {} }, listeners: {},
+      append(...items) { this.children.push(...items); },
+      appendChild(item) { this.append(item); },
+      replaceChildren() { this.children = []; },
+      setAttribute(key, value) {
+        this.attrs[key] = value;
+        if (key === 'data-billing-currency') this.dataset.billingCurrency = value;
+      },
+      addEventListener(event, listener) { this.listeners[event] = listener; }
+    };
+  }
+  const window = { KLABS_SUPABASE_CLIENT: { functions: { invoke() { throw new Error('Rendering must not call Stripe'); } } } };
+  vm.runInNewContext(read('js/billing.js'), { window, document: { createElement: node } });
+  const links = (item) => [item, ...item.children.flatMap(links)];
+  return (state) => {
+    const container = node('div');
+    window.KLABS_BILLING.render(container, state);
+    return links(container);
+  };
+}
+
+test('billing renders one policy link for plans and Manage billing, with existing actions intact', () => {
+  const render = billingHarness();
+  for (const nodes of [render({}), render({ sub: { status: 'active', stripe_customer_id: 'synthetic' } })]) {
+    const policy = nodes.filter(({ tag, attrs }) => tag === 'a' && attrs.href === 'policies/#subscriptions');
+    assert.equal(policy.length, 1);
+    assert.equal(policy[0].attrs.rel, 'noopener noreferrer');
+    assert.equal(policy[0].attrs.target, '_blank');
+    const actions = nodes.filter(({ attrs }) => 'data-billing-plan' in attrs || 'data-billing-manage' in attrs);
+    assert.ok(actions.length);
+    assert.ok(actions.every(({ listeners }) => typeof listeners.click === 'function'));
+  }
+});

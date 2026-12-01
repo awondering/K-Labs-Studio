@@ -14559,3 +14559,16 @@ body.klabs-read-only #app [data-write-action] { opacity:.5;pointer-events:none; 
 }
 #settingsScreen .settings-profile div.settings-profile__field{justify-content:normal}
 #settingsScreen .settings-profile div.settings-profile__actions{justify-content:flex-end}
+
+/* Policy links use the existing secondary text colour and allow wrapping on a phone. */
+.studio-policy-links{
+  color:var(--ds-text-muted);
+  font-size:12px;
+  line-height:1.5;
+}
+.studio-policy-links a,
+a.studio-policy-links{
+  color:var(--ds-text-strong);
+  text-decoration:underline;
+  text-underline-offset:.2em;
+}
