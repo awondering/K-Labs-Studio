@@ -44,7 +44,7 @@
   // or balance is only meaningful for the exact set of inputs it was calculated from. They are therefore never merged field by
   // field from two devices. The pattern also catches pricing fields added later.
   const PRICING_KEYS = new Set(["components", "blankCost", "blankId", "blankName", "blankMaker", "blankSeries", "blankSku", "jobType",
-    "fulfilmentMethod"]);
+    "fulfilmentMethod", "jobCurrency"]);
   const PRICING_PATTERN = /^(labour|freight|packaging|delivery|markup|margin|target|pricing|final|natural|price|tax|gst|include(Gst|Tax)|deposit)/i;
   const isPricing = (key) => PRICING_KEYS.has(key) || PRICING_PATTERN.test(key);
   function strip(record) {

@@ -379,14 +379,27 @@ function save(){
 }
 function saveQuoteCurrent(){return Store.set(quoteCurrentStorageKey(),quote)}
 function numberOrZero(value){const parsed=Number(value);return Number.isFinite(parsed)?parsed:0}
-function normalizeCurrency(value){
+function normalizeCurrency(value,fallback='NZD'){
   const next=String(value||'').trim().toUpperCase();
-  return CURRENCY_OPTIONS.some((option)=>option.code===next)?next:'NZD';
+  return CURRENCY_OPTIONS.some((option)=>option.code===next)?next:fallback;
 }
-function activeCurrencyCode(){return normalizeCurrency(typeof studioSettings!=='undefined'&&studioSettings&&studioSettings.currency)}
-function activeCurrencySymbol(){return CURRENCY_OPTIONS.find((option)=>option.code===activeCurrencyCode()).symbol}
-function currency(value){return activeCurrencySymbol()+numberOrZero(value).toFixed(2)}
-function currencyWithCode(value){return `${currency(value)} ${activeCurrencyCode()}`}
+function activeCurrencyCode(job){
+  const settings=typeof studioSettings!=='undefined'?studioSettings:null;
+  const current=normalizeCurrency(settings?.currency);
+  if(!job)return current;
+  return normalizeCurrency(job.issuedInvoice?.currency,'')
+    ||normalizeCurrency(job.jobCurrency,'')
+    ||normalizeCurrency(settings?.legacyJobCurrency,current);
+}
+function activeCurrencySymbol(job){return CURRENCY_OPTIONS.find((option)=>option.code===activeCurrencyCode(job)).symbol}
+function currency(value,job=typeof quote!=='undefined'?quote:null){return activeCurrencySymbol(job)+numberOrZero(value).toFixed(2)}
+function currencyWithCode(value,job=typeof quote!=='undefined'?quote:null){return `${currency(value,job)} ${activeCurrencyCode(job)}`}
+function applyAccountCurrency(value){
+  const previous=activeCurrencyCode();
+  const next=normalizeCurrency(value);
+  if(next!==previous && !normalizeCurrency(studioSettings.legacyJobCurrency,''))studioSettings.legacyJobCurrency=previous;
+  studioSettings.currency=next;
+}
 function normalizeMeasurementUnits(value){
   const next=String(value||'').trim().toLowerCase();
   return MEASUREMENT_UNIT_VALUES.includes(next)?next:'metric';
@@ -475,7 +488,7 @@ function saveStudioSettings(){
   try {
     const storageKey=studioSettingsStorageKey();
     const previous=normalizeStudioSettings(Store.get(storageKey,{}));
-    Store.set(storageKey,studioSettings);
+    if(Store.set(storageKey,studioSettings)===false)return false;
     window.KLABS_SETTINGS_SYNC?.notifySettingsChanged?.({studioSettings:settingsObjectPatch(previous,studioSettings)});
     return true;
   } catch(error) {
@@ -4104,7 +4117,7 @@ function legacyLabourLineText(source){
   const cost=savedLabourCost(source);
   if(!(cost>0))return '';
   const hours=numberOrZero(source.labourHours);
-  return `Includes saved labour: ${String(hours)} h × ${currency(numberOrZero(source.labourRate))} = ${currency(cost)}`;
+  return `Includes saved labour: ${String(hours)} h × ${currency(numberOrZero(source.labourRate),source)} = ${currency(cost,source)}`;
 }
 function homeRodElement(){return $('homeLivingRod');}
 function homeRodLedPositions(){
@@ -4233,6 +4246,7 @@ function newQuoteTemplate(){
     id:'',
     buildNumber:'',
     quoteNumber:'',
+    jobCurrency:activeCurrencyCode(),
     customerName:'',company:'',phone:'',email:'',buildName:'',estimatedCompletionDate:'',notes:'',
     addressLine1:'',addressLine2:'',suburbLocality:'',cityTown:'',regionState:'',postcode:'',country:'New Zealand',
     blankId:'',blankName:'',blankMaker:'',blankSeries:'',blankLength:'',blankPower:'',blankAction:'',blankPieces:'',blankCost:0,blankSku:'',blankNotes:'',
@@ -4905,6 +4919,9 @@ function normalizePricingDriver(value){
 function normalizeQuote(inputQuote){
   const base=newQuoteTemplate();
   const merged={...base,...(inputQuote||{})};
+  const storedCurrency=normalizeCurrency(inputQuote?.issuedInvoice?.currency,'')||normalizeCurrency(inputQuote?.jobCurrency,'');
+  if(storedCurrency)merged.jobCurrency=storedCurrency;
+  else delete merged.jobCurrency;
   const components=Array.isArray(inputQuote&&inputQuote.components)&&inputQuote.components.length?inputQuote.components:[{category:'',description:'',supplier:'',cost:0}];
   merged.components=normalizeUniqueComponents(components,{keepDraftRows:true});
   const hasStoredTaxEnabled=(inputQuote&&typeof inputQuote.taxEnabled==='boolean');
@@ -8777,8 +8794,8 @@ function renderStudioComponentsLibrary(){
         const buyValue=record&&record.unitCost!==undefined?numberOrZero(record.unitCost):(record&&record.cost!==undefined?numberOrZero(record.cost):undefined);
         const sellValue=record&&record.unitPrice!==undefined?numberOrZero(record.unitPrice):undefined;
         const priceBits=[];
-        if(buyValue!==undefined)priceBits.push(`<span class="studio-components-price studio-components-price--buy">BUY ${currency(buyValue)}</span>`);
-        if(sellValue!==undefined)priceBits.push(`<span class="studio-components-price studio-components-price--sell">SELL ${currency(sellValue)}</span>`);
+        if(buyValue!==undefined)priceBits.push(`<span class="studio-components-price studio-components-price--buy">BUY ${currency(buyValue,null)}</span>`);
+        if(sellValue!==undefined)priceBits.push(`<span class="studio-components-price studio-components-price--sell">SELL ${currency(sellValue,null)}</span>`);
         const secondaryParts=[];
         if(brand)secondaryParts.push(brand);
         if(trackStock){
@@ -13309,6 +13326,7 @@ function quoteForPersistence(currentQuote){
     .map(normalizeComponent);
   const persistedQuote=normalizeQuote({...source,components:persistedComponents});
   persistedQuote.components=persistedComponents;
+  persistedQuote.jobCurrency=activeCurrencyCode(source);
   return persistedQuote;
 }
 function savedQuoteRecords(){
@@ -15814,7 +15832,7 @@ function buildInvoiceSnapshot(preview=false){
     rod:description.title,
     rodDetails:description.details,
     components,
-    currency:activeCurrencyCode(),total:roundMoney(math.total),
+    currency:activeCurrencyCode(quote),total:roundMoney(math.total),
     delivery:roundMoney(numberOrZero(math.deliveryCharge)),
     tax:taxEnabled?{name:activeTaxName(),rate:math.taxRate,amount:roundMoney(math.gst),
       registration:registration?`${activeTaxRegistrationLabel()}: ${registration}`:''}:null,
@@ -18727,7 +18745,7 @@ function updateDepositFields(){
   const math=depositMaths();
   syncWorkshopToggleButtons(document,'[data-deposit-type]','data-deposit-type',math.depositType);
   const valueLabel=$('quoteDepositValueLabel');
-  if(valueLabel)valueLabel.textContent=math.depositType==='fixed'?`Deposit amount (${activeCurrencyCode()})`:'Deposit percent';
+  if(valueLabel)valueLabel.textContent=math.depositType==='fixed'?`Deposit amount (${activeCurrencyCode(quote)})`:'Deposit percent';
   if(valueInput){
     valueInput.max=String(math.depositType==='fixed'?math.total:100);
     valueInput.step=math.depositType==='fixed'?'0.01':'any';
@@ -19876,8 +19894,13 @@ function bindSettingsControls(){
     bindSettingsAccountGuard(currencySelect);
     currencySelect.addEventListener('change',()=>{
       if(!settingsControlCanCommit(currencySelect))return;
-      studioSettings.currency=normalizeCurrency(currencySelect.value);
+      const previous={...studioSettings};
+      applyAccountCurrency(currencySelect.value);
       const ok=saveStudioSettings();
+      if(!ok){
+        studioSettings=previous;
+        syncCurrencyControl();
+      }
       updateQuoteSummary();
       renderQuoteComponents();
       renderBuilds();
@@ -20069,7 +20092,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('focus',()=>{refreshServerQuoteCounter();});
 // Q33 production fix: the release this code belongs to. index.html compares it with its own release the moment KLABS_UI is set.
-window.KLABS_UI_BUILD='build148-v321';
+window.KLABS_UI_BUILD='build148-v322';
 // An older page (before v279) has no such check; it names its release on the demo bar. Older page + this code: reload the whole release.
 (function checkShellRelease(){
   if(window.KLABS_SHELL_BUILD)return;
