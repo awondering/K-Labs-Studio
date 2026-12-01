@@ -21,7 +21,7 @@
      a blank Total Price, old payment buttons). If Studio's code is not this release, clear the cached files and reload
      once; if that does not help, say so plainly instead of showing a half-working screen. */
   (function () {
-    var BUILD = 'build148-v324';
+    var BUILD = 'build148-v325';
     window.KLABS_SHELL_BUILD = BUILD;
     function notice(text) {
       var show = function () {
@@ -91,6 +91,7 @@
   </form>
 
   <button id="authShowSignUp" class="auth-link-button" type="button">New here? Create account</button>
+  <button id="authShowConfirmation" class="auth-link-button" type="button">Confirm email or resend</button>
 
   <form id="authSignUpForm" class="auth-form" hidden novalidate>
     <label>
@@ -120,6 +121,22 @@
     </p>
     <button id="authSignUp" type="submit">Create Account</button>
     <button id="authShowSignIn" class="auth-link-button" type="button">Back to Sign In</button>
+  </form>
+
+  <form id="authConfirmationForm" class="auth-form" hidden novalidate>
+    <h2 id="authConfirmationTitle" tabindex="-1">Check your email</h2>
+    <p class="account-access-detail">If a confirmation email was sent, enter the code below or follow the link in that email. Check spam or request a new email if it is missing or expired.</p>
+    <label>
+      Email
+      <input id="authConfirmationEmail" type="email" autocomplete="email" autocapitalize="none">
+    </label>
+    <label>
+      Confirmation code
+      <input id="authConfirmationCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10">
+    </label>
+    <button id="authConfirmEmail" type="submit">Confirm Email</button>
+    <button id="authResendConfirmation" class="auth-link-button" type="button">Resend confirmation email</button>
+    <button id="authConfirmationSignIn" class="auth-link-button" type="button">Back to Sign In</button>
   </form>
 
   <!-- Q43: opened by a valid password-reset or invitation link (the link has already signed the account in). -->
@@ -1629,7 +1646,7 @@
       </div>
     </div>
   </section>
-  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v324" hidden>
+  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v325" hidden>
     <div class="demo-dock__bar" role="status">
       <strong class="demo-dock__tag">DEMO</strong>
       <span id="demoModeMessage" class="demo-dock__message">Fictional data. Nothing here is saved, sent or synced.</span>

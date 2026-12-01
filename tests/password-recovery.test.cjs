@@ -89,8 +89,8 @@ test('markup: a dedicated Set New Password form in the sign-in screen, reusing t
   assert.equal((form.match(/type="submit"/g) || []).length, 1);
   assert.match(html, /<p id="authLead">Sign in to sync Studio across your devices\.<\/p>/);
   // The Save button shares the Create Account rule; no new one-off rule.
-  assert.match(css, /#authScreen #authSignUp,#authScreen #authSetPassword\{/);
-  assert.doesNotMatch(css.replace('#authScreen #authSignUp,#authScreen #authSetPassword{', ''), /#authSetPassword|#authNewPasswordForm|#newPassword/);
+  assert.match(css, /#authScreen #authSignUp,#authScreen #authSetPassword,#authScreen #authConfirmEmail\{/);
+  assert.doesNotMatch(css.replace('#authScreen #authSignUp,#authScreen #authSetPassword,#authScreen #authConfirmEmail{', ''), /#authSetPassword|#authNewPasswordForm|#newPassword/);
   // The ordinary sign-in screen never shows it.
   assert.match(entry, /if \(newPasswordForm\) newPasswordForm\.hidden = true;/);
   assert.match(entry, /window\.KLABS_PUBLIC_ENTRY = \{[^}]*showAuth/);
@@ -202,7 +202,7 @@ test('an expired or already-used link: the error is removed from the address and
   await settle();
   assert.deepEqual(h.calls.replaceState, ['/index.html']);
   assert.ok(!h.els.authForm.hidden && h.els.authNewPasswordForm.hidden && h.els.authScreen.style.display === 'flex');
-  assert.equal(h.els.authMessage.textContent, 'This link has expired or has already been used. Enter your email and choose Forgot password to get a new link. If you were invited, ask for a new invitation.');
+  assert.equal(h.els.authMessage.textContent, 'This link has expired or has already been used. Enter your email and choose Forgot password to get a new link. If you were invited, ask for a new invitation. For signup, choose Confirm email or resend.');
   assert.ok(h.els.authEmail.focused > 0);
   assert.equal(h.calls.applySession, 0);
 });

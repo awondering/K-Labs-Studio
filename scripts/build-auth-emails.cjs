@@ -11,6 +11,7 @@ const path = require('node:path');
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'supabase', 'templates');
 const STUDIO_URL = 'https://studio.klabs.co.nz/';
+const SIGNUP_URL = STUDIO_URL + '?confirm-signup=1';
 // Q53: the canonical mark (assets/logo.svg) as a hosted PNG, because most email clients do not show SVG. 144 px shown at 40 px.
 const LOGO_URL = 'https://studio.klabs.co.nz/assets/email/k-labs-studio-mark-144.png';
 const LOGO_SIZE = 40;
@@ -36,12 +37,13 @@ const TEMPLATES = [
     // Q53: say plainly who is writing and why, before asking for a click.
     paragraphs: [
       'Thanks for signing up to K-Labs Studio, the custom rod building suite at studio.klabs.co.nz.',
-      `Please confirm that ${addr('.Email')} is your email address to finish setting up your account.`,
+      `Use this one-time code to confirm ${addr('.Email')} in Studio. Keep the code private.`,
     ],
-    action: { label: 'Confirm email address', note: 'The button confirms your address and opens Studio.' },
+    code: true,
+    codeLink: SIGNUP_URL,
     security: 'If you didn’t create a K-Labs Studio account, you can ignore this email.',
     reason: 'You received this email because this address was used to create a K-Labs Studio account.',
-    variables: ['.ConfirmationURL', '.Email'],
+    variables: ['.Token', '.Email'],
   },
   {
     file: 'reset-password.html', dashboard: 'Reset password', subjectField: 'mailer_subjects_recovery', contentField: 'mailer_templates_recovery_content',
@@ -102,11 +104,11 @@ const TEMPLATES = [
 
 const p = (html, style = '') => `<p style="margin:0 0 16px;font-family:${FONT};font-size:16px;line-height:1.6;color:${C.text};${style}">${html}</p>`;
 
-function button(label) {
+function button(label, href = "{{ .ConfirmationURL }}") {
   return `<table role="presentation" class="kl-button" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 12px;border-collapse:separate;">
                 <tr>
                   <td align="center" bgcolor="${C.button}" style="background-color:${C.button};border:1px solid ${C.buttonEdge};border-radius:12px;">
-                    <a href="{{ .ConfirmationURL }}" target="_blank" style="display:inline-block;padding:16px 30px;font-family:${FONT};font-size:14px;line-height:18px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:${C.buttonText};text-decoration:none;border-radius:12px;">${label}</a>
+                    <a href="${href}" target="_blank" style="display:inline-block;padding:16px 30px;font-family:${FONT};font-size:14px;line-height:18px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:${C.buttonText};text-decoration:none;border-radius:12px;">${label}</a>
                   </td>
                 </tr>
               </table>`;
@@ -121,7 +123,9 @@ function codeBlock() {
 }
 
 function render(t) {
-  const action = t.code ? codeBlock() : `${button(t.action.label)}
+  const codeLink = t.codeLink ? `${button('Open K-Labs Studio', t.codeLink)}
+              ${p('The link opens studio.klabs.co.nz. Enter the code there, or use the Check your email screen you already have open.', `font-size:14px;color:${C.muted};`)}` : '';
+  const action = t.code ? codeBlock() + codeLink : `${button(t.action.label)}
               ${p(t.action.note, `font-size:14px;color:${C.muted};margin:0 0 16px;`)}
               ${p(`If the button doesn’t work, copy this link into your browser. It opens Supabase, the service that manages K-Labs Studio sign-ins, which then returns you to studio.klabs.co.nz:<br><a href="{{ .ConfirmationURL }}" target="_blank" style="color:${C.link};text-decoration:underline;word-break:break-all;">{{ .ConfirmationURL }}</a>`, `font-size:13px;line-height:1.55;color:${C.muted};margin:0;`)}`;
   return `<!DOCTYPE html>
@@ -197,9 +201,13 @@ Install in Supabase → Authentication → Emails → Templates. For each email,
 |---|---|---|---|
 ${rows}
 
-- Links use \`{{ .ConfirmationURL }}\`, which Supabase builds with the redirect Studio requested
-  (\`${STUDIO_URL}\`, the Site URL and allowed redirect), so every link returns to Studio.
-- Reauthentication sends a code (\`{{ .Token }}\`) rather than a link.
+- Signup confirmation uses a one-time code and a plain link to ${SIGNUP_URL}. Opening the link cannot
+  confirm the account. Keep the existing Confirm sign up template until the Studio confirmation screen is deployed,
+  then replace only Confirm sign up. Verify with an owner-controlled signup and resend. Keep click tracking off.
+- Other email links use \`{{ .ConfirmationURL }}\`, which Supabase builds with the redirect Studio requested.
+  Reauthentication sends a code.
+- Check the current Email OTP expiration in Supabase Authentication > Sign In / Providers > Email.
+  This is shared with recovery, invitations and other email links. The signup fix does not extend it.
 - One image: the canonical K-Labs Studio mark, hosted at ${LOGO_URL} (from \`assets/logo.svg\`). Deploy Studio
   before installing these templates so the image is live. If images are blocked, the K-Labs Studio wordmark beside it still shows.
 - No web fonts, scripts or other external files. The only other link is ${STUDIO_URL}.
@@ -222,4 +230,4 @@ if (require.main === module) {
   console.log(`Auth emails: wrote ${Object.keys(files).length} files to supabase/templates/.`);
 }
 
-module.exports = { TEMPLATES, COLORS: C, STUDIO_URL, LOGO_URL, generate, render };
+module.exports = { TEMPLATES, COLORS: C, STUDIO_URL, SIGNUP_URL, LOGO_URL, generate, render };
