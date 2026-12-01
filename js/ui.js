@@ -1495,7 +1495,7 @@ function buildGuideView(){
     angles:Array.isArray(spec.spiralAngles)?spec.spiralAngles:[],
   };
   view.rows=calcGuideLayout(+view.firstGuide,+view.guideCount,+view.targetStripper).rows||[];
-  return view;
+  return view.rows.length?view:null;
 }
 function captureSpiralGeometry(){
   const spiral=workshopToolsState.spiral;
@@ -2082,11 +2082,35 @@ function findSavedBuildTargetByRef(ref){
   const found=records.findIndex((record)=>normalizeNameKey(record&&record.buildNumber)===buildNumber);
   return found>=0?{index:found,record:records[found]}:null;
 }
+function guideSpacingWarning(layout){
+  if(!layout.reason)return '';
+  const limit=`${formatDecimal(layout.limit,3)} mm`;
+  return layout.reason==='below-minimum'
+    ?`Stripper target is too short. Use at least ${limit}, or reduce the guide count or first spacing.`
+    :`Stripper target is too far. Use at most ${limit}, or increase the guide count or first spacing.`;
+}
+function renderGuideSpacingValidation(layout){
+  const message=guideSpacingWarning(layout);
+  const warning=$('guideSpacingWarning');
+  if(warning){
+    if(warning.textContent!==message)warning.textContent=message;
+    warning.hidden=!message;
+  }
+  for(const id of ['studioRodContainer','guideSpacingPanel','guideOrientationView']){
+    const output=$(id);
+    if(output)output.hidden=!!message;
+  }
+}
 // Explicit SAVE TO BUILD & RETURN: the only place Guide Setup edits are captured onto the originating build.
 async function returnToOriginatingBuildFromGuideLayout(){
   const originBuildNumber=normalizeNameKey(layoutEntryBuildRef&&layoutEntryBuildRef.buildNumber);
   if(originBuildNumber && originBuildNumber!==normalizeNameKey(quote&&quote.buildNumber)){
     openInfoDialog('Guide Layout Not Saved','The build you came from is no longer open, so nothing was saved. Your entries are still here.');
+    return;
+  }
+  const warning=guideSpacingWarning(calcGuideLayout(+state.firstGuide,+state.guideCount,+state.targetStripper));
+  if(warning){
+    openInfoDialog('Guide Layout Not Saved',warning);
     return;
   }
   clearQuoteAutosaveTimer();
@@ -19994,6 +20018,7 @@ function bindSettingsControls(){
 }
 function render(options){
   const r=calcGuideLayout(+state.firstGuide,+state.guideCount,+state.targetStripper);
+  renderGuideSpacingValidation(r);
   const nextWorkshopIndex=Math.max(0,Math.min(state.workshopIndex,Math.max(0,r.rows.length-1)));
   if(state.workshopIndex!==nextWorkshopIndex){
     state.workshopIndex=nextWorkshopIndex;
@@ -20092,7 +20117,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('focus',()=>{refreshServerQuoteCounter();});
 // Q33 production fix: the release this code belongs to. index.html compares it with its own release the moment KLABS_UI is set.
-window.KLABS_UI_BUILD='build148-v322';
+window.KLABS_UI_BUILD='build148-v323';
 // An older page (before v279) has no such check; it names its release on the demo bar. Older page + this code: reload the whole release.
 (function checkShellRelease(){
   if(window.KLABS_SHELL_BUILD)return;

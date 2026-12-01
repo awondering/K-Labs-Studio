@@ -36,7 +36,7 @@ function harness({persist}={}){
     normalizeRodStyle:(v)=>v||'',
     clampSpiralAngle:Number,
     clampSpiralStripperAngle:Number,
-    calcGuideLayout:(first,count)=>({rows:Array.from({length:count},(_,i)=>({g:i+1,cum:first*(i+1)}))}),
+    formatDecimal:(value)=>String(value),
     syncSpiralWithGuideLayout(){
       const spiral=c.workshopToolsState.spiral;
       spiral.guideCount=c.state.guideCount;
@@ -56,10 +56,13 @@ function harness({persist}={}){
     persistCurrentQuoteRecord:persist||(async()=>({source:'build',index:0})),
   };
   vm.createContext(c);
+  const engine={window:{}};
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../js/guide-layout.js'),'utf8'),engine);
+  c.calcGuideLayout=engine.window.calcGuideLayout;
   vm.runInContext([
     'save','clearLayoutEntryOrigin','applyGuideLayoutDefaults','captureLiveGuideState','beginBuildGuideEdit',
     'endBuildGuideEdit','buildGuideView','captureGuideSpecificationSnapshot','hasGuideNumber','normalizeGuideSpecification',
-    'applyGuideSpecificationSnapshot','returnToOriginatingBuildFromGuideLayout',
+    'applyGuideSpecificationSnapshot','guideSpacingWarning','renderGuideSpacingValidation','returnToOriginatingBuildFromGuideLayout',
   ].map(fn).join('\n'),c);
   return {c,writes,calls,workshop};
 }
@@ -147,4 +150,43 @@ test('save failure stays in Guide Setup, keeps entries and the previous layout, 
 test('leaving Guide Setup by other navigation clears the Studio return context',()=>{
   assert.match(source,/screenId!=='layoutScreen' && layoutEntryOrigin==='build'\)clearLayoutEntryOrigin\(\)/);
   assert.match(fn('clearLayoutEntryOrigin'),/endBuildGuideEdit\(\)/);
+});
+
+test('impossible spacing warns, hides misleading results and cannot overwrite a build',async()=>{
+  let saves=0;
+  const {c,calls}=harness({persist:async()=>{saves++;return {source:'build',index:0};}});
+  c.beginBuildGuideEdit(null);
+  Object.assign(c.state,{firstGuide:300,guideCount:20,targetStripper:500});
+  const elements=Object.fromEntries(['guideSpacingWarning','studioRodContainer','guideSpacingPanel','guideOrientationView'].map(id=>[id,{}]));
+  c.$=(id)=>elements[id];
+  const impossible=c.calcGuideLayout(300,20,500);
+  assert.equal(impossible.rows.length,0);
+  c.renderGuideSpacingValidation(impossible);
+  assert.match(elements.guideSpacingWarning.textContent,/too short.*6000 mm.*guide count or first spacing/);
+  assert.equal(elements.guideSpacingWarning.hidden,false);
+  assert.ok(['studioRodContainer','guideSpacingPanel','guideOrientationView'].every(id=>elements[id].hidden));
+  await c.returnToOriginatingBuildFromGuideLayout();
+  assert.equal(saves,0);
+  assert.equal(c.quote.guideSpecification,null);
+  assert.equal(c.state.targetStripper,500);
+  assert.match(calls.info[0].message,/6000 mm/);
+
+  Object.assign(c.state,{firstGuide:100,guideCount:5,targetStripper:744.16});
+  const corrected=c.calcGuideLayout(100,5,744.16);
+  c.renderGuideSpacingValidation(corrected);
+  assert.equal(elements.guideSpacingWarning.hidden,true);
+  assert.ok(['studioRodContainer','guideSpacingPanel','guideOrientationView'].every(id=>!elements[id].hidden));
+  assert.equal(corrected.rows.length,5);
+  assert.ok(Math.abs(corrected.actual-744.16)<1e-9);
+  await c.returnToOriginatingBuildFromGuideLayout();
+  assert.equal(saves,1);
+});
+test('exact equal gaps remain valid; targets beyond the solver range return no rows',()=>{
+  const {c}=harness();
+  const boundary=c.calcGuideLayout(100,5,500);
+  assert.equal(boundary.actual,500);
+  assert.equal(boundary.growthFactor,1);
+  const far=c.calcGuideLayout(50,2,351);
+  assert.equal(far.rows.length,0);
+  assert.match(c.guideSpacingWarning(far),/too far.*350 mm/);
 });

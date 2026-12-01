@@ -7,7 +7,7 @@
 //    one dot per row of the guide table, in table order, each at its calculated distance from the tip to one scale
 //    (independently recomputed here from js/guide-layout.js), tip on the right, stripper on the left (butt side);
 //  - the tip-top is a separate open ring at the tip end and is not counted as a guide;
-//  - lowering the count leaves no stray dots; a layout that overshoots the target stripper stays on the blank in proportion.
+//  - lowering the count leaves no stray dots; an unreachable stripper target suppresses the result and warns.
 // Demo Mode (Workshop tour, Spacing → Placement) at the same sizes: the blank uses the same renderer (dots match the
 // table), and every highlighted control or section is shown whole with its highlight ring, clear of the demo bar and of
 // Studio's bottom bar wherever that bar lies over it.
@@ -48,7 +48,7 @@ const READ=()=>{
   const ring=document.querySelector('#rodBlankMarkerLayer .rod-tip-top');
   const table=[...document.querySelectorAll('#guideSpacingCards .guide-spacing-row__position-value')].map((e)=>Number(e.textContent.replace(/[^\d.]/g,'')));
   const field=(f)=>Number(document.querySelector(`#layoutScreen [data-field="${f}"]`).textContent);
-  return {dots,table,tipTop:ring?centre(ring.querySelector('circle')):null,tipTopIsGuide:!!(ring&&ring.closest('.rod-marker')),
+  return {dots,table,warning:document.querySelector('#guideSpacingWarning').textContent,tipTop:ring?centre(ring.querySelector('circle')):null,tipTopIsGuide:!!(ring&&ring.closest('.rod-marker')),
     firstGuide:field('firstGuide'),targetStripper:field('targetStripper'),guideCount:field('guideCount'),
     ends:[...document.querySelectorAll('.rod-blank-visual__end')].map((e)=>({t:e.textContent.trim(),x:e.getBoundingClientRect().left-sr.left}))};
 };
@@ -96,15 +96,15 @@ async function workshop(browser,base,size){
   checkBlank(`${tag} default`,first);
   ck(`${tag}: Butt on the left, Tip-top on the right`,first.ends.length===2&&/^Butt/.test(first.ends[0].t)&&/^Tip-top/.test(first.ends[1].t)&&first.ends[0].x<first.ends[1].x,first.ends);
   if(process.env.Q59_SHOTS)await page.locator('#studioRodContainer').screenshot({path:path.join(process.env.Q59_SHOTS,`q59-workshop-${size.viewport.width}.png`)});
-  for(let count=5;count<=20;count++)checkBlank(`${tag} ${count} guides 105/1260`,await set({firstGuide:105,targetStripper:1260,guideCount:count}));
+  for(let count=5;count<=20;count++)checkBlank(`${tag} ${count} guides 105/2500`,await set({firstGuide:105,targetStripper:2500,guideCount:count}));
   // Back down: the extra dots must go.
   checkBlank(`${tag} 20 → 5 guides`,await set({guideCount:5}));
   for(const [fg,ts,n] of [[50,500,5],[50,2500,20],[300,2500,5],[300,2500,8],[80,1600,12]])checkBlank(`${tag} ${n} guides ${fg}/${ts}`,await set({firstGuide:fg,targetStripper:ts,guideCount:n}));
-  // Guides that cannot fit the target (the engine places them at even spacing past it): still one dot each, in proportion.
+  // No drawing or placement rows are offered for an unreachable target.
   const over=await set({firstGuide:120,targetStripper:600,guideCount:10});
   ck(`${tag}: overshooting layout entered`,over.firstGuide*over.guideCount>over.targetStripper,over);
-  checkBlank(`${tag} overshoot ${over.guideCount} guides ${over.firstGuide}/${over.targetStripper}`,over);
-  ck(`${tag}: overshooting dots are evenly spread, none piled at the end`,new Set(over.dots.map((x)=>x.x.toFixed(3))).size===over.dots.length);
+  ck(`${tag}: unreachable target warns and produces no layout`,/too short.*1200 mm/.test(over.warning)&&over.dots.length===0&&over.table.length===0,over);
+  checkBlank(`${tag} corrected target`,await set({targetStripper:1200}));
   ck(`${tag}: no page errors`,errors.length===0,errors);
   await context.close();
 }
