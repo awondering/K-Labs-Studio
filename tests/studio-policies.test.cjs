@@ -9,7 +9,7 @@ const policies = read('policies/index.html');
 const app = read('index.html');
 
 test('public policy page includes every section and uses the canonical Studio logo', () => {
-  for (const id of ['terms', 'privacy', 'subscriptions', 'calculations']) {
+  for (const id of ['terms', 'privacy', 'subscriptions', 'calculations', 'contact']) {
     assert.match(policies, new RegExp(`<h2 id="${id}"`));
   }
   assert.match(policies, /<img src="\.\.\/assets\/logo\.svg"/);
@@ -36,7 +36,8 @@ test('signup and rod tools link to the relevant sections without navigating away
 
 test('policy describes paid-period cancellation without an absolute refund exclusion', () => {
   assert.match(policies, /Access continues until the end of the period you have paid for/);
-  assert.match(policies, /Refunds and other remedies are available where required by applicable law/);
+  assert.match(policies, /non-refundable for a change of mind or unused subscription time, except where applicable law requires otherwise/);
+  assert.match(policies, /mandatory consumer rights, including any right to withdraw, receive a refund or obtain another remedy/);
   assert.match(policies, /renew[s]? automatically.*cancel before renewal/);
   assert.match(policies, /applicable right to withdraw/);
   assert.doesNotMatch(policies, /all payments are non-refundable|no refunds/i);
@@ -77,4 +78,16 @@ test('billing renders one policy link for plans and Manage billing, with existin
     assert.ok(actions.length);
     assert.ok(actions.every(({ listeners }) => typeof listeners.click === 'function'));
   }
+});
+
+test('policy navigation has spaced, themed links, one contact form link and a clear return to Studio', () => {
+  assert.match(policies, /class="knowledge-back-to-studio" href="\.\.\/">Back to Studio/);
+  assert.match(policies, /#subscriptions">Subscriptions and Cancellation/);
+  assert.match(policies, /\.studio-policies a:any-link \{ color: var\(--ds-text-strong\)/);
+  assert.match(policies, /\.studio-policies \.knowledge-crumbs \{ gap: var\(--ds-space-2\) var\(--ds-space-6\)/);
+  const contacts = policies.match(/href="https:\/\/klabs\.co\.nz\/contact-page\/"/g);
+  assert.equal(contacts.length, 1);
+  const contact = policies.split('<h2 id="contact"')[1];
+  assert.match(contact, /access to or correction of your personal information/);
+  assert.match(contact, /request account closure/);
 });
