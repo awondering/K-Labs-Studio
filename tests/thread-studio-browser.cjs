@@ -6,6 +6,7 @@ const fs=require('node:fs');
 const http=require('node:http');
 const path=require('node:path');
 const playwright=require(process.env.PLAYWRIGHT_MODULE);
+const {installBrowserServiceWorker}=require('./browser-service-worker.cjs');
 const root=path.join(__dirname,'..');
 const types={'.html':'text/html','.js':'application/javascript','.css':'text/css','.svg':'image/svg+xml','.json':'application/json','.png':'image/png'};
 const A='aaaaaaaa-0000-0000-0000-000000000001',B='bbbbbbbb-0000-0000-0000-000000000002';
@@ -19,7 +20,10 @@ function serve(){
     if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);return res.end();}
     res.writeHead(200,{'content-type':types[path.extname(file)]||'application/octet-stream','cache-control':'no-store'});res.end(fs.readFileSync(file));
   });
-  return new Promise((r)=>server.listen(0,'127.0.0.1',()=>r(server)));
+  return new Promise((resolve,reject)=>{
+    server.once('error',reject);
+    server.listen(0,'127.0.0.1',()=>resolve(server));
+  });
 }
 const SCRIPTS=['config.js','storage.js','guide-layout.js','thread-wrap.js','guide-train.js','thread-studio-host.js','studio-visuals.js','navigation.js','invoice-pdf.js','ui.js'];
 
@@ -38,8 +42,9 @@ const frame=(page)=>page.frameLocator('#threadStudioHost iframe');
 
 async function main(){
   const server=await serve();const base=`http://127.0.0.1:${server.address().port}`;
-  const browser=await playwright[process.env.TDS_BROWSER||'chromium'].launch({headless:true});
+  let browser;
   try{
+    browser=await playwright[process.env.TDS_BROWSER||'chromium'].launch({headless:true,timeout:15000});
     // ---- phone
     let {context,page,errors}=await boot(browser,base,{width:390,height:844});
     await page.evaluate(()=>{localStorage.clear();goScreen('workshopLandingScreen');});
@@ -114,11 +119,8 @@ async function main(){
 
     // ---- offline: the service worker serves the studio and the host with the network gone
     ({context,page,errors}=await boot(browser,base,{width:390,height:844},{sw:true}));
-    const reg=await page.evaluate(async()=>{const r=await navigator.serviceWorker.register('/service-worker.js');await navigator.serviceWorker.ready;return !!r;});
-    await page.waitForFunction(()=>navigator.serviceWorker.controller||true);
-    const cached=await page.evaluate(async()=>{const keys=await caches.keys();const c=await caches.open(keys.find((k)=>k.startsWith('klabs-studio-app-shell-')));const r=await c.match(new URL('thread-studio/index.html',location.href));const h=await c.match(new URL('js/thread-studio-host.js',location.href));return !!r&&!!h&&keys.filter((k)=>k.startsWith('klabs-studio-app-shell-')).join();});
-    ck('Service worker precaches the studio document and host script',reg&&!!cached&&/build148-v320/.test(cached),cached);
-    await page.reload({waitUntil:'load'});
+    await installBrowserServiceWorker(page,['/thread-studio/index.html','/js/thread-studio-host.js'],'build148-v320');
+    ck('Service worker precaches the studio document and host script',true);
     for(const f of SCRIPTS)await page.addScriptTag({url:`${base}/js/${f}`});
     await page.evaluate((a)=>{window.KLABS_ACCOUNT_ID=a;document.body.classList.remove('klabs-logged-out','klabs-auth-resolving');},A);
     await context.setOffline(true);
@@ -128,7 +130,9 @@ async function main(){
     await frame(page).locator('[data-act=gallery]').click();await frame(page).locator('[data-pat=chevronwrap]').click();
     ck('Offline: a design previews on the rod',await frame(page).locator('#rod').count()===1);
     await context.setOffline(false);await context.close();
-  }finally{await browser.close();server.close();}
+  }finally{
+    try{await browser?.close();}finally{server.close();}
+  }
   console.log(`PASS: ${passed} Thread Design Studio browser integration checks (${process.env.TDS_BROWSER||'chromium'}).`);
 }
 main().catch((e)=>{console.error(e);process.exitCode=1;});

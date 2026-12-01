@@ -6,6 +6,7 @@ const fs=require('node:fs');
 const http=require('node:http');
 const path=require('node:path');
 const playwright=require(process.env.PLAYWRIGHT_MODULE);
+const {installBrowserServiceWorker}=require('./browser-service-worker.cjs');
 const root=path.join(__dirname,'..');
 const types={'.html':'text/html','.js':'application/javascript','.css':'text/css','.svg':'image/svg+xml','.json':'application/json','.png':'image/png'};
 let passed=0;
@@ -17,7 +18,10 @@ function serve(){
     if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);return res.end();}
     res.writeHead(200,{'content-type':types[path.extname(file)]||'application/octet-stream','cache-control':'no-store'});res.end(fs.readFileSync(file));
   });
-  return new Promise((r)=>server.listen(0,'127.0.0.1',()=>r(server)));
+  return new Promise((resolve,reject)=>{
+    server.once('error',reject);
+    server.listen(0,'127.0.0.1',()=>resolve(server));
+  });
 }
 async function boot(browser,base,viewport,sw){
   const context=await browser.newContext({viewport,serviceWorkers:sw?'allow':'block'});
@@ -43,8 +47,9 @@ const krUnit=(page)=>page.evaluate(()=>{const d=document.querySelector('#krGuide
 const rawSettings=(page)=>page.evaluate(()=>JSON.stringify(Object.keys(localStorage).filter((k)=>/settings/i.test(k)).sort().map((k)=>[k,localStorage.getItem(k)])));
 async function main(){
   const server=await serve();const base=`http://127.0.0.1:${server.address().port}`;
-  const browser=await playwright[process.env.TDS_BROWSER||'chromium'].launch({headless:true});
+  let browser;
   try{
+    browser=await playwright[process.env.TDS_BROWSER||'chromium'].launch({headless:true,timeout:15000});
     let {context,page,errors}=await boot(browser,base,{width:390,height:844});
     await page.evaluate(()=>{localStorage.clear();goScreen('workshopLandingScreen');});
     const launchers=await page.evaluate(()=>[...document.querySelectorAll('#workshopToolsList [data-workshop-tool-open]:not([hidden])')].map((b)=>b.getAttribute('data-workshop-tool-open')));
@@ -159,9 +164,8 @@ async function main(){
     ck('No page errors during the Settings unit checks',errors.length===0,errors);
     await context.close();
     ({context,page,errors}=await boot(browser,base,{width:390,height:844},true));
-    const cached=await page.evaluate(async()=>{await navigator.serviceWorker.register('/service-worker.js');await navigator.serviceWorker.ready;const k=(await caches.keys()).find((x)=>x.startsWith('klabs-studio-app-shell-'));const c=await caches.open(k);return {k,a:!!(await c.match(new URL('kr-guide-layout/index.html',location.href))),b:!!(await c.match(new URL('js/kr-guide-layout-host.js',location.href)))};});
-    ck('Service worker precaches the KR document and host script',cached.a&&cached.b&&/build148-v320/.test(cached.k),cached);
-    await page.reload({waitUntil:'load'});
+    await installBrowserServiceWorker(page,['/kr-guide-layout/index.html','/js/kr-guide-layout-host.js'],'build148-v320');
+    ck('Service worker precaches the KR document and host script',true);
     for(const s of SCRIPTS)await page.addScriptTag({url:`${base}/js/${s}`});
     await page.evaluate(()=>{window.KLABS_ACCOUNT_ID='aaaaaaaa-0000-0000-0000-000000000001';document.body.classList.remove('klabs-logged-out','klabs-auth-resolving');});
     await context.setOffline(true);
@@ -171,7 +175,9 @@ async function main(){
     const offU=await krUnit(page);
     ck('Offline: KR still opens in the Settings unit (fractional inch) from the cached document',offU.pressed==='frac'&&offU.blade==='84'&&offU.first==='48 11/16',offU);
     await context.setOffline(false);await context.close();
-  }finally{await browser.close();server.close();}
+  }finally{
+    try{await browser?.close();}finally{server.close();}
+  }
   console.log(`PASS: ${passed} KR Guide Layout browser integration checks (${process.env.TDS_BROWSER||'chromium'}).`);
 }
 main().catch((e)=>{console.error(e);process.exitCode=1;});
