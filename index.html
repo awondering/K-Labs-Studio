@@ -21,7 +21,7 @@
      a blank Total Price, old payment buttons). If Studio's code is not this release, clear the cached files and reload
      once; if that does not help, say so plainly instead of showing a half-working screen. */
   (function () {
-    var BUILD = 'build148-v323';
+    var BUILD = 'build148-v324';
     window.KLABS_SHELL_BUILD = BUILD;
     function notice(text) {
       var show = function () {
@@ -114,6 +114,10 @@
       Confirm password
       <input id="signUpConfirm" type="password" autocomplete="new-password">
     </label>
+    <p class="account-access-detail studio-policy-links">
+      By creating an account, you agree to the <a href="policies/#terms" target="_blank" rel="noopener noreferrer">Terms of Service</a>.
+      The <a href="policies/#privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a> explains how we handle your information.
+    </p>
     <button id="authSignUp" type="submit">Create Account</button>
     <button id="authShowSignIn" class="auth-link-button" type="button">Back to Sign In</button>
   </form>
@@ -240,6 +244,7 @@
           <button id="publicSignInBtn" class="home-public-entry__signin" type="button">SIGN IN</button>
           <!-- Q49 follow-up: the public Rod Building Tools page, as a button styled exactly like Free Knowledge Base. -->
           <a id="publicToolsLink" class="home-public-entry__secondary home-public-entry__knowledge" href="/rod-building-software/">EXPLORE ROD BUILDING TOOLS</a>
+          <a class="studio-policy-links" href="policies/">Studio Policies</a>
           <p id="publicDemoUnavailable" class="home-public-entry__notice" role="status" hidden>The demonstration could not open safely in this browser. Nothing was changed.</p>
         </div>
       </div>
@@ -252,6 +257,9 @@
             <h1>Workshop</h1>
             <p>Precision tools for the rod-building bench.</p>
           </div>
+          <p class="workshop-tool-note studio-policy-links">Check the results against your actual build.
+            <a href="policies/#calculations" target="_blank" rel="noopener noreferrer">Calculation guidance</a>
+          </p>
           <div id="workshopToolsList" class="workshop-landing-tools" aria-label="Workshop tool list">
             <button class="workshop-tool-launch workshop-tool-launch--landing" type="button" data-workshop-tool-open="guide-spacing">
               <span class="workshop-tool-launch__title">Guide Setup</span>
@@ -608,6 +616,9 @@
           </button>
           <h3>Guide Setup</h3>
         </div>
+        <p class="workshop-tool-note studio-policy-links">Check guide placement on the actual blank.
+          <a href="policies/#calculations" target="_blank" rel="noopener noreferrer">Calculation guidance</a>
+        </p>
 
         <header class="guide-setup-heading">
           <span class="guide-setup-heading__step" aria-hidden="true">1</span>
@@ -1618,7 +1629,7 @@
       </div>
     </div>
   </section>
-  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v323" hidden>
+  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v324" hidden>
     <div class="demo-dock__bar" role="status">
       <strong class="demo-dock__tag">DEMO</strong>
       <span id="demoModeMessage" class="demo-dock__message">Fictional data. Nothing here is saved, sent or synced.</span>

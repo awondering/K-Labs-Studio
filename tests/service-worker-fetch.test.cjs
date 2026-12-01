@@ -145,3 +145,11 @@ test('every file the page can load at startup is in the install precache, so cac
   assert.ok(wanted.size>20);
   for(const file of wanted)assert.ok(h.store.has(`${SCOPE}${file}`),`${file} must be precached`);
 });
+
+test('public policy URLs bypass the Studio shell and cannot fall back to the signed-in page',async()=>{
+  const h=harness();
+  h.store.set(`${SCOPE}index.html`,response('cached-index'));
+  for(const route of ['policies','policies/','policies/index.html']){
+    assert.equal((await h.dispatch(`${SCOPE}${route}`,{mode:'navigate'})).handled,false,route);
+  }
+});

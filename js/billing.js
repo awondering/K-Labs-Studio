@@ -141,7 +141,8 @@
       }
     };
     const ownerGrant = ["owner", "grandfathered"].includes(access?.access_state) || (access?.access_state === "complimentary" && !access.access_expires_at);
-    if (showPlans && !hasLiveSubscription(sub) && !ownerGrant) {
+    const offerPlans = showPlans && !hasLiveSubscription(sub) && !ownerGrant;
+    if (offerPlans) {
       const plans = el("div", { className: "billing-plans" });
       const toggle = el("div", { className: "billing-currency", role: "group", "aria-label": "Currency" });
       const buttons = [];
@@ -162,13 +163,19 @@
       annual.addEventListener("click", () => run(annual, () => startCheckout("annual")));
       label();
       plans.append(toggle, monthly, annual, el("p", { className: "account-access-detail" },
-        "Renews automatically. Cancel any time and keep access to the end of the period you have paid for. Payment is by card through Stripe."));
+        "Renews automatically unless you cancel before renewal. Access continues to the end of the paid period. Payment is by card through Stripe."));
       container.appendChild(plans);
     }
     if (sub?.stripe_customer_id) {
       const manage = el("button", { type: "button", className: "account-access-secondary billing-manage", "data-billing-manage": "" }, "MANAGE BILLING");
       manage.addEventListener("click", () => run(manage, openPortal));
       container.appendChild(manage);
+    }
+    if (offerPlans || sub?.stripe_customer_id) {
+      const policy = el("p", { className: "account-access-detail studio-policy-links" });
+      policy.append(el("a", { href: "policies/#subscriptions", target: "_blank", rel: "noopener noreferrer" },
+        "Subscription, cancellation and refund policy"));
+      container.appendChild(policy);
     }
     container.appendChild(error);
   }

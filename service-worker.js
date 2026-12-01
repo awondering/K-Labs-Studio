@@ -1,5 +1,5 @@
 // TEMPORARY DIAGNOSTIC surface: this cache id is also shown in Settings → Account → Sync diagnostics.
-const APP_SHELL_VERSION='build148-v323';
+const APP_SHELL_VERSION='build148-v324';
 const CACHE_PREFIX='klabs-studio-app-shell-';
 const CACHE=`${CACHE_PREFIX}${APP_SHELL_VERSION}`;
 const LEGACY_CACHE_PREFIX='klabs-studio-build';
@@ -153,6 +153,8 @@ self.addEventListener('fetch',(event)=>{
 	if(requestUrl.pathname.startsWith(`${SCOPE_PATH}knowledge/`))return;
 	// Q48: the public introduction page is an ordinary web page too.
 	if(requestUrl.pathname.startsWith(`${SCOPE_PATH}rod-building-software/`))return;
+	// Policies are public web pages. Always use the website response, including outside the current app shell.
+	if(requestUrl.pathname===`${SCOPE_PATH}policies` || requestUrl.pathname.startsWith(`${SCOPE_PATH}policies/`))return;
 
 	cacheFirst(event,event.request.mode==='navigate');
 });
