@@ -27,7 +27,7 @@ test('Guide Orientation heading and control groups use compact scoped spacing',(
 
 test('Rod Style and orientation mode controls retain 44px touch targets',()=>{
   assert.match(css,/#workshopToolSpiral \.workshop-tool-unit-row\[data-spiral-method-row="true"\] \.ghost-action,\s*#workshopToolSpiral \.workshop-tool-unit-row\[data-spiral-direction-row="true"\] \.ghost-action\{\s*min-height:44px;/);
-  assert.match(css,/#workshopToolSpiral \.spiral-rod-style__options \.ghost-action\{\s*min-height:44px;/);
+  assert.match(css,/#workshopToolSpiral \.spiral-rod-style__options \.ds-segmented__option\{\s*min-height:44px;/);
 });
 
 test('Offset label wraps fully while input and action buttons keep their grid placement',()=>{

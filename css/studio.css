@@ -9618,7 +9618,7 @@ html:not(.klabs-demo){scroll-padding-bottom:calc(108px + var(--safe-bottom,0px))
 }
 
 #workshopToolSpiral .spiral-rod-style__options .ds-segmented__option{
-  min-height:38px;
+  min-height:44px;
   padding-inline:4px;
 }
 
