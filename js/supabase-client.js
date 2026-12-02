@@ -121,7 +121,7 @@ function klabsIsRenewalNetworkFailure(error) {
 }
 window.KLABS_IS_RENEWAL_NETWORK_FAILURE = klabsIsRenewalNetworkFailure;
 
-async function klabsCheckLogin() {
+async function klabsCheckLogin({ confirmSignup = false } = {}) {
   const pending = window.KLABS_PUBLIC_ENTRY?.applyOfflineSession ? klabsStoredSessionNeedingRenewal() : null;
   const request = window.KLABS_SUPABASE_CLIENT.auth.getSession();
   let outcome;
@@ -141,6 +141,11 @@ async function klabsCheckLogin() {
   }
   const { data, error } = outcome;
   if (error) throw error;
+  if (confirmSignup && !data?.session?.user?.id) {
+    klabsShowAuthScreen();
+    klabsShowConfirmation();
+    return;
+  }
   if (window.KLABS_PUBLIC_ENTRY) {
     await window.KLABS_PUBLIC_ENTRY.applySession(data.session, klabsApplyAuthState);
   } else {
@@ -597,8 +602,8 @@ async function klabsConfirmSignup(resend = false) {
 }
 
 // Restores the saved sign-in (or shows the public home) - the normal launch, unchanged by Q43.
-function klabsRestoreSession() {
-  klabsCheckLogin().catch((error) => {
+function klabsRestoreSession(options) {
+  klabsCheckLogin(options).catch((error) => {
     console.error("[K-Labs Studio] Could not restore the session:", error);
     if (error.name === "StudioTabLockError") {
       document.getElementById("authMessage").textContent = error.message;
@@ -734,13 +739,7 @@ document.addEventListener("DOMContentLoaded", () => {
       klabsShowLinkProblem("invalid_link");
     });
   } else if (new URLSearchParams(window.location.search || "").get("confirm-signup") === "1") {
-    window.KLABS_SUPABASE_CLIENT.auth.getSession().then(({ data }) => {
-      if (data?.session?.user?.id) klabsRestoreSession();
-      else {
-        klabsShowAuthScreen();
-        klabsShowConfirmation();
-      }
-    }).catch(klabsRestoreSession);
+    klabsRestoreSession({ confirmSignup: true });
   } else {
     klabsRestoreSession();
   }

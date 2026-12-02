@@ -42,7 +42,7 @@ function harness({expiresIn=-60,stored=true,getSession}={}){
     getElementById:el,
     addEventListener:(n,f)=>{(listeners[n]||(listeners[n]=[])).push(f);},
   };
-  const context=vm.createContext({window,document,console:{error(){},warn(){},log(){}},Promise,Date,JSON,Number,Error,AbortController,setImmediate});
+  const context=vm.createContext({window,document,console:{error(){},warn(){},log(){}},Promise,Date,JSON,Number,Error,AbortController,setImmediate,URLSearchParams});
   vm.runInContext(source,context);
   return {context,window,document,calls,timers,classes,els,listeners,storage,createOptions:()=>createOptions,authListener:()=>authListener};
 }
@@ -176,4 +176,36 @@ test('Q17 recovery: a renewed (or ended) sign-in while view-only restarts Studio
   h.window.KLABS_ACCOUNT_ID=USER;
   listener('TOKEN_REFRESHED',{user:{id:USER}});
   assert.equal(h.calls.reloads,2,'ordinary token refreshes do not reload');
+});
+
+
+test('signup email entry uses the same three-second fallback and the same account when renewal stalls',async()=>{
+  let renewal;
+  const h=harness({getSession:()=>(renewal=new Promise(()=>{}))});
+  h.window.location.search='?confirm-signup=1';
+  h.document.getElementById('authConfirmationForm').hidden=true;
+  clickGuard(h);
+  const timer=h.timers.find(t=>t.ms===3000);
+  assert.ok(timer,'signup landing bounds the same session renewal');
+  timer.fn();
+  await tick();
+  assert.equal(h.calls.offline.length,1);
+  const [stored,apply,pending]=h.calls.offline[0];
+  assert.deepEqual(JSON.parse(JSON.stringify(stored)),{user:{id:USER,email:'q17@example.test'}});
+  assert.equal(apply,h.context.klabsApplyAuthState);
+  assert.equal(pending,renewal);
+  assert.equal(h.calls.online.length,0);
+  assert.equal(h.els.authConfirmationForm.hidden,true);
+});
+
+test('signup email entry restores a valid existing session with one initial lookup',async()=>{
+  let lookups=0;
+  const session={user:{id:USER}};
+  const h=harness({expiresIn:3600,getSession:async()=>{lookups++;return {data:{session},error:null};}});
+  h.window.location.search='?confirm-signup=1';
+  clickGuard(h);
+  await tick();
+  assert.equal(lookups,1);
+  assert.equal(h.calls.online[0][0],session);
+  assert.equal(h.calls.offline.length,0);
 });
