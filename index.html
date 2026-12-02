@@ -1207,14 +1207,13 @@
 
     <section class="screen" id="settingsScreen">
       <div class="screen-head"><h1>Studio Settings</h1><p class="subtle">Configure pricing, units, and date format.</p></div>
-      <div class="settings-card settings-preference-card">
-        <div class="settings-field-grid">
-          <label for="studioAppearance"><span>Appearance</span>
-            <select id="studioAppearance">
-              <option value="dark">Dark Carbon</option>
-              <option value="light">Light Titanium</option>
-            </select>
-          </label>
+      <div class="settings-card settings-preference-card" id="settingsAppearanceCard">
+        <div class="settings-preference-card__head">
+          <h3 id="settingsAppearanceLabel">Appearance</h3>
+        </div>
+        <div id="studioAppearance" class="settings-choice-row settings-segmented" role="group" aria-labelledby="settingsAppearanceLabel">
+          <button class="ghost-action settings-choice-button" type="button" data-studio-appearance="dark" aria-pressed="true">Dark Carbon</button>
+          <button class="ghost-action settings-choice-button" type="button" data-studio-appearance="light" aria-pressed="false">Light Titanium</button>
         </div>
       </div>
       <details class="settings-card settings-preference-card settings-disclosure" id="settingsBusinessProfileCard">

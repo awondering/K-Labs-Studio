@@ -10,6 +10,13 @@
   const key = 'klabs-studio-appearance';
   const root = document.documentElement;
 
+  const choices = () => document.querySelectorAll('#studioAppearance [data-studio-appearance]');
+  function syncChoices(light) {
+    for (const button of choices()) {
+      button.setAttribute('aria-pressed', String(button.dataset.studioAppearance === (light ? 'light' : 'dark')));
+    }
+  }
+
   function apply(value, switching = false) {
     const light = value === 'light';
     if (switching && (root.dataset.appearance === 'light') !== light) {
@@ -23,8 +30,7 @@
 
     const themeColor = document.querySelector('meta[name="theme-color"]');
     if (themeColor) themeColor.content = light ? '#E5E6E8' : '#050606';
-    const selector = document.getElementById('studioAppearance');
-    if (selector) selector.value = light ? 'light' : 'dark';
+    syncChoices(light);
   }
 
   function selectedAppearance() {
@@ -42,12 +48,13 @@
 
   apply(selectedAppearance());
   document.addEventListener('DOMContentLoaded', () => {
-    const selector = document.getElementById('studioAppearance');
-    if (selector && !window.KLABS_DEMO?.active) {
-      selector.value = root.dataset.appearance === 'light' ? 'light' : 'dark';
-      selector.addEventListener('change', () => {
-        apply(selector.value, true);
-        try { localStorage.setItem(key, selector.value); } catch { /* Keep the current view usable. */ }
+    if (window.KLABS_DEMO?.active) return;
+    syncChoices(root.dataset.appearance === 'light');
+    for (const button of choices()) {
+      button.addEventListener('click', () => {
+        const value = button.dataset.studioAppearance;
+        apply(value, true);
+        try { localStorage.setItem(key, value); } catch { /* Keep the current view usable. */ }
       });
     }
   });
@@ -71,6 +78,8 @@ html[data-appearance="light"]{
   --appearance-ink:#30353B;
   --appearance-muted:#646B73;
   --appearance-accent:#8F1F2B;
+  --appearance-readable-muted:#505962;
+  --appearance-selected:#F3E2E5;
   --appearance-success:#24644A;
   --appearance-caution:#79561B;
   --appearance-info:#365D82;
@@ -129,7 +138,6 @@ html[data-appearance="light"] .gt-ring--selected{stroke:var(--appearance-accent)
 html[data-appearance="light"] body{background:var(--appearance-base)}
 html[data-appearance="light"] .layout-control-card__button,
 html[data-appearance="light"] .layout-control-card__value{color:var(--appearance-ink)}
-html[data-appearance="light"] #studioAppearance{color-scheme:light}
 html[data-appearance="light"] :focus-visible{outline-color:var(--appearance-accent)}
 html[data-appearance="light"] .primary-action,
 html[data-appearance="light"] .primary-action:hover,
@@ -145,17 +153,79 @@ html[data-appearance-switching] *,
 html[data-appearance-switching] *::before,
 html[data-appearance-switching] *::after{transition:none!important}
 
-/* New Settings control follows the same surface and border tokens as its card. */
-#studioAppearance{
-  width:100%;
+#settingsScreen #studioAppearance .settings-choice-button{
+  min-width:0;
   min-height:44px;
-  padding:0 12px;
-  border:1px solid var(--edge);
-  border-radius:var(--ds-radius-md,11px);
-  background:var(--panel2);
-  color:var(--text);
-  color-scheme:var(--appearance-scheme,dark);
-  font:inherit;
+}
+
+/* Keep state cues visible without relying on washed-out labels or hover alone. */
+html[data-appearance="light"] .bottom-nav button,
+html[data-appearance="light"] .bottom-nav button :is(i,span){
+  color:var(--appearance-ink);
+  opacity:1;
+}
+html[data-appearance="light"] .bottom-nav button.active,
+html[data-appearance="light"] .bottom-nav button.active :is(i,span){
+  color:var(--appearance-accent);
+}
+html[data-appearance="light"] .bottom-nav button.active{
+  background:var(--appearance-selected);
+  border-color:var(--appearance-accent);
+}
+html[data-appearance="light"] :is(.screen-head .subtle,.settings-disclosure__hint,.demo-player__chapter,.sub,.note,.mut){
+  color:var(--appearance-readable-muted);
+}
+
+html[data-appearance="light"] :is(.seg button,.btn.sm,.slot,.row .ac button)[aria-pressed="true"],
+html[data-appearance="light"] #settingsScreen .settings-preference-card .settings-choice-button[aria-pressed="true"],
+html[data-appearance="light"] #workshopToolSpiral .ds-segmented__option[aria-pressed="true"],
+html[data-appearance="light"] #layoutScreen .guide-spacing-toggle[aria-pressed="true"],
+html[data-appearance="light"] :is(.quote-pricing-driver__button,.billing-currency__option)[aria-pressed="true"],
+html[data-appearance="light"] #workshopScreen #studioWorkflowPanel :is(.ds-segmented__option,.quote-job-type__option)[aria-pressed="true"],
+html[data-appearance="light"] .country-picker__list [role="option"][aria-selected="true"],
+html[data-appearance="light"] .studio-custom-select-picker__list .component-sheet__option.is-selected{
+  background:var(--appearance-selected);
+  color:var(--appearance-accent);
+  border-color:var(--appearance-accent);
+}
+html[data-appearance="light"] .btn.pri:not(:disabled),
+html[data-appearance="light"] .btn.pri:not(:disabled):hover{
+  color:#fff;
+  background:linear-gradient(180deg,var(--red),#8f1f2b);
+}
+html[data-appearance="light"] :is(.btn,.seg button,.row .ac button,.stp button,.settings-choice-button):disabled,
+html[data-appearance="light"] #workshopToolGuideTrain .gt-guide__fields input:disabled,
+html[data-appearance="light"] #workshopScreen #workshopPricingSection :is(.price-flow__apply,.price-flow__form-actions > button):disabled,
+html[data-appearance="light"] #authScreen :is(button:disabled,button[aria-disabled="true"]),
+html[data-appearance="light"] .billing-panel button:disabled{
+  background:var(--appearance-raised);
+  color:var(--appearance-muted);
+  border-color:var(--appearance-edge);
+  opacity:1;
+}
+
+html[data-appearance="light"] :is(button,input,select,textarea,summary,a,[role="option"]):focus-visible{
+  outline:2px solid var(--appearance-accent)!important;
+  outline-offset:2px;
+}
+html[data-appearance="light"] #settingsScreen .settings-segmented button:focus-visible{
+  outline-offset:-2px;
+}
+html[data-appearance="light"] #settingsScreen .settings-toggle{
+  --toggle-off:var(--appearance-ink);
+  --toggle-on:var(--appearance-muted);
+  --toggle-on-active:var(--appearance-accent);
+  --toggle-thumb:var(--appearance-muted);
+}
+html[data-appearance="light"] #settingsScreen .settings-toggle input ~ :is(.settings-toggle__state-off,.settings-toggle__state-on){
+  opacity:1;
+}
+html[data-appearance="light"] #settingsScreen .settings-toggle input:checked ~ .settings-toggle__state-off{
+  color:var(--appearance-muted);
+}
+html[data-appearance="light"] #settingsScreen .settings-toggle input:focus-visible ~ .settings-toggle__control{
+  outline:2px solid var(--appearance-accent);
+  outline-offset:2px;
 }
 
 </style>
@@ -230,7 +300,7 @@ textarea{width:100%;min-height:140px;background:var(--card);color:var(--ti);bord
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* roles, legend, summary, desktop layout */
-.r-stripper{--rc:#e14a58}.r-reduction{--rc:#b42736}.r-choke{--rc:#ada99d}.r-running{--rc:#7f9aa6}.r-tip-top{--rc:#ddd6c9}
+.r-stripper{--rc:var(--appearance-accent,#e14a58)}.r-reduction{--rc:var(--appearance-ink,#b42736)}.r-choke{--rc:var(--appearance-caution,#ada99d)}.r-running{--rc:var(--appearance-info,#7f9aa6)}.r-tip-top{--rc:var(--appearance-ink,#ddd6c9)}
 .row .id b[class^=r-]{border-left:4px solid var(--rc);padding-left:6px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--rc);margin-right:6px;flex:none}
 .r-tip-top.dot{background:transparent;border:2px solid var(--rc);width:6px;height:6px}
@@ -703,7 +773,7 @@ textarea{width:100%;min-height:140px;background:var(--card);color:var(--ti);bord
     else if (k === 'axle' || k === 'spool') S[k] = isFinite(mm) ? mm : null;
     else { const i = +k.slice(1), r = K.setPosition(L, i, mm); if (!r.ok) S.msg = r.msg; }
   }
-  const ROLE = { stripper: '#e14a58', reduction: '#b42736', choke: '#ada99d', running: '#7f9aa6', 'tip-top': '#ddd6c9' }, ROLE_NAME = { stripper: 'Stripper', reduction: 'Reduction', choke: 'Choke', running: 'Running', 'tip-top': 'Tip-top' };
+  const ROLE = { stripper: 'var(--appearance-accent,#e14a58)', reduction: 'var(--appearance-ink,#b42736)', choke: 'var(--appearance-caution,#ada99d)', running: 'var(--appearance-info,#7f9aa6)', 'tip-top': 'var(--appearance-ink,#ddd6c9)' }, ROLE_NAME = { stripper: 'Stripper', reduction: 'Reduction', choke: 'Choke', running: 'Running', 'tip-top': 'Tip-top' };
   function svg(g, pv, cv) {
     const gs = L.guides, tips = gs.map(x => x.tipMm).concat(pv ? pv.positions.filter(p => p != null) : []);
     const minX = Math.min(0, ...tips) - 8, maxX = L.geom.bladeLenMm, X = x => 14 + (maxX - x) / (maxX - minX) * 332, y0 = 100;
@@ -715,14 +785,14 @@ textarea{width:100%;min-height:140px;background:var(--card);color:var(--ti);bord
     if (Math.min(...tips) < -1e-6) s += `<rect x="${X(0)}" y="30" width="${X(minX) - X(0)}" height="${y0 - 26}" fill="#2a1213" opacity=".6"/><text x="${X(0) + 3}" y="28" style="fill:var(--appearance-accent,#e14a58)">off blank</text>`;
     s += `<line x1="${X(L.stemToTip)}" x2="${X(L.stemToTip)}" y1="${y0 - 8}" y2="${y0 + 8}" stroke="#4b5154" stroke-width="2"/><text x="${X(L.stemToTip) - 8}" y="${y0 + 18}">stem</text>`;
     s += `<text x="${X(maxX) - 4}" y="${y0 + 18}">butt</text><text x="${X(0) - 6}" y="${y0 + 18}">tip</text>`;
-    if (pv) pv.positions.forEach((p, j) => { if (p != null) s += `<circle cx="${X(p)}" cy="${y0 - H(gs[j], j)}" r="${R(gs[j])}" fill="none" stroke="#c9a24a" stroke-dasharray="2 2"/>`; });
-    if (cv && cv.runners) cv.runners.forEach(r => { if (!r.guide) s += `<circle cx="${X(r.tipMm)}" cy="${y0 - 18}" r="3.3" fill="none" stroke="#c9a24a" stroke-width="1.4" stroke-dasharray="2 2"/>`; });
+    if (pv) pv.positions.forEach((p, j) => { if (p != null) s += `<circle cx="${X(p)}" cy="${y0 - H(gs[j], j)}" r="${R(gs[j])}" fill="none" stroke="var(--appearance-caution,#c9a24a)" stroke-dasharray="2 2"/>`; });
+    if (cv && cv.runners) cv.runners.forEach(r => { if (!r.guide) s += `<circle cx="${X(r.tipMm)}" cy="${y0 - 18}" r="3.3" fill="none" stroke="var(--appearance-caution,#c9a24a)" stroke-width="1.4" stroke-dasharray="2 2"/>`; });
     gs.forEach((x, i) => {
-      const off = x.tipMm < -1e-6, on = i === S.sel, cx = X(x.tipMm), h = H(x, i), cy = y0 - h, r = R(x) + (on ? 1.2 : 0), col = off ? '#e14a58' : ROLE[x.role];
+      const off = x.tipMm < -1e-6, on = i === S.sel, cx = X(x.tipMm), h = H(x, i), cy = y0 - h, r = R(x) + (on ? 1.2 : 0), col = off ? 'var(--appearance-accent,#e14a58)' : ROLE[x.role];
       const fill = x.role === 'tip-top' ? 'none' : col;
       s += `<g class="g${on ? ' sel' : ''}" data-i="${i}"${cv && x.role === 'running' && !x.locked && x.basis !== 'manual' ? ' opacity=".3"' : ''}><rect x="${cx - 8}" y="${cy - r - 14}" width="16" height="${h + r + 16}" fill="transparent"/>
 <line x1="${cx}" x2="${cx}" y1="${cy}" y2="${y0}" stroke="${col}" stroke-width="1" ${off ? 'stroke-dasharray="2 2"' : ''}/>
-<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${on ? '#ddd6c9' : x.role === 'tip-top' || x.role === 'choke' ? col : 'none'}" stroke-width="${on ? 1.4 : 1.2}"/>
+<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${on ? 'var(--appearance-ink,#ddd6c9)' : x.role === 'tip-top' || x.role === 'choke' ? col : 'none'}" stroke-width="${on ? 1.4 : 1.2}"/>
 <text x="${cx}" y="${cy - r - 4}" text-anchor="middle">${K.label(L, i).replace('#', '')}</text></g>`;
     });
     const i = S.sel;

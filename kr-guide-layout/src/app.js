@@ -40,7 +40,7 @@
     else if (k === 'axle' || k === 'spool') S[k] = isFinite(mm) ? mm : null;
     else { const i = +k.slice(1), r = K.setPosition(L, i, mm); if (!r.ok) S.msg = r.msg; }
   }
-  const ROLE = { stripper: '#e14a58', reduction: '#b42736', choke: '#ada99d', running: '#7f9aa6', 'tip-top': '#ddd6c9' }, ROLE_NAME = { stripper: 'Stripper', reduction: 'Reduction', choke: 'Choke', running: 'Running', 'tip-top': 'Tip-top' };
+  const ROLE = { stripper: 'var(--appearance-accent,#e14a58)', reduction: 'var(--appearance-ink,#b42736)', choke: 'var(--appearance-caution,#ada99d)', running: 'var(--appearance-info,#7f9aa6)', 'tip-top': 'var(--appearance-ink,#ddd6c9)' }, ROLE_NAME = { stripper: 'Stripper', reduction: 'Reduction', choke: 'Choke', running: 'Running', 'tip-top': 'Tip-top' };
   function svg(g, pv, cv) {
     const gs = L.guides, tips = gs.map(x => x.tipMm).concat(pv ? pv.positions.filter(p => p != null) : []);
     const minX = Math.min(0, ...tips) - 8, maxX = L.geom.bladeLenMm, X = x => 14 + (maxX - x) / (maxX - minX) * 332, y0 = 100;
@@ -52,14 +52,14 @@
     if (Math.min(...tips) < -1e-6) s += `<rect x="${X(0)}" y="30" width="${X(minX) - X(0)}" height="${y0 - 26}" fill="#2a1213" opacity=".6"/><text x="${X(0) + 3}" y="28" style="fill:var(--appearance-accent,#e14a58)">off blank</text>`;
     s += `<line x1="${X(L.stemToTip)}" x2="${X(L.stemToTip)}" y1="${y0 - 8}" y2="${y0 + 8}" stroke="#4b5154" stroke-width="2"/><text x="${X(L.stemToTip) - 8}" y="${y0 + 18}">stem</text>`;
     s += `<text x="${X(maxX) - 4}" y="${y0 + 18}">butt</text><text x="${X(0) - 6}" y="${y0 + 18}">tip</text>`;
-    if (pv) pv.positions.forEach((p, j) => { if (p != null) s += `<circle cx="${X(p)}" cy="${y0 - H(gs[j], j)}" r="${R(gs[j])}" fill="none" stroke="#c9a24a" stroke-dasharray="2 2"/>`; });
-    if (cv && cv.runners) cv.runners.forEach(r => { if (!r.guide) s += `<circle cx="${X(r.tipMm)}" cy="${y0 - 18}" r="3.3" fill="none" stroke="#c9a24a" stroke-width="1.4" stroke-dasharray="2 2"/>`; });
+    if (pv) pv.positions.forEach((p, j) => { if (p != null) s += `<circle cx="${X(p)}" cy="${y0 - H(gs[j], j)}" r="${R(gs[j])}" fill="none" stroke="var(--appearance-caution,#c9a24a)" stroke-dasharray="2 2"/>`; });
+    if (cv && cv.runners) cv.runners.forEach(r => { if (!r.guide) s += `<circle cx="${X(r.tipMm)}" cy="${y0 - 18}" r="3.3" fill="none" stroke="var(--appearance-caution,#c9a24a)" stroke-width="1.4" stroke-dasharray="2 2"/>`; });
     gs.forEach((x, i) => {
-      const off = x.tipMm < -1e-6, on = i === S.sel, cx = X(x.tipMm), h = H(x, i), cy = y0 - h, r = R(x) + (on ? 1.2 : 0), col = off ? '#e14a58' : ROLE[x.role];
+      const off = x.tipMm < -1e-6, on = i === S.sel, cx = X(x.tipMm), h = H(x, i), cy = y0 - h, r = R(x) + (on ? 1.2 : 0), col = off ? 'var(--appearance-accent,#e14a58)' : ROLE[x.role];
       const fill = x.role === 'tip-top' ? 'none' : col;
       s += `<g class="g${on ? ' sel' : ''}" data-i="${i}"${cv && x.role === 'running' && !x.locked && x.basis !== 'manual' ? ' opacity=".3"' : ''}><rect x="${cx - 8}" y="${cy - r - 14}" width="16" height="${h + r + 16}" fill="transparent"/>
 <line x1="${cx}" x2="${cx}" y1="${cy}" y2="${y0}" stroke="${col}" stroke-width="1" ${off ? 'stroke-dasharray="2 2"' : ''}/>
-<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${on ? '#ddd6c9' : x.role === 'tip-top' || x.role === 'choke' ? col : 'none'}" stroke-width="${on ? 1.4 : 1.2}"/>
+<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${on ? 'var(--appearance-ink,#ddd6c9)' : x.role === 'tip-top' || x.role === 'choke' ? col : 'none'}" stroke-width="${on ? 1.4 : 1.2}"/>
 <text x="${cx}" y="${cy - r - 4}" text-anchor="middle">${K.label(L, i).replace('#', '')}</text></g>`;
     });
     const i = S.sel;

@@ -11,6 +11,8 @@ html[data-appearance="light"]{
   --appearance-ink:#30353B;
   --appearance-muted:#646B73;
   --appearance-accent:#8F1F2B;
+  --appearance-readable-muted:#505962;
+  --appearance-selected:#F3E2E5;
   --appearance-success:#24644A;
   --appearance-caution:#79561B;
   --appearance-info:#365D82;
@@ -69,7 +71,6 @@ html[data-appearance="light"] .gt-ring--selected{stroke:var(--appearance-accent)
 html[data-appearance="light"] body{background:var(--appearance-base)}
 html[data-appearance="light"] .layout-control-card__button,
 html[data-appearance="light"] .layout-control-card__value{color:var(--appearance-ink)}
-html[data-appearance="light"] #studioAppearance{color-scheme:light}
 html[data-appearance="light"] :focus-visible{outline-color:var(--appearance-accent)}
 html[data-appearance="light"] .primary-action,
 html[data-appearance="light"] .primary-action:hover,
@@ -85,15 +86,77 @@ html[data-appearance-switching] *,
 html[data-appearance-switching] *::before,
 html[data-appearance-switching] *::after{transition:none!important}
 
-/* New Settings control follows the same surface and border tokens as its card. */
-#studioAppearance{
-  width:100%;
+#settingsScreen #studioAppearance .settings-choice-button{
+  min-width:0;
   min-height:44px;
-  padding:0 12px;
-  border:1px solid var(--edge);
-  border-radius:var(--ds-radius-md,11px);
-  background:var(--panel2);
-  color:var(--text);
-  color-scheme:var(--appearance-scheme,dark);
-  font:inherit;
+}
+
+/* Keep state cues visible without relying on washed-out labels or hover alone. */
+html[data-appearance="light"] .bottom-nav button,
+html[data-appearance="light"] .bottom-nav button :is(i,span){
+  color:var(--appearance-ink);
+  opacity:1;
+}
+html[data-appearance="light"] .bottom-nav button.active,
+html[data-appearance="light"] .bottom-nav button.active :is(i,span){
+  color:var(--appearance-accent);
+}
+html[data-appearance="light"] .bottom-nav button.active{
+  background:var(--appearance-selected);
+  border-color:var(--appearance-accent);
+}
+html[data-appearance="light"] :is(.screen-head .subtle,.settings-disclosure__hint,.demo-player__chapter,.sub,.note,.mut){
+  color:var(--appearance-readable-muted);
+}
+
+html[data-appearance="light"] :is(.seg button,.btn.sm,.slot,.row .ac button)[aria-pressed="true"],
+html[data-appearance="light"] #settingsScreen .settings-preference-card .settings-choice-button[aria-pressed="true"],
+html[data-appearance="light"] #workshopToolSpiral .ds-segmented__option[aria-pressed="true"],
+html[data-appearance="light"] #layoutScreen .guide-spacing-toggle[aria-pressed="true"],
+html[data-appearance="light"] :is(.quote-pricing-driver__button,.billing-currency__option)[aria-pressed="true"],
+html[data-appearance="light"] #workshopScreen #studioWorkflowPanel :is(.ds-segmented__option,.quote-job-type__option)[aria-pressed="true"],
+html[data-appearance="light"] .country-picker__list [role="option"][aria-selected="true"],
+html[data-appearance="light"] .studio-custom-select-picker__list .component-sheet__option.is-selected{
+  background:var(--appearance-selected);
+  color:var(--appearance-accent);
+  border-color:var(--appearance-accent);
+}
+html[data-appearance="light"] .btn.pri:not(:disabled),
+html[data-appearance="light"] .btn.pri:not(:disabled):hover{
+  color:#fff;
+  background:linear-gradient(180deg,var(--red),#8f1f2b);
+}
+html[data-appearance="light"] :is(.btn,.seg button,.row .ac button,.stp button,.settings-choice-button):disabled,
+html[data-appearance="light"] #workshopToolGuideTrain .gt-guide__fields input:disabled,
+html[data-appearance="light"] #workshopScreen #workshopPricingSection :is(.price-flow__apply,.price-flow__form-actions > button):disabled,
+html[data-appearance="light"] #authScreen :is(button:disabled,button[aria-disabled="true"]),
+html[data-appearance="light"] .billing-panel button:disabled{
+  background:var(--appearance-raised);
+  color:var(--appearance-muted);
+  border-color:var(--appearance-edge);
+  opacity:1;
+}
+
+html[data-appearance="light"] :is(button,input,select,textarea,summary,a,[role="option"]):focus-visible{
+  outline:2px solid var(--appearance-accent)!important;
+  outline-offset:2px;
+}
+html[data-appearance="light"] #settingsScreen .settings-segmented button:focus-visible{
+  outline-offset:-2px;
+}
+html[data-appearance="light"] #settingsScreen .settings-toggle{
+  --toggle-off:var(--appearance-ink);
+  --toggle-on:var(--appearance-muted);
+  --toggle-on-active:var(--appearance-accent);
+  --toggle-thumb:var(--appearance-muted);
+}
+html[data-appearance="light"] #settingsScreen .settings-toggle input ~ :is(.settings-toggle__state-off,.settings-toggle__state-on){
+  opacity:1;
+}
+html[data-appearance="light"] #settingsScreen .settings-toggle input:checked ~ .settings-toggle__state-off{
+  color:var(--appearance-muted);
+}
+html[data-appearance="light"] #settingsScreen .settings-toggle input:focus-visible ~ .settings-toggle__control{
+  outline:2px solid var(--appearance-accent);
+  outline-offset:2px;
 }

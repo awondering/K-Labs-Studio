@@ -68,7 +68,7 @@ textarea{width:100%;min-height:140px;background:var(--card);color:var(--ti);bord
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* roles, legend, summary, desktop layout */
-.r-stripper{--rc:#e14a58}.r-reduction{--rc:#b42736}.r-choke{--rc:#ada99d}.r-running{--rc:#7f9aa6}.r-tip-top{--rc:#ddd6c9}
+.r-stripper{--rc:var(--appearance-accent,#e14a58)}.r-reduction{--rc:var(--appearance-ink,#b42736)}.r-choke{--rc:var(--appearance-caution,#ada99d)}.r-running{--rc:var(--appearance-info,#7f9aa6)}.r-tip-top{--rc:var(--appearance-ink,#ddd6c9)}
 .row .id b[class^=r-]{border-left:4px solid var(--rc);padding-left:6px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--rc);margin-right:6px;flex:none}
 .r-tip-top.dot{background:transparent;border:2px solid var(--rc);width:6px;height:6px}

@@ -57,18 +57,33 @@ async function main() {
       await page.goto(origin);
       await showSettings(page);
       for (const [theme, value, background] of [['dark-carbon', 'dark', null], ['light-titanium', 'light', 'rgb(229, 230, 232)']]) {
-        const select = page.locator('#studioAppearance');
-        await select.selectOption(value);
+        await page.locator(`#studioAppearance [data-studio-appearance="${value}"]`).click();
         assert.equal(await page.locator('html').getAttribute('data-appearance'), value === 'light' ? 'light' : null);
-        if (background) assert.equal(await page.locator('body').evaluate((body) => getComputedStyle(body).backgroundColor), background);
+        if (background) {
+          assert.equal(await page.locator('body').evaluate((body) => getComputedStyle(body).backgroundColor), background);
+          for (const icon of await page.locator('.bottom-nav button i, .bottom-nav button span').all()) {
+            assert.equal(await icon.evaluate((element) => getComputedStyle(element).opacity), '1');
+          }
+        }
         await page.screenshot({ path: path.join(out, `${size}-${theme}-settings.png`), animations: 'disabled' });
         await page.goto(`${origin}/kr-guide-layout/index.html`);
+        const rod = page.locator('.rr-rod [aria-pressed="true"]');
+        await rod.waitFor();
+        if (background) {
+          assert.deepEqual(await rod.evaluate((button) => {
+            const style = getComputedStyle(button);
+            return [style.color, style.backgroundColor];
+          }), ['rgb(143, 31, 43)', 'rgb(243, 226, 229)']);
+          await page.keyboard.press('Tab');
+          const focused = await page.locator(':focus-visible').first().evaluate((element) => getComputedStyle(element).outlineWidth);
+          assert.equal(focused, '2px');
+        }
         await page.locator('.s-dia svg').scrollIntoViewIfNeeded();
         assert.equal(await page.locator('html').getAttribute('data-appearance'), value === 'light' ? 'light' : null);
         await page.screenshot({ path: path.join(out, `${size}-${theme}-workshop.png`), animations: 'disabled' });
         await page.goto(origin);
         await showSettings(page);
-        assert.equal(await page.locator('#studioAppearance').inputValue(), value);
+        assert.equal(await page.locator('#studioAppearance [aria-pressed="true"]').getAttribute('data-studio-appearance'), value);
       }
       await context.close();
     }

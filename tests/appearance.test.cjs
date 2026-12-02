@@ -11,7 +11,11 @@ const key = 'klabs-studio-appearance';
 function boot(storage = new Map(), { demo = false, outerRoot } = {}) {
   const root = { dataset: {} }, meta = {};
   const listeners = {};
-  const selector = { value: '', addEventListener: (event, callback) => { listeners[event] = callback; } };
+  const buttons = Object.fromEntries(['dark', 'light'].map((value) => [value, {
+    dataset: { studioAppearance: value }, pressed: null,
+    setAttribute: function (key, pressed) { if (key === 'aria-pressed') this.pressed = pressed; },
+    addEventListener: (event, callback) => { listeners[value] = callback; }
+  }]));
   const window = {
     KLABS_DEMO: { active: demo },
     frameElement: outerRoot && { ownerDocument: { documentElement: outerRoot } },
@@ -19,7 +23,7 @@ function boot(storage = new Map(), { demo = false, outerRoot } = {}) {
   };
   runInNewContext(source, {
     window, document: {
-      documentElement: root, querySelector: () => meta, getElementById: () => selector,
+      documentElement: root, querySelector: () => meta, querySelectorAll: () => Object.values(buttons),
       addEventListener: (event, callback) => { listeners[event] = callback; }
     },
     localStorage: {
@@ -32,23 +36,21 @@ function boot(storage = new Map(), { demo = false, outerRoot } = {}) {
     }
   });
   listeners.DOMContentLoaded?.();
-  return { root, meta, selector, listeners };
+  return { root, meta, buttons, listeners };
 }
 
 test('Dark Carbon is default and user changes apply synchronously and persist on reload', () => {
   const storage = new Map();
   const page = boot(storage);
   assert.equal(page.root.dataset.appearance, undefined);
-  assert.equal(page.selector.value, 'dark');
+  assert.equal(page.buttons.dark.pressed, 'true');
   assert.equal(page.meta.content, '#050606');
-  page.selector.value = 'light';
-  page.listeners.change();
+  page.listeners.light();
   assert.equal(page.root.dataset.appearance, 'light');
   assert.equal(page.meta.content, '#E5E6E8');
   const reopened = boot(storage);
-  assert.equal(reopened.selector.value, 'light');
-  reopened.selector.value = 'dark';
-  reopened.listeners.change();
+  assert.equal(reopened.buttons.light.pressed, 'true');
+  reopened.listeners.dark();
   assert.equal(boot(storage).root.dataset.appearance, undefined);
   assert.equal(storage.size, 1);
 });
@@ -57,7 +59,7 @@ test('demo only reads the appearance and Workshop frames track the parent withou
   const storage = new Map([[key, 'light']]);
   const page = boot(storage, { demo: true });
   assert.equal(page.root.dataset.appearance, 'light');
-  assert.equal(page.listeners.change, undefined);
+  assert.equal(page.listeners.light, undefined);
   const frame = boot(new Map([[key, 'dark']]), { outerRoot: page.root });
   assert.equal(frame.root.dataset.appearance, 'light');
   delete page.root.dataset.appearance;
@@ -68,7 +70,7 @@ test('demo only reads the appearance and Workshop frames track the parent withou
 test('theme starts before first stylesheet and the offline shell includes its assets', () => {
   const html = read('index.html');
   assert.ok(html.indexOf('src="js/appearance.js"') < html.indexOf('href="css/theme.css"'));
-  assert.match(html, /<label for="studioAppearance">[\s\S]*?<option value="dark">Dark Carbon<\/option>[\s\S]*?<option value="light">Light Titanium<\/option>/);
+  assert.match(html, /id="studioAppearance"[\s\S]*?data-studio-appearance="dark" aria-pressed="true">Dark Carbon<\/button>[\s\S]*?data-studio-appearance="light" aria-pressed="false">Light Titanium<\/button>/);
   const worker = read('service-worker.js');
   for (const name of ['js/appearance.js', 'css/appearance.css']) assert.ok(worker.includes(`'${name}'`));
   const css = read('css/appearance.css');
@@ -77,5 +79,21 @@ test('theme starts before first stylesheet and the offline shell includes its as
     const bundle = read(`${tool}/index.html`);
     assert.ok(bundle.includes(source));
     assert.ok(bundle.includes(css));
+  }
+});
+
+test('Light Titanium state and small-label colours maintain readable contrast', () => {
+  const css = read('css/appearance.css');
+  const color = (token) => css.match(new RegExp(`--appearance-${token}:(#[0-9A-Fa-f]{6})`))[1];
+  const luminance = (hex) => hex.slice(1).match(/../g).map((component) => {
+    const value = parseInt(component, 16) / 255;
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  }).reduce((value, component, index) => value + component * [0.2126, 0.7152, 0.0722][index], 0);
+  for (const [ink, surface] of [
+    ['accent', 'selected'], ['ink', 'panel'], ['readable-muted', 'base'],
+    ['muted', 'raised'], ['info', 'panel'], ['caution', 'panel']
+  ]) {
+    const values = [luminance(color(ink)), luminance(color(surface))].sort((a, b) => b - a);
+    assert.ok((values[0] + 0.05) / (values[1] + 0.05) >= 4.5, `${ink} on ${surface}`);
   }
 });
