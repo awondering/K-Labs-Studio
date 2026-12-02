@@ -159,22 +159,27 @@ test('invoice preview takes focus, closes with Escape and avoids duplicate modal
   assert.equal(sheet.hidden,true);
   assert.equal(unlocks,1);
 });
-test('issued preview, print and standalone PDF source retain issued tax when settings change at the same total',()=>{
+test('issued preview, print and standalone PDF source retain issued delivery, tax and currency when the job changes at the same total',()=>{
   const {context,quote}=harness();
+  const originalMath=context.depositMaths;
+  context.depositMaths=()=>({...originalMath(),deliveryCharge:27.60});
   quote.issuedInvoice=context.buildInvoiceSnapshot();
   const stored=JSON.stringify(quote.issuedInvoice);
   context.activeTaxName=()=>'VAT';
   context.activeTaxRegistrationLabel=()=>'VAT Number';
   context.businessProfile.gstNumber='456';
-  const originalMath=context.depositMaths;
-  context.depositMaths=()=>({...originalMath(),gst:416.67,taxRate:20});
+  context.activeCurrencyCode=()=>'USD';
+  context.depositMaths=()=>({...originalMath(),deliveryCharge:0,gst:416.67,taxRate:20});
   const shown=context.issuedInvoiceForDisplay();
   assert.deepEqual(JSON.parse(JSON.stringify(shown.tax)),JSON.parse(stored).tax);
   assert.equal(shown.total,2500);
+  assert.equal(shown.delivery,27.60);
+  assert.equal(shown.currency,'NZD');
   const markup=context.invoiceDocumentMarkup(shown,quote.payments,false);
   assert.match(markup,/GST \(15%\)<\/dt><dd>326\.09 NZD/);
   assert.match(markup,/Total including GST<\/dt><dd>2500\.00 NZD/);
   assert.match(markup,/GST Number: 123/);
+  assert.match(markup,/Delivery \(included in total\)<\/dt><dd>27\.60 NZD/);
   assert.doesNotMatch(markup,/VAT|416\.67 NZD/);
   assert.equal(JSON.stringify(quote.issuedInvoice),stored);
   const frame={setAttribute(){},addEventListener(name,fn){this.onLoad=fn;},remove(){this.removed=true;}};
@@ -325,4 +330,18 @@ test('an issued invoice without tax stays untaxed after tax is enabled at the sa
   const markup=context.invoiceDocumentMarkup(shown,quote.payments,false);
   assert.doesNotMatch(markup,/Total including|GST \(15%\)/);
   assert.match(context.customerInvoicePreviewMarkup(),/GST \(15%\)/,'unissued previews still use current tax');
+});
+
+
+test('issued collection and older invoices with no delivery do not acquire a later job charge',()=>{
+  for(const legacy of [false,true]){
+    const {context,quote}=harness();
+    quote.issuedInvoice=context.buildInvoiceSnapshot();
+    if(legacy)delete quote.issuedInvoice.delivery;
+    const originalMath=context.depositMaths;
+    context.depositMaths=()=>({...originalMath(),deliveryCharge:27.60});
+    const shown=context.issuedInvoiceForDisplay();
+    assert.doesNotMatch(context.invoiceDocumentMarkup(shown,quote.payments,false),/Delivery \(included in total\)/);
+    assert.match(context.customerInvoicePreviewMarkup(),/27\.60 NZD/,'a draft uses the current delivery charge');
+  }
 });

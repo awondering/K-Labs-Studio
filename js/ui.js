@@ -15863,22 +15863,17 @@ function buildInvoiceSnapshot(preview=false){
     payments:JSON.parse(JSON.stringify(Array.isArray(quote.payments)?quote.payments:[])),
   };
 }
-// An issued invoice as the customer sees it (Q41 live fix, BUILD-902). What was ISSUED stays fixed: the invoice number,
-// issue date and the amount invoiced (total and tax; the server refuses any change to the stored invoice, and a price
-// change still goes through Remove Invoice and a new invoice). Everything else is the job's CURRENT state - payments
-// received, balance, components, delivery, customer details - the same data the Build Summary and the email use.
-// The stored snapshot is never rewritten. Invoices issued by any earlier release are shown the same way.
+// Keep the issued invoice's identity, currency, total, tax and delivery from its saved snapshot.
+// Payment activity and other live build details still come from the current job.
 function issuedInvoiceForDisplay(issued=quote&&quote.issuedInvoice){
   if(!issued||typeof issued!=='object')return issued;
   const current=buildInvoiceSnapshot(true);
-  // depositMaths() already follows the issued total; compare the issued amount with the build's own current price.
-  const samePrice=Math.abs(numberOrZero(issued.total)-roundMoney(numberOrZero(quoteMaths().total)))<0.005;
   return {...current,
     number:issued.number,...(issued.displayNumber?{displayNumber:issued.displayNumber}:{}),issuedDate:issued.issuedDate,
     buildId:issued.buildId,businessName:issued.businessName,brand:issued.brand,
     currency:issued.currency||current.currency,total:issued.total,
     tax:issued.tax,
-    delivery:samePrice?current.delivery:roundMoney(numberOrZero(issued.delivery)),
+    delivery:issued.delivery,
     payments:JSON.parse(JSON.stringify(Array.isArray(quote.payments)?quote.payments:[]))};
 }
 function invoiceDocumentMarkup(invoice,payments,statement,preview=false){
@@ -20117,7 +20112,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('focus',()=>{refreshServerQuoteCounter();});
 // Q33 production fix: the release this code belongs to. index.html compares it with its own release the moment KLABS_UI is set.
-window.KLABS_UI_BUILD='build148-v325';
+window.KLABS_UI_BUILD='build148-v326';
 // An older page (before v279) has no such check; it names its release on the demo bar. Older page + this code: reload the whole release.
 (function checkShellRelease(){
   if(window.KLABS_SHELL_BUILD)return;
