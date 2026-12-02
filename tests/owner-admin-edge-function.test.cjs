@@ -41,6 +41,13 @@ async function createHarness(options = {}) {
     }
   };
   const serviceClient = {
+    async rpc(name, args) {
+      calls.push({ type: "service-rpc", name, args });
+      if (name === "klabs_issue_invitation_permit") return options.permitError
+        ? { data: null, error: new Error("permit unavailable") }
+        : { data: "91d500de-89e5-40ea-8810-222222222222", error: null };
+      throw new Error(`unexpected service RPC ${name}`);
+    },
     auth: {
       admin: {
         async getUserById(id) {
@@ -106,6 +113,10 @@ test("invite uses Supabase Auth invite and records an eligible, unstarted accoun
   const invite = h.calls.find((call) => call.name === "inviteUserByEmail");
   assert.equal(invite.email, "new.builder@example.com");
   assert.equal(invite.options.redirectTo, "https://studio.klabs.co.nz/");
+  const permit = h.calls.find((call) => call.name === "klabs_issue_invitation_permit");
+  assert.deepEqual(permit.args, { p_email: invite.email });
+  assert.equal(invite.options.data.klabs_invitation_permit, "91d500de-89e5-40ea-8810-222222222222");
+  assert.ok(h.calls.indexOf(permit) < h.calls.indexOf(invite));
   const audit = h.calls.find((call) => call.name === "admin_record_account_action");
   assert.equal(audit.args.p_action, "invite_builder");
   assert.equal(audit.args.p_new_state.trial_state, "trial_eligible");
@@ -225,4 +236,11 @@ test("invalid and duplicate invitations and owner-account actions are rejected",
     reason: "Delete"
   }))).status, 400);
   assert.equal(ownerTarget.calls.some((call) => call.name === "deleteUser"), false);
+});
+
+test("invite stops before sending when an invitation permit cannot be issued", async () => {
+  const h = await createHarness({ permitError: true });
+  const result = await responseBody(await h.send({ action: "invite", email: "builder@example.test", reason: "Approved invitation" }));
+  assert.equal(result.status, 503);
+  assert.equal(h.calls.some((call) => call.name === "inviteUserByEmail"), false);
 });
