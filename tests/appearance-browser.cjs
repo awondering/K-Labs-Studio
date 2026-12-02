@@ -56,15 +56,32 @@ async function main() {
       page.setDefaultTimeout(6000);
       await page.goto(origin);
       await showSettings(page);
+      const appearance = page.locator('#settingsAppearanceCard');
       for (const [theme, value, background] of [['dark-carbon', 'dark', null], ['light-titanium', 'light', 'rgb(229, 230, 232)']]) {
+        assert.equal(await appearance.evaluate((card) => card.open), false);
+        assert.equal(await page.locator('#studioAppearance').isVisible(), false);
+        const business = page.locator('#settingsBusinessProfileCard');
+        const metrics = (card) => card.evaluate((element) => {
+          const style = getComputedStyle(element);
+          const title = getComputedStyle(element.querySelector('.settings-disclosure__title'));
+          return [element.getBoundingClientRect().height, style.padding, title.fontSize, title.fontWeight];
+        });
+        assert.deepEqual(await metrics(appearance), await metrics(business));
+        await business.locator('summary').click();
+        await appearance.locator('summary').click();
+        await page.waitForFunction(() => !document.getElementById('settingsBusinessProfileCard').open);
         await page.locator(`#studioAppearance [data-studio-appearance="${value}"]`).click();
         assert.equal(await page.locator('html').getAttribute('data-appearance'), value === 'light' ? 'light' : null);
+        assert.equal(await page.locator('#settingsAppearanceCurrent').textContent(), value === 'light' ? 'Light Titanium' : 'Dark Carbon');
         if (background) {
           assert.equal(await page.locator('body').evaluate((body) => getComputedStyle(body).backgroundColor), background);
           for (const icon of await page.locator('.bottom-nav button i, .bottom-nav button span').all()) {
             assert.equal(await icon.evaluate((element) => getComputedStyle(element).opacity), '1');
           }
         }
+        await appearance.locator('summary').click();
+        assert.equal(await page.locator('#studioAppearance').isVisible(), false);
+        assert.deepEqual(await metrics(appearance), await metrics(business));
         await page.screenshot({ path: path.join(out, `${size}-${theme}-settings.png`), animations: 'disabled' });
         await page.goto(`${origin}/kr-guide-layout/index.html`);
         const rod = page.locator('.rr-rod [aria-pressed="true"]');

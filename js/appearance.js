@@ -7,8 +7,11 @@
 
   const choices = () => document.querySelectorAll('#studioAppearance [data-studio-appearance]');
   function syncChoices(light) {
+    const current = document.getElementById('settingsAppearanceCurrent');
     for (const button of choices()) {
-      button.setAttribute('aria-pressed', String(button.dataset.studioAppearance === (light ? 'light' : 'dark')));
+      const selected = button.dataset.studioAppearance === (light ? 'light' : 'dark');
+      button.setAttribute('aria-pressed', String(selected));
+      if (selected && current) current.textContent = button.textContent;
     }
   }
 
@@ -43,8 +46,8 @@
 
   apply(selectedAppearance());
   document.addEventListener('DOMContentLoaded', () => {
-    if (window.KLABS_DEMO?.active) return;
     syncChoices(root.dataset.appearance === 'light');
+    if (window.KLABS_DEMO?.active) return;
     for (const button of choices()) {
       button.addEventListener('click', () => {
         const value = button.dataset.studioAppearance;
