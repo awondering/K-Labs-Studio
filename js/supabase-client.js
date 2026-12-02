@@ -577,10 +577,10 @@ async function klabsConfirmSignup(resend = false) {
       klabsResendAfter = Date.now() + 60000;
       const { error } = await auth.resend({ type: "signup", email, options: klabsAuthRedirectOptions("emailRedirectTo") });
       codeInput.value = "";
-      // Use the same response for new, confirmed and unknown addresses.
+      // Keep the same response for accepted requests and failures that could reveal account state.
       message.textContent = error?.status === 429
         ? "Too many requests. Wait a minute and try again."
-        : "If this address needs confirmation, check your inbox and spam for the latest email.";
+        : "Delivery isn’t confirmed. Check your inbox and spam. If no code arrives, check your email address and try again in a minute.";
       return;
     }
     const { data, error } = await auth.verifyOtp({ email, token: code, type: "email" });

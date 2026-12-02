@@ -183,9 +183,42 @@ test('invalid or used signup code stays on recovery; resend is neutral and rate 
   h.els.authResendConfirmation.listeners.click();
   await flush();
   assert.equal(h.calls[1].resend.type,'signup');
-  assert.match(h.els.authMessage.textContent,/If this address needs confirmation/);
+  assert.match(h.els.authMessage.textContent,/Delivery isn’t confirmed/);
   assert.equal(h.els.authConfirmationCode.value,'');
   h.els.authResendConfirmation.listeners.click();
   assert.equal(h.calls.length,2);
   assert.match(h.els.authMessage.textContent,/wait a minute/);
+});
+
+test('resend gives the same unconfirmed-delivery guidance for acceptance and provider errors',async()=>{
+  const responses=[{}, {error:{status:400,message:'Unknown account'}}, {error:{status:422,message:'Already confirmed'}}, {error:{status:503,message:'Email unavailable'}}];
+  const messages=[];
+  for(const response of responses){
+    const h=harness({resend:async()=>response});
+    h.els.authShowConfirmation.listeners.click();
+    h.els.authConfirmationEmail.value='a@b.co';
+    h.els.authResendConfirmation.listeners.click();
+    await flush();
+    messages.push(h.els.authMessage.textContent);
+  }
+  assert.equal(new Set(messages).size,1);
+  assert.match(messages[0],/^Delivery isn’t confirmed\./);
+  assert.match(messages[0],/check your email address and try again in a minute/);
+});
+
+test('resend retains provider throttling and handles a rejected request without claiming delivery',async()=>{
+  for(const [resend,expected] of [
+    [async()=>({error:{status:429}}),/Too many requests\. Wait a minute/],
+    [async()=>{throw new Error('Network unavailable');},/Check your connection and try again/],
+  ]){
+    const h=harness({resend});
+    h.els.authShowConfirmation.listeners.click();
+    h.els.authConfirmationEmail.value='a@b.co';
+    h.els.authResendConfirmation.listeners.click();
+    await flush();
+    assert.match(h.els.authMessage.textContent,expected);
+    assert.equal(h.els.authResendConfirmation.disabled,false);
+    h.els.authResendConfirmation.listeners.click();
+    assert.equal(h.calls.length,1);
+  }
 });
