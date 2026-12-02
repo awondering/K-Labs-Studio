@@ -1,0 +1,99 @@
+/* Light Titanium. Neutral surface and ink tokens are shared by Studio and its
+   Workshop tools. The base styles retain their existing Dark Carbon values. */
+html[data-appearance="light"]{
+  color-scheme:light;
+  --appearance-scheme:light;
+  --appearance-base:#E5E6E8;
+  --appearance-panel:#F5F5F6;
+  --appearance-field:#fff;
+  --appearance-raised:#EEF0F2;
+  --appearance-edge:#C9CCD0;
+  --appearance-ink:#30353B;
+  --appearance-muted:#646B73;
+  --appearance-accent:#8F1F2B;
+  --appearance-success:#24644A;
+  --appearance-caution:#79561B;
+  --appearance-info:#365D82;
+  --appearance-overlay:rgba(48,53,59,.56);
+  --appearance-shadow:rgba(48,53,59,.15);
+  --base:var(--appearance-base);
+  --panel:var(--appearance-panel);
+  --panel2:var(--appearance-raised);
+  --edge:var(--appearance-edge);
+  --text:var(--appearance-ink);
+  --muted:var(--appearance-muted);
+  --titanium:var(--appearance-muted);
+  --shadow:0 16px 38px var(--appearance-shadow);
+  background:var(--appearance-base);
+
+  --ds-stroke:1px solid var(--appearance-edge);
+  --ds-stroke-strong:1px solid var(--appearance-edge);
+  --ds-surface:var(--appearance-panel);
+  --ds-surface-soft:var(--appearance-raised);
+  --ds-text-strong:var(--appearance-ink);
+  --ds-text-muted:var(--appearance-muted);
+
+  /* Aliases used by the standalone Workshop tools. */
+  --bg:var(--appearance-base);
+  --card:var(--appearance-panel);
+  --card2:var(--appearance-raised);
+  --line:var(--appearance-edge);
+  --ti:var(--appearance-ink);
+  --ti2:var(--appearance-muted);
+  --mut:var(--appearance-muted);
+  --warn:var(--appearance-caution);
+}
+html[data-appearance="light"] .carbon-field{display:none}
+html[data-appearance="light"] .gt-bg{fill:var(--appearance-panel);stroke:var(--appearance-edge)}
+html[data-appearance="light"] .gt-blank{fill:var(--appearance-edge);stroke:var(--appearance-muted)}
+html[data-appearance="light"] .gt-path{stroke:var(--appearance-ink)}
+html[data-appearance="light"] .gt-axis,
+html[data-appearance="light"] .gt-ruler,
+html[data-appearance="light"] .gt-tick{stroke:var(--appearance-muted)}
+html[data-appearance="light"] .gt-reelaxis,
+html[data-appearance="light"] .gt-label,
+html[data-appearance="light"] .gt-guidelabel,
+html[data-appearance="light"] .gt-butt,
+html[data-appearance="light"] .gt-tip,
+html[data-appearance="light"] .gt-legend text,
+html[data-appearance="light"] .gt-scale{fill:var(--appearance-ink)}
+html[data-appearance="light"] .gt-ring{
+  fill:var(--appearance-panel);
+  stroke:var(--appearance-ink);
+}
+html[data-appearance="light"] .gt-ring--measured{fill:var(--appearance-edge)}
+html[data-appearance="light"] .gt-ring--runner{stroke:var(--appearance-info)}
+html[data-appearance="light"] .gt-ring--warn,
+html[data-appearance="light"] .gt-ring--selected{stroke:var(--appearance-accent)}
+
+html[data-appearance="light"] body{background:var(--appearance-base)}
+html[data-appearance="light"] .layout-control-card__button,
+html[data-appearance="light"] .layout-control-card__value{color:var(--appearance-ink)}
+html[data-appearance="light"] #studioAppearance{color-scheme:light}
+html[data-appearance="light"] :focus-visible{outline-color:var(--appearance-accent)}
+html[data-appearance="light"] .primary-action,
+html[data-appearance="light"] .primary-action:hover,
+html[data-appearance="light"] .primary-action:focus-visible{
+  color:#fff;
+  background:linear-gradient(180deg,var(--kl-red-base),var(--kl-red-deep));
+}
+html[data-appearance="light"] .rod-marker--selected .rod-marker__dot{fill:#fff}
+html[data-appearance="light"] .spiral-map-marker text{fill:#fff}
+html[data-appearance="light"] .gt-legend-reduction{fill:var(--appearance-ink)}
+html[data-appearance="light"] .gt-legend-runner{fill:var(--appearance-info)}
+html[data-appearance-switching] *,
+html[data-appearance-switching] *::before,
+html[data-appearance-switching] *::after{transition:none!important}
+
+/* New Settings control follows the same surface and border tokens as its card. */
+#studioAppearance{
+  width:100%;
+  min-height:44px;
+  padding:0 12px;
+  border:1px solid var(--edge);
+  border-radius:var(--ds-radius-md,11px);
+  background:var(--panel2);
+  color:var(--text);
+  color-scheme:var(--appearance-scheme,dark);
+  font:inherit;
+}

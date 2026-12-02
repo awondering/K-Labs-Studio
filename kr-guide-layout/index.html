@@ -2,6 +2,163 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>KR Guide Layout · K-Labs Studio</title>
+<script>
+// Device-local preference, restored before the stylesheets load and usable offline.
+(function () {
+  'use strict';
+
+  const key = 'klabs-studio-appearance';
+  const root = document.documentElement;
+
+  function apply(value, switching = false) {
+    const light = value === 'light';
+    if (switching && (root.dataset.appearance === 'light') !== light) {
+      root.dataset.appearanceSwitching = '';
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        delete root.dataset.appearanceSwitching;
+      }));
+    }
+    if (light) root.dataset.appearance = 'light';
+    else delete root.dataset.appearance;
+
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.content = light ? '#E5E6E8' : '#050606';
+    const selector = document.getElementById('studioAppearance');
+    if (selector) selector.value = light ? 'light' : 'dark';
+  }
+
+  function selectedAppearance() {
+    try { return localStorage.getItem(key); } catch { return null; }
+  }
+
+  // Workshop frames inherit the outer appearance, even under the demo storage guard.
+  const outerRoot = window.frameElement?.ownerDocument.documentElement;
+  if (outerRoot) {
+    apply(outerRoot.dataset.appearance);
+    new MutationObserver(() => apply(outerRoot.dataset.appearance, true))
+      .observe(outerRoot, { attributes: true, attributeFilter: ['data-appearance'] });
+    return;
+  }
+
+  apply(selectedAppearance());
+  document.addEventListener('DOMContentLoaded', () => {
+    const selector = document.getElementById('studioAppearance');
+    if (selector && !window.KLABS_DEMO?.active) {
+      selector.value = root.dataset.appearance === 'light' ? 'light' : 'dark';
+      selector.addEventListener('change', () => {
+        apply(selector.value, true);
+        try { localStorage.setItem(key, selector.value); } catch { /* Keep the current view usable. */ }
+      });
+    }
+  });
+  window.addEventListener('storage', (event) => {
+    if (event.key === key || event.key === null) apply(selectedAppearance(), true);
+  });
+})();
+
+</script>
+<style>
+/* Light Titanium. Neutral surface and ink tokens are shared by Studio and its
+   Workshop tools. The base styles retain their existing Dark Carbon values. */
+html[data-appearance="light"]{
+  color-scheme:light;
+  --appearance-scheme:light;
+  --appearance-base:#E5E6E8;
+  --appearance-panel:#F5F5F6;
+  --appearance-field:#fff;
+  --appearance-raised:#EEF0F2;
+  --appearance-edge:#C9CCD0;
+  --appearance-ink:#30353B;
+  --appearance-muted:#646B73;
+  --appearance-accent:#8F1F2B;
+  --appearance-success:#24644A;
+  --appearance-caution:#79561B;
+  --appearance-info:#365D82;
+  --appearance-overlay:rgba(48,53,59,.56);
+  --appearance-shadow:rgba(48,53,59,.15);
+  --base:var(--appearance-base);
+  --panel:var(--appearance-panel);
+  --panel2:var(--appearance-raised);
+  --edge:var(--appearance-edge);
+  --text:var(--appearance-ink);
+  --muted:var(--appearance-muted);
+  --titanium:var(--appearance-muted);
+  --shadow:0 16px 38px var(--appearance-shadow);
+  background:var(--appearance-base);
+
+  --ds-stroke:1px solid var(--appearance-edge);
+  --ds-stroke-strong:1px solid var(--appearance-edge);
+  --ds-surface:var(--appearance-panel);
+  --ds-surface-soft:var(--appearance-raised);
+  --ds-text-strong:var(--appearance-ink);
+  --ds-text-muted:var(--appearance-muted);
+
+  /* Aliases used by the standalone Workshop tools. */
+  --bg:var(--appearance-base);
+  --card:var(--appearance-panel);
+  --card2:var(--appearance-raised);
+  --line:var(--appearance-edge);
+  --ti:var(--appearance-ink);
+  --ti2:var(--appearance-muted);
+  --mut:var(--appearance-muted);
+  --warn:var(--appearance-caution);
+}
+html[data-appearance="light"] .carbon-field{display:none}
+html[data-appearance="light"] .gt-bg{fill:var(--appearance-panel);stroke:var(--appearance-edge)}
+html[data-appearance="light"] .gt-blank{fill:var(--appearance-edge);stroke:var(--appearance-muted)}
+html[data-appearance="light"] .gt-path{stroke:var(--appearance-ink)}
+html[data-appearance="light"] .gt-axis,
+html[data-appearance="light"] .gt-ruler,
+html[data-appearance="light"] .gt-tick{stroke:var(--appearance-muted)}
+html[data-appearance="light"] .gt-reelaxis,
+html[data-appearance="light"] .gt-label,
+html[data-appearance="light"] .gt-guidelabel,
+html[data-appearance="light"] .gt-butt,
+html[data-appearance="light"] .gt-tip,
+html[data-appearance="light"] .gt-legend text,
+html[data-appearance="light"] .gt-scale{fill:var(--appearance-ink)}
+html[data-appearance="light"] .gt-ring{
+  fill:var(--appearance-panel);
+  stroke:var(--appearance-ink);
+}
+html[data-appearance="light"] .gt-ring--measured{fill:var(--appearance-edge)}
+html[data-appearance="light"] .gt-ring--runner{stroke:var(--appearance-info)}
+html[data-appearance="light"] .gt-ring--warn,
+html[data-appearance="light"] .gt-ring--selected{stroke:var(--appearance-accent)}
+
+html[data-appearance="light"] body{background:var(--appearance-base)}
+html[data-appearance="light"] .layout-control-card__button,
+html[data-appearance="light"] .layout-control-card__value{color:var(--appearance-ink)}
+html[data-appearance="light"] #studioAppearance{color-scheme:light}
+html[data-appearance="light"] :focus-visible{outline-color:var(--appearance-accent)}
+html[data-appearance="light"] .primary-action,
+html[data-appearance="light"] .primary-action:hover,
+html[data-appearance="light"] .primary-action:focus-visible{
+  color:#fff;
+  background:linear-gradient(180deg,var(--kl-red-base),var(--kl-red-deep));
+}
+html[data-appearance="light"] .rod-marker--selected .rod-marker__dot{fill:#fff}
+html[data-appearance="light"] .spiral-map-marker text{fill:#fff}
+html[data-appearance="light"] .gt-legend-reduction{fill:var(--appearance-ink)}
+html[data-appearance="light"] .gt-legend-runner{fill:var(--appearance-info)}
+html[data-appearance-switching] *,
+html[data-appearance-switching] *::before,
+html[data-appearance-switching] *::after{transition:none!important}
+
+/* New Settings control follows the same surface and border tokens as its card. */
+#studioAppearance{
+  width:100%;
+  min-height:44px;
+  padding:0 12px;
+  border:1px solid var(--edge);
+  border-radius:var(--ds-radius-md,11px);
+  background:var(--panel2);
+  color:var(--text);
+  color-scheme:var(--appearance-scheme,dark);
+  font:inherit;
+}
+
+</style>
 <style>
 /* KR Guide Layout: styled to K-Labs Studio tokens (theme.css / layout.css / components.css, read 2026-11-15).
    Token names below are this tool's own; values are Studio's. Studio rules adapted, not copied wholesale:
@@ -37,10 +194,10 @@ input:focus-visible,button:focus-visible,summary:focus-visible,textarea:focus-vi
 .seg button[aria-pressed=true]{background:linear-gradient(180deg,var(--red),#8f1e2b);border-color:var(--red2);color:#f4efe6}
 .btn{height:44px;padding:0 16px;border:1px solid var(--line);border-radius:16px;background:var(--card2);color:var(--ti);font:600 13.5px var(--sans);cursor:pointer;transition:border-color .15s,color .15s,background .15s}
 .btn.pri{background:linear-gradient(180deg,var(--red),#8f1e2b);border-color:var(--red2);color:#f4efe6}
-@media(hover:hover){.btn.pri:hover,.seg button[aria-pressed=true]:hover{color:#fff;border-color:var(--red2)}}
+@media(hover:hover){.btn.pri:hover,.seg button[aria-pressed=true]:hover{color:var(--appearance-ink,#fff);border-color:var(--red2)}}
 .btn.sm{height:38px;padding:0 12px;font-size:12.5px;border-radius:14px}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.warn{border-color:var(--warn-line);background:linear-gradient(180deg,#171409,#100f09)}.warn h2{color:var(--warn)}.warn p{margin:0 0 6px;font-size:13.5px}
+.warn{border-color:var(--warn-line);background:linear-gradient(180deg,var(--appearance-panel,#171409),var(--appearance-panel,#100f09))}.warn h2{color:var(--warn)}.warn p{margin:0 0 6px;font-size:13.5px}
 .err{color:var(--bad);font-size:12.5px;margin:6px 0 0}
 details>summary{cursor:pointer;color:var(--ti2);font-size:13.5px;padding:8px 0;list-style:none;display:flex;justify-content:space-between;align-items:center}
 details>summary::-webkit-details-marker{display:none}
@@ -51,14 +208,14 @@ svg .sel text{fill:var(--ti)}
 .hd,.row{display:grid;grid-template-columns:78px 1fr 40px 52px;gap:5px;align-items:center}
 .hd{color:var(--mut);font-size:11.5px;padding:0 4px 4px}.hd span:nth-child(3){text-align:right}
 .row{padding:6px 4px;border-top:1px solid var(--line);border-left:3px solid transparent;border-radius:0}
-.row.sel{background:rgba(180,39,54,.10);border-left-color:var(--red2)}.row.lk .num{border-color:#3a4247}
+.row.sel{background:rgba(180,39,54,.10);border-left-color:var(--red2)}.row.lk .num{border-color:var(--appearance-edge,#3a4247)}
 .row .id b{font-weight:800}.row .id span{display:block;font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row .num{margin:0;padding:2px;gap:3px;border-radius:12px}.row .num input{height:34px;font-size:14px;padding:0}.row .num button{width:34px;height:34px;font-size:18px}
 .row .sp{text-align:right;font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--ti2)}
 .row .ac{display:flex;flex-direction:column;gap:3px}.row .ac button{height:26px;border:1px solid var(--line);border-radius:999px;background:var(--card2);color:var(--ti2);font:600 11px var(--sans);cursor:pointer;transition:border-color .15s,color .15s}
 .row .ac button[aria-pressed=true]{background:rgba(180,39,54,.22);border-color:var(--red);color:var(--ti)}
 .tag{font-style:normal;font-size:10px;margin-left:5px;padding:1px 6px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
-.tag.manual,.tag.added{color:var(--ti);border-color:#4b5154}.tag.experimental,.tag.heuristic{color:var(--warn);border-color:var(--warn-line)}.tag.published{color:var(--mut)}
+.tag.manual,.tag.added{color:var(--ti);border-color:var(--appearance-edge,#4b5154)}.tag.experimental,.tag.heuristic{color:var(--warn);border-color:var(--warn-line)}.tag.published{color:var(--mut)}
 .tag.off{color:var(--bad);border-color:#5b2a2a}
 .sel-info{font-size:12.5px;color:var(--mut);margin:8px 2px 0;font-variant-numeric:tabular-nums}.sel-info b{color:var(--ti)}
 .chk{display:flex;gap:10px;align-items:center;min-height:44px;font-size:13.5px}.chk input{width:22px;height:22px;accent-color:var(--red)}
@@ -81,7 +238,7 @@ textarea{width:100%;min-height:140px;background:var(--card);color:var(--ti);bord
 .sl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px}.sl:first-child{border-top:0}
 .sl b{min-width:112px}.sl span:not(.dot){color:var(--mut)}
 .seg.wrap{flex-wrap:wrap}.seg.wrap button{flex:1 0 56px}
-.notice{border:1px solid var(--warn-line);border-radius:14px;padding:2px 12px;margin:0 0 10px;background:linear-gradient(180deg,#171409,#100f09)}.notice summary{color:var(--warn);font-size:13px}
+.notice{border:1px solid var(--warn-line);border-radius:14px;padding:2px 12px;margin:0 0 10px;background:linear-gradient(180deg,var(--appearance-panel,#171409),var(--appearance-panel,#100f09))}.notice summary{color:var(--warn);font-size:13px}
 .notice .note{margin:0 0 8px}
 .row .id .tag{display:block;width:max-content;margin:2px 0 0;font-size:9px;padding:0 5px}
 @media(max-width:400px){.row .id .tag{font-size:8.5px;padding:0 4px}}
@@ -554,8 +711,8 @@ textarea{width:100%;min-height:140px;background:var(--card);color:var(--ti);bord
     const H = (x, i) => { const hv = K.frameHeightMm(x); if (hv != null) return hv; return x.role === 'stripper' ? 44 : x.role === 'reduction' ? (i === 1 ? 36 : 30) : x.role === 'choke' ? 24 : 18; };
     const R = x => Math.min(7, Math.max(2.8, 2.5 + (K.ringMm(x.model) || 4.5) * 0.18));
     let s = `<svg viewBox="0 0 360 138" role="img" aria-label="Schematic side view of blank and guide positions, tip on the right">`;
-    s += `<line x1="${X(maxX)}" x2="${X(0)}" y1="${y0}" y2="${y0}" stroke="#ada99d" stroke-width="3" stroke-linecap="round"/>`;
-    if (Math.min(...tips) < -1e-6) s += `<rect x="${X(0)}" y="30" width="${X(minX) - X(0)}" height="${y0 - 26}" fill="#2a1213" opacity=".6"/><text x="${X(0) + 3}" y="28" style="fill:#e14a58">off blank</text>`;
+    s += `<line x1="${X(maxX)}" x2="${X(0)}" y1="${y0}" y2="${y0}" stroke="var(--appearance-muted,#ada99d)" stroke-width="3" stroke-linecap="round"/>`;
+    if (Math.min(...tips) < -1e-6) s += `<rect x="${X(0)}" y="30" width="${X(minX) - X(0)}" height="${y0 - 26}" fill="#2a1213" opacity=".6"/><text x="${X(0) + 3}" y="28" style="fill:var(--appearance-accent,#e14a58)">off blank</text>`;
     s += `<line x1="${X(L.stemToTip)}" x2="${X(L.stemToTip)}" y1="${y0 - 8}" y2="${y0 + 8}" stroke="#4b5154" stroke-width="2"/><text x="${X(L.stemToTip) - 8}" y="${y0 + 18}">stem</text>`;
     s += `<text x="${X(maxX) - 4}" y="${y0 + 18}">butt</text><text x="${X(0) - 6}" y="${y0 + 18}">tip</text>`;
     if (pv) pv.positions.forEach((p, j) => { if (p != null) s += `<circle cx="${X(p)}" cy="${y0 - H(gs[j], j)}" r="${R(gs[j])}" fill="none" stroke="#c9a24a" stroke-dasharray="2 2"/>`; });
@@ -570,7 +727,7 @@ textarea{width:100%;min-height:140px;background:var(--card);color:var(--ti);bord
     });
     const i = S.sel;
     [[i - 1, i, 'end', -3], [i, i + 1, 'start', 3]].forEach(([p, q, an, dx]) => { if (gs[p] && gs[q]) { const x1 = X(gs[p].tipMm), x2 = X(gs[q].tipMm);
-      s += `<line x1="${x1}" x2="${x2}" y1="124" y2="124" stroke="#6f736d"/><text x="${X(gs[i].tipMm) + dx}" y="135" text-anchor="${an}" style="fill:#ddd6c9">${f(gs[p].tipMm - gs[q].tipMm)}</text>`; } });
+      s += `<line x1="${x1}" x2="${x2}" y1="124" y2="124" stroke="#6f736d"/><text x="${X(gs[i].tipMm) + dx}" y="135" text-anchor="${an}" style="fill:var(--appearance-ink,#ddd6c9)">${f(gs[p].tipMm - gs[q].tipMm)}</text>`; } });
     return s + '</svg>';
   }
   function render() {

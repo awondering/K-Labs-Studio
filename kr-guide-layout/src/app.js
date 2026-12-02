@@ -48,8 +48,8 @@
     const H = (x, i) => { const hv = K.frameHeightMm(x); if (hv != null) return hv; return x.role === 'stripper' ? 44 : x.role === 'reduction' ? (i === 1 ? 36 : 30) : x.role === 'choke' ? 24 : 18; };
     const R = x => Math.min(7, Math.max(2.8, 2.5 + (K.ringMm(x.model) || 4.5) * 0.18));
     let s = `<svg viewBox="0 0 360 138" role="img" aria-label="Schematic side view of blank and guide positions, tip on the right">`;
-    s += `<line x1="${X(maxX)}" x2="${X(0)}" y1="${y0}" y2="${y0}" stroke="#ada99d" stroke-width="3" stroke-linecap="round"/>`;
-    if (Math.min(...tips) < -1e-6) s += `<rect x="${X(0)}" y="30" width="${X(minX) - X(0)}" height="${y0 - 26}" fill="#2a1213" opacity=".6"/><text x="${X(0) + 3}" y="28" style="fill:#e14a58">off blank</text>`;
+    s += `<line x1="${X(maxX)}" x2="${X(0)}" y1="${y0}" y2="${y0}" stroke="var(--appearance-muted,#ada99d)" stroke-width="3" stroke-linecap="round"/>`;
+    if (Math.min(...tips) < -1e-6) s += `<rect x="${X(0)}" y="30" width="${X(minX) - X(0)}" height="${y0 - 26}" fill="#2a1213" opacity=".6"/><text x="${X(0) + 3}" y="28" style="fill:var(--appearance-accent,#e14a58)">off blank</text>`;
     s += `<line x1="${X(L.stemToTip)}" x2="${X(L.stemToTip)}" y1="${y0 - 8}" y2="${y0 + 8}" stroke="#4b5154" stroke-width="2"/><text x="${X(L.stemToTip) - 8}" y="${y0 + 18}">stem</text>`;
     s += `<text x="${X(maxX) - 4}" y="${y0 + 18}">butt</text><text x="${X(0) - 6}" y="${y0 + 18}">tip</text>`;
     if (pv) pv.positions.forEach((p, j) => { if (p != null) s += `<circle cx="${X(p)}" cy="${y0 - H(gs[j], j)}" r="${R(gs[j])}" fill="none" stroke="#c9a24a" stroke-dasharray="2 2"/>`; });
@@ -64,7 +64,7 @@
     });
     const i = S.sel;
     [[i - 1, i, 'end', -3], [i, i + 1, 'start', 3]].forEach(([p, q, an, dx]) => { if (gs[p] && gs[q]) { const x1 = X(gs[p].tipMm), x2 = X(gs[q].tipMm);
-      s += `<line x1="${x1}" x2="${x2}" y1="124" y2="124" stroke="#6f736d"/><text x="${X(gs[i].tipMm) + dx}" y="135" text-anchor="${an}" style="fill:#ddd6c9">${f(gs[p].tipMm - gs[q].tipMm)}</text>`; } });
+      s += `<line x1="${x1}" x2="${x2}" y1="124" y2="124" stroke="#6f736d"/><text x="${X(gs[i].tipMm) + dx}" y="135" text-anchor="${an}" style="fill:var(--appearance-ink,#ddd6c9)">${f(gs[p].tipMm - gs[q].tipMm)}</text>`; } });
     return s + '</svg>';
   }
   function render() {

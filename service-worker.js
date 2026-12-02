@@ -1,5 +1,5 @@
 // TEMPORARY DIAGNOSTIC surface: this cache id is also shown in Settings → Account → Sync diagnostics.
-const APP_SHELL_VERSION='build148-v332';
+const APP_SHELL_VERSION='build148-v333';
 const CACHE_PREFIX='klabs-studio-app-shell-';
 const CACHE=`${CACHE_PREFIX}${APP_SHELL_VERSION}`;
 const LEGACY_CACHE_PREFIX='klabs-studio-build';
@@ -11,6 +11,8 @@ const APP_SHELL_ASSETS=[
 	'manifest.json',
 	'404.html',
 	'css/theme.css',
+	'css/appearance.css',
+	'js/appearance.js',
 	'css/layout.css',
 	'css/components.css',
 	'css/animations.css',

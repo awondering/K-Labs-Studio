@@ -21,7 +21,7 @@
      a blank Total Price, old payment buttons). If Studio's code is not this release, clear the cached files and reload
      once; if that does not help, say so plainly instead of showing a half-working screen. */
   (function () {
-    var BUILD = 'build148-v332';
+    var BUILD = 'build148-v333';
     window.KLABS_SHELL_BUILD = BUILD;
     function notice(text) {
       var show = function () {
@@ -58,7 +58,9 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/icon-512.png" />
+  <script src="js/appearance.js"></script>
   <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/appearance.css" />
   <link rel="stylesheet" href="css/layout.css" />
   <link rel="stylesheet" href="css/components.css" />
   <link rel="stylesheet" href="css/animations.css" />
@@ -1205,6 +1207,16 @@
 
     <section class="screen" id="settingsScreen">
       <div class="screen-head"><h1>Studio Settings</h1><p class="subtle">Configure pricing, units, and date format.</p></div>
+      <div class="settings-card settings-preference-card">
+        <div class="settings-field-grid">
+          <label for="studioAppearance"><span>Appearance</span>
+            <select id="studioAppearance">
+              <option value="dark">Dark Carbon</option>
+              <option value="light">Light Titanium</option>
+            </select>
+          </label>
+        </div>
+      </div>
       <details class="settings-card settings-preference-card settings-disclosure" id="settingsBusinessProfileCard">
         <summary class="settings-disclosure__summary">
           <span class="settings-disclosure__copy">
@@ -1653,7 +1665,7 @@
       </div>
     </div>
   </section>
-  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v332" hidden>
+  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v333" hidden>
     <div class="demo-dock__bar" role="status">
       <strong class="demo-dock__tag">DEMO</strong>
       <span id="demoModeMessage" class="demo-dock__message">Fictional data. Nothing here is saved, sent or synced.</span>
