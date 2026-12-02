@@ -1,6 +1,6 @@
 /* Q18 Demo Mode: the real Studio interface with fictional demonstration data, for visitors who are not signed in.
  *
- * Demo Mode is a separate page load (index.html?demo). It is decided here, before any other script runs, and
+ * Demo Mode is a separate page load (index.html?demo). It is decided here, before app startup, and
  * cannot be switched on inside a signed-in page. On a demo page:
  *  - browser storage (localStorage, sessionStorage) is replaced by an in-memory copy that starts empty: nothing on
  *    this device is read, and nothing written survives the page;
@@ -37,7 +37,7 @@
   const api = {
     active,
     // Phase 3 review: the build of the demonstration files (checked by js/public-entry.js before anything is shown).
-    build: "build148-v332",
+    build: "build148-v333",
     accountId: DEMO_ACCOUNT_ID,
     isolated: false,
     failure: "",

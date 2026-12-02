@@ -1,0 +1,59 @@
+// Device-local preference, restored before the stylesheets load and usable offline.
+(function () {
+  'use strict';
+
+  const key = 'klabs-studio-appearance';
+  const root = document.documentElement;
+
+  const choices = () => document.querySelectorAll('#studioAppearance [data-studio-appearance]');
+  function syncChoices(light) {
+    for (const button of choices()) {
+      button.setAttribute('aria-pressed', String(button.dataset.studioAppearance === (light ? 'light' : 'dark')));
+    }
+  }
+
+  function apply(value, switching = false) {
+    const light = value === 'light';
+    if (switching && (root.dataset.appearance === 'light') !== light) {
+      root.dataset.appearanceSwitching = '';
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        delete root.dataset.appearanceSwitching;
+      }));
+    }
+    if (light) root.dataset.appearance = 'light';
+    else delete root.dataset.appearance;
+
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.content = light ? '#E5E6E8' : '#050606';
+    syncChoices(light);
+  }
+
+  function selectedAppearance() {
+    try { return localStorage.getItem(key); } catch { return null; }
+  }
+
+  // Workshop frames inherit the outer appearance, even under the demo storage guard.
+  const outerRoot = window.frameElement?.ownerDocument.documentElement;
+  if (outerRoot) {
+    apply(outerRoot.dataset.appearance);
+    new MutationObserver(() => apply(outerRoot.dataset.appearance, true))
+      .observe(outerRoot, { attributes: true, attributeFilter: ['data-appearance'] });
+    return;
+  }
+
+  apply(selectedAppearance());
+  document.addEventListener('DOMContentLoaded', () => {
+    if (window.KLABS_DEMO?.active) return;
+    syncChoices(root.dataset.appearance === 'light');
+    for (const button of choices()) {
+      button.addEventListener('click', () => {
+        const value = button.dataset.studioAppearance;
+        apply(value, true);
+        try { localStorage.setItem(key, value); } catch { /* Keep the current view usable. */ }
+      });
+    }
+  });
+  window.addEventListener('storage', (event) => {
+    if (event.key === key || event.key === null) apply(selectedAppearance(), true);
+  });
+})();
