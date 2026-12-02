@@ -44,6 +44,86 @@ const KLABS_AUTH_LINK_ERROR = (function klabsReadAuthLink() {
   return "";
 })();
 
+const KLABS_EMAIL_ACTIONS = Object.freeze({
+  recovery: { title: "Reset your password", help: "Choose Forgot password to request a new link." },
+  invite: { title: "Accept your invitation", help: "Ask the person who invited you for a new invitation." },
+  email_change: { title: "Confirm your email change", help: "Contact K-Labs Studio through the Policies page for help with your email change." },
+  magiclink: { title: "Sign in to K-Labs Studio", help: "Sign in with your password or choose Forgot password." }
+});
+let klabsEmailAction = null;
+let klabsPasswordSetupUserId = "";
+let klabsEmailActionPending = false;
+if (!window.KLABS_DEMO?.active) {
+  const fragment = new URLSearchParams(String(window.location.hash || "").replace(/^#/, ""));
+  if (fragment.has("studio-email")) {
+    const type = fragment.get("studio-email");
+    const tokenHash = fragment.get("token_hash");
+    try {
+      window.history.replaceState(window.history.state, "", window.location.pathname + (window.location.search || ""));
+      klabsEmailAction = { type, tokenHash };
+    } catch {
+      klabsEmailAction = { type, tokenHash: null };
+    }
+  }
+}
+
+function klabsShowEmailAction() {
+  const action = klabsEmailAction;
+  klabsShowAuthScreen();
+  if (!Object.hasOwn(KLABS_EMAIL_ACTIONS, action.type) || !/^[a-f0-9]{56}$/i.test(action.tokenHash || "")) {
+    klabsFinishEmailAction("This link is invalid.");
+    return;
+  }
+  klabsShowAuthMode("email-action");
+  const title = document.getElementById("authEmailActionTitle");
+  title.textContent = KLABS_EMAIL_ACTIONS[action.type].title;
+  title.focus();
+}
+
+function klabsFinishEmailAction(message = "") {
+  klabsEmailAction = null;
+  klabsShowAuthMode("signin");
+  document.getElementById("authMessage").textContent = message;
+}
+
+async function klabsContinueEmailAction() {
+  if (!klabsEmailAction || klabsEmailActionPending) return;
+  const { type, tokenHash } = klabsEmailAction;
+  const button = document.getElementById("authContinueEmailAction");
+  const message = document.getElementById("authMessage");
+  const { help } = KLABS_EMAIL_ACTIONS[type];
+  klabsEmailActionPending = true;
+  button.disabled = true;
+  try {
+    const { data, error } = await window.KLABS_SUPABASE_CLIENT.auth.verifyOtp({ type, token_hash: tokenHash });
+    if (error?.status === 429 || error?.status >= 500 || error?.name === "AuthRetryableFetchError") {
+      message.textContent = "Studio could not verify the link right now. Wait a moment and try again.";
+      return;
+    }
+    if (error || (type !== "email_change" && !data?.session?.user?.id)) {
+      klabsFinishEmailAction(`This link is invalid, expired or already used. ${help}`);
+      return;
+    }
+    klabsEmailAction = null;
+    if (type === "recovery" || type === "invite") {
+      klabsActivePasswordSetup = type;
+      klabsPasswordSetupUserId = data.session.user.id;
+      try { window.sessionStorage.setItem(KLABS_PASSWORD_SETUP_KEY, `${type}:${klabsPasswordSetupUserId}`); } catch { /* current tab still holds the mode */ }
+      klabsShowAuthMode("password", type, data.session.user.email);
+      document.getElementById("newPassword").focus();
+    } else if (type === "email_change" && !data?.session) {
+      klabsFinishEmailAction("This confirmation is complete. Check both inboxes for any remaining step, then sign in.");
+    } else {
+      await klabsCheckLogin();
+    }
+  } catch {
+    message.textContent = "Studio could not verify the link right now. Check your connection and try again.";
+  } finally {
+    klabsEmailActionPending = false;
+    button.disabled = false;
+  }
+}
+
 // Q18: a Demo Mode page never creates a Supabase client, so it holds no session and makes no Supabase requests.
 window.KLABS_SUPABASE_CLIENT = window.KLABS_DEMO?.active ? null : window.supabase.createClient(
   window.KLABS_SUPABASE.url,
@@ -264,7 +344,7 @@ async function klabsSignIn() {
         klabsShowConfirmation(email);
         document.getElementById("authPassword").value = "";
       } else {
-        message.textContent = error.message;
+        message.textContent = error.status === 429 ? "Too many attempts. Wait a minute and try again." : "Could not sign in. Check your email and password, or choose Forgot password.";
       }
       return;
     }
@@ -272,7 +352,7 @@ async function klabsSignIn() {
     message.textContent = "";
     await klabsCheckLogin();
   } catch (error) {
-    message.textContent = error?.message || "Sign in failed. Please try again.";
+    message.textContent = "Could not sign in. Check your connection and try again.";
   } finally {
     klabsSignInPending = false;
     if (button) {
@@ -281,26 +361,35 @@ async function klabsSignIn() {
     }
   }
 }
+let klabsResetPending = false;
+let klabsResetAfter = 0;
+const KLABS_EMAIL_RETRY = "Check your inbox and spam. If no email arrives, check the address and try again in a minute.";
 async function klabsForgotPassword() {
+  if (klabsResetPending) return;
   const email = document.getElementById("authEmail").value.trim();
   const message = document.getElementById("authMessage");
-
-  if (!email) {
-    message.textContent = "Enter your email address first.";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    message.textContent = "Enter a valid email address first.";
     return;
   }
-
-  message.textContent = "Sending password reset email...";
-
-  const { error } =
-    await window.KLABS_SUPABASE_CLIENT.auth.resetPasswordForEmail(email, klabsAuthRedirectOptions("redirectTo"));
-
-  if (error) {
-    message.textContent = error.message;
+  if (Date.now() < klabsResetAfter) {
+    message.textContent = "Wait a minute before requesting another email.";
     return;
   }
-
-  message.textContent = "Password reset email sent.";
+  const button = document.getElementById("authForgotPassword");
+  klabsResetPending = true;
+  klabsResetAfter = Date.now() + 60000;
+  button.disabled = true;
+  message.textContent = "Requesting a password reset…";
+  try {
+    const { error } = await window.KLABS_SUPABASE_CLIENT.auth.resetPasswordForEmail(email, klabsAuthRedirectOptions("redirectTo"));
+    message.textContent = error?.status === 429 ? "Too many requests. Wait a minute and try again." : KLABS_EMAIL_RETRY;
+  } catch {
+    message.textContent = "Check your connection and try again in a minute.";
+  } finally {
+    klabsResetPending = false;
+    button.disabled = false;
+  }
 }
 
 // Emailed links return to this Studio page (the same address for sign-up confirmation and password reset).
@@ -328,10 +417,13 @@ function klabsShowAuthMode(mode, setup = "", email = "") {
   const signUp = mode === "signup";
   const password = mode === "password";
   const confirmation = mode === "confirmation";
-  document.getElementById("authForm").hidden = signUp || password || confirmation;
-  document.getElementById("authShowSignUp").hidden = signUp || password || confirmation;
+  const emailAction = mode === "email-action";
+  const actionForm = document.getElementById("authEmailActionForm");
+  if (actionForm) actionForm.hidden = !emailAction;
+  document.getElementById("authForm").hidden = signUp || password || confirmation || emailAction;
+  document.getElementById("authShowSignUp").hidden = signUp || password || confirmation || emailAction;
   const showConfirmation = document.getElementById("authShowConfirmation");
-  if (showConfirmation) showConfirmation.hidden = signUp || password || confirmation;
+  if (showConfirmation) showConfirmation.hidden = signUp || password || confirmation || emailAction;
   const confirmationForm = document.getElementById("authConfirmationForm");
   if (confirmationForm) confirmationForm.hidden = !confirmation;
   document.getElementById("authSignUpForm").hidden = !signUp;
@@ -339,12 +431,12 @@ function klabsShowAuthMode(mode, setup = "", email = "") {
   const newPasswordForm = document.getElementById("authNewPasswordForm");
   if (newPasswordForm) newPasswordForm.hidden = !password;
   const back = document.getElementById("authBackHome");
-  if (back) back.hidden = password;
+  if (back) back.hidden = password || emailAction;
   const lead = document.getElementById("authLead");
   if (lead) {
     if (!lead.dataset.signInText) lead.dataset.signInText = lead.textContent;
     const account = email || "your account";
-    lead.hidden = confirmation;
+    lead.hidden = confirmation || emailAction;
     lead.textContent = !password ? lead.dataset.signInText
       : setup === "invite" ? `Welcome to K-Labs Studio. Create a password for ${account} to finish setting up your account.`
       : `Choose a new password for ${account}.`;
@@ -353,15 +445,20 @@ function klabsShowAuthMode(mode, setup = "", email = "") {
 }
 
 // ---------- Q43: password reset and invitation links ----------
+let klabsActivePasswordSetup = "";
 function klabsPasswordSetupMode() {
+  if (klabsActivePasswordSetup) return klabsActivePasswordSetup;
   try {
-    const mode = window.sessionStorage.getItem(KLABS_PASSWORD_SETUP_KEY);
+    const [mode, userId = ""] = (window.sessionStorage.getItem(KLABS_PASSWORD_SETUP_KEY) || "").split(":");
+    klabsPasswordSetupUserId = userId;
     return mode === "recovery" || mode === "invite" ? mode : "";
   } catch (error) {
     return "";
   }
 }
 function klabsClearPasswordSetup() {
+  klabsActivePasswordSetup = "";
+  klabsPasswordSetupUserId = "";
   try { window.sessionStorage.removeItem(KLABS_PASSWORD_SETUP_KEY); } catch (error) { /* nothing stored */ }
 }
 function klabsShowAuthScreen() {
@@ -387,7 +484,7 @@ function klabsShowLinkProblem(code) {
 async function klabsOpenPasswordSetup(mode) {
   const { data, error } = await window.KLABS_SUPABASE_CLIENT.auth.getSession();
   const user = data?.session?.user;
-  if (error || !user?.id) {
+  if (error || !user?.id || (klabsPasswordSetupUserId && user.id !== klabsPasswordSetupUserId)) {
     klabsShowLinkProblem("invalid_link");
     return;
   }
@@ -410,7 +507,7 @@ async function klabsHandleAuthLink(mode) {
 let klabsSetPasswordPending = false;
 
 async function klabsSetNewPassword() {
-  if (klabsSetPasswordPending) return;
+  if (klabsSetPasswordPending || !klabsPasswordSetupMode()) return;
   const passwordInput = document.getElementById("newPassword");
   const confirmInput = document.getElementById("newPasswordConfirm");
   const message = document.getElementById("authMessage");
@@ -431,7 +528,17 @@ async function klabsSetNewPassword() {
   button.setAttribute("aria-disabled", "true");
   button.setAttribute("aria-busy", "true");
   try {
-    const { error } = await window.KLABS_SUPABASE_CLIENT.auth.updateUser({ password });
+    const auth = window.KLABS_SUPABASE_CLIENT.auth;
+    if (klabsPasswordSetupUserId) {
+      const { data } = await auth.getSession();
+      if (data?.session?.user?.id !== klabsPasswordSetupUserId) {
+        passwordInput.value = "";
+        confirmInput.value = "";
+        klabsShowLinkProblem("invalid_link");
+        return;
+      }
+    }
+    const { error } = await auth.updateUser({ password });
     if (error) {
       // The link's sign-in has ended (expired, or signed out elsewhere): a new link is needed.
       if (error.name === "AuthSessionMissingError" || error.status === 401 || error.status === 403) {
@@ -440,7 +547,7 @@ async function klabsSetNewPassword() {
         klabsShowLinkProblem("otp_expired");
         return;
       }
-      message.textContent = error.message || "Could not save the password. Please try again.";
+      message.textContent = error.status === 429 ? "Too many attempts. Wait a minute and try again." : "Could not save the password. Choose a different password or request a new link.";
       return;
     }
     passwordInput.value = "";
@@ -514,7 +621,7 @@ async function klabsSignUp() {
     const { data, error } = await window.KLABS_SUPABASE_CLIENT.auth.signUp({ email, password, options });
 
     if (error) {
-      message.textContent = error.message;
+      message.textContent = error.status === 429 ? "Too many requests. Wait a minute and try again." : "Could not create the account. Check your details, or sign in if you already have an account.";
       return;
     }
 
@@ -529,7 +636,7 @@ async function klabsSignUp() {
       klabsShowConfirmation(email);
     }
   } catch (error) {
-    message.textContent = error?.message || "Could not create account. Check your connection and try again.";
+    message.textContent = "Could not create the account. Check your connection and try again.";
   } finally {
     klabsSignUpPending = false;
     button.removeAttribute("aria-disabled");
@@ -580,7 +687,7 @@ async function klabsConfirmSignup(resend = false) {
       // Keep the same response for accepted requests and failures that could reveal account state.
       message.textContent = error?.status === 429
         ? "Too many requests. Wait a minute and try again."
-        : "Delivery isn’t confirmed. Check your inbox and spam. If no code arrives, check your email address and try again in a minute.";
+        : KLABS_EMAIL_RETRY;
       return;
     }
     const { data, error } = await auth.verifyOtp({ email, token: code, type: "email" });
@@ -714,6 +821,13 @@ document.addEventListener("DOMContentLoaded", () => {
       event.preventDefault();
       klabsConfirmSignup();
     });
+  document.getElementById("authEmailActionForm")?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    klabsContinueEmailAction();
+  });
+  document.getElementById("authCancelEmailAction")?.addEventListener("click", () => {
+    if (!klabsEmailActionPending) klabsFinishEmailAction();
+  });
   document.getElementById("authForgotPassword")
     ?.addEventListener("click", klabsForgotPassword);
   document.getElementById("authNewPasswordForm")
@@ -733,7 +847,9 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
   const passwordSetup = klabsPasswordSetupMode();
-  if (passwordSetup || KLABS_AUTH_LINK_ERROR) {
+  if (klabsEmailAction) {
+    klabsShowEmailAction();
+  } else if (passwordSetup || KLABS_AUTH_LINK_ERROR) {
     klabsHandleAuthLink(passwordSetup).catch((error) => {
       console.error("[K-Labs Studio] Could not open the emailed link:", error?.name || "error");
       klabsShowLinkProblem("invalid_link");

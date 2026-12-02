@@ -2,7 +2,7 @@
 // Q43b: K-Labs Studio's Supabase authentication emails, generated from ONE shared layout so all six stay consistent.
 // Writes supabase/templates/<name>.html (paste into Supabase → Authentication → Emails) and supabase/templates/README.md.
 //   node scripts/build-auth-emails.cjs
-// Node built-ins only. Supabase fills the Go-template variables ({{ .ConfirmationURL }}, {{ .Email }}, {{ .NewEmail }},
+// Node built-ins only. Supabase fills the Go-template variables ({{ .TokenHash }}, {{ .Email }}, {{ .NewEmail }},
 // {{ .Token }}) when it sends each email; nothing else in these files uses {{ }}.
 'use strict';
 const fs = require('node:fs');
@@ -46,48 +46,48 @@ const TEMPLATES = [
     variables: ['.Token', '.Email'],
   },
   {
-    file: 'reset-password.html', dashboard: 'Reset password', subjectField: 'mailer_subjects_recovery', contentField: 'mailer_templates_recovery_content',
+    file: 'reset-password.html', actionType: 'recovery', dashboard: 'Reset password', subjectField: 'mailer_subjects_recovery', contentField: 'mailer_templates_recovery_content',
     subject: 'Reset your K-Labs Studio password',
     preheader: 'Choose a new password for your K-Labs Studio account.',
     heading: 'Reset your password',
     paragraphs: [`We received a request to reset the password for ${addr('.Email')}.`],
-    action: { label: 'Choose new password', note: 'The button opens Studio, where you can choose your new password.', recovery: 'If this link has expired or does not work, open Studio and choose Forgot password to request a new email.' },
+    action: { label: 'Choose new password', note: 'The button opens Studio, where you can choose your new password.', recovery: 'If this link has expired, open Studio and choose Forgot password to request a new email.' },
     security: 'If you didn’t ask to reset your password, you can ignore this email. Your password stays the same unless you choose a new one.',
     reason: 'You received this email because a password reset was requested for this address.',
-    variables: ['.ConfirmationURL', '.Email'],
+    variables: ['.TokenHash', '.Email'],
   },
   {
-    file: 'invite-user.html', dashboard: 'Invite user', subjectField: 'mailer_subjects_invite', contentField: 'mailer_templates_invite_content',
+    file: 'invite-user.html', actionType: 'invite', dashboard: 'Invite user', subjectField: 'mailer_subjects_invite', contentField: 'mailer_templates_invite_content',
     subject: 'You’re invited to K-Labs Studio',
     preheader: 'Accept your invitation and create your password.',
     heading: 'You’re invited',
     paragraphs: [`You’ve been invited to join K-Labs Studio, the custom rod building suite, as ${addr('.Email')}.`],
-    action: { label: 'Accept invitation', note: 'The button opens Studio, where you create your password to finish setting up your account.', recovery: 'If this invitation has expired or does not work, ask the person who invited you to send a new invitation.' },
+    action: { label: 'Accept invitation', note: 'The button opens Studio, where you create your password to finish setting up your account.', recovery: 'If this invitation has expired, ask the person who invited you to send a new invitation.' },
     security: 'If you weren’t expecting this invitation, you can ignore this email.',
     reason: 'You received this email because an invitation to K-Labs Studio was sent to this address.',
-    variables: ['.ConfirmationURL', '.Email'],
+    variables: ['.TokenHash', '.Email'],
   },
   {
-    file: 'change-email.html', dashboard: 'Change email address', subjectField: 'mailer_subjects_email_change', contentField: 'mailer_templates_email_change_content',
+    file: 'change-email.html', actionType: 'email_change', dashboard: 'Change email address', subjectField: 'mailer_subjects_email_change', contentField: 'mailer_templates_email_change_content',
     subject: 'Confirm your K-Labs Studio email change',
     preheader: 'Confirm the change to your account’s email address.',
     heading: 'Confirm your email change',
     paragraphs: [`A request was made to change the email address for a K-Labs Studio account from ${addr('.Email')} to ${addr('.NewEmail')}.`],
-    action: { label: 'Confirm change', note: 'The button confirms this request and opens Studio.', recovery: 'If this link has expired or does not work, contact K-Labs through the Studio website for help with the email change.' },
+    action: { label: 'Confirm change', note: 'Open Studio and continue to confirm this request. If both addresses receive a message, confirm each one.', recovery: 'If this link has expired, use Contact K-Labs Studio on the Policies page for help.' },
     security: 'If you didn’t request this change, don’t open the link. To protect your account, use Forgot password on the Studio sign-in screen to set a new password.',
     reason: 'You received this email because an email address change was requested for a K-Labs Studio account that uses this address.',
-    variables: ['.ConfirmationURL', '.Email', '.NewEmail'],
+    variables: ['.TokenHash', '.Email', '.NewEmail'],
   },
   {
-    file: 'magic-link.html', dashboard: 'Magic link or OTP', subjectField: 'mailer_subjects_magic_link', contentField: 'mailer_templates_magic_link_content',
+    file: 'magic-link.html', actionType: 'magiclink', dashboard: 'Magic link or OTP', subjectField: 'mailer_subjects_magic_link', contentField: 'mailer_templates_magic_link_content',
     subject: 'Your K-Labs Studio sign-in link',
     preheader: 'Use this link to sign in to K-Labs Studio.',
     heading: 'Sign in to K-Labs Studio',
     paragraphs: [`Use the button below to sign in as ${addr('.Email')}.`],
-    action: { label: 'Sign in', note: 'The button signs you in and opens Studio.', recovery: 'If this link has expired or does not work, sign in to Studio with your password or choose Forgot password.' },
+    action: { label: 'Sign in', note: 'Open Studio and continue to sign in.', recovery: 'If this link has expired, sign in to Studio with your password or choose Forgot password.' },
     security: 'If you didn’t try to sign in, you can ignore this email. Don’t forward it: the link signs in to your account.',
     reason: 'You received this email because a sign-in link was requested for this address.',
-    variables: ['.ConfirmationURL', '.Email'],
+    variables: ['.TokenHash', '.Email'],
   },
   {
     file: 'reauthentication.html', dashboard: 'Reauthentication', subjectField: 'mailer_subjects_reauthentication', contentField: 'mailer_templates_reauthentication_content',
@@ -104,7 +104,11 @@ const TEMPLATES = [
 
 const p = (html, style = '') => `<p style="margin:0 0 16px;font-family:${FONT};font-size:16px;line-height:1.6;color:${C.text};${style}">${html}</p>`;
 
-function button(label, href = "{{ .ConfirmationURL }}") {
+function actionUrl(type) {
+  return `${STUDIO_URL}#studio-email=${type}&amp;token_hash={{ .TokenHash }}`;
+}
+
+function button(label, href) {
   return `<table role="presentation" class="kl-button" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 12px;border-collapse:separate;">
                 <tr>
                   <td align="center" bgcolor="${C.button}" style="background-color:${C.button};border:1px solid ${C.buttonEdge};border-radius:12px;">
@@ -124,8 +128,8 @@ function codeBlock() {
 
 function render(t) {
   const codeLink = t.codeLink ? `${button('Open K-Labs Studio', t.codeLink)}
-              ${p('The button opens Studio. Enter the code there or on the Check your email screen. If the code has expired, choose Resend confirmation email in Studio.', `font-size:14px;color:${C.muted};`)}` : '';
-  const action = t.code ? codeBlock() + codeLink : `${button(t.action.label)}
+              ${p('Enter the code on the Check your email screen in Studio. If the code has expired, choose Resend confirmation email in Studio.', `font-size:14px;color:${C.muted};`)}` : '';
+  const action = t.code ? codeBlock() + codeLink : `${button(t.action.label, actionUrl(t.actionType))}
               ${p(t.action.note, `font-size:14px;color:${C.muted};margin:0 0 16px;`)}
               ${p(t.action.recovery, `font-size:13px;line-height:1.55;color:${C.muted};margin:0;`)}`;
   return `<!DOCTYPE html>
@@ -167,6 +171,7 @@ function render(t) {
               <h1 style="margin:0 0 18px;font-family:${FONT};font-size:24px;line-height:1.3;font-weight:600;color:${C.heading};">${t.heading}</h1>
               ${t.paragraphs.map((x) => p(x)).join('\n              ')}
               ${action}
+              ${p(t.code ? "This code expires and can be used once." : "This link expires and can be used once.", `font-size:13px;color:${C.muted};`)}
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0 20px;"><tr><td style="border-top:1px solid ${C.edge};font-size:0;line-height:0;height:1px;">&nbsp;</td></tr></table>
               ${p(t.security, `font-size:14px;line-height:1.6;color:${C.muted};margin:0;`)}
             </td>
@@ -204,10 +209,12 @@ ${rows}
 - Signup confirmation uses a one-time code and a plain link to ${SIGNUP_URL}. Opening the link cannot
   confirm the account. Keep the existing Confirm sign up template until the Studio confirmation screen is deployed,
   then install the new Confirm sign up template. Verify with an owner-controlled signup and resend.
-- Other email action buttons use \`{{ .ConfirmationURL }}\` in the button destination only. Supabase validates the
-  link and returns to Studio. Each email explains how to request a replacement. Reauthentication sends a code.
-- Check the current Email OTP expiration in Supabase Authentication > Sign In / Providers > Email.
-  This is shared with recovery, invitations and other email links. The signup fix does not extend it.
+- Deploy the Studio web build before installing these templates. Save the existing six bodies and subjects for rollback.
+  Reset, invite, change email and magic link point to Studio with a Supabase token hash in the URL fragment.
+  Studio clears the fragment and waits for Continue before sending it to Supabase for verification.
+  Legacy emails remain supported during rollout. Reauthentication still uses a code.
+- Supabase shares Email OTP expiry across these flows. Verify the dashboard value and stay within the provider limit.
+  The templates describe expiry without promising a duration that could differ from the dashboard.
 - One image: the canonical K-Labs Studio mark, hosted at ${LOGO_URL} (from \`assets/logo.svg\`). Deploy Studio
   before installing these templates so the image is live. If images are blocked, the K-Labs Studio wordmark beside it still shows.
 - No web fonts, scripts or other external files. The footer links to ${STUDIO_URL}.

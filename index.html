@@ -21,7 +21,7 @@
      a blank Total Price, old payment buttons). If Studio's code is not this release, clear the cached files and reload
      once; if that does not help, say so plainly instead of showing a half-working screen. */
   (function () {
-    var BUILD = 'build148-v330';
+    var BUILD = 'build148-v331';
     window.KLABS_SHELL_BUILD = BUILD;
     function notice(text) {
       var show = function () {
@@ -125,7 +125,7 @@
 
   <form id="authConfirmationForm" class="auth-form" hidden novalidate>
     <h2 id="authConfirmationTitle" tabindex="-1">Check your email</h2>
-    <p class="account-access-detail">If a confirmation email was sent, enter the code below or follow the link in that email. Check spam or request a new email if it is missing or expired.</p>
+    <p class="account-access-detail">Enter the confirmation code from your latest email. If you can’t find it, check spam or request a new code.</p>
     <label>
       Email
       <input id="authConfirmationEmail" type="email" autocomplete="email" autocapitalize="none">
@@ -137,6 +137,13 @@
     <button id="authConfirmEmail" type="submit">Confirm Email</button>
     <button id="authResendConfirmation" class="auth-link-button" type="button">Resend confirmation email</button>
     <button id="authConfirmationSignIn" class="auth-link-button" type="button">Back to Sign In</button>
+  </form>
+
+  <form id="authEmailActionForm" class="auth-form" hidden>
+    <h2 id="authEmailActionTitle" tabindex="-1">Continue in Studio</h2>
+    <p class="account-access-detail">Continue to verify the link from your email.</p>
+    <button id="authContinueEmailAction" type="submit">Continue</button>
+    <button id="authCancelEmailAction" class="auth-link-button" type="button">Back to Sign In</button>
   </form>
 
   <!-- Q43: opened by a valid password-reset or invitation link (the link has already signed the account in). -->
@@ -1646,7 +1653,7 @@
       </div>
     </div>
   </section>
-  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v330" hidden>
+  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v331" hidden>
     <div class="demo-dock__bar" role="status">
       <strong class="demo-dock__tag">DEMO</strong>
       <span id="demoModeMessage" class="demo-dock__message">Fictional data. Nothing here is saved, sent or synced.</span>
