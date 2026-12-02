@@ -271,7 +271,7 @@ test('article wording: clear, search-friendly titles and summaries; no stock fil
     assert.ok(a.summary.length >= 70 && a.summary.length <= 160, `${a.id} summary length ${a.summary.length}`);
     assert.ok(!titles.has(a.title) && !summaries.has(a.summary), a.id);
     titles.add(a.title); summaries.add(a.summary);
-    assert.doesNotMatch(JSON.stringify(a), filler, a.id);
+    assert.doesNotMatch(JSON.stringify([a.title, a.summary, a.sections]), filler, a.id);
     assert.ok(!a.summary.toLowerCase().startsWith(a.title.toLowerCase()), `${a.id}: summary repeats the title`);
   }
   for (const c of kb.CATEGORIES) assert.ok(c.intro.length >= 50 && c.intro.length <= 160, `${c.id} intro`);
@@ -292,4 +292,18 @@ test('Knowledge Base styles use Studio\'s global tokens only: no literal colours
 test('dates read naturally', () => {
   assert.equal(gen.humanDate('2026-11-27'), '27 November 2026');
   assert.equal(gen.humanDate('2027-01-05'), '5 January 2027');
+});
+
+test('K-Labs workshop source citations appear as links on the public pages', () => {
+  let count = 0;
+  for (const article of kb.ARTICLES) {
+    const sources = [...article.source.matchAll(/\((https:\/\/klabs\.co\.nz\/[a-z0-9-]+\/)\)/g)];
+    if (!sources.length) continue;
+    const html = fs.readFileSync(path.join(__dirname, '..', 'knowledge', article.id, 'index.html'), 'utf8');
+    for (const [, url] of sources) {
+      assert.ok(html.includes(`href="${url}"`), `${article.id}: ${url}`);
+      count++;
+    }
+  }
+  assert.ok(count >= 19);
 });

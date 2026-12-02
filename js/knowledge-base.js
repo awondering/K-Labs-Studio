@@ -36,6 +36,119 @@
   // An article is added here only after technical review, with status 'verified'.
   const ARTICLES=Object.freeze([
     {
+      "id": "comparing-solid-and-tubular-carbon-blanks",
+      "category": "components",
+      "status": "verified",
+      "updated": "2026-12-02",
+      "title": "Comparing solid and tubular carbon blanks at the bench",
+      "summary": "Use maker specifications, a like-for-like dry fit and a controlled check to compare solid, tubular and solid-tip carbon blanks for a customer build.",
+      "aliases": [
+        "hollow carbon blank",
+        "solid carbon blank",
+        "solid tip",
+        "tubular carbon"
+      ],
+      "tags": [
+        "blank",
+        "carbon",
+        "action",
+        "taper"
+      ],
+      "source": "K-Labs solid and hollow carbon comparison (https://klabs.co.nz/solid-carbon-vs-hollow-carbon-nz/) | K-Labs carbon tonnage article (https://klabs.co.nz/carbon-tonnage-24t-30t-36t-explained-nz/)",
+      "related": [
+        "what-is-the-difference-between-graphite-and-fibreglass-blanks",
+        "how-should-i-choose-a-blank-length",
+        "how-do-i-choose-a-rod-blank-for-a-particular-lure"
+      ],
+      "sections": [
+        {
+          "heading": "Identify the construction first",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Write down the exact model and which sections the maker describes as solid, tubular or a solid tip on a tubular body. Use the maker’s catalogue for length, taper and rated payload. See the K-Labs solid and hollow carbon comparison for the construction terms."
+            }
+          ]
+        },
+        {
+          "heading": "Compare the intended assemblies",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Shortlist blanks rated for the same intended use. Dry fit the same reel and representative hardware, then record assembled balance and how the rod loads with the intended rig. Where the maker permits a controlled static check, compare the bend at the same load and support position. Check recovery in a matched casting trial. Construction alone cannot predict how a particular rod will feel."
+            }
+          ]
+        },
+        {
+          "heading": "Keep the decision tied to the model",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Record what mattered to the customer, such as low swing weight, a tip that works a light jighead or clearance in a transport rack. Keep published ratings separate from workshop observations. The K-Labs carbon tonnage article explains the material label. Prefer the actual build comparison when choosing between blanks with different fibre labels, tapers or layups."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recording-a-rod-tip-repair",
+      "category": "repairs",
+      "status": "verified",
+      "updated": "2026-12-02",
+      "title": "What to record when a rod tip breaks",
+      "summary": "Document whether the tip-top or blank failed, measure any lost length, and check the guide train before signing off a re-tip.",
+      "aliases": [
+        "rod tip repair record",
+        "shortened rod tip",
+        "re-tip after a blank fracture"
+      ],
+      "tags": [
+        "tip-top",
+        "repair",
+        "guides",
+        "blank"
+      ],
+      "source": "K-Labs Rod Revival service (https://klabs.co.nz/revival/) | K-Labs tip replacement guide (https://klabs.co.nz/how-to-replace-a-damaged-rod-tip-step-by-step-guide/)",
+      "related": [
+        "how-do-i-select-a-tip-top-guide",
+        "when-is-replacement-better-than-repair",
+        "how-do-i-determine-guide-spacing-on-a-spinning-rod"
+      ],
+      "sections": [
+        {
+          "heading": "Record what arrived at the bench",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Photograph the tip and the first intact runner on intake. Record the original length from a reliable specification or build sheet if available, plus the measured length and the datum used. Note whether the insert, tube or blank shows damage."
+            },
+            {
+              "type": "p",
+              "text": "Refer visible splits, crushed fibres or uncertain faults for structural assessment before loading the rod. The K-Labs Rod Revival service offers repair assessment."
+            }
+          ]
+        },
+        {
+          "heading": "Measure for the new seating position",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "If the remaining blank is sound and suitable for a re-tip, measure the outside diameter where the replacement tube will seat. Confirm the manufacturer’s tube sizing and check the actual dry fit. Record tube and ring sizes separately. The K-Labs tip replacement guide covers the parts and fitting process. Follow the blank, guide and adhesive makers’ fitting instructions."
+            }
+          ]
+        },
+        {
+          "heading": "Record the new guide reference",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Measure the new tip-to-first-runner distance. Check alignment, leader passage and line clearance under controlled load after the repair has cured and the blank has been assessed as sound. Record changes to guide positions and explain the revised length and any observed change in feel to the customer."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "how-do-i-prevent-a-reel-seat-from-rotating",
       "category": "components",
       "status": "verified",
@@ -1033,7 +1146,7 @@
       "id": "how-do-i-check-casting-performance-after-a-build",
       "category": "components",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-02",
       "title": "Checking casting performance on a finished rod",
       "summary": "Compare repeat casts with the intended outfit and keep a short record of distance, control and any recurring line problems.",
       "aliases": [
@@ -1047,7 +1160,7 @@
         "reel",
         "matching"
       ],
-      "source": "Fuji Kogyo, 2023 reference guide specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf)",
+      "source": "Fuji Kogyo, 2023 reference guide specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf) | K-Labs surf rod length comparison (https://klabs.co.nz/12ft-vs-13ft-vs-14ft-surf-rod-casting-distance/) | K-Labs guide to surfcasting distance (https://klabs.co.nz/why-surfcasting-rods-dont-cast-farther-nz/) | K-Labs glass and carbon surf rod comparison (https://klabs.co.nz/glass-vs-carbon-surf-rods-the-real-difference-isnt-what-most-people-think/)",
       "related": [
         "why-does-my-rod-cast-poorly-despite-premium-components",
         "what-causes-line-slap-during-a-cast",
@@ -1079,6 +1192,19 @@
             {
               "type": "p",
               "text": "Say which conditions you actually checked. For example, a rod may place repeated casts accurately with a short leader while the customer’s longer leader brings the knot into the running train. Record that as a different setup to assess rather than treating it as covered by the first result."
+            }
+          ]
+        },
+        {
+          "heading": "Compare surf rods with the same fishing rig",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "When checking whether extra length helps, alternate candidate rods with the same caster, casting style, reel and line where practical. Use a representative total payload within both rods’ ratings. Compare a series of casts and note changes in wind. Record repeatable distance and control alongside the best cast."
+            },
+            {
+              "type": "p",
+              "text": "Use the K-Labs surf rod length comparison and K-Labs guide to surfcasting distance to frame the trial. Glass and carbon builds may load differently with the same rig, so record the blank construction and action described by the maker. See the K-Labs glass and carbon surf rod comparison."
             }
           ]
         }
@@ -1139,7 +1265,7 @@
       "id": "when-is-replacement-better-than-repair",
       "category": "faqs",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-02",
       "title": "When to replace a rod part instead of repairing it",
       "summary": "Compare component repair, a matching replacement section and a full replacement using the actual damage, parts availability and quote.",
       "aliases": [
@@ -1151,12 +1277,13 @@
         "workshop",
         "practice"
       ],
-      "source": "CTS Fishing, Rod Repairs & Warranty Support (https://ctsfishing.com/repairs/) | Tenkara Rod Co., Warranty and Repair Support (https://www.tenkararodco.com/pages/repairs)",
+      "source": "CTS Fishing, Rod Repairs & Warranty Support (https://ctsfishing.com/repairs/) | Tenkara Rod Co., Warranty and Repair Support (https://www.tenkararodco.com/pages/repairs) | K-Labs article on broken rod tips (https://klabs.co.nz/why-fishing-rod-tips-break-nz/)",
       "related": [
         "how-do-i-document-a-repair-before-starting",
         "how-do-i-quote-a-rod-repair",
         "how-should-i-clean-saltwater-fishing-rods",
-        "how-do-i-inspect-a-custom-rod-before-a-fishing-trip"
+        "how-do-i-inspect-a-custom-rod-before-a-fishing-trip",
+        "recording-a-rod-tip-repair"
       ],
       "sections": [
         {
@@ -1183,6 +1310,15 @@
             {
               "type": "p",
               "text": "Compare the quoted cost, delivery time and any parts that would be retained. For example, a matching section may preserve the handle and the other sections. If the maker has no matching part, record that fact before comparing a rebuild assessment with a replacement rod."
+            }
+          ]
+        },
+        {
+          "heading": "Treat a shortened blank as a changed layout",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Missing blank length changes the distance between the tip-top and the next runner. Check the remaining structure before proposing a re-tip, and discuss the likely change in feel with the owner. The K-Labs article on broken rod tips explains common damage scenarios."
             }
           ]
         }
@@ -1814,7 +1950,7 @@
       "id": "how-do-i-approach-guide-spacing-for-a-multi-piece-surf-rod",
       "category": "components",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-02",
       "title": "Laying out guides on a multi-piece surf rod",
       "summary": "Plot the actual joint positions and reel reference before adapting a surf guide chart to the assembled blank.",
       "aliases": [
@@ -1828,7 +1964,7 @@
         "reel",
         "matching"
       ],
-      "source": "St. Croix Rod, Seage specifications (https://stcroixrods.com/collections/surf/products/seage-surf) | Fuji Kogyo, 2023 reference guide specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf)",
+      "source": "St. Croix Rod, Seage specifications (https://stcroixrods.com/collections/surf/products/seage-surf) | Fuji Kogyo, 2023 reference guide specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf) | K-Labs surf guide count discussion (https://klabs.co.nz/surf-rod-guide-count-spacing/) | K-Labs progressive spacing guide (https://klabs.co.nz/progressive-guide-spacing-explained/)",
       "related": [
         "how-do-i-determine-guide-spacing-on-a-spinning-rod",
         "how-should-i-measure-guide-positions",
@@ -1860,6 +1996,19 @@
             {
               "type": "p",
               "text": "If a frame and joint compete for space, identify the affected guide and review its neighbouring gaps and ring positions as a group. Record the position you actually settled on against the assembled blank. That makes the chart usable when a section is replaced or a guide is reordered."
+            }
+          ]
+        },
+        {
+          "heading": "Compare two candidate running layouts",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Start with the assembled rod, intended reel and leader knot. Tape on the baseline running guides, then compare a second layout where the line runs closest to the blank or changes direction abruptly. Check the whole line path under controlled load, including either side of each ferrule. Preserve access for seating, separating and inspecting the joints."
+            },
+            {
+              "type": "p",
+              "text": "Record both layouts before making a controlled casting comparison. The K-Labs surf guide count discussion and K-Labs progressive spacing guide provide starting points for the comparison."
             }
           ]
         }
@@ -2293,7 +2442,7 @@
       "id": "how-do-i-determine-guide-spacing-on-a-spinning-rod",
       "category": "techniques",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-02",
       "title": "Planning a spinning rod’s guide spacing",
       "summary": "Start from the spool and reduction system, then lay out the transition and running section as separate parts of the same guide train.",
       "aliases": [
@@ -2305,7 +2454,7 @@
         "guides",
         "spacing"
       ],
-      "source": "Fuji Kogyo, 2023 reference guide specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf) | K-Labs Studio, Guide Setup implementation (K-Labs Studio source dfa17b0: js/ui.js:1093,1190,1340,1359 and README.md:55)",
+      "source": "Fuji Kogyo, 2023 reference guide specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf) | K-Labs Studio, Guide Setup implementation (K-Labs Studio source dfa17b0: js/ui.js:1093,1190,1340,1359 and README.md:55) | K-Labs softbait guide layout (https://klabs.co.nz/softbait-guide-layout-nz/) | K-Labs guide spacing overview (https://klabs.co.nz/fishing-rod-guide-spacing-nz/)",
       "related": [
         "how-do-i-determine-guide-spacing-on-a-casting-rod",
         "what-is-the-kr-concept-guide-system",
@@ -2336,6 +2485,19 @@
             {
               "type": "p",
               "text": "Keep the transition and the low runners identified on the build drawing. Record their stations from one named reference and update the drawing when a guide moves. Studio’s Guide Setup distinguishes guide positions from the gaps between adjacent guides."
+            }
+          ]
+        },
+        {
+          "heading": "Check a softbait layout with its working leader",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Tape on the candidate guide train and check it with the actual softbait reel, braid and leader knot. Observe knot passage through the reduction guides, runners and tip-top, then inspect line clearance under a controlled bend. If adjustment is needed, change one station or guide size at a time and recheck the whole train before wrapping."
+            },
+            {
+              "type": "p",
+              "text": "Keep a record of the reel, leader knot and guide sizes alongside the final stations. See the K-Labs softbait guide layout and K-Labs guide spacing overview for the fishing and layout context."
             }
           ]
         }
@@ -2397,7 +2559,7 @@
       "id": "what-is-a-spiral-wrapped-casting-rod",
       "category": "techniques",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-02",
       "title": "What a spiral-wrapped casting rod is",
       "summary": "The reel stays above the blank while the line path moves around it and continues through guides underneath toward the tip.",
       "aliases": [
@@ -2410,7 +2572,7 @@
         "casting",
         "orientations"
       ],
-      "source": "Ralph O’Quinn, RodMaker Magazine, Spiral Wrap for Casting Rods (https://www.u-40.com/Userfiles/PDF-Articles/RodMaker/Finishing%20tips.pdf) | Tom Kirkman, RodMaker Magazine, Simple Spiral Revisited (https://www.rodmakermagazine.com/wp-content/uploads/2025/06/simplespiral.pdf) | K-Labs Studio, Guide Setup implementation (K-Labs Studio source dfa17b0: js/ui.js:1093,1190,1340,1359 and README.md:55)",
+      "source": "Ralph O’Quinn, RodMaker Magazine, Spiral Wrap for Casting Rods (https://www.u-40.com/Userfiles/PDF-Articles/RodMaker/Finishing%20tips.pdf) | Tom Kirkman, RodMaker Magazine, Simple Spiral Revisited (https://www.rodmakermagazine.com/wp-content/uploads/2025/06/simplespiral.pdf) | K-Labs Studio, Guide Setup implementation (K-Labs Studio source dfa17b0: js/ui.js:1093,1190,1340,1359 and README.md:55) | K-Labs acid-wrap jig rod article (https://klabs.co.nz/acid-wrap-jig-rods-the-pros-cons-and-why-theyre-still-around/)",
       "related": [
         "can-spiral-wrapping-reduce-rod-twist-under-load",
         "what-guides-work-for-a-spiral-wrapped-rod",
@@ -2442,6 +2604,19 @@
             {
               "type": "p",
               "text": "On a spiral drawing, look for where each guide sits along the rod and how it is rotated around the blank. A guide can occupy the same station as on an inline rod and still point in a different direction. Keep position and rotation separate when reading or describing the build."
+            }
+          ]
+        },
+        {
+          "heading": "Check the transition with the jigging outfit",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Fit the intended reel and dry lay the transition with tape. Run the working line and inspect the path from the reel through the first underside guide under a controlled bend. Look for blank contact, an abrupt change in direction or movement among the taped guides. Check the line path across the available spool width where appropriate."
+            },
+            {
+              "type": "p",
+              "text": "Record the transition direction and finished guide angles from a stated reference. Check the wrapped-side clearance in the customer’s holder or rack. The K-Labs acid-wrap jig rod article discusses the fishing trade-offs."
             }
           ]
         }
@@ -2660,7 +2835,7 @@
       "id": "how-do-i-choose-a-butt-cap",
       "category": "components",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-02",
       "title": "Choosing a butt cap for a custom fishing rod",
       "summary": "Match the cap to its mating surface and grip profile, then dry fit it to confirm the finished butt length and transition.",
       "aliases": [
@@ -2672,7 +2847,7 @@
         "components",
         "materials"
       ],
-      "source": "Fuji Kogyo, BRC and BRC-GC butt caps (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2022/10/2022_BRC_BRC-GC.pdf) | Flex Coat, Cork Ring Clamp and handle assembly instructions (https://flexcoat.com/wp-content/uploads/CorkRingClamp2023.pdf) | K-Labs, Studio Build Details and Guide Setup (K-Labs Studio: index.html:719,987; js/ui.js:17105)",
+      "source": "Fuji Kogyo, BRC and BRC-GC butt caps (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2022/10/2022_BRC_BRC-GC.pdf) | Flex Coat, Cork Ring Clamp and handle assembly instructions (https://flexcoat.com/wp-content/uploads/CorkRingClamp2023.pdf) | K-Labs, Studio Build Details and Guide Setup (K-Labs Studio: index.html:719,987; js/ui.js:17105) | K-Labs rod butt guide (https://klabs.co.nz/which-rod-butt/)",
       "related": [
         "how-do-i-check-rod-balance-before-bonding-grips",
         "how-do-i-plan-a-split-grip-layout",
@@ -2703,6 +2878,19 @@
             {
               "type": "p",
               "text": "If you swap to a longer cap, recheck the distance from its finished end to the seat. Record the exact part number and material with the revised handle dimension so the same cap can be ordered again."
+            }
+          ]
+        },
+        {
+          "heading": "Test the cap with its support",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "For a rod used in a fighting belt or keyed holder, try the actual gimbal and receiver before bonding. Check slot alignment, engagement and removal with the reel upright. For a rod braced against the body, compare the contact and comfort of a rounded cap with the customer’s normal stance."
+            },
+            {
+              "type": "p",
+              "text": "Record the fitted cap along with the finished butt reference so future seat and guide measurements can be repeated. See the K-Labs rod butt guide for the practical choices."
             }
           ]
         }
@@ -4042,7 +4230,7 @@
       "id": "how-do-i-choose-a-rod-blank-for-a-particular-lure",
       "category": "components",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-02",
       "title": "Choosing a rod blank for a particular lure",
       "summary": "Start with the lure and rig you actually cast, then compare the blank maker’s rating, application, action and power for the exact model.",
       "aliases": [
@@ -4056,7 +4244,7 @@
         "rod",
         "design"
       ],
-      "source": "North Fork Composites, Freshwater Rod Blanks (https://northforkcomposites.com/freshwater-rod-blanks/)",
+      "source": "North Fork Composites, Freshwater Rod Blanks (https://northforkcomposites.com/freshwater-rod-blanks/) | K-Labs jighead weight guide (https://klabs.co.nz/softbait-rod-jighead-weight-nz/)",
       "related": [
         "how-should-i-measure-guide-positions"
       ],
@@ -4087,6 +4275,19 @@
               "text": "Record the exact model and its listed range beside the actual rig you used to make the decision. If the customer changes from small jigs to larger swimbaits, revisit that shortlist with the new rig in hand."
             }
           ]
+        },
+        {
+          "heading": "Weigh the rig the customer will cast",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Record the jighead, hook if separate, plastic and any other terminal tackle as one casting load. Where the customer changes jighead weight with wind, depth or current, weigh the light and heavy combinations separately and compare both with the blank maker’s casting range."
+            },
+            {
+              "type": "p",
+              "text": "On the water, note which combination allows the customer to maintain line contact at the intended depth. Separate that result from how readily the rod loads during the cast. The K-Labs jighead weight guide explains the fishing conditions behind those changes."
+            }
+          ]
         }
       ]
     },
@@ -4094,7 +4295,7 @@
       "id": "how-do-i-choose-between-cork-and-eva-grips",
       "category": "components",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-02",
       "title": "Choosing between cork and EVA rod grips",
       "summary": "Compare cork and EVA grips at the shape and size you will actually hold, including the bore and how each meets the reel seat.",
       "aliases": [
@@ -4108,7 +4309,7 @@
         "grip",
         "layout"
       ],
-      "source": "American Tackle, Cork Foregrip (https://www.americantackle.us/product-page/cork-foregrip) | American Tackle, EVA Foam Foregrips (https://www.americantackle.us/product-page/eva-foam-foregrips) | Fuji Kogyo, Grip Design (https://www.fujitackle.com/plus/from-rod-building-studio/grip-design/) | Flex Coat, Cork Ring Clamp and handle assembly instructions (https://flexcoat.com/wp-content/uploads/CorkRingClamp2023.pdf)",
+      "source": "American Tackle, Cork Foregrip (https://www.americantackle.us/product-page/cork-foregrip) | American Tackle, EVA Foam Foregrips (https://www.americantackle.us/product-page/eva-foam-foregrips) | Fuji Kogyo, Grip Design (https://www.fujitackle.com/plus/from-rod-building-studio/grip-design/) | Flex Coat, Cork Ring Clamp and handle assembly instructions (https://flexcoat.com/wp-content/uploads/CorkRingClamp2023.pdf) | K-Labs grip material overview (https://klabs.co.nz/getting-a-grip-on-grips/) | K-Labs grip and reel seat fitting guide (https://klabs.co.nz/how-to-fit-fishing-rod-grips-correctly-building-a-seamless-connection-between-grip-and-reel-seat/)",
       "related": [
         "how-do-i-choose-the-correct-reel-seat-size",
         "how-do-i-measure-reel-seat-position",
@@ -4140,6 +4341,19 @@
             {
               "type": "p",
               "text": "Place the chosen foregrip at the seat and check it with the intended reel fitted. Look where the fingers cross the join and where the grip ends against the blank. Write down the material, part number and finished profile so a later reorder preserves the intended shape."
+            }
+          ]
+        },
+        {
+          "heading": "Dry fit the grip and seat together",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Compare samples at the planned diameter with the intended reel fitted. Try the grip with wet hands and in the positions the customer uses when casting or working the rod. Mark the rear grip, foregrip and seat stations together."
+            },
+            {
+              "type": "p",
+              "text": "Where the grip is rebated around a seat shoulder, check the seat engagement, alignment and feel of the joint through a full dry fit. Follow the component and adhesive makers’ instructions for fit and bonding. See the K-Labs grip material overview and K-Labs grip and reel seat fitting guide."
             }
           ]
         }
@@ -4416,7 +4630,7 @@
       "id": "how-should-i-choose-a-blank-length",
       "category": "components",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-02",
       "title": "Choosing a rod blank length for the fishing job",
       "summary": "Choose length around how the angler fishes and transports the rod, then compare models of that length by their application and ratings.",
       "aliases": [
@@ -4429,7 +4643,7 @@
         "rod",
         "design"
       ],
-      "source": "St. Croix Rod, Choosing the Best Bass Rods – Part One (https://stcroixrods.com/blogs/news/choosing-the-best-bass-rods-part-one) | North Fork Composites, Freshwater Rod Blanks (https://northforkcomposites.com/freshwater-rod-blanks/) | Flex Coat, Cork Ring Clamp and handle assembly instructions (https://flexcoat.com/wp-content/uploads/CorkRingClamp2023.pdf) | K-Labs, Studio Build Details and Guide Setup (K-Labs Studio: index.html:719,987; js/ui.js:17105)",
+      "source": "St. Croix Rod, Choosing the Best Bass Rods – Part One (https://stcroixrods.com/blogs/news/choosing-the-best-bass-rods-part-one) | North Fork Composites, Freshwater Rod Blanks (https://northforkcomposites.com/freshwater-rod-blanks/) | Flex Coat, Cork Ring Clamp and handle assembly instructions (https://flexcoat.com/wp-content/uploads/CorkRingClamp2023.pdf) | K-Labs, Studio Build Details and Guide Setup (K-Labs Studio: index.html:719,987; js/ui.js:17105) | K-Labs softbait rod length guide (https://klabs.co.nz/softbait-rod-length-nz/)",
       "related": [
         "how-do-i-choose-a-rod-blank-for-a-particular-lure",
         "how-should-i-measure-guide-positions"
@@ -4459,6 +4673,19 @@
             {
               "type": "p",
               "text": "Write down both overall rod length and butt-to-seat length. If you change to a longer blank, check where you want the extra length to fall in the finished layout before copying the handle dimensions."
+            }
+          ]
+        },
+        {
+          "heading": "Compare reach with working clearance",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Mock up a shorter and a longer handle-and-blank combination with the intended reel. For a seated kayak angler, check the casting stroke and whether the tip clears the bow when moving the line across it. For a shore angler, check whether extra reach helps keep line clear of near-bank obstacles. Record both reach and available swing room in the brief."
+            },
+            {
+              "type": "p",
+              "text": "Use the K-Labs softbait rod length guide for the fishing context, then compare the actual blank models and their working action."
             }
           ]
         }
@@ -4738,7 +4965,7 @@
       "id": "what-is-the-difference-between-graphite-and-fibreglass-blanks",
       "category": "components",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-02",
       "title": "Comparing graphite and fibreglass rod blanks",
       "summary": "Identify the material and construction, then compare exact blank models by application, weight and action before choosing between them.",
       "aliases": [
@@ -4750,10 +4977,11 @@
         "rod",
         "design"
       ],
-      "source": "St. Croix Rod, Physyx construction materials (https://stcroixrods.com/pages/rod-materials-technologies-and-registration-physyx) | St. Croix Rod, Legend Glass model specifications (https://stcroixrods.com/products/legend-glass) | North Fork Composites, Freshwater Rod Blanks (https://northforkcomposites.com/freshwater-rod-blanks/)",
+      "source": "St. Croix Rod, Physyx construction materials (https://stcroixrods.com/pages/rod-materials-technologies-and-registration-physyx) | St. Croix Rod, Legend Glass model specifications (https://stcroixrods.com/products/legend-glass) | North Fork Composites, Freshwater Rod Blanks (https://northforkcomposites.com/freshwater-rod-blanks/) | K-Labs custom blank selection guide (https://klabs.co.nz/custom-fishing-rod-blanks-nz/) | K-Labs blank action guide (https://klabs.co.nz/understanding-the-action-of-fishing-rod-blanks-why-it-matters/)",
       "related": [
         "how-do-i-choose-a-rod-blank-for-a-particular-lure",
-        "how-should-i-measure-guide-positions"
+        "how-should-i-measure-guide-positions",
+        "comparing-solid-and-tubular-carbon-blanks"
       ],
       "sections": [
         {
@@ -4780,6 +5008,15 @@
             {
               "type": "p",
               "text": "Record the listed application, the action and power, and the blank weight if available. If a model appeals because of the way an existing rod fishes, keep that rod as a separate handling reference alongside the catalogue comparison."
+            }
+          ]
+        },
+        {
+          "heading": "Compare carbon construction within the shortlist",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Once carbon blanks are on the shortlist, confirm whether each model is tubular, solid or has a solid tip. Record the construction alongside taper and application in the build brief. The K-Labs custom blank selection guide and K-Labs blank action guide explain why models need to be compared against their intended use."
             }
           ]
         }
@@ -4930,7 +5167,7 @@
       "id": "how-do-i-select-a-tip-top-guide",
       "category": "components",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-02",
       "title": "Choosing a tip-top guide for a rod blank",
       "summary": "Specify the tube fit and the line opening separately when replacing a tip top or ordering one for a new blank.",
       "aliases": [
@@ -4942,11 +5179,12 @@
         "components",
         "materials"
       ],
-      "source": "Fuji Kogyo, LG stainless-frame tip-top specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_LG_stain.pdf) | North Fork Composites, Freshwater Rod Blanks (https://northforkcomposites.com/freshwater-rod-blanks/) | Fuji Kogyo, TORZITE ring technical reference (https://www.fujitackle.com/fujitackle/onlyone/torzite/) | Fuji Kogyo, 2023 reference guide specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf)",
+      "source": "Fuji Kogyo, LG stainless-frame tip-top specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_LG_stain.pdf) | North Fork Composites, Freshwater Rod Blanks (https://northforkcomposites.com/freshwater-rod-blanks/) | Fuji Kogyo, TORZITE ring technical reference (https://www.fujitackle.com/fujitackle/onlyone/torzite/) | Fuji Kogyo, 2023 reference guide specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf) | K-Labs damaged tip-top insert guide (https://klabs.co.nz/how-to-replace-a-fishing-rod-tip/)",
       "related": [
         "how-do-i-choose-guide-ring-material",
         "should-i-use-titanium-guide-frames",
-        "how-should-i-record-measurements-in-millimetres-and-inches"
+        "how-should-i-record-measurements-in-millimetres-and-inches",
+        "recording-a-rod-tip-repair"
       ],
       "sections": [
         {
@@ -4964,6 +5202,15 @@
             {
               "type": "p",
               "text": "Compare the clear opening with the last running guides and the actual leader knot. For example, if a top has the right tube but catches the knot that passes through every runner, keep the tube requirement and look for a different ring option. Record the exact model and both sizes on the build sheet."
+            }
+          ]
+        },
+        {
+          "heading": "Check the blank before matching a repair part",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Check whether the insert alone is damaged or the blank itself has fractured. Stop fishing if the ring is sharp or the blank shows damage. For an intact blank, confirm the tube fit over its intended seating length and test the actual leader knot through the ring. The K-Labs damaged tip-top insert guide shows common clues such as frayed line and a rough insert."
             }
           ]
         }
@@ -6129,6 +6376,53 @@
   // Link the named primary guidance where readers need it to apply the article.
   // Inline links: each label is linked where it first appears in a paragraph of that article.
   const ARTICLE_LINKS=Object.freeze({
+    'how-should-i-choose-a-blank-length':[
+      ['K-Labs softbait rod length guide','https://klabs.co.nz/softbait-rod-length-nz/'],
+    ],
+    'how-do-i-choose-a-rod-blank-for-a-particular-lure':[
+      ['K-Labs jighead weight guide','https://klabs.co.nz/softbait-rod-jighead-weight-nz/'],
+    ],
+    'how-do-i-determine-guide-spacing-on-a-spinning-rod':[
+      ['K-Labs softbait guide layout','https://klabs.co.nz/softbait-guide-layout-nz/'],
+      ['K-Labs guide spacing overview','https://klabs.co.nz/fishing-rod-guide-spacing-nz/'],
+    ],
+    'how-do-i-approach-guide-spacing-for-a-multi-piece-surf-rod':[
+      ['K-Labs surf guide count discussion','https://klabs.co.nz/surf-rod-guide-count-spacing/'],
+      ['K-Labs progressive spacing guide','https://klabs.co.nz/progressive-guide-spacing-explained/'],
+    ],
+    'how-do-i-check-casting-performance-after-a-build':[
+      ['K-Labs surf rod length comparison','https://klabs.co.nz/12ft-vs-13ft-vs-14ft-surf-rod-casting-distance/'],
+      ['K-Labs guide to surfcasting distance','https://klabs.co.nz/why-surfcasting-rods-dont-cast-farther-nz/'],
+      ['K-Labs glass and carbon surf rod comparison','https://klabs.co.nz/glass-vs-carbon-surf-rods-the-real-difference-isnt-what-most-people-think/'],
+    ],
+    'what-is-a-spiral-wrapped-casting-rod':[
+      ['K-Labs acid-wrap jig rod article','https://klabs.co.nz/acid-wrap-jig-rods-the-pros-cons-and-why-theyre-still-around/'],
+    ],
+    'how-do-i-choose-between-cork-and-eva-grips':[
+      ['K-Labs grip material overview','https://klabs.co.nz/getting-a-grip-on-grips/'],
+      ['K-Labs grip and reel seat fitting guide','https://klabs.co.nz/how-to-fit-fishing-rod-grips-correctly-building-a-seamless-connection-between-grip-and-reel-seat/'],
+    ],
+    'how-do-i-choose-a-butt-cap':[
+      ['K-Labs rod butt guide','https://klabs.co.nz/which-rod-butt/'],
+    ],
+    'how-do-i-select-a-tip-top-guide':[
+      ['K-Labs damaged tip-top insert guide','https://klabs.co.nz/how-to-replace-a-fishing-rod-tip/'],
+    ],
+    'when-is-replacement-better-than-repair':[
+      ['K-Labs article on broken rod tips','https://klabs.co.nz/why-fishing-rod-tips-break-nz/'],
+    ],
+    'recording-a-rod-tip-repair':[
+      ['K-Labs Rod Revival service','https://klabs.co.nz/revival/'],
+      ['K-Labs tip replacement guide','https://klabs.co.nz/how-to-replace-a-damaged-rod-tip-step-by-step-guide/'],
+    ],
+    'comparing-solid-and-tubular-carbon-blanks':[
+      ['K-Labs solid and hollow carbon comparison','https://klabs.co.nz/solid-carbon-vs-hollow-carbon-nz/'],
+      ['K-Labs carbon tonnage article','https://klabs.co.nz/carbon-tonnage-24t-30t-36t-explained-nz/'],
+    ],
+    'what-is-the-difference-between-graphite-and-fibreglass-blanks':[
+      ['K-Labs custom blank selection guide','https://klabs.co.nz/custom-fishing-rod-blanks-nz/'],
+      ['K-Labs blank action guide','https://klabs.co.nz/understanding-the-action-of-fishing-rod-blanks-why-it-matters/'],
+    ],
     'how-should-i-prepare-a-customer-facing-invoice':[
       ['Inland Revenue’s taxable supply information guidance','https://www.ird.govt.nz/gst/tax-invoices-for-gst/how-tax-invoices-for-gst-work'],
     ],

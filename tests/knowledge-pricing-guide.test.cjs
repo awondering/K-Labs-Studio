@@ -127,7 +127,8 @@ test('static page: crawlable HTML with canonical, description, Article and Bread
     '/knowledge/how-should-i-record-a-customer-deposit/', '/?demo']) assert.ok(html.includes(`href="${href}"`), href);
   assert.ok(read('sitemap.xml').includes(`<loc>${url}</loc>\n    <lastmod>2026-11-29</lastmod>`));
   assert.ok(read('knowledge/category/faqs/index.html').includes(`href="/knowledge/${ID}/"`));
-  assert.ok(read('knowledge/index.html').includes(`href="/knowledge/${ID}/"`));
+  // The landing page lists only the latest articles. The FAQ category is the permanent browse path.
+  assert.ok(read('knowledge/index.html').includes('href="/knowledge/category/faqs/"'));
   // The committed pages are exactly what the generator produces.
   const files = pages.generate(kb);
   assert.equal(read(`knowledge/${ID}/index.html`), files[`knowledge/${ID}/index.html`]);
