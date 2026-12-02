@@ -28,6 +28,7 @@ const WORKSHOP_DEMO_CHAPTERS = ['Spacing', 'Orientation', 'Placement', 'Straight
 const DEMO_LINKS = {
   'how-do-i-determine-guide-spacing-on-a-spinning-rod': [1, 'See Studio calculate guide spacing'],
   'how-do-i-determine-guide-spacing-on-a-casting-rod': [1, 'See Studio calculate guide spacing'],
+  'how-do-i-approach-guide-spacing-for-a-multi-piece-surf-rod': [1, 'See Studio set out a guide spacing baseline'],
   'what-is-a-spiral-wrapped-casting-rod': [2, 'Watch the spiral layout demonstration'],
   'how-do-i-choose-left-or-right-spiral-orientation': [2, 'Watch the spiral layout demonstration'],
   'what-is-an-offset-stripper-guide': [2, 'Watch the guide orientation demonstration, offset stripper included'],
