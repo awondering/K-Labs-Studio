@@ -201,11 +201,14 @@ export function createOwnerAdminHandler({
             p_exclude_user_id: null
           });
           if (available !== true) return response(409, { error: "An account already uses this email address." });
+          const { data: permit, error: permitError } = await serviceClient.rpc("klabs_issue_invitation_permit", { p_email: email });
+          if (permitError || !permit) return response(503, { error: "Could not prepare the invitation. Try again shortly." });
           const { data, error } = await serviceClient.auth.admin.inviteUserByEmail(email, {
-            redirectTo: publicAppUrl
+            redirectTo: publicAppUrl,
+            data: { klabs_invitation_permit: permit }
           });
           if (error || !data?.user?.id) {
-            console.error("[owner-admin] Invitation could not be sent:", error);
+            console.error("[owner-admin] Invitation could not be sent.");
             return response(502, { error: "The invitation could not be sent. Check the Supabase Auth email configuration and try again." });
           }
           let inviteState = {
