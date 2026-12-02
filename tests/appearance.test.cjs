@@ -9,10 +9,11 @@ const source = read('js/appearance.js');
 const key = 'klabs-studio-appearance';
 
 function boot(storage = new Map(), { demo = false, outerRoot } = {}) {
-  const root = { dataset: {} }, meta = {};
+  const root = { dataset: {} }, meta = {}, current = {};
   const listeners = {};
   const buttons = Object.fromEntries(['dark', 'light'].map((value) => [value, {
     dataset: { studioAppearance: value }, pressed: null,
+    textContent: value === 'light' ? 'Light Titanium' : 'Dark Carbon',
     setAttribute: function (key, pressed) { if (key === 'aria-pressed') this.pressed = pressed; },
     addEventListener: (event, callback) => { listeners[value] = callback; }
   }]));
@@ -23,6 +24,7 @@ function boot(storage = new Map(), { demo = false, outerRoot } = {}) {
   };
   runInNewContext(source, {
     window, document: {
+      getElementById: (id) => id === 'settingsAppearanceCurrent' ? current : null,
       documentElement: root, querySelector: () => meta, querySelectorAll: () => Object.values(buttons),
       addEventListener: (event, callback) => { listeners[event] = callback; }
     },
@@ -36,7 +38,7 @@ function boot(storage = new Map(), { demo = false, outerRoot } = {}) {
     }
   });
   listeners.DOMContentLoaded?.();
-  return { root, meta, buttons, listeners };
+  return { root, meta, current, buttons, listeners };
 }
 
 test('Dark Carbon is default and user changes apply synchronously and persist on reload', () => {
@@ -45,13 +47,17 @@ test('Dark Carbon is default and user changes apply synchronously and persist on
   assert.equal(page.root.dataset.appearance, undefined);
   assert.equal(page.buttons.dark.pressed, 'true');
   assert.equal(page.meta.content, '#050606');
+  assert.equal(page.current.textContent, 'Dark Carbon');
   page.listeners.light();
   assert.equal(page.root.dataset.appearance, 'light');
   assert.equal(page.meta.content, '#E5E6E8');
+  assert.equal(page.current.textContent, 'Light Titanium');
   const reopened = boot(storage);
   assert.equal(reopened.buttons.light.pressed, 'true');
+  assert.equal(reopened.current.textContent, 'Light Titanium');
   reopened.listeners.dark();
   assert.equal(boot(storage).root.dataset.appearance, undefined);
+  assert.equal(reopened.current.textContent, 'Dark Carbon');
   assert.equal(storage.size, 1);
 });
 
@@ -70,6 +76,7 @@ test('demo only reads the appearance and Workshop frames track the parent withou
 test('theme starts before first stylesheet and the offline shell includes its assets', () => {
   const html = read('index.html');
   assert.ok(html.indexOf('src="js/appearance.js"') < html.indexOf('href="css/theme.css"'));
+  assert.match(html, /<details class="settings-card settings-preference-card settings-disclosure" id="settingsAppearanceCard">\s*<summary class="settings-disclosure__summary">/);
   assert.match(html, /id="studioAppearance"[\s\S]*?data-studio-appearance="dark" aria-pressed="true">Dark Carbon<\/button>[\s\S]*?data-studio-appearance="light" aria-pressed="false">Light Titanium<\/button>/);
   const worker = read('service-worker.js');
   for (const name of ['js/appearance.js', 'css/appearance.css']) assert.ok(worker.includes(`'${name}'`));
