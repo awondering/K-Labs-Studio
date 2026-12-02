@@ -2,6 +2,20 @@
 
 A committed email account insert queues one owner notice. Unconfirmed accounts are included because the notice records registration, not verification. Existing users are not backfilled. Owner invitations create Auth accounts too. Missing profile details on an invitation are shown as “Not provided”. Auth confirmation, access, billing and customer records use their existing paths.
 
+## Verified production configuration
+
+The owner received the single labelled controlled registration email in production. This verifies the scheduled delivery path through Resend to the owner inbox. A genuine new registration remains a separate acceptance check, alongside complimentary-access delivery and Stripe owner alerts.
+
+| Component | Production configuration |
+| --- | --- |
+| Supabase Cron | pg_cron 1.6.4. Job `studio-owner-registration-email` runs every two minutes via the named `cron.schedule(text,text,text)` overload. |
+| pg_net | The scheduled job POSTs to the production `owner-registration-notifications` Edge Function. |
+| Vault | `studio_owner_registration_worker_secret` holds the scheduler credential. The job reads it at execution. The helper reads metadata and compares a digest. |
+| Edge Function | `owner-registration-notifications` accepts POST with its scheduler credential. Its Edge secret name is `OWNER_REGISTRATION_WORKER_SECRET`. Other functions retain their own JWT settings. |
+| Resend | Existing `RESEND_API_KEY` sending credential. `ACCESS_EMAIL_FROM` is `K-Labs Studio <studio@notify.klabs.co.nz>`. `ACCESS_EMAIL_REPLY_TO` and `OWNER_REGISTRATION_EMAIL_TO` route to `kevin@klabs.co.nz`. |
+
+The version-controlled helper `activate-owner-registration-notices.mjs` uses the existing Supabase CLI login. From the release worktree, `node activate-owner-registration-notices.mjs --activate` verifies an already active deployment without enabling extensions again. The helper pins reviewed release `46ebc3f`. `--check-scheduler` is read-only. `--verify-delivery` queues one test against the existing verified owner account with a **CONTROLLED TEST** label. A repeat call cannot queue a second test. No Auth account is created or changed by that command.
+
 ## Release sequence
 
 1. Apply only `supabase/migrations/20261202010000_owner_registration_notifications.sql`; keep the registration guard enabled. Verify the new trigger and empty queue before starting the worker. Registrations committed in the interim are queued.
