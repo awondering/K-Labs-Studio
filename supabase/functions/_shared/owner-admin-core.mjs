@@ -48,9 +48,10 @@ export function createOwnerAdminHandler({
   createUserClient,
   serviceClient,
   publicAppUrl,
-  // Q45: access emails. Without a key and sender, a change is still saved and its email is recorded as not sent.
+  // Q45: access emails. Without a key, sender and Reply-To, a change is still saved and its email is recorded as not sent.
   resendApiKey = "",
   accessEmailFrom = "",
+  accessEmailReplyTo = "",
   fetchImpl = (...args) => fetch(...args),
   now = () => new Date()
 }) {
@@ -152,6 +153,7 @@ export function createOwnerAdminHandler({
         fetchImpl,
         apiKey: resendApiKey,
         from: accessEmailFrom,
+        replyTo: accessEmailReplyTo,
         to: email,
         ...message,
         idempotencyKey: `klabs-access-notification-${notificationId}`

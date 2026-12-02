@@ -75,6 +75,7 @@ async function harness(o = {}) {
     publicAppUrl: 'https://studio.klabs.co.nz/',
     resendApiKey: o.apiKey === undefined ? 're_synthetic_test_key' : o.apiKey,
     accessEmailFrom: o.from === undefined ? FROM : o.from,
+    accessEmailReplyTo: o.replyTo === undefined ? "studio-test@klabs.co.nz" : o.replyTo,
     fetchImpl
   });
   const send = async (body, authorization = 'Bearer verified-test-token') => {
@@ -92,7 +93,7 @@ const revoke = { action: 'revoke_access', targetUserId: targetId, expectedRevisi
 
 test('grant with an end date: access saved first, then ONE email to the builder\'s own address with the exact date and Studio link', async () => {
   const h = await harness();
-  const r = await h.send(grant({ email: 'attacker@example.test', to: 'attacker@example.test' }));
+  const r = await h.send(grant({ email: 'attacker@example.test', to: 'attacker@example.test', replyTo: 'attacker@example.test' }));
   assert.equal(r.status, 200);
   assert.equal(r.body.accessSaved, true);
   assert.deepEqual(r.body.notification, { id: noticeId, status: 'accepted', event: 'granted' });
@@ -107,6 +108,7 @@ test('grant with an end date: access saved first, then ONE email to the builder\
   assert.equal(init.headers['Idempotency-Key'], `klabs-access-notification-${noticeId}`);
   assert.deepEqual(body.to, ['builder@example.test'], 'the recipient comes from the account, never the request');
   assert.equal(body.from, FROM);
+  assert.equal(body.reply_to, "studio-test@klabs.co.nz");
   assert.equal(body.subject, 'Your K-Labs Studio access is ready');
   for (const part of [body.html, body.text]) {
     assert.match(part, /11:59 pm on Thursday 31 December 2026 \(New Zealand time\)/);
@@ -130,8 +132,8 @@ test('grant with no end date says access has no scheduled end date', async () =>
 
 test('extension, end-date change and revocation each send their own email', async () => {
   const cases = [
-    [{ event: 'extended', expires: END, previous: PREV }, grant(), 'Your Studio access has been extended', /It now runs until 11:59 pm on Thursday 31 December 2026 \(New Zealand time\)\./],
-    [{ event: 'extended', expires: null, previous: PREV }, grant({ expiresAt: null }), 'Your Studio access has been extended', /It now has no scheduled end date\./],
+    [{ event: 'extended', expires: END, previous: PREV }, grant(), 'Your K-Labs Studio access has been extended', /It now runs until 11:59 pm on Thursday 31 December 2026 \(New Zealand time\)\./],
+    [{ event: 'extended', expires: null, previous: PREV }, grant({ expiresAt: null }), 'Your K-Labs Studio access has been extended', /It now has no scheduled end date\./],
     [{ event: 'expiry_changed', expires: PREV, previous: END }, grant({ expiresAt: PREV }), 'Your K-Labs Studio access end date has changed', /It now runs until 11:59 pm on Tuesday 1 December 2026 \(New Zealand time\)\. It previously ran until 11:59 pm on Thursday 31 December 2026/],
     [{ event: 'expiry_changed', expires: END, previous: null }, grant(), 'Your K-Labs Studio access end date has changed', /It previously had no scheduled end date\./],
     [{ event: 'revoked', expires: '2026-11-28T00:00:00Z', previous: END }, revoke, 'Your complimentary K-Labs Studio access has ended', /Complimentary access to K-Labs Studio for builder@example\.test has ended\.[\s\S]*Your records are kept safely\.[\s\S]*choose a subscription/],
@@ -199,6 +201,10 @@ test('network failure, timeout, missing configuration and missing address are re
   for (const [o, pattern] of [
     [{ network: 'TypeError' }, /could not be reached/],
     [{ network: 'TimeoutError' }, /did not answer in time/],
+    [{ replyTo: '' }, /Set a monitored K-Labs Reply-To address/],
+    [{ replyTo: 'studio-test@klabs.co.nz\n' }, /Set a monitored K-Labs Reply-To address/],
+    [{ replyTo: 'test@notify.klabs.co.nz' }, /Set a monitored K-Labs Reply-To address/],
+    [{ replyTo: 'studio-test@klabs.co.nz\r\nBcc: attacker@example.test' }, /Set a monitored K-Labs Reply-To address/],
     [{ apiKey: '' }, /Email sending is not configured on the server\./],
     [{ from: '' }, /Email sending is not configured on the server\./],
     [{ email: '' }, /email address could not be found/],
@@ -210,7 +216,7 @@ test('network failure, timeout, missing configuration and missing address are re
     assert.equal(r.body.notification.status, 'failed');
     assert.match(r.body.message, pattern);
     assert.equal(h.store.get(noticeId).status, 'failed');
-    if (o.apiKey === '' || o.from === '' || o.email === '') assert.equal(h.sent.length, 0, 'nothing sent');
+    if (o.replyTo !== undefined || o.apiKey === '' || o.from === '' || o.email === '') assert.equal(h.sent.length, 0, 'nothing sent');
   }
 });
 
@@ -271,7 +277,7 @@ test('every access email: branded table layout, inline styles, one Studio link (
     for (const tag of html.replace(/<!--[\s\S]*?-->/g, '').match(/<(td|p|h1|a)\b[^>]*>/g)) if (!/^<td align="center" style="padding:40px/.test(tag)) assert.match(tag, /style="/, tag);
   }
   assert.deepEqual(EVENTS.map((e) => buildAccessEmail({ event: e, email: 'a@example.test', accessExpiresAt: END }).subject), [
-    'Your K-Labs Studio access is ready', 'Your Studio access has been extended',
+    'Your K-Labs Studio access is ready', 'Your K-Labs Studio access has been extended',
     'Your K-Labs Studio access end date has changed', 'Your complimentary K-Labs Studio access has ended']);
 });
 

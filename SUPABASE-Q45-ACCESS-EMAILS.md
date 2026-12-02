@@ -73,3 +73,47 @@ build148-v298. Entitlements and the audit log are not changed.
   existing entitlements are unchanged.
 - `tests/q45-access-email.test.cjs`: the Edge Function with the email service mocked and the real network blocked.
 - `tests/q45-admin-access-emails-browser.cjs`: Administration at 390 px, 320 px and on desktop (WebKit).
+
+### Job 1 — sender identity and replies
+
+1. In the existing K-Labs mail service, confirm a monitored `@klabs.co.nz`
+   mailbox or alias by sending it a normal test message. In production
+   Supabase **Edge Functions → Secrets**, add `ACCESS_EMAIL_REPLY_TO` with
+   that bare address. Keep the working Resend API key. Verify
+   `ACCESS_EMAIL_FROM` is `K-Labs Studio <studio@notify.klabs.co.nz>` if
+   that is the approved, verified sender. Set the Reply-To secret before
+   deploying only `owner-admin` with its existing JWT verification setting.
+   No web release or database migration is needed.
+2. In **Resend → Domains → notify.klabs.co.nz**, confirm the domain and sending
+   records are verified and click tracking is off. In **Supabase →
+   Authentication → Emails → SMTP Settings**, confirm custom SMTP is enabled,
+   Sender name is `K-Labs Studio` and Sender email is
+   `studio@notify.klabs.co.nz` if that is the existing approved Resend sender.
+   Preserve working SMTP credentials, redirects, templates and OTP expiry.
+   Supabase's SMTP settings lack a separate Reply-To. For Auth replies, have
+   the existing mail host provision inbound service for `notify.klabs.co.nz`
+   and forward only `studio@notify.klabs.co.nz` to the verified mailbox. If
+   included in the existing plan, publish **only** the exact subdomain MX
+   value(s) that host supplies. If the host cannot do this at no extra cost,
+   leave DNS and the Auth sender unchanged pending a supported route. An MX
+   record alone does not provision an address.
+3. Keep the existing root MX, SPF, DKIM and DMARC enforcement and Resend
+   `send.notify` records. The consolidated DNS evidence shows SPF/MX on
+   the Resend return path, a 1024-bit Resend DKIM key, and root DMARC
+   `p=none` without reporting. To add reporting once a monitored same-domain
+   reporting mailbox is confirmed, edit the existing `_dmarc.klabs.co.nz`
+   TXT value, appending `; rua=mailto:` followed by the confirmed mailbox.
+   Keep `p=none` and all other existing tags. Publish one DMARC record only.
+   Review traffic from both Studio and business mail before considering
+   enforcement. Rotate DKIM only if Resend supplies a supported replacement
+   and selector; verify it before retiring the working selector.
+4. Receive one owner-controlled Auth message and one access notification.
+   Inspect From, Reply-To (or default reply target), and Authentication-Results
+   for SPF, DKIM and DMARC with aligned domains. Reply to both messages and
+   confirm arrival. Verify Stripe sender/branding against the existing account
+   settings and preview emails without creating a payment or second sender.
+5. Provider acceptance does not prove delivery. For ambiguous sends already
+   attempted before the change, check Resend logs before retrying. Keep the
+   notification's original idempotency key. Resend can reject changed
+   content on a previously used key, and delivery outside its deduplication
+   window requires separate verification.
