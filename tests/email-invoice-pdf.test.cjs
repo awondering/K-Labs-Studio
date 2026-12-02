@@ -8,12 +8,12 @@ const pdfMake = require('../js/vendor/pdfmake/pdfmake-0.2.20.min.js');
 pdfMake.addVirtualFileSystem(require('../js/vendor/pdfmake/vfs_fonts.js'));
 const source = (name) => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
 const ui = source('js/ui.js');
-const emailAction = ui.slice(ui.indexOf('function emailInvoicePreview('), ui.indexOf('function printInvoicePreview('));
+const emailAction = ui.slice(ui.indexOf('function isCustomerEmailAddress('), ui.indexOf('function printInvoicePreview('));
 const pdfScript = source('js/invoice-pdf.js');
 
 function harness({ fileSupport = true, result = 'share' } = {}) {
   const invoice = { number: 'invoice-original', displayNumber: 'INV-1042', total: 115 };
-  const quote = { issuedInvoice: invoice, email: 'buyer+rods@example.test', payments: [{ amount: 25 }] };
+  const quote = { issuedInvoice: invoice, email: 'buyer+rods@example.test', customerName: 'Synthetic Buyer', payments: [{ amount: 25 }] };
   const block = (textContent) => ({ textContent });
   const row = (label, value) => ({
     querySelector: (key) => block(key === 'dt' ? label : value),
@@ -35,7 +35,7 @@ function harness({ fileSupport = true, result = 'share' } = {}) {
       '.invoice-document__metadata div': [row('Invoice number', invoice.displayNumber)],
       '.invoice-document__amount-row': [
         row('Delivery (included in total)', '10.00 NZD'), row('GST (15%)', '15.00 NZD'),
-        row('Total including GST', '115.00 NZD'), row('Balance', '90.00 NZD')
+        row('Total including GST', '115.00 NZD'), row('Deposit received', '25.00 NZD'), row('Balance', '90.00 NZD')
       ],
       '.invoice-document__payments tr': [{ querySelectorAll: () => [
         block('Payment'), block('Date'), block('Amount')
@@ -113,7 +113,12 @@ test('email shares the actual issued PDF with the original invoice figures and l
   view.action();
   assert.equal(view.shares.length, 1, 'share starts directly in the click gesture');
   await action;
-  const [file] = view.shares[0].files;
+  const {files:[file],title,text} = view.shares[0];
+  assert.equal(title, 'Example Rods — Invoice INV-1042');
+  assert.match(text, /^Hi Synthetic,/);
+  assert.match(text, /Deposit received: 25.00 NZD\nBalance: 90.00 NZD/);
+  assert.match(text, /Kind regards,\nExample Rods$/);
+  assert.match(view.status.textContent, /use buyer\+rods@example.test/);
   assert.equal(file.name, 'Invoice-INV-1042.pdf');
   assert.equal(file.type, 'application/pdf');
   assert.match(Buffer.from(await file.arrayBuffer()).subarray(0, 8).toString(), /^%PDF-/);
@@ -140,8 +145,11 @@ for (const options of [{ result: 'unsupported' }, { result: 'no Web Share API' }
     view.action(true);
     const [recipient, params] = view.window.location.href.slice('mailto:'.length).split('?');
     assert.equal(decodeURIComponent(recipient), view.quote.email);
-    assert.equal(new URLSearchParams(params).get('subject'), 'Invoice INV-1042');
-    assert.doesNotMatch(new URLSearchParams(params).get('body'), /attached/i);
+    assert.equal(new URLSearchParams(params).get('subject'), 'Example Rods — Invoice INV-1042');
+    const body = new URLSearchParams(params).get('body');
+    assert.doesNotMatch(body, /attached|please find/i);
+    assert.match(body, /Total including GST: 115.00 NZD/);
+    assert.match(body, /Balance: 90.00 NZD/);
     assert.equal(view.downloads.length, 1);
   });
 }
