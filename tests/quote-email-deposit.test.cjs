@@ -6,7 +6,7 @@ const assert=require('node:assert/strict');
 const {loadRecordFunctions}=require('./helpers/job-record-loader.cjs');
 
 const el=()=>({value:'',checked:false,hidden:false,textContent:'',classList:{contains:()=>false,toggle(){}},setAttribute(){},getAttribute:()=>null});
-const c=loadRecordFunctions(['normalizeQuote','roundMoney','numberOrZero','customerPaymentLabels','customerPaymentStatus','customerTaxName','customerTotalLabel','paidInFullAcknowledgement','customerEmailLines','emailCurrentQuote'],{
+const c=loadRecordFunctions(['normalizeQuote','roundMoney','numberOrZero','customerPaymentLabels','customerPaymentStatus','customerTaxName','customerTotalLabel','paidInFullAcknowledgement','customerEmailLines','isCustomerEmailAddress','emailCurrentQuote'],{
   $:el,document:{querySelector:()=>null,querySelectorAll:()=>[],getElementById:el},Store:{get:(k,f)=>f,set:()=>true},
   window:{KLABS_ACCOUNT_ID:'acct',location:{}},activeAccountKey:()=>'acct',formatDateDisplay:(v)=>String(v),formatCustomerEmailLongDate:(d)=>String(d),
   businessProfile:{businessName:'Synthetic Rods',contactName:'Sam Test',phone:'000 000',email:'shop@example.invalid',
@@ -91,4 +91,23 @@ test('free shipping groups the address without a charge or duplicate delivery he
   const text=email(job('build',{fulfilmentMethod:'shipping',addressLine1:'15 River Road',cityTown:'Tauranga',country:'New Zealand'}));
   assert.match(text,/\nDelivery address\n15 River Road\nTauranga\nNew Zealand\n/);
   assert.doesNotMatch(text,/\nDelivery\n|Delivery \(included in total\)/);
+});
+
+test('quote and build drafts require one valid customer recipient before opening Mail',()=>{
+  const messages=[];
+  c.openInfoDialog=(title,message)=>messages.push({title,message});
+  for(const quoteStatus of ['quote','active']){
+    for(const address of ['', 'first@example.test,second@example.test', 'invalid address']){
+      c.quote=c.normalizeQuote(job('build',{quoteStatus,email:address}));
+      c.window.location.href=undefined;
+      c.emailCurrentQuote({fromPreview:true});
+      assert.equal(c.window.location.href,undefined);
+      assert.match(messages.at(-1).message,/one valid customer email address/);
+    }
+    c.quote=c.normalizeQuote(job('build',{quoteStatus,email:'pat+build@example.test'}));
+    c.emailCurrentQuote({fromPreview:true});
+    const draft=new URL(c.window.location.href);
+    assert.equal(decodeURIComponent(draft.pathname),'pat+build@example.test');
+    assert.match(draft.searchParams.get('body'),/^Hi Pat,/);
+  }
 });

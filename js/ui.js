@@ -15963,7 +15963,8 @@ function refreshInvoicePreview({statement=false}={}){
   emailButton.hidden=!canEmail;
   emailButton.textContent='Email Invoice PDF';
   draftButton.hidden=true;
-  sheet.querySelector('.invoice-preview__email-status').textContent='';
+  sheet.querySelector('.invoice-preview__email-status').textContent=canEmail&&isCustomerEmailAddress(sheet.invoiceEmail.recipient)
+    ?`If Mail asks for a recipient, use ${sheet.invoiceEmail.recipient}.`:'';
   const preparePrint=pdf?.isStandaloneIOS()?printButton:null;
   if(preparePrint||canEmail)pdf.prepare(source,preparePrint,canEmail?emailButton:null);
 }
@@ -16132,6 +16133,32 @@ async function issueCustomerInvoice(){
     }catch(error){openInfoDialog('Invoice Not Confirmed',error.message);}
   });
 }
+function isCustomerEmailAddress(email){
+  return /^[^\s@,;<>:"\\]+@[^\s@,;<>:"\\]+$/.test(email);
+}
+function invoiceEmailMessage(context, customerName){
+  const {source,issued}=context;
+  const number=invoiceDisplayNumber(issued);
+  const business=source.querySelector('.invoice-document__brand span')?.textContent.trim();
+  const firstName=customerName.trim().split(/\s+/)[0];
+  const subject=[business,number?`Invoice ${number}`:'Invoice'].filter(Boolean).join(' — ');
+  const summary=Array.from(source.querySelectorAll('.invoice-document__amount-row'),(row)=>{
+    const label=row.querySelector('dt')?.textContent.trim();
+    const amount=row.querySelector('dd')?.textContent.trim();
+    return label&&amount?`${label}: ${amount}`:'';
+  }).filter(Boolean);
+  const body=[
+    firstName?`Hi ${firstName},`:'Hello,',
+    '',
+    number?`Here are the details for invoice ${number}.`:'Here are the details for your invoice.',
+    '',
+    ...summary,
+    '',
+    'Kind regards,',
+    ...(business?[business]:[])
+  ].join('\n');
+  return {subject,body};
+}
 function emailInvoicePreview(sheet, openDraft){
   if(sheet.hidden || window.KLABS_ACCESS_STATE?.demo || document.body.classList.contains('klabs-offline-session'))return;
   const context=sheet.invoiceEmail;
@@ -16145,26 +16172,23 @@ function emailInvoicePreview(sheet, openDraft){
     status.textContent='The invoice preview is out of date. Close it and open it again.';
     return;
   }
-  if(!/^[^\s@,;<>]+@[^\s@,;<>]+$/.test(context.recipient)){
+  if(!isCustomerEmailAddress(context.recipient)){
     status.textContent='Add a customer email address to the build, then reopen the invoice.';
     return;
   }
+  if(openDraft ? draftButton.hidden : button.disabled)return;
+  const {subject,body}=invoiceEmailMessage(context,String(quote.customerName||''));
   if(openDraft){
-    if(draftButton.hidden)return;
-    const number=invoiceDisplayNumber(context.issued);
-    const subject=number?`Invoice ${number}`:'Invoice';
-    // The PDF is downloaded separately. A mailto draft cannot carry the file.
-    const body='Hello,\n\nPlease find the invoice for your order.\n\nKind regards';
+    // A mailto draft does not carry the PDF. The download status provides the attachment instruction.
     window.location.href=`mailto:${encodeURIComponent(context.recipient)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     return;
   }
-  if(button.disabled)return;
-  status.textContent='';
+  status.textContent=`If Mail asks for a recipient, use ${context.recipient}.`;
   draftButton.hidden=true;
   button.disabled=true;
   // Preparation has already finished, so the native share starts in the tap gesture.
   try{
-    return window.KLABS_INVOICE_PDF.share(context.source,{downloadOnly:context.downloadOnly}).then((result)=>{
+    return window.KLABS_INVOICE_PDF.share(context.source,{downloadOnly:context.downloadOnly,title:subject,text:body}).then((result)=>{
       if(sheet.hidden || sheet.invoiceEmail!==context)return;
       if(result==='downloaded'){
         status.textContent='Save the PDF, then attach it to the email draft before sending.';
@@ -16509,6 +16533,10 @@ function paidInFullAcknowledgement(docLabels,math){
 function emailCurrentQuote(options){
   if(!(options&&options.fromPreview)){runWithFulfilmentCheck(()=>emailCurrentQuote({fromPreview:true}));return;}
   const email=specificationValue(quote.email);
+  if(!isCustomerEmailAddress(email)){
+    openInfoDialog('Customer email required','Add one valid customer email address to this job before opening the draft.');
+    return;
+  }
   const businessName=specificationValue(businessProfile.businessName);
   const quoteNumber=specificationValue(quote.quoteNumber);
   const docLabels=customerDocumentLabels();
@@ -20112,7 +20140,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('focus',()=>{refreshServerQuoteCounter();});
 // Q33 production fix: the release this code belongs to. index.html compares it with its own release the moment KLABS_UI is set.
-window.KLABS_UI_BUILD='build148-v331';
+window.KLABS_UI_BUILD='build148-v332';
 // An older page (before v279) has no such check; it names its release on the demo bar. Older page + this code: reload the whole release.
 (function checkShellRelease(){
   if(window.KLABS_SHELL_BUILD)return;

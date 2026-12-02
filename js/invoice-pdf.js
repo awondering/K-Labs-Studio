@@ -255,19 +255,20 @@
     });
   }
 
-  function share(node, { downloadOnly = false } = {}) {
+  function share(node, { downloadOnly = false, title, text } = {}) {
     if (!prepared || prepared.markup !== node.outerHTML) {
       throw new Error('The PDF is not ready. Close and reopen the preview.');
     }
     if (prepared.error) throw new Error('The PDF could not be prepared. Close and reopen the preview to try again.', { cause: prepared.error });
     const { file, blob, name } = prepared;
+    const shareData = { files: [file], title: title || name, ...(text ? { text } : {}) };
     let shareable = false;
     if (!downloadOnly && file && typeof navigator.share === 'function' && typeof navigator.canShare === 'function') {
-      try { shareable = navigator.canShare({ files: [file] }); }
+      try { shareable = navigator.canShare(shareData); }
       catch { /* File sharing is unavailable. Offer the download instead. */ }
     }
     if (shareable) {
-      return navigator.share({ files: [file], title: name }).then(() => 'shared', (error) => {
+      return navigator.share(shareData).then(() => 'shared', (error) => {
         if (error.name === 'AbortError') return 'cancelled';
         throw error;
       });
