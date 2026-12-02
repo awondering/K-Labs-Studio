@@ -97,3 +97,27 @@ test('Light Titanium state and small-label colours maintain readable contrast', 
     assert.ok((values[0] + 0.05) / (values[1] + 0.05) >= 4.5, `${ink} on ${surface}`);
   }
 });
+
+test('Light Titanium primary buttons retain white ink on red through entry and pressed states', () => {
+  const css = read('css/appearance.css');
+  const shared = css.match(/html\[data-appearance="light"\] :is\(\.primary-action[^\n]+\{([^}]+)\}/);
+  assert.ok(shared);
+  assert.match(shared[0], /\.account-access-primary,\.admin-action-primary,\.workshop-build-actions-status-toggle/);
+  assert.match(shared[1], /color:#fff!important/);
+  assert.match(shared[1], /background:linear-gradient\(165deg,var\(--kl-red-deep\),var\(--kl-red-base\) 42%,var\(--kl-red-deep\)\)!important/);
+  assert.match(shared[1], /transition-property:transform,box-shadow/);
+  assert.match(css, /\):active\{\s*background:linear-gradient\(180deg,var\(--kl-red-base\),var\(--kl-red-deep\) 75%\)!important/);
+  assert.match(css, /@keyframes light-titanium-rise\{\s*from\{transform:translateY\(10px\)\}\s*to\{transform:none\}\s*\}/);
+
+  // Match the lightest opaque stop, which bounds contrast for the whole gradient.
+  const theme = read('css/theme.css');
+  for (const stop of ['base', 'deep']) {
+    const hex = theme.match(new RegExp(`--kl-red-${stop}:#([a-f0-9]{6})`))[1];
+    const channels = hex.match(/../g).map((channel) => {
+      const value = parseInt(channel, 16) / 255;
+      return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+    });
+    const luminance = channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+    assert.ok(1.05 / (luminance + 0.05) >= 4.5, `white on red ${stop}`);
+  }
+});

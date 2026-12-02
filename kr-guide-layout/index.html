@@ -139,11 +139,25 @@ html[data-appearance="light"] body{background:var(--appearance-base)}
 html[data-appearance="light"] .layout-control-card__button,
 html[data-appearance="light"] .layout-control-card__value{color:var(--appearance-ink)}
 html[data-appearance="light"] :focus-visible{outline-color:var(--appearance-accent)}
-html[data-appearance="light"] .primary-action,
-html[data-appearance="light"] .primary-action:hover,
-html[data-appearance="light"] .primary-action:focus-visible{
-  color:#fff;
-  background:linear-gradient(180deg,var(--kl-red-base),var(--kl-red-deep));
+/* Screen-specific buttons can use higher-specificity panel gradients. Keep
+   the Light Titanium primary finish above those rules in every input state. */
+html[data-appearance="light"] :is(.primary-action,.account-access-primary,.admin-action-primary,.workshop-build-actions-status-toggle):not(:disabled,.is-saved,[aria-disabled="true"]){
+  color:#fff!important;
+  background:linear-gradient(165deg,var(--kl-red-deep),var(--kl-red-base) 42%,var(--kl-red-deep))!important;
+  border-color:var(--kl-red-deep)!important;
+  transition-property:transform,box-shadow!important;
+}
+html[data-appearance="light"] :is(.primary-action,.account-access-primary,.admin-action-primary,.workshop-build-actions-status-toggle):not(:disabled,.is-saved,[aria-disabled="true"]):active{
+  background:linear-gradient(180deg,var(--kl-red-base),var(--kl-red-deep) 75%)!important;
+}
+
+/* Keep the entry movement without fading white labels over a pale surface. */
+@keyframes light-titanium-rise{
+  from{transform:translateY(10px)}
+  to{transform:none}
+}
+html[data-appearance="light"] .screen.active:has(.primary-action,.workshop-build-actions-status-toggle){
+  animation-name:light-titanium-rise;
 }
 html[data-appearance="light"] .rod-marker--selected .rod-marker__dot{fill:#fff}
 html[data-appearance="light"] .spiral-map-marker text{fill:#fff}
