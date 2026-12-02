@@ -11,11 +11,12 @@ const dir = path.join(__dirname, '..', 'supabase', 'templates');
 const read = (f) => fs.readFileSync(path.join(dir, f), 'utf8');
 const visible = (html) => html.replace(/<head>[\s\S]*?<\/head>/, '').replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ');
 const SYNTHETIC = {
-  '.ConfirmationURL': 'https://example-project.supabase.co/auth/v1/verify?token=SYNTHETIC&type=recovery&redirect_to=https://studio.klabs.co.nz/',
+  '.TokenHash': 'a'.repeat(56),
   '.Email': 'alexandra.montgomery-whitfield.rodbuilding@example-custom-rods.co.nz',
   '.NewEmail': 'new.address@example.com',
   '.Token': '123456',
 };
+const actionUrl = (t) => `https://studio.klabs.co.nz/#studio-email=${t.actionType}&amp;token_hash={{ .TokenHash }}`;
 const renderWith = (html) => html.replace(/\{\{ (\.[A-Za-z]+) \}\}/g, (m, v) => SYNTHETIC[v]);
 
 test('the committed templates are exactly what the generator makes (six emails and the install guide)', () => {
@@ -26,7 +27,7 @@ test('the committed templates are exactly what the generator makes (six emails a
 });
 
 test('each email uses exactly the Supabase variables for its type, in Go-template form, and nothing else in {{ }}', () => {
-  const allowed = { '.ConfirmationURL': 1, '.Email': 1, '.NewEmail': 1, '.Token': 1 };
+  const allowed = { '.TokenHash': 1, '.Email': 1, '.NewEmail': 1, '.Token': 1 };
   for (const t of emails.TEMPLATES) {
     const html = read(t.file);
     const all = [...html.matchAll(/\{\{([\s\S]*?)\}\}/g)].map((m) => m[1]);
@@ -40,7 +41,7 @@ test('each email uses exactly the Supabase variables for its type, in Go-templat
       assert.doesNotMatch(html, /ConfirmationURL|TokenHash/);
       if (t.codeLink) assert.ok(html.includes(`href="${emails.SIGNUP_URL}"`));
     } else {
-      assert.equal((html.match(/href="\{\{ \.ConfirmationURL \}\}"/g) || []).length, 1, `${t.file}: secure button only`);
+      assert.equal(html.split(`href="${actionUrl(t)}"`).length - 1, 1, `${t.file}: branded action button only`);
       assert.doesNotMatch(visible(html), /ConfirmationURL|TokenHash|copy this link/i, t.file);
       assert.ok(visible(html).includes(t.action.recovery), `${t.file}: replacement instructions`);
     }
@@ -48,14 +49,14 @@ test('each email uses exactly the Supabase variables for its type, in Go-templat
   assert.ok(read('change-email.html').includes('{{ .NewEmail }}'));
 });
 
-test('links go only to the Supabase confirmation link or Studio; the only image is the hosted K-Labs mark; no fonts, scripts or other files', () => {
+test('links go only to Studio; the only image is the hosted K-Labs mark; no fonts, scripts or other files', () => {
   for (const t of emails.TEMPLATES) {
     const html = read(t.file);
     const hrefs = [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
-    assert.ok(hrefs.every((h) => h === '{{ .ConfirmationURL }}' || h === 'https://studio.klabs.co.nz/' || (t.codeLink && h === emails.SIGNUP_URL)), `${t.file}: ${hrefs}`);
+    assert.ok(hrefs.every((h) => (!t.code && h === actionUrl(t)) || h === 'https://studio.klabs.co.nz/' || (t.codeLink && h === emails.SIGNUP_URL)), `${t.file}: ${hrefs}`);
     assert.ok(hrefs.includes('https://studio.klabs.co.nz/'));
     const urls = [...html.matchAll(/https?:\/\/[^\s"'<)]+/g)].map((m) => m[0]);
-    assert.ok(urls.every((u) => u === 'https://studio.klabs.co.nz/' || u === emails.LOGO_URL || (t.codeLink && u === emails.SIGNUP_URL)), `${t.file}: ${urls}`);
+    assert.ok(urls.every((u) => u === 'https://studio.klabs.co.nz/' || u === emails.LOGO_URL || (!t.code && actionUrl(t).startsWith(u)) || (t.codeLink && u === emails.SIGNUP_URL)), `${t.file}: ${urls}`);
     assert.equal((html.match(/<img\b/g) || []).length, 1, `${t.file}: one image, the logo`);
     assert.doesNotMatch(html, /<script|<link|@import|url\(|@font-face|<form|<input|<iframe|<video|javascript:/i, t.file);
     assert.doesNotMatch(html, /gradient/i, `${t.file}: flat colours only`);
@@ -115,8 +116,8 @@ test('rendered with synthetic data: addresses wrap and tokens stay out of visibl
     const out = renderWith(read(t.file));
     assert.doesNotMatch(out, /\{\{|\}\}/, t.file);
     if (t.variables.includes('.Email')) assert.ok(out.includes(`word-break:break-word;overflow-wrap:anywhere;">${SYNTHETIC['.Email']}</span>`), t.file);
-    assert.doesNotMatch(visible(out), /example-project\.supabase\.co|auth\/v1\/verify|token=SYNTHETIC/, t.file);
-    if (!t.code) assert.ok(out.includes(`href="${SYNTHETIC['.ConfirmationURL']}"`), t.file);
+    assert.doesNotMatch(visible(out), /supabase\.co|auth\/v1\/verify|token_hash|a{56}/, t.file);
+    if (!t.code) assert.ok(out.includes(`href="${renderWith(actionUrl(t))}"`), t.file);
     if (t.code) assert.match(out, /letter-spacing:0\.3em;color:#f1eee7;">123456<\/td>/);
   }
 });

@@ -80,20 +80,20 @@ test('failure shows the error, clears loading and allows retry; thrown errors ar
   const h=harness({signIn:async()=>{n+=1;if(n===1)return {error:{message:'Invalid login credentials'}};if(n===2)throw new Error('Network down');return {error:null};}});
   h.els.authEmail.value='a@b.co';h.els.authPassword.value='bad';
   h.submit();await flush();await flush();
-  assert.equal(h.els.authMessage.textContent,'Invalid login credentials');
+  assert.equal(h.els.authMessage.textContent,'Could not sign in. Check your email and password, or choose Forgot password.');
   assert.equal(h.els.authSignIn.attrs['aria-busy'],undefined);
   h.submit();await flush();await flush();
-  assert.equal(h.els.authMessage.textContent,'Network down');
+  assert.equal(h.els.authMessage.textContent,'Could not sign in. Check your connection and try again.');
   h.submit();await flush();await flush();
   assert.equal(h.els.authMessage.textContent,'');
   assert.equal(h.calls.length,3);
 });
 
-test('invalid input still reaches the existing auth error path unchanged',async()=>{
+test('invalid input reaches Auth without displaying the provider message',async()=>{
   const h=harness({signIn:async(c)=>({error:{message:c.email?'Invalid login credentials':'Missing email'}})});
   h.els.authEmail.value='   ';h.els.authPassword.value='';
   h.submit();await flush();await flush();
-  assert.equal(h.els.authMessage.textContent,'Missing email');
+  assert.equal(h.els.authMessage.textContent,'Could not sign in. Check your email and password, or choose Forgot password.');
   assert.deepEqual(JSON.parse(JSON.stringify(h.calls[0])),{email:'',password:''});
 });
 
@@ -136,14 +136,14 @@ test('signup: single in-flight call, verification notice, no claim of existing a
   assert.equal(h.els.authSignUp.attrs['aria-busy'],undefined);
 });
 
-test('signup shows Supabase errors and network failures',async()=>{
+test('signup gives safe guidance for provider and network errors',async()=>{
   let n=0;
   const h=harness({signIn:async()=>({}),signUp:async()=>{n+=1;if(n===1)return {data:{},error:{message:'Password too weak'}};throw new Error('Network down');}});
   fillSignUp(h,'a@b.co','abcdef','abcdef');
   submitSignUp(h);await flush();await flush();
-  assert.equal(h.els.authMessage.textContent,'Password too weak');
+  assert.equal(h.els.authMessage.textContent,'Could not create the account. Check your details, or sign in if you already have an account.');
   submitSignUp(h);await flush();await flush();
-  assert.equal(h.els.authMessage.textContent,'Network down');
+  assert.equal(h.els.authMessage.textContent,'Could not create the account. Check your connection and try again.');
 });
 
 test('toggle buttons switch forms',()=>{
@@ -183,7 +183,7 @@ test('invalid or used signup code stays on recovery; resend is neutral and rate 
   h.els.authResendConfirmation.listeners.click();
   await flush();
   assert.equal(h.calls[1].resend.type,'signup');
-  assert.match(h.els.authMessage.textContent,/Delivery isn’t confirmed/);
+  assert.match(h.els.authMessage.textContent,/Check your inbox and spam/);
   assert.equal(h.els.authConfirmationCode.value,'');
   h.els.authResendConfirmation.listeners.click();
   assert.equal(h.calls.length,2);
@@ -202,8 +202,8 @@ test('resend gives the same unconfirmed-delivery guidance for acceptance and pro
     messages.push(h.els.authMessage.textContent);
   }
   assert.equal(new Set(messages).size,1);
-  assert.match(messages[0],/^Delivery isn’t confirmed\./);
-  assert.match(messages[0],/check your email address and try again in a minute/);
+  assert.match(messages[0],/^Check your inbox and spam\./);
+  assert.match(messages[0],/check the address and try again in a minute/);
 });
 
 test('resend retains provider throttling and handles a rejected request without claiming delivery',async()=>{
