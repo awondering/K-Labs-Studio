@@ -48,7 +48,7 @@ export function accessEmailContent({ event, accessExpiresAt, previousExpiresAt }
       };
     case "extended":
       return {
-        subject: "Your Studio access has been extended",
+        subject: "Your K-Labs Studio access has been extended",
         preheader: accessExpiresAt ? `Your access now runs until ${formatExpiry(accessExpiresAt)}.` : "Your access now has no scheduled end date.",
         heading: "Your access has been extended",
         paragraphs: [
@@ -165,14 +165,17 @@ export function buildAccessEmail({ event, email, accessExpiresAt = null, previou
 // The idempotency key makes a repeated attempt for the same notification return the original result instead of
 // sending again. Returns { accepted: true, messageId } or { accepted: false, error } with a short, secret-free reason.
 // 'accepted' means Resend accepted the message for delivery; it does not confirm delivery.
-export async function sendWithResend({ fetchImpl, apiKey, from, to, subject, html, text, idempotencyKey, timeoutMs = 10000 }) {
+export async function sendWithResend({ fetchImpl, apiKey, from, replyTo, to, subject, html, text, idempotencyKey, timeoutMs = 10000 }) {
   if (!apiKey || !from) return { accepted: false, error: "Email sending is not configured on the server." };
+  if (typeof replyTo !== "string" || replyTo !== replyTo.trim() || !/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@klabs\.co\.nz$/i.test(replyTo)) {
+    return { accepted: false, error: "Set a monitored K-Labs Reply-To address on the server." };
+  }
   let res;
   try {
     res = await fetchImpl(RESEND_ENDPOINT, {
       method: "POST",
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json", "Idempotency-Key": idempotencyKey },
-      body: JSON.stringify({ from, to: [to], subject, html, text }),
+      body: JSON.stringify({ from, reply_to: replyTo, to: [to], subject, html, text }),
       signal: AbortSignal.timeout(timeoutMs)
     });
   } catch (error) {
