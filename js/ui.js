@@ -2144,14 +2144,11 @@ function enterStudio(){
   // Return to the Studio view already in progress; the active build and its editor stay in context.
   goScreen('workshopScreen');
 }
-// Bottom-nav Studio tab ONLY (distinct from enterStudio(), used by contextual "back to Studio" controls).
-// Preserve an open build workflow across tab switches; library and taxonomy subviews return to the Studio root.
+// The bottom tab is a route to the Studio menu. Contextual entry can still resume a job.
 function enterStudioFromBottomNav(){
   preserveWorkshopQuoteOnEntry=false;
-  if(studioScreenView!=='landing' && studioScreenView!=='workflow'){
-    showStudioLanding();
-  }
-  goScreen('workshopScreen');
+  showStudioLanding();
+  goScreen('workshopScreen',{resetScroll:true});
 }
 // Always leaves any individually open build and shows the full, freshly-loaded Active Builds list.
 // Deliberately does not clear activeSavedBuildRef/quote so contextual workflows (e.g. Edit Guide Layout) can still identify the build.
@@ -15373,7 +15370,11 @@ function openSavedBuildRecord(source,index,options){
   const settings={openAtTop:false,focusSection:'',origin:'',customerKey:'',...(options||{})};
   const selected=getSavedEntryBySource(source,index);
   if(!selected)return;
-  clearQuoteAutosaveTimer();
+  // Selecting the same job from the menu can race its pending autosave. Keep the
+  // editor object in that case so navigation neither cancels nor replaces edits.
+  const preserveDraft=isSameOpenBuild(selected)
+    && (hasUnsavedQuoteChanges || quoteAutosaveInFlight || quoteAutosaveTimer);
+  if(!preserveDraft)clearQuoteAutosaveTimer();
   resetWorkshopEntryTransientState();
   clearLayoutEntryOrigin();
   if(settings.origin==='customer'){
@@ -15384,11 +15385,13 @@ function openSavedBuildRecord(source,index,options){
     workflowCustomerReturnKey='';
   }
   setActiveSavedBuildRef(source,index,selected);
-  quote=normalizeQuote(selected);
-  save();
-  saveQuoteCurrent();
-  render();
-  markQuoteSaved();
+  if(!preserveDraft){
+    quote=normalizeQuote(selected);
+    save();
+    saveQuoteCurrent();
+    render();
+    markQuoteSaved();
+  }
   showStudioWorkflow();
   renderWorkshopQuote();
   collapseWorkshopSections();
@@ -20140,7 +20143,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('focus',()=>{refreshServerQuoteCounter();});
 // Q33 production fix: the release this code belongs to. index.html compares it with its own release the moment KLABS_UI is set.
-window.KLABS_UI_BUILD='build148-v334';
+window.KLABS_UI_BUILD='build148-v335';
 // An older page (before v279) has no such check; it names its release on the demo bar. Older page + this code: reload the whole release.
 (function checkShellRelease(){
   if(window.KLABS_SHELL_BUILD)return;

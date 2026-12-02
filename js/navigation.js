@@ -29,9 +29,10 @@ function forgetScreenScroll(id){
 	screenScrollPositions.delete(id);
 }
 
-function goScreen(id){
+function goScreen(id,{resetScroll=false}={}){
 	const activeNavId=activeNavTargetForScreen(id);
 	rememberActiveScreenScroll();
+	if(resetScroll)forgetScreenScroll(id);
 	document.querySelectorAll('.screen').forEach((screen)=>screen.classList.toggle('active',screen.id===id));
 	document.querySelectorAll('[data-nav]').forEach((button)=>button.classList.toggle('active',button.dataset.nav===activeNavId));
 	syncHomeScreenClass(id);
