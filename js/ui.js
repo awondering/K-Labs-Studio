@@ -6139,6 +6139,8 @@ function syncStudioCustomSelectTrigger(control){
 }
 function installStudioCustomSelect(control){
   if(!control || !(control.tagName==='SELECT'||control.matches('input[list]')) || control.dataset.studioCustomPicker==='true')return;
+  // The demo shield only permits interaction inside the player. Keep its speed selector in the dock.
+  if(control.id==='demoSpeed')return;
   let host=control.parentElement;
   if(!host.classList.contains('studio-component-details__select-wrap') && !host.classList.contains('studio-custom-select-host')){
     const wrapper=document.createElement('span');

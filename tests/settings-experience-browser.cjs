@@ -1,13 +1,18 @@
 // Run with PLAYWRIGHT_MODULE pointing to Playwright. Uses local source and fictional data only.
 const assert = require('node:assert/strict');
 const { execFileSync } = require('node:child_process');
-const { mkdirSync, statSync } = require('node:fs');
+const { appendFileSync, mkdirSync, statSync } = require('node:fs');
 const path = require('node:path');
 const { homedir } = require('node:os');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 
 const root = path.resolve(__dirname, '..');
-const output = process.env.SETTINGS_SHOTS || path.join(homedir(), 'Downloads', 'K-Labs-Studio-v338');
+const outputRoot = process.env.SETTINGS_SHOTS || path.join(homedir(), 'Downloads', 'K-Labs-Studio-v338');
+const output = path.join(outputRoot, new Date().toISOString().replace(/[:.]/g, '-'));
+const report = (message) => {
+  console.log(message);
+  appendFileSync(path.join(output, 'verification.log'), `${message}\n`);
+};
 const origin = 'http://localhost';
 const current = (page) => page.locator('#demoChapterLabel').textContent();
 const appearanceKey = 'klabs-studio-appearance';
@@ -112,11 +117,12 @@ async function checkLayouts(browser, baseline) {
       const old = await showAccount(page);
       const previous = (await old.boundingBox()).height;
       await old.screenshot({ path: path.join(output, `${size}-${theme}-account-v337.png`) });
-      console.log(`${size} ${theme} Account: ${Math.round(previous)}px → ${Math.round(height)}px (${((previous - height) / previous * 100).toFixed(1)}% shorter)`);
+      report(`${size} ${theme} Account: ${Math.round(previous)}px → ${Math.round(height)}px (${((previous - height) / previous * 100).toFixed(1)}% shorter)`);
       if (size === 'desktop') assert.ok(height < previous, 'Desktop Account must be shorter than v337');
       useBaseline(null);
       await showMenu(page);
       await page.locator('#demoIntro .demo-intro__card').screenshot({ path: path.join(output, `${size}-${theme}-menu.png`) });
+      report(`PASS ${size} ${theme} Account and demo menu layout`);
     }
     await context.close();
   }
@@ -127,15 +133,37 @@ async function waitForFinish(page, expected) {
     const caption = document.getElementById('demoCaption').textContent;
     return caption.startsWith(prefix) || caption.startsWith('Demonstration paused. Press Replay');
   }, expected, { timeout: 420000 });
-  assert.ok((await page.locator('#demoCaption').textContent()).startsWith(expected));
+  const caption = await page.locator('#demoCaption').textContent();
+  assert.ok(caption.startsWith(expected), `Playback at "${await current(page)}" ended with "${caption}"`);
 }
 
-async function checkPlayback(browser, mobile) {
+const speedValues = ['0.75', '1', '1.5', '2'];
+
+async function chooseSpeed(speed, value) {
+  // Require a real, hit-testable control and use the native selector's keyboard interaction.
+  await speed.click({ trial: true });
+  const change = speedValues.indexOf(value) - speedValues.indexOf(await speed.inputValue());
+  for (let index = 0; index < Math.abs(change); index++) {
+    await speed.press(change < 0 ? 'ArrowUp' : 'ArrowDown');
+  }
+  assert.equal(await speed.inputValue(), value);
+}
+
+async function navigateWith(page, button) {
+  await Promise.all([
+    page.waitForEvent('framenavigated', { predicate: (frame) => frame === page.mainFrame() }),
+    button.click(),
+  ]);
+}
+
+async function checkPlayback(browser, mobile, [id, name, finished]) {
   const { page, context } = await open(browser, mobile ? { width: 390, height: 844 } : { width: 1440, height: 900 });
+  const size = mobile ? 'iphone' : 'desktop';
   page.on('console', (line) => {
-    if (line.text().includes('The demonstration stopped')) console.error(line.text());
+    if (line.text().includes('The demonstration stopped')) report(line.text());
   });
-  for (const [id, name, finished] of mobile ? demos.slice(0, 1) : demos) {
+  try {
+    report(`START ${size} ${name}`);
     await page.goto(origin);
     await page.evaluate(([appearance, marker]) => {
       localStorage.setItem(appearance, 'dark');
@@ -145,61 +173,86 @@ async function checkPlayback(browser, mobile) {
     assert.equal(await page.evaluate((key) => localStorage.getItem(key), privateKey), null);
     assert.ok(await page.evaluate(() => window.KLABS_DEMO.isolated && !window.KLABS_SUPABASE_CLIENT));
     await page.locator(`#${id}`).click();
-    const speed = page.locator('#demoSpeed');
-    assert.deepEqual(await speed.locator('option').evaluateAll((options) => options.map((option) => option.value)), ['0.75', '1', '1.5', '2']);
+    const speed = page.getByRole('combobox', { name: 'Playback speed', exact: true });
+    await speed.waitFor({ state: 'visible' });
+    assert.deepEqual(await speed.locator('option').evaluateAll((options) => options.map((option) => option.value)), speedValues);
     assert.equal(await speed.inputValue(), '1');
     if (id === 'demoStartSettingsBtn') {
-      await speed.selectOption('0.75');
+      await chooseSpeed(speed, '0.75');
       await page.locator('#demoPlayPauseBtn').click();
       await page.waitForFunction(() => document.getElementById('demoCaption').textContent.startsWith('Paused.'));
       const paused = await current(page);
-      await speed.selectOption('1.5');
+      await chooseSpeed(speed, '1.5');
       assert.equal(await current(page), paused);
       await page.locator('#demoPlayPauseBtn').click();
     }
-    await speed.selectOption('2');
+    await chooseSpeed(speed, '2');
     await waitForFinish(page, finished);
     if (id === 'demoStartSettingsBtn') {
       assert.equal(await page.locator('#settingsTaxRegistrationLabel').textContent(), 'VAT Number');
       assert.equal(await page.locator('#settingsCurrency').inputValue(), 'GBP');
       assert.equal(await page.locator('#settingsTaxRate').inputValue(), '20');
-      const quote = await page.locator('#viewQuoteSheet').innerText();
+      const quoteSheet = page.locator('#viewQuoteSheet');
+      await quoteSheet.waitFor({ state: 'visible' });
+      const quote = await quoteSheet.innerText();
       assert.match(quote, /Harbourline Rodworks/);
       assert.match(quote, /VAT/);
       assert.match(quote, /£300\.00/);
       assert.equal(await page.locator('html').getAttribute('data-appearance'), 'light');
       assert.equal(await page.locator('#settingsAdminEntry').isVisible(), false);
-      await page.screenshot({ path: path.join(output, `${mobile ? 'iphone' : 'desktop'}-settings-quote.png`) });
-      await Promise.all([page.waitForEvent('framenavigated'), page.locator('[data-demo-settings-chapter="4"]').click()]);
-      await speed.waitFor();
+      await page.screenshot({ path: path.join(output, `${size}-settings-quote.png`) });
+      const chapter = (number) => page.locator(`[data-demo-settings-chapter="${number}"][aria-current="step"]`);
+      await navigateWith(page, page.locator('[data-demo-settings-chapter="4"]'));
+      await chapter(4).waitFor({ state: 'visible' });
+      await speed.waitFor({ state: 'visible' });
       assert.equal(await speed.inputValue(), '2');
-      await Promise.all([page.waitForEvent('framenavigated'), page.locator('#demoReplayBtn').click()]);
-      await speed.waitFor();
+      await navigateWith(page, page.locator('#demoReplayBtn'));
+      await chapter(1).waitFor({ state: 'visible' });
+      await speed.waitFor({ state: 'visible' });
       assert.equal(await speed.inputValue(), '2');
     }
-    await Promise.all([page.waitForEvent('framenavigated'), page.locator('#demoPlayerExitBtn').click()]);
+    await navigateWith(page, page.locator('#demoPlayerExitBtn'));
     await page.locator('#publicExploreBtn').waitFor();
     assert.equal(await page.locator('html').getAttribute('data-appearance'), null);
     assert.equal(await page.evaluate((key) => localStorage.getItem(key), privateKey), 'preserve');
     assert.equal(await page.evaluate((key) => localStorage.getItem(key), appearanceKey), 'dark');
-    console.log(`PASS ${mobile ? 'iPhone' : 'desktop'} ${name}`);
+    report(`PASS ${size} ${name} playback and exit`);
+  } catch (error) {
+    report(`FAIL ${size} ${name}: ${error.stack || error}`);
+    const slug = name.toLowerCase().replace(/ /g, '-');
+    try {
+      await page.screenshot({ path: path.join(output, `${size}-${slug}-failure.png`), timeout: 5000 });
+    } catch (screenshotError) {
+      report(`Failure screenshot unavailable: ${screenshotError.message}`);
+    }
+    throw error;
+  } finally {
+    await context.close();
   }
-  await context.close();
 }
 
 async function main() {
+  mkdirSync(output, { recursive: true });
+  report(`Screenshots and verification log: ${output}`);
   const baseline = new Map(['index.html', 'css/studio.css', 'css/components.css'].map((file) => [
     file, execFileSync('git', ['show', `e851b5e:${file}`], { cwd: root, encoding: 'utf8' }),
   ]));
   const browser = await chromium.launch({ channel: 'chrome', timeout: 10000 });
   try {
-    mkdirSync(output, { recursive: true });
     await checkLayouts(browser, baseline);
-    await checkPlayback(browser, false);
-    await checkPlayback(browser, true);
-    console.log(`Screenshots: ${output}`);
+    const failures = [];
+    const runs = [...demos.map((demo) => [false, demo]), [true, demos[0]]];
+    for (const [mobile, demo] of runs) {
+      try {
+        await checkPlayback(browser, mobile, demo);
+      } catch {
+        failures.push(`${mobile ? 'iPhone' : 'desktop'} ${demo[1]}`);
+      }
+    }
+    assert.equal(failures.length, 0, `Playback failures: ${failures.join(', ')}`);
+    report('PASS all layout and playback checks');
   } finally {
     await browser.close();
   }
 }
-main().catch((error) => { console.error(error); process.exitCode = 1; });
+main().catch((error) => { report(error.stack || String(error)); process.exitCode = 1; });
