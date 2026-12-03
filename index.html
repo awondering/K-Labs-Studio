@@ -21,7 +21,7 @@
      a blank Total Price, old payment buttons). If Studio's code is not this release, clear the cached files and reload
      once; if that does not help, say so plainly instead of showing a half-working screen. */
   (function () {
-    var BUILD = 'build148-v347';
+    var BUILD = 'build148-v348';
     window.KLABS_SHELL_BUILD = BUILD;
     function notice(text) {
       var show = function () {
@@ -1680,7 +1680,7 @@
       </div>
     </div>
   </section>
-  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v347" hidden>
+  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v348" hidden>
     <div class="demo-dock__bar" role="status">
       <strong class="demo-dock__tag">DEMO</strong>
       <span id="demoModeMessage" class="demo-dock__message">Fictional records stay in the demo.</span>
@@ -1692,12 +1692,14 @@
         <strong class="demo-player__tag" aria-hidden="true">DEMO</strong>
         <button id="demoPlayPauseBtn" type="button" class="ghost-action demo-player__button">Pause</button>
         <button id="demoReplayBtn" type="button" class="ghost-action demo-player__button">Replay</button>
-        <select id="demoSpeed" class="ghost-action demo-player__button" aria-label="Playback speed">
-          <option value="0.75">0.75×</option>
-          <option value="1" selected>1×</option>
-          <option value="1.5">1.5×</option>
-          <option value="2">2×</option>
-        </select>
+        <span class="demo-player__speed">
+          <select id="demoSpeed" class="ghost-action demo-player__button" aria-label="Playback speed">
+            <option value="0.75">0.75×</option>
+            <option value="1" selected>1×</option>
+            <option value="1.5">1.5×</option>
+            <option value="2">2×</option>
+          </select>
+        </span>
         <ol class="demo-player__chapters" aria-label="Chapters">
           <li><button type="button" class="demo-player__chapter" data-demo-chapter="1" aria-label="Chapter 1: Enquiry"><b>1</b><span>Enquiry</span></button></li>
           <li><button type="button" class="demo-player__chapter" data-demo-chapter="2" aria-label="Chapter 2: Rod spec"><b>2</b><span>Rod spec</span></button></li>

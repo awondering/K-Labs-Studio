@@ -583,3 +583,14 @@ test('Q18 Phase 3 review: still mixed after the fresh reload - the visitor retur
   assert.deepEqual([...ok.opened], [ok.director]);
   assert.equal(ok.window.location.replaced, undefined);
 });
+
+test('the native speed control shares the player button dimensions and keeps its position and options', () => {
+  const player = html.slice(html.indexOf('<div id="demoPlayer"'), html.indexOf('<!-- /demoModeBar -->'));
+  const speed = player.match(/<select id="demoSpeed" class="ghost-action demo-player__button"[^>]*>([\s\S]*?)<\/select>/);
+  assert.ok(speed);
+  assert.deepEqual([...speed[1].matchAll(/<option value="([^"]+)"/g)].map((match) => match[1]), ['0.75', '1', '1.5', '2']);
+  assert.ok(player.indexOf('id="demoReplayBtn"') < speed.index && speed.index < player.indexOf('class="demo-player__chapters"'));
+  assert.match(css, /\.demo-player__button \{[^}]*height:44px;min-height:44px;/);
+  assert.match(css, /#demoSpeed \{[^}]*appearance:none;font-family:inherit/);
+  assert.match(css, /\.demo-player__speed::after \{[^}]*currentColor[^}]*pointer-events:none/);
+});

@@ -10913,8 +10913,19 @@ html.klabs-demo .component-sheet .component-sheet__panel { max-height:min(100%,v
 .demo-player__caption { min-height:2.7em;margin:0 0 6px;color:var(--appearance-ink,#ece6d8);font-size:14px;line-height:1.35; }
 .demo-player__chapter-label { color:var(--appearance-caution,#d8c08c);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase; }
 .demo-player__controls { display:flex;align-items:center;gap:6px; }
-.demo-player__button { flex:none;min-width:72px;min-height:44px;padding:0 12px; }
-#demoSpeed { min-width:44px; flex:none; }
+.demo-player__button { flex:none;min-width:72px;height:44px;min-height:44px;padding:0 12px;line-height:1.2; }
+.demo-player__speed {
+  position:relative;display:inline-grid;flex:none;color:var(--appearance-ink,#d1cbbf);
+}
+.demo-player__speed::after {
+  content:"";position:absolute;inset-inline-end:10px;top:50%;width:6px;height:6px;
+  border:solid currentColor;border-width:0 1.5px 1.5px 0;
+  transform:translateY(-70%) rotate(45deg);pointer-events:none;
+}
+#demoSpeed {
+  -webkit-appearance:none;appearance:none;font-family:inherit;cursor:pointer;
+  padding-inline-end:26px;text-align:center;text-align-last:center;
+}
 .demo-player__button[hidden] { display:none; }
 .demo-player__chapters { display:flex;flex:1 1 auto;gap:4px;min-width:0;margin:0;padding:0;list-style:none;overflow-x:auto;scrollbar-width:none; }
 .demo-player__chapters[hidden] { display:none; }
@@ -12103,6 +12114,36 @@ body.klabs-read-only #app [data-write-action] { opacity:.5;pointer-events:none; 
 
 .studio-component-duplicate__status[data-state="error"]{
   color:var(--appearance-accent,#e4aeb4);
+}
+
+#studioComponentDuplicateSheet .studio-component-duplicate__placement{
+  display:grid;
+  gap:var(--ds-space-3);
+  min-width:0;
+}
+#studioComponentDuplicateSheet .studio-component-duplicate__placement > div{
+  display:grid;
+  grid-template-columns:minmax(6.5rem,auto) minmax(0,1fr);
+  gap:var(--ds-space-3);
+  align-items:baseline;
+}
+#studioComponentDuplicateSheet .studio-component-duplicate__placement span{
+  color:var(--ds-text-muted);
+  font-size:12px;
+  line-height:1.4;
+}
+#studioComponentDuplicateSheet .studio-component-duplicate__placement strong{
+  min-width:0;
+  color:var(--ds-text-strong);
+  font-size:14px;
+  line-height:1.4;
+  overflow-wrap:anywhere;
+}
+@media (max-width:380px){
+  #studioComponentDuplicateSheet .studio-component-duplicate__placement > div{
+    grid-template-columns:minmax(0,1fr);
+    gap:var(--ds-space-1);
+  }
 }
 
 /* Q35 Sizes & Prices (was Generate Sizes): one compact Size | Buy | Sell row per component in the family. */

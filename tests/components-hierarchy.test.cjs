@@ -636,3 +636,13 @@ test('Sizes & Prices shows only inside a saved family and opens for that family;
   click('studioComponentsDuplicateFamilyBtn');
   assert.deepEqual(calls.pop(),['family-duplicate','winding','silver']);
 });
+
+test('Duplicate Family separates destination labels from wrapping values on narrow screens',()=>{
+  const css=fs.readFileSync(path.join(__dirname,'../css/studio.css'),'utf8');
+  const placement=/#studioComponentDuplicateSheet \.studio-component-duplicate__placement/;
+  assert.match(css,new RegExp(placement.source+' > div\\{[^}]*grid-template-columns:minmax\\(6.5rem,auto\\) minmax\\(0,1fr\\);[^}]*gap:var\\(--ds-space-3\\)'));
+  assert.match(css,new RegExp(placement.source+' strong\\{[^}]*color:var\\(--ds-text-strong\\)[^}]*overflow-wrap:anywhere'));
+  assert.match(css,new RegExp('@media \\(max-width:380px\\)\\{\\s*'+placement.source+' > div\\{[^}]*grid-template-columns:minmax\\(0,1fr\\)'));
+  assert.match(source,/<span id="studioComponentDuplicateDestinationLabel">Category<\/span><strong id="studioComponentDuplicateCategory">/);
+  assert.match(source,/<span>Subcategory<\/span><strong id="studioComponentDuplicateSubcategory">/);
+});
