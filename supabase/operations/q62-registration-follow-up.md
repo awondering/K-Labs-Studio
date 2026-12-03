@@ -1,25 +1,26 @@
 # Q62 registration follow-up
 
-This is a one-time optional email. The unchecked signup choice is recorded only on a new Auth user insert. The queue never scans old registrations for consent. Sending starts 24 hours after email confirmation and stops 48 hours after confirmation. The worker checks current account access, email identity and opt-out status immediately before each Resend call. It holds back any account with a Stripe billing row, including an unfinished checkout, to cover the interval before a payment webhook arrives. There are no Stripe API calls or billing writes.
+A normal signup records the current web flow. An Auth insert records a new account in the existing Q62 queue and email confirmation makes its single follow-up due 24 hours later. The marker and queue timestamps are scheduling data. They do not establish permission to send. Existing delivery-time eligibility, billing and unsubscribe checks and the provider idempotency key still apply.
 
-## Compliance correction for the installed production worker
+## Release with Cron disabled
 
-The original Q62 migration and worker are installed. Leave Cron disabled. Release the revised signup disclosure and deploy only the updated Q62 worker to pick up the matching HTML and plain-text footer. The owner approved the public location Waitakaruru, Thames RD6, Waikato, New Zealand. Its sufficiency as a deliverable mailing address for international sending is unresolved. Automatic follow-up is optional and does not block commercial launch. Keep Cron disabled while this is unresolved. Keep the worker’s JWT setting and existing credentials. The original installation steps below are retained for reference. Before scheduling, check that pending jobs stem from the corrected consent disclosure. If any predate it, leave Cron disabled and resolve those entries without sending under the earlier consent.
+The original Q62 migration and worker are installed. Keep the current Cron, Vault, Stripe, sender and other Edge Functions in place. The rejected manual and two-button migration drafts are excluded from this release.
 
-## Activation after owner approval
-
-Before production activation, exercise the same flow in a controlled environment using synthetic addresses only. The automated tests use a local database and a stub Resend transport.
-
-1. Confirm the project is `fdbklophlxdzuevypqwc`. Apply only `supabase/migrations/20261203000000_q62_registration_follow_up.sql` in the Supabase SQL Editor. Existing dependencies are Supabase Auth, Studio entitlements, Owner Administration blocks and owner allowlist, and Q40 billing subscriptions. The migration creates only the Q62 queue, suppression list, scoped RPCs and an Auth insert trigger. Verify the queue starts empty.
-2. Verify the existing Edge secrets `RESEND_API_KEY`, `ACCESS_EMAIL_FROM` and `OWNER_REGISTRATION_WORKER_SECRET` are configured. Verify that exactly one Vault secret named `studio_owner_registration_worker_secret` exists and is the one used by the working owner-registration scheduler. Verify names only. Replies from this worker go to the monitored `kevin@klabs.co.nz` mailbox. Deploy only the new function from the reviewed release checkout using the existing authenticated Supabase CLI.
+1. On project `fdbklophlxdzuevypqwc`, leave the Q62 schedule disabled and apply only `supabase/migrations/20261203030000_q62_schedule_after_verification.sql`. It suppresses prior pending entries, preserves history and schedules only registrations created through the new signup flow. It does not backfill old accounts.
+2. Update only the existing Q62 worker from the reviewed release checkout and preserve its current JWT setting and credentials.
 
    ```sh
    npx --yes supabase functions deploy registration-follow-up --project-ref fdbklophlxdzuevypqwc --no-verify-jwt
    ```
 
-   This function accepts POST with the existing scheduler credential in `x-studio-notice-secret`. A POST without the credential must return 401. The request body cannot pick the recipient. Keep the existing owner-registration function, secret values and schedule in place.
-3. Publish the reviewed web app with the signup checkbox and privacy wording. Confirm the owner can receive and process unsubscribe replies and has approved the international sending requirements before turning the schedule on.
-4. In the SQL Editor schedule only this job. It reuses the existing Cron, pg_net and Vault setup. No extension setup or credential rotation is required.
+   Confirm that the worker is active and that a POST without the scheduler credential returns 401.
+3. Publish v346. Verify there is one Create Account action and no Q62-specific registration control. The Terms and Privacy Policy describe the follow-up subject to applicable sending rules.
+
+## Activation and acceptance
+
+Do not activate automatic sending until there is a documented basis to send this one email to the eligible audience. Signup, verification and the policy amendments do not establish that basis by themselves. The sufficiency of the owner-approved public location as a mailing address for international sending is also unresolved. These are Q62 sending requirements only and do not block commercial launch.
+
+Once the release and both sending requirements above are cleared, schedule only this job in SQL Editor. It reuses the existing Cron, pg_net and Vault setup. No extension setup or credential rotation is required.
 
    ```sql
    select cron.schedule(
@@ -40,7 +41,7 @@ Before production activation, exercise the same flow in a controlled environment
    );
    ```
 
-5. Verify with one owner-controlled synthetic account that opts in and confirms its email. Leave it unsubscribed and allow the real 24-hour delay. Confirm one provider acceptance, one inbox delivery, the Reply-To, and an unsubscribe reply routed to Kevin. Verify the next scheduler run does not trigger another send. Do not use a real customer's address or edit confirmation timestamps in production.
+Verify with one owner-controlled synthetic account created on the new registration screen and confirm its email. Leave it unsubscribed and allow the real 24-hour delay. Confirm one provider acceptance, one inbox delivery, the Reply-To, and an unsubscribe reply routed to Kevin. Verify the next scheduler run does not trigger another send. Do not use a real customer's address or edit confirmation timestamps in production.
 
 ## Unsubscribe and delivery operations
 
@@ -64,4 +65,4 @@ order by status;
 
 A leased delivery uses a stable Resend idempotency key, exponential backoff, at most six attempts and a retry window below the provider's 24-hour key expiry. An accepted state means Resend accepted the message for delivery. Check its message ID in Resend for delivery details. For an uncertain outcome, reconcile with Resend before considering any manual action. Never blindly replay a terminal failure. [Resend idempotency keys](https://resend.com/changelog/idempotency-keys)
 
-To pause future invocations, run `select cron.unschedule('studio-registration-follow-up');`. An already-running invocation can finish. To stop collecting new consent, revert the Q62 web change and remove only the Q62 Auth trigger after approval. Keep the queue and suppression evidence. Existing registration and billing run independently of this worker.
+To pause future invocations, run `select cron.unschedule('studio-registration-follow-up');`. An already-running invocation can finish. To stop collecting new scheduling records, revert the v346 signup marker after approval. Keep the queue and suppression evidence. Existing registration and billing run independently of this worker.

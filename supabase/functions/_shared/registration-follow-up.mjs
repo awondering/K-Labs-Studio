@@ -2,15 +2,15 @@ import { sendWithResend } from "./access-email.mjs";
 import { escapeHtml, matchesSecret } from "./owner-registration-email.mjs";
 
 const replyTo = "kevin@klabs.co.nz";
-const subject = "Thanks for exploring K-Labs Studio";
+const subject = "Can we help with K-Labs Studio?";
 
 export function registrationFollowUpMessage(firstName) {
   const name = String(firstName || "").trim();
   const paragraphs = [
     name ? `Hi ${name},` : "Hi there,",
     "Thanks for registering with K-Labs Studio.",
-    "If you have any questions about Studio, its features or how it could help with your rod building, please feel free to get in touch.",
-    "I'd be happy to help.",
+    "I just wanted to check whether you need any assistance getting started or completing your subscription.",
+    "If you have any questions, please feel free to get in touch.",
     "Kind regards,\nKevin\nK-Labs Studio"
   ];
   const optOut = "To unsubscribe from Studio follow-up emails, reply with Unsubscribe in the subject.";
