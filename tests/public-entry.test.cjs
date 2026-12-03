@@ -96,7 +96,10 @@ test('visitor actions share the authenticated homepage width and preserve its co
   assert.match(html,/<button id="homeEnterRodBtn" class="home-enter-rod-button primary-action" type="button">NEW ROD BUILD<\/button>/);
   assert.match(css,/body\.klabs-logged-out \.home-signed-in-entry,\s*body:not\(\.klabs-logged-out\) \.home-public-entry \{\s*display:none;/);
   assert.match(css,/\.home-public-entry,\s*\.home-signed-in-entry \{\s*display:grid;\s*grid-template-columns:repeat\(2,minmax\(0,1fr\)\);[\s\S]*?width:min\(84%,780px\);/);
-  assert.match(css,/#homeScreen \.home-public-entry \.home-enter-rod-button,\s*#homeScreen \.home-signed-in-entry \.home-enter-rod-button \{[\s\S]*?min-height:60px;[\s\S]*?gap:3px;[\s\S]*?grid-column:1 \/ -1;/);
+  const primary=css.match(/#homeScreen \.home-public-entry \.home-enter-rod-button,\s*#homeScreen \.home-signed-in-entry \.home-enter-rod-button \{([^}]+)\}/)[1];
+  assert.match(primary,/gap:3px;[\s\S]*?grid-column:1 \/ -1;/);
+  assert.doesNotMatch(primary,/min-height:/,'shared primary selector must not override the public button height');
+  assert.match(css,/#homeScreen \.home-signed-in-entry \.home-enter-rod-button\{\s*min-height:60px;/);
   assert.match(css,/\.home-public-entry__secondary,\s*\.home-public-entry__signin \{\s*width:100%;\s*min-height:48px;/);
   assert.match(css,/@media \(max-width:520px\) \{\s*\.home-public-entry,\s*\.home-signed-in-entry \{ width:100%; \}/);
   assert.doesNotMatch(css,/body\.klabs-logged-out #homeScreen \.home-premium-shell|body\.klabs-logged-out #homeScreen \.home-premium-hero h1/);
@@ -108,7 +111,7 @@ test('the four public homepage actions share one size and typography rule withou
     ['publicExploreBtn','publicKnowledgeLink','publicSignInBtn','publicToolsLink']);
   assert.doesNotMatch(entry,/href="policies\/"/);
   const shared=css.match(/#homeScreen \.home-public-entry > :is\(button,a\) \{([^}]+)\}/)[1];
-  for(const declaration of ['place-items:center','min-height:48px','padding:6px 16px','border-width:1px',
+  for(const declaration of ['place-items:center','box-sizing:border-box','height:48px','min-height:48px','padding:6px 16px','border-width:1px',
     'border-radius:6px','font-size:13px','font-weight:700','line-height:1.25','text-align:center']){
     assert.ok(shared.includes(declaration),declaration);
   }
