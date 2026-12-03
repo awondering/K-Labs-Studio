@@ -191,7 +191,7 @@ test('the Access Manager exposes entitlement dates and billing limitations witho
   assert.match(css,/@media \(max-width:520px\)[\s\S]*?\.admin-access-toolbar/);
   assert.match(css,/min-height:44px/);
   assert.match(css,/#adminAccessScreen\.active~#offlineReadyStatus\s*\{\s*display:none;\s*\}/);
-  assert.match(worker,/const APP_SHELL_VERSION='build148-v341';/);
+  assert.match(worker,/const APP_SHELL_VERSION='build148-v342';/);
 });
 
 test('browser code never uses an email or client-supplied role as administrator authority',()=>{
@@ -580,4 +580,14 @@ test('Q58: accounts without details still list normally and say the details were
   const dates=h.document.getElementById('adminBuilderDates').children.map((item)=>item.children.map((c)=>c.textContent).join(': '));
   assert.ok(dates.includes('Full name: Not provided')&&dates.includes('Country: Not provided'),dates);
   assert.match(html,/id="adminBuilderSearch"[^>]*placeholder="Email or name"/);
+});
+
+test('block and delete panels explain that Stripe billing must be resolved separately',()=>{
+  for(const id of ['adminBlockControls','adminDeleteControls']){
+    const panel=html.match(new RegExp('<div id="'+id+'"[^>]*>([\\s\\S]*?)</div>'));
+    assert.ok(panel,id);
+    assert.match(panel[1],/Blocking or deleting a builder does not cancel their Stripe subscription\./);
+    assert.match(panel[1],/For a paying customer, resolve the subscription in Stripe first and issue a refund where appropriate\./);
+  }
+  assert.doesNotMatch(html,/Future billing records are not configured/);
 });
