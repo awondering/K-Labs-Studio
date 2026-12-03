@@ -249,7 +249,7 @@ test('Q18 amendment: introduction screen explains the demonstration and starts i
   assert.match(intro, /role="dialog"/);
   assert.match(intro, /<h2 id="demoIntroTitle">/);
   assert.match(intro, /fictional/i);
-  assert.match(intro, /nothing is saved/i);
+  assert.match(intro, /fictional business and customer records stay in the demo/i);
   // Q24: the introduction offers two demonstrations, Build a Rod | Components Library (was one START DEMONSTRATION).
   assert.match(intro, /<button id="demoStartBtn" type="button" class="primary-action[^"]*"[^>]*>ROD STUDIO<\/button>/);
   assert.deepEqual(

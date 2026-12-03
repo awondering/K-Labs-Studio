@@ -290,8 +290,8 @@ test('Q18: fails safe if a sync or administration module appears while opening',
 });
 
 test('Q18: demo page wiring - no Supabase client, no sign-in restore, no service worker; the guard script runs first', () => {
-  const scripts = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map((m) => m[1]);
-  assert.deepEqual(scripts.slice(0, 2), ['js/appearance.js', 'js/demo-mode.js'], 'only the local appearance bootstrap precedes the demo guard');
+  const scripts = [...html.matchAll(/<script src="([^"]+)"(?: defer)?><\/script>/g)].map((m) => m[1]);
+  assert.deepEqual(scripts.slice(0, 3), ['js/appearance.js', 'js/studio-analytics.js', 'js/demo-mode.js'], 'only appearance and consent snapshot precede the demo guard');
   assert.match(clientSource, /window\.KLABS_SUPABASE_CLIENT = window\.KLABS_DEMO\?\.active \? null : window\.supabase\.createClient\(/);
   const ready = clientSource.slice(clientSource.indexOf('document.addEventListener("DOMContentLoaded"'));
   // Demo Mode returns before any sign-in restore or emailed-link handling (Q43 moved the restore into klabsRestoreSession).
@@ -337,7 +337,7 @@ test('Q18 2A: one dock at the top identifies Demo Mode, holds the player and the
   const dock = html.slice(html.indexOf('<div id="demoModeBar"'), html.indexOf('<!-- /demoModeBar -->'));
   // Phase 3 review change: the dock also carries the demonstration files' build (data-demo-build), checked at start-up.
   assert.match(dock, /^<div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v\d+" hidden>/);
-  assert.match(dock, /<strong class="demo-dock__tag">DEMO<\/strong>\s*<span id="demoModeMessage" class="demo-dock__message">Fictional data\. Nothing here is saved, sent or synced\.<\/span>\s*<button id="demoModeExitBtn" type="button" class="ghost-action demo-dock__exit">Exit demo<\/button>/);
+  assert.match(dock, /<strong class="demo-dock__tag">DEMO<\/strong>\s*<span id="demoModeMessage" class="demo-dock__message">Fictional records stay in the demo\.<\/span>\s*<button id="demoModeExitBtn" type="button" class="ghost-action demo-dock__exit">Exit demo<\/button>/);
   assert.match(dock, /<div id="demoPlayer" class="demo-player" hidden>/);
   for (const id of ['demoCaption', 'demoChapterLabel', 'demoPlayPauseBtn', 'demoReplayBtn']) assert.match(dock, new RegExp(`id="${id}"`), id);
   for (const n of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) assert.match(dock, new RegExp(`data-demo-chapter="${n}"`), `chapter ${n}`);

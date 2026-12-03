@@ -85,16 +85,17 @@
     }
     return data;
   }
-  function goTo(url, origin) {
+  function goTo(url, origin, beforeNavigate) {
     let parsed;
     try { parsed = new URL(url); } catch { throw new Error("Billing returned an invalid address. Please try again."); }
     if (parsed.origin !== origin) throw new Error("Billing returned an unexpected address. Please try again.");
+    beforeNavigate?.();
     window.location.assign(parsed.href);
   }
   async function startCheckout(plan) {
     if (!["monthly", "annual"].includes(plan)) throw new Error("Choose a monthly or annual plan.");
     const data = await invoke("billing-checkout", { plan, currency });
-    goTo(data?.url, CHECKOUT_ORIGIN);
+    goTo(data?.url, CHECKOUT_ORIGIN, () => window.KLABS_ANALYTICS?.checkout?.());
   }
   async function openPortal() {
     const data = await invoke("billing-portal");

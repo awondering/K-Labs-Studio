@@ -132,9 +132,10 @@ function articlePage(article, all, { CATEGORIES, readMinutes, articleParagraph }
     ],
   };
   return `${head({ title, description: article.summary, canonical: articleUrl(article), type: 'article' })}
+  <script src="/js/studio-analytics.js" defer></script>
 ${jsonLd(ld)}
 </head>
-<body class="knowledge-public">
+<body class="knowledge-public" data-analytics-article="${escapeHtml(article.id)}">
 ${topbar}
   <main class="knowledge-public__main">
     <nav class="knowledge-crumbs" aria-label="Breadcrumb"><a href="${SECTION}">Knowledge Base</a><span aria-hidden="true">›</span><a href="${categoryUrl(category)}">${escapeHtml(category.title)}</a></nav>
@@ -267,7 +268,10 @@ function generate(kb) {
   }
   // Related links point only at published articles; a draft is never linked from a public page.
   const visible = articles.map((a) => ({ ...a, related: (a.related || []).filter((id) => ids.has(id)) }));
-  const files = { 'sitemap.xml': sitemap(visible, kb.CATEGORIES) };
+  const files = {
+    'sitemap.xml': sitemap(visible, kb.CATEGORIES),
+    'supabase/functions/studio-analytics/articles.json': JSON.stringify([...ids].sort(), null, 2) + '\n',
+  };
   if (visible.length) {
     files['knowledge/index.html'] = indexPage(visible, kb);
     for (const c of kb.CATEGORIES) {

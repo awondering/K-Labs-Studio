@@ -40,7 +40,7 @@
  * through the same way inside their frames (ftap, fshow, funtil). Replay and chapters reload ?demo&tour=workshop&chapter=N. */
 (function () {
   "use strict";
-  const DEMO_BUILD = "build148-v338";
+  const DEMO_BUILD = "build148-v339";
   // Milliseconds. key: every typed character; beat: before and after every action, and between chapters; a caption is
   // read for captionBase + captionPerChar per character; scroll: reading down a document; view: the longest wait for a
   // control to come fully into view.
@@ -48,8 +48,8 @@
   const STEP_TIMEOUT_MS = 10000;
   const WATCHDOG_MS = 20000;
   const SETTLE_LIMIT_MS = 5000;
-  const RESTING = "Fictional data. Nothing here is saved, sent or synced.";
-  const PLAYING = "Demonstration playing. Nothing here is saved, sent or synced.";
+  const RESTING = "Fictional records stay in the demo.";
+  const PLAYING = "Demonstration playing. Fictional records stay in the demo.";
   const FINISHED = "That's the job, from enquiry to paid in full. Replay or pick a chapter.";
   const FINISHED_COMPONENTS = "That's the library, new part to priced job. Replay or pick a chapter.";
   const FINISHED_WORKSHOP = "That's the Workshop, guides to thread design. Replay or pick a chapter.";
@@ -1261,6 +1261,7 @@
       if (started) return;
       started = true;
       setTour(name);
+      window.KLABS_ANALYTICS?.demoStart?.(tour);
       showChapterRow();
       start.disabled = true;
       if (startComponents) startComponents.disabled = true;
@@ -1276,6 +1277,7 @@
         await play(director, chapter - 1);
         showChapter(journey.length);
         setCaption(FINISHED_FOR[tour]);
+        if (chapter === 1) window.KLABS_ANALYTICS?.demoComplete?.(tour);
       } catch (error) {
         halted = true;
         console.warn("[K-Labs Studio] The demonstration stopped:", error);
