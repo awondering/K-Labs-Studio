@@ -1017,22 +1017,34 @@ function refreshWorkshopMeasurementLabels(){
     label.textContent=`${base} (${suffix})`;
   });
 }
-function taperSpiralWrapLengthMm(startDiameterMm,endDiameterMm,gripLengthMm,materialWidthMm){
-  const length=Math.max(0,numberOrZero(gripLengthMm));
-  const width=Math.max(0.01,numberOrZero(materialWidthMm));
-  const start=Math.max(0.01,numberOrZero(startDiameterMm));
-  const end=Math.max(0.01,numberOrZero(endDiameterMm));
-  if(length===0)return 0;
+function gripWrapCoverage(startDiameterMm,endDiameterMm,axialLengthMm,coverWidthMm){
+  if(![startDiameterMm,endDiameterMm,axialLengthMm,coverWidthMm].every(Number.isFinite) ||
+      startDiameterMm<=0 || endDiameterMm<=0 || axialLengthMm<0 || coverWidthMm<=0)return null;
+  const startCircumference=Math.PI*startDiameterMm;
+  const finishCircumference=Math.PI*endDiameterMm;
+  if(coverWidthMm>=Math.min(startCircumference,finishCircumference))return null;
+  if(axialLengthMm===0)return {lengthMm:0,revolutions:0};
+
+  const slantLength=Math.hypot(axialLengthMm,(endDiameterMm-startDiameterMm)/2);
+  // A butted wrap covers the cylinder/frustum's lateral area. Divide it by the tape width
+  // to get theoretical tape length before trim allowance.
+  const averageCircumference=(startCircumference+finishCircumference)/2;
+  const lengthMm=(slantLength*averageCircumference)/coverWidthMm;
+  const turnsPerMm=(circumference)=>{
+    // On the developed surface the across-tape width is axial pitch times cos(helix angle).
+    const ratio=coverWidthMm/circumference;
+    return Math.sqrt((1-ratio)*(1+ratio))/coverWidthMm;
+  };
+  if(startCircumference===finishCircumference)return {lengthMm,revolutions:slantLength*turnsPerMm(startCircumference)};
+
+  // Tapered turns are an estimate using the local circumference along the grip's slant.
   const steps=140;
-  const segmentLength=length/steps;
-  let total=0;
+  let density=0;
   for(let i=0;i<steps;i+=1){
-    const t=(i+0.5)/steps;
-    const diameter=start+((end-start)*t);
-    const circumference=Math.PI*diameter;
-    total+=(segmentLength/width)*Math.sqrt((circumference*circumference)+(width*width));
+    const circumference=startCircumference+(finishCircumference-startCircumference)*(i+0.5)/steps;
+    density+=turnsPerMm(circumference);
   }
-  return Math.max(0,total);
+  return {lengthMm,revolutions:(slantLength/steps)*density};
 }
 // Square, flush finished end (the default: against a winding check or butt cap). Tape of width w wrapped in butted turns
 // round a grip of circumference C runs at angle beta to the grip end, with sin(beta) = w / C: adjacent turns touch across
@@ -2547,16 +2559,19 @@ function renderGripCoveringTool(){
   }
   if(allowanceInput)allowanceInput.placeholder='5';
 
-  const revolutions=state.coverWidthMm>0?(state.lengthMm/state.coverWidthMm):0;
-  let spiralWrapLengthMm=0;
+  const tapered=state.profile==='tapered';
+  const coverage=gripWrapCoverage(
+    tapered?state.startDiameterMm:state.straightDiameterMm,
+    tapered?state.endDiameterMm:state.straightDiameterMm,
+    state.lengthMm,state.coverWidthMm
+  );
   let startCutAngle=0;
   let finishCutAngle=0;
   let showFinishCutAngle=false;
   let startGeometry=null;
   let finishGeometry=null;
 
-  if(state.profile==='tapered'){
-    spiralWrapLengthMm=taperSpiralWrapLengthMm(state.startDiameterMm,state.endDiameterMm,state.lengthMm,state.coverWidthMm);
+  if(tapered){
     const startCircumferenceMm=Math.PI*state.startDiameterMm;
     const endCircumferenceMm=Math.PI*state.endDiameterMm;
     startGeometry=gripSquareCutGeometry(startCircumferenceMm,state.coverWidthMm);
@@ -2566,15 +2581,13 @@ function renderGripCoveringTool(){
     showFinishCutAngle=true;
   }else{
     const circumferenceMm=Math.PI*state.straightDiameterMm;
-    const perRevolutionLength=Math.sqrt((circumferenceMm*circumferenceMm)+(state.coverWidthMm*state.coverWidthMm));
-    spiralWrapLengthMm=Math.max(0,revolutions*perRevolutionLength);
     startGeometry=gripSquareCutGeometry(circumferenceMm,state.coverWidthMm);
     finishGeometry=startGeometry;
     startCutAngle=startGeometry.offSquareDeg;
     finishCutAngle=startCutAngle;
   }
 
-  const requiredMm=spiralWrapLengthMm*(1+(state.allowancePercent/100));
+  const requiredMm=coverage?coverage.lengthMm*(1+(state.allowancePercent/100)):null;
   // Sanity check only: how much the cut angle actually changes across the taper (not a third angle to cut).
   const cutAngleDifference=Math.abs(startCutAngle-finishCutAngle);
 
@@ -2588,9 +2601,9 @@ function renderGripCoveringTool(){
   const angleDifferenceRow=$('workshopGripAverageCutAngleRow');
   const printActions=$('workshopGripPrintActions');
 
-  if(requiredEl)requiredEl.textContent=formatWorkshopMeasurementValue(requiredMm,state.unit,state.imperialDisplay,GRIP_MATERIAL_REQUIRED_DISPLAY_FORMAT);
-  if(revolutionsEl)revolutionsEl.textContent=formatDecimal(revolutions,2);
-  if(spiralEl)spiralEl.textContent=formatWorkshopMeasurementValue(spiralWrapLengthMm,state.unit,state.imperialDisplay,CORE_MEASUREMENT_FORMAT);
+  if(requiredEl)requiredEl.textContent=coverage?formatWorkshopMeasurementValue(requiredMm,state.unit,state.imperialDisplay,GRIP_MATERIAL_REQUIRED_DISPLAY_FORMAT):'—';
+  if(revolutionsEl)revolutionsEl.textContent=coverage?formatDecimal(coverage.revolutions,2):'—';
+  if(spiralEl)spiralEl.textContent=coverage?formatWorkshopMeasurementValue(coverage.lengthMm,state.unit,state.imperialDisplay,CORE_MEASUREMENT_FORMAT):'—';
   if(startCutEl)startCutEl.textContent=gripCutAngleLabel(startCutAngle);
 
   if(finishCutRow)finishCutRow.hidden=!showFinishCutAngle;
@@ -20145,7 +20158,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('focus',()=>{refreshServerQuoteCounter();});
 // Q33 production fix: the release this code belongs to. index.html compares it with its own release the moment KLABS_UI is set.
-window.KLABS_UI_BUILD='build148-v340';
+window.KLABS_UI_BUILD='build148-v341';
 // An older page (before v279) has no such check; it names its release on the demo bar. Older page + this code: reload the whole release.
 (function checkShellRelease(){
   if(window.KLABS_SHELL_BUILD)return;
