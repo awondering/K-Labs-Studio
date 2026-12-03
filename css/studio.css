@@ -12482,30 +12482,25 @@ body.klabs-read-only #app [data-write-action] { opacity:.5;pointer-events:none; 
 #authScreen .auth-link-button:hover,#authScreen .auth-link-button:focus-visible{color:var(--appearance-ink,#f1eee7);outline:none}
 #authScreen input{font-size:16px}
 
-/* Compact Account card: sync status left, actions right on one row; wraps only when space runs out. */
+/* Account sections follow the same spacing as the other expanded Settings cards. */
 #settingsScreen .settings-account-card__row{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px 12px;
+  display:grid;
+  gap:8px;
   margin-top:12px;
 }
-#settingsScreen .settings-account-card__row.settings-billing:not([hidden]){
-  display:grid;
-}
-#settingsScreen .settings-account-card__row > .settings-field-note{
-  flex:1 1 11rem;
-  min-width:0;
+#settingsScreen .settings-account-card__row .settings-field-note,
+#settingsScreen #settingsBillingPanel > .studio-policy-links{
   margin:0;
   overflow-wrap:anywhere;
 }
-#settingsScreen .settings-account-card__row > .settings-field-note[hidden]{display:none}
-#settingsScreen .settings-account-card__row > .settings-account-card__actions{
-  margin:0 0 0 auto;
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:flex-end;
+#settingsScreen #settingsBillingPanel > .studio-policy-links a{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+}
+#settingsScreen .settings-account-card__actions{
+  display:grid;
+  justify-items:start;
   gap:8px;
 }
 #settingsScreen .settings-account-card__row .settings-signout-button{
@@ -14508,13 +14503,6 @@ body.klabs-read-only #app [data-write-action] { opacity:.5;pointer-events:none; 
   margin-bottom:0;
 }
 
-#settingsScreen .settings-account-card__row.settings-profile{
-  display:grid;
-  grid-template-columns:minmax(0,1fr);
-  gap:10px;
-  margin:12px 0 0;
-}
-#settingsScreen .settings-profile[hidden]{display:none}
 #settingsScreen .settings-profile .settings-profile__missing{margin:0;color:var(--appearance-caution,#e9d9c4)}
 #settingsScreen .settings-profile__field{
   display:grid;
@@ -14528,6 +14516,7 @@ body.klabs-read-only #app [data-write-action] { opacity:.5;pointer-events:none; 
 #settingsScreen .settings-profile__field > label{font:inherit;letter-spacing:inherit;color:inherit}
 #settingsScreen .settings-profile__field input{
   width:100%;
+  min-width:0;
   min-height:44px;
   box-sizing:border-box;
   padding:10px 12px;
@@ -14547,61 +14536,16 @@ body.klabs-read-only #app [data-write-action] { opacity:.5;pointer-events:none; 
   box-shadow:0 0 0 1px rgba(var(--kl-red-rgb),.22);
 }
 #settingsScreen .settings-profile__actions{
-  display:flex;
-  align-items:center;
-  justify-content:flex-end;
-  gap:10px;
+  display:grid;
+  justify-items:start;
+  gap:8px;
 }
-#settingsScreen .settings-profile__actions .settings-field-note{flex:1 1 auto;margin:0;text-align:right}
-#settingsScreen .settings-profile__actions .settings-context-action{min-height:44px}
-@media (min-width:700px){
-  #settingsScreen .settings-account-card__row.settings-profile{grid-template-columns:repeat(2,minmax(0,1fr))}
-  #settingsScreen .settings-profile > .settings-billing__title,
-  #settingsScreen .settings-profile > .settings-profile__missing,
-  #settingsScreen .settings-profile > .settings-profile__actions{grid-column:1 / -1}
-}
-/* Account reuses the existing fields and actions. Share rows when all controls fit side by side. */
-@media (min-width:760px) {
-  #settingsScreen .settings-account-card__service {
-    display:grid;
-    grid-template-columns:minmax(0,1fr) auto;
-    align-items:start;
-    gap:0 12px;
-  }
-  #settingsScreen .settings-account-card__session { grid-column:2; }
-  #settingsScreen .settings-account-card__service:has(#componentSyncStatusLine:not([hidden])) {
-    grid-template-columns:minmax(0,1fr);
-  }
-  #settingsScreen .settings-account-card__service:has(#componentSyncStatusLine:not([hidden])) .settings-account-card__session {
-    grid-column:1;
-  }
-  #settingsScreen .settings-account-card__row.settings-profile {
-    grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) auto;
-    align-items:end;
-  }
-  #settingsScreen .settings-profile > .settings-billing__title {
-    grid-column:auto;
-    align-self:center;
-  }
-  #settingsScreen .settings-profile > .settings-profile__actions { grid-column:auto; }
-  #settingsScreen .settings-profile:has(.settings-profile__missing:not([hidden])) {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
-  #settingsScreen .settings-profile:has(.settings-profile__missing:not([hidden])) >
-    :is(.settings-billing__title,.settings-profile__actions) { grid-column:1 / -1; }
-  #settingsScreen .settings-profile > .settings-profile__actions:has(.settings-field-note:not(:empty)) {
+#settingsScreen #settingsProfileStatus:empty { display:none; }
+@media (min-width:760px){
+  #settingsScreen .settings-profile{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #settingsScreen .settings-profile > :is(.settings-billing__title,.settings-profile__missing,.settings-profile__actions){
     grid-column:1 / -1;
   }
-  #settingsScreen .settings-profile__actions .settings-field-note:empty { display:none; }
-  #settingsScreen #settingsBillingPanel:has(> .billing-manage) {
-    grid-template-columns:minmax(0,1fr) auto;
-    align-items:center;
-    gap:8px 12px;
-  }
-  #settingsScreen #settingsBillingPanel > :is(.billing-error,.billing-plans,.studio-policy-links) {
-    grid-column:1 / -1;
-  }
-  #settingsScreen #settingsBillingPanel > .studio-policy-links { margin:0; }
 }
 
 /* Policy links use the existing secondary text colour and allow wrapping on a phone. */

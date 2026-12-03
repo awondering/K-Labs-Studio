@@ -14,6 +14,7 @@ const report = (message) => {
   appendFileSync(path.join(output, 'verification.log'), `${message}\n`);
 };
 const origin = 'http://localhost';
+const accountOnly = process.argv.includes('--account-layout');
 const current = (page) => page.locator('#demoChapterLabel').textContent();
 const appearanceKey = 'klabs-studio-appearance';
 const privateKey = 'klabs-settings-verification-sentinel';
@@ -44,11 +45,11 @@ async function open(browser, viewport) {
   return { page, context, useBaseline: (files) => { baseline = files; } };
 }
 
-async function showAccount(page) {
+async function showAccount(page, showSync = false) {
   // Wait for the real public entry to settle before presenting the synthetic Account fixture.
   // The public entry lives inside Home, so the screen switch below hides it.
   await page.locator('#publicExploreBtn').waitFor({ state: 'visible' });
-  await page.evaluate(() => {
+  await page.evaluate((showSync) => {
     const required = (id) => {
       const element = document.getElementById(id);
       if (!element) throw new Error(`Account verification requires #${id}`);
@@ -63,15 +64,21 @@ async function showAccount(page) {
     required('settingsAccountEmail').textContent = 'sam@example.com';
     const form = required('settingsProfileForm');
     form.hidden = false;
-    required('settingsProfileName').value = 'Sam Rivers';
-    required('settingsProfileCountry').value = 'New Zealand';
+    required('settingsProfileName').value = 'Alexandra Montgomery';
+    required('settingsProfileCountry').value = 'United Kingdom';
     const billing = required('settingsBillingPanel');
     billing.parentElement.hidden = false;
     window.KLABS_BILLING.render(billing, {
       access: { access_state: 'paid', can_write: true },
       sub: { status: 'active', stripe_customer_id: 'cus_synthetic', plan: 'monthly', paid_through: '2027-01-23' },
     });
-  });
+    if (showSync) {
+      const status = required('componentSyncStatusLine');
+      status.textContent = 'Sync needs attention. Retry when you are back online.';
+      status.hidden = false;
+      required('componentSyncRetryBtn').hidden = false;
+    }
+  }, showSync);
   const card = page.locator('#settingsAccountCard');
   await card.locator('summary').click();
   for (const control of await card.locator('input:visible, button:visible').all()) {
@@ -99,6 +106,42 @@ async function showMenu(page) {
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 }
 
+async function checkAccountFlow(card, mobile) {
+  const selectors = [
+    '#settingsProfileName', '#settingsProfileCountry', '#settingsProfileSave',
+    '.settings-billing > .settings-billing__title', '#settingsBillingPanel .billing-status',
+    '#settingsBillingPanel .billing-manage', '#settingsBillingPanel .studio-policy-links a',
+    ...(accountOnly ? ['#componentSyncStatusLine', '#componentSyncRetryBtn'] : []),
+    '#settingsSignOut',
+  ];
+  const boxes = [];
+  for (const selector of selectors) {
+    const box = await card.locator(selector).boundingBox();
+    assert.ok(box, `${selector} must remain visible`);
+    boxes.push(box);
+  }
+  for (let index = mobile ? 1 : 2; index < boxes.length; index++) {
+    assert.ok(boxes[index].y >= boxes[index - 1].y + boxes[index - 1].height - 1,
+      `${selectors[index]} must follow ${selectors[index - 1]} vertically`);
+  }
+  assert.ok(boxes[2].y >= boxes[0].y + boxes[0].height - 1, 'Save Details must follow both profile fields');
+  if (mobile) {
+    const form = await card.locator('#settingsProfileForm').boundingBox();
+    for (const field of boxes.slice(0, 2)) assert.ok(Math.abs(field.width - form.width) <= 2);
+  }
+  const policy = boxes[selectors.indexOf('#settingsBillingPanel .studio-policy-links a')];
+  assert.ok(policy.height >= 44, 'Subscription policy link must provide a 44px tap target');
+  for (const selector of selectors.slice(0, 2)) {
+    assert.ok(await card.locator(selector).evaluate((input) => {
+      const css = getComputedStyle(input);
+      const canvas = document.createElement('canvas').getContext('2d');
+      canvas.font = `${css.fontWeight} ${css.fontSize} ${css.fontFamily}`;
+      const space = input.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight);
+      return canvas.measureText(input.value).width <= space;
+    }), `${selector} must display the complete sample value`);
+  }
+}
+
 async function checkLayouts(browser, baseline) {
   for (const [size, viewport] of [['desktop', { width: 1440, height: 900 }], ['iphone', { width: 390, height: 844 }]]) {
     const { page, context, useBaseline } = await open(browser, viewport);
@@ -107,18 +150,22 @@ async function checkLayouts(browser, baseline) {
       await page.goto(origin);
       await page.evaluate(([key, value]) => localStorage.setItem(key, value), [appearanceKey, theme]);
       await page.reload();
-      const card = await showAccount(page);
+      const card = await showAccount(page, accountOnly);
+      await checkAccountFlow(card, size === 'iphone');
       const height = (await card.boundingBox()).height;
       await card.screenshot({ path: path.join(output, `${size}-${theme}-account.png`) });
       await card.locator('summary').click();
       assert.equal(await card.locator('#settingsProfileForm').isVisible(), false);
+      if (accountOnly) {
+        report(`PASS ${size} ${theme} Account layout (${Math.round(height)}px)`);
+        continue;
+      }
       useBaseline(baseline);
       await page.goto(origin);
       const old = await showAccount(page);
       const previous = (await old.boundingBox()).height;
       await old.screenshot({ path: path.join(output, `${size}-${theme}-account-v337.png`) });
       report(`${size} ${theme} Account: ${Math.round(previous)}px → ${Math.round(height)}px (${((previous - height) / previous * 100).toFixed(1)}% shorter)`);
-      if (size === 'desktop') assert.ok(height < previous, 'Desktop Account must be shorter than v337');
       useBaseline(null);
       await showMenu(page);
       await page.locator('#demoIntro .demo-intro__card').screenshot({ path: path.join(output, `${size}-${theme}-menu.png`) });
@@ -234,12 +281,13 @@ async function checkPlayback(browser, mobile, [id, name, finished]) {
 async function main() {
   mkdirSync(output, { recursive: true });
   report(`Screenshots and verification log: ${output}`);
-  const baseline = new Map(['index.html', 'css/studio.css', 'css/components.css'].map((file) => [
+  const baseline = accountOnly ? null : new Map(['index.html', 'css/studio.css', 'css/components.css'].map((file) => [
     file, execFileSync('git', ['show', `e851b5e:${file}`], { cwd: root, encoding: 'utf8' }),
   ]));
   const browser = await chromium.launch({ channel: 'chrome', timeout: 10000 });
   try {
     await checkLayouts(browser, baseline);
+    if (accountOnly) return;
     const failures = [];
     const runs = [...demos.map((demo) => [false, demo]), [true, demos[0]]];
     for (const [mobile, demo] of runs) {

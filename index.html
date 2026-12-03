@@ -1413,7 +1413,7 @@
           </span>
           <b class="settings-disclosure__chevron" aria-hidden="true">▾</b>
         </summary>
-        <form id="settingsProfileForm" class="settings-account-card__row settings-profile" hidden novalidate>
+        <form id="settingsProfileForm" class="settings-account-card__row settings-field-grid settings-profile" hidden novalidate>
           <strong class="settings-billing__title">Your details</strong>
           <p id="settingsProfileMissing" class="settings-field-note settings-profile__missing" hidden>Add your full name and country to complete your account. Your Studio access is not affected.</p>
           <label class="settings-profile__field">Full name
@@ -1429,17 +1429,15 @@
             <button id="settingsProfileSave" class="ghost-action settings-context-action" type="submit">SAVE DETAILS</button>
           </div>
         </form>
-        <div class="settings-account-card__service">
-          <div class="settings-account-card__row settings-billing" hidden>
-            <strong class="settings-billing__title">Subscription</strong>
-            <div id="settingsBillingPanel" class="billing-panel"></div>
-          </div>
-          <div class="settings-account-card__row settings-account-card__session">
-            <p id="componentSyncStatusLine" class="settings-field-note" role="status" aria-live="polite" hidden></p>
-            <div class="settings-account-card__actions">
-              <button id="componentSyncRetryBtn" class="ghost-action settings-signout-button" type="button" hidden>RETRY SYNC</button>
-              <button id="settingsSignOut" class="ghost-action settings-signout-button" type="button">Log Out</button>
-            </div>
+        <div class="settings-account-card__row settings-billing" hidden>
+          <strong class="settings-billing__title">Subscription</strong>
+          <div id="settingsBillingPanel" class="billing-panel"></div>
+        </div>
+        <div class="settings-account-card__row">
+          <p id="componentSyncStatusLine" class="settings-field-note" role="status" aria-live="polite" hidden></p>
+          <div class="settings-account-card__actions">
+            <button id="componentSyncRetryBtn" class="ghost-action settings-signout-button" type="button" hidden>RETRY SYNC</button>
+            <button id="settingsSignOut" class="ghost-action settings-signout-button" type="button">Log Out</button>
           </div>
         </div>
       </details>
