@@ -15,6 +15,7 @@ const types = { '.html': 'text/html', '.js': 'application/javascript', '.css': '
 let passed = 0;
 const ck = (name, cond, detail) => { assert.ok(cond, `${name}${detail === undefined ? '' : ' ' + JSON.stringify(detail)}`); passed++; console.log('PASS', name); };
 const shots = process.env.EXPLORE_SHOTS || '';
+const heightOnly = process.argv.includes('--height-only');
 
 function serve() {
   const server = http.createServer((req, res) => {
@@ -35,7 +36,9 @@ async function run() {
   const base = `http://127.0.0.1:${server.address().port}/`;
   const browser = await playwright[process.env.DEMO_BROWSER || 'webkit'].launch();
   try {
-    for (const [name, viewport] of [['iPhone 13', { width: 390, height: 844 }], ['iPhone SE', { width: 320, height: 568 }], ['Mac', { width: 1280, height: 860 }]]) {
+    const viewports = [['iPhone 13', { width: 390, height: 844 }], ['iPhone SE', { width: 320, height: 568 }], ['Mac', { width: 1280, height: 860 }]];
+    if (heightOnly) viewports.push(['iPad', { width: 820, height: 1180 }]);
+    for (const [name, viewport] of viewports) {
       const context = await browser.newContext({ viewport, serviceWorkers: 'block' });
       await context.route(/.*/, (r) => (r.request().url().startsWith(base) ? r.continue() : r.abort()));
       const page = await context.newPage();
@@ -44,6 +47,28 @@ async function run() {
         await page.waitForFunction(() => { const b = document.getElementById('publicExploreBtn'); return b && b.getClientRects().length > 0; }, null, { timeout: 30000 });
       };
       await home();
+      const measurements = await page.evaluate(() => {
+        const root = document.documentElement;
+        const original = root.getAttribute('data-appearance');
+        const actions = ['publicExploreBtn', 'publicKnowledgeLink', 'publicSignInBtn', 'publicToolsLink'];
+        const heights = {};
+        for (const theme of ['dark', 'light']) {
+          if (theme === 'dark') delete root.dataset.appearance;
+          else root.dataset.appearance = theme;
+          heights[theme] = actions.map(id => document.getElementById(id).getBoundingClientRect().height);
+        }
+        if (original === null) delete root.dataset.appearance;
+        else root.dataset.appearance = original;
+        return heights;
+      });
+      for (const [theme, heights] of Object.entries(measurements)) {
+        ck(`${name} ${theme}: all four public buttons render at exactly 48 CSS px`, heights.every(height => height === 48), heights);
+      }
+      if (heightOnly) {
+        await context.close();
+        continue;
+      }
+
       const entry = await page.evaluate(() => {
         const box = document.querySelector('.home-public-entry');
         const buttons = [...box.querySelectorAll('button, a')].filter((b) => b.getClientRects().length > 0);

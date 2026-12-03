@@ -10711,13 +10711,15 @@ body:not(.klabs-logged-out) .home-public-entry {
   justify-items:center;
   gap:3px;
   width:100%;
-  min-height:60px;
   padding:7px 16px;
   background:linear-gradient(180deg,var(--appearance-panel,rgba(232,211,208,.055)),transparent 16%),linear-gradient(180deg,#573238,var(--appearance-raised,#3e252a) 48%,var(--appearance-raised,#2b1c20));
   border-color:rgba(181,137,139,.28);
   color:#f2e9e5;
   box-shadow:inset 0 1px 0 rgba(255,244,240,.12),0 0 0 1px var(--appearance-shadow,rgba(115,72,77,.12));
   grid-column:1 / -1;
+}
+#homeScreen .home-signed-in-entry .home-enter-rod-button{
+  min-height:60px;
 }
 #homeScreen .home-public-entry .home-enter-rod-button:hover,
 #homeScreen .home-signed-in-entry .home-enter-rod-button:hover {
@@ -10776,6 +10778,8 @@ body:not(.klabs-logged-out) .home-public-entry {
 #homeScreen .home-public-entry > :is(button,a) {
   display:grid;
   place-items:center;
+  box-sizing:border-box;
+  height:48px;
   min-height:48px;
   padding:6px 16px;
   border-width:1px;
