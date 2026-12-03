@@ -21,7 +21,7 @@
      a blank Total Price, old payment buttons). If Studio's code is not this release, clear the cached files and reload
      once; if that does not help, say so plainly instead of showing a half-working screen. */
   (function () {
-    var BUILD = 'build148-v341';
+    var BUILD = 'build148-v342';
     window.KLABS_SHELL_BUILD = BUILD;
     function notice(text) {
       var show = function () {
@@ -1589,6 +1589,7 @@
           <div id="adminBlockControls" class="admin-action-card" hidden>
             <strong>Block builder</strong>
             <p class="admin-action-note">Blocks sign-in and all server access to this account's Studio records. Existing offline copies cannot be remotely revoked until the device reconnects.</p>
+            <p class="admin-action-note">Blocking or deleting a builder does not cancel their Stripe subscription. For a paying customer, resolve the subscription in Stripe first and issue a refund where appropriate.</p>
             <label>
               Reason
               <textarea id="adminBlockReason" rows="2" maxlength="500" placeholder="Required audit reason"></textarea>
@@ -1608,7 +1609,8 @@
 
           <div id="adminDeleteControls" class="admin-action-card admin-action-card--delete" hidden>
             <strong>Permanently delete builder</strong>
-            <p class="admin-action-note">Irreversible. This removes the Auth account and its linked builds, customers, quotes, components, settings, taxonomy, quote counter and entitlement. A minimal administration audit entry remains. Future billing records are not configured.</p>
+            <p class="admin-action-note">Irreversible. This removes the Auth account and its linked builds, customers, quotes, components, settings, taxonomy, quote counter and entitlement. A minimal administration audit entry remains.</p>
+            <p class="admin-action-note">Blocking or deleting a builder does not cancel their Stripe subscription. For a paying customer, resolve the subscription in Stripe first and issue a refund where appropriate.</p>
             <label>
               Type the current email to confirm
               <input id="adminDeleteEmailConfirm" type="email" autocomplete="off" />
@@ -1678,7 +1680,7 @@
       </div>
     </div>
   </section>
-  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v341" hidden>
+  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v342" hidden>
     <div class="demo-dock__bar" role="status">
       <strong class="demo-dock__tag">DEMO</strong>
       <span id="demoModeMessage" class="demo-dock__message">Fictional records stay in the demo.</span>
