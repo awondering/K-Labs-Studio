@@ -108,7 +108,7 @@ test('the four public homepage actions share one size and typography rule withou
     ['publicExploreBtn','publicKnowledgeLink','publicSignInBtn','publicToolsLink']);
   assert.doesNotMatch(entry,/href="policies\/"/);
   const shared=css.match(/#homeScreen \.home-public-entry > :is\(button,a\) \{([^}]+)\}/)[1];
-  for(const declaration of ['place-items:center','min-height:60px','padding:8px 16px','border-width:1px',
+  for(const declaration of ['place-items:center','min-height:48px','padding:6px 16px','border-width:1px',
     'border-radius:6px','font-size:13px','font-weight:700','line-height:1.25','text-align:center']){
     assert.ok(shared.includes(declaration),declaration);
   }

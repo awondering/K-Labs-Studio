@@ -86,6 +86,19 @@ const EXPIRED = '#error=access_denied&error_code=otp_expired&error_description=E
 const passwordScreen = (els) => !els.authNewPasswordForm.hidden && els.authForm.hidden && els.authShowSignUp.hidden && els.authBackHome.hidden
   && els.authScreen.style.display === 'flex';
 
+test('signup displays its own lead and returning to sign-in restores the original text', () => {
+  const h = harness({ session: null });
+  assert.equal(h.els.authLead.textContent, 'Sign in to sync Studio across your devices.');
+  h.els.authShowSignUp.listeners.click();
+  assert.equal(h.els.authLead.textContent, 'Create your K-Labs Studio account');
+  assert.equal(h.els.authSignUpForm.hidden, false);
+  assert.equal(h.els.authForm.hidden, true);
+  h.els.authShowSignIn.listeners.click();
+  assert.equal(h.els.authLead.textContent, 'Sign in to sync Studio across your devices.');
+  assert.equal(h.els.authSignUpForm.hidden, true);
+  assert.equal(h.els.authForm.hidden, false);
+});
+
 test('markup: a dedicated Set New Password form in the sign-in screen, reusing the global auth styles', () => {
   const form = html.match(/<form id="authNewPasswordForm"[\s\S]*?<\/form>/)[0];
   assert.match(form, /<form id="authNewPasswordForm" class="auth-form" hidden novalidate>/);

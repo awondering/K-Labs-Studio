@@ -26,6 +26,7 @@ test('signup and rod tools link to the relevant sections without navigating away
     assert.ok(signup.indexOf(`policies/#${id}`) < signup.indexOf('id="authSignUp"'));
   }
   assert.match(signup, /By creating an account, you agree to the .*Terms of Service/);
+  assert.match(read('css/studio.css'), /#authSignUpForm > \.studio-policy-links\{\s*width:min\(100%,420px\);\s*text-align:center;\s*overflow-wrap:anywhere;/);
   assert.doesNotMatch(signup, /type="checkbox"/);
   assert.match(policies, /Where permitted, if you have not subscribed about 24 hours after verifying a new account/);
   for (const screen of ['workshopLandingScreen', 'layoutScreen']) {

@@ -10776,8 +10776,8 @@ body:not(.klabs-logged-out) .home-public-entry {
 #homeScreen .home-public-entry > :is(button,a) {
   display:grid;
   place-items:center;
-  min-height:60px;
-  padding:8px 16px;
+  min-height:48px;
+  padding:6px 16px;
   border-width:1px;
   border-radius:6px;
   font-family:inherit;
@@ -12538,6 +12538,11 @@ body.klabs-read-only #app [data-write-action] { opacity:.5;pointer-events:none; 
 /* Native sign-in form wrapper keeps the existing centred column layout. */
 #authScreen .auth-form{display:contents}
 #authScreen .auth-form[hidden],#authScreen .auth-link-button[hidden]{display:none}
+#authSignUpForm > .studio-policy-links{
+  width:min(100%,420px);
+  text-align:center;
+  overflow-wrap:anywhere;
+}
 #authScreen #authContinueEmailAction,#authScreen #authSignUp,#authScreen #authSetPassword,#authScreen #authConfirmEmail{
   width:min(100%,420px);margin-top:4px;padding:16px 18px;border:1px solid var(--appearance-edge,rgba(255,255,255,.12));
   border-radius:14px;background:linear-gradient(180deg,#c23349 0%,#8d182d 100%);color:#fff;font:inherit;
