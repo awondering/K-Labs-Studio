@@ -11,7 +11,7 @@ const ui = source('js/ui.js');
 const emailAction = ui.slice(ui.indexOf('function isCustomerEmailAddress('), ui.indexOf('function printInvoicePreview('));
 const pdfScript = source('js/invoice-pdf.js');
 
-function harness({ fileSupport = true, result = 'share' } = {}) {
+function harness({ fileSupport = true, result = 'share', clipboardFails = false, paid = false } = {}) {
   const invoice = { number: 'invoice-original', displayNumber: 'INV-1042', total: 115 };
   const quote = { issuedInvoice: invoice, email: 'buyer+rods@example.test', customerName: 'Synthetic Buyer', payments: [{ amount: 25 }] };
   const block = (textContent) => ({ textContent });
@@ -35,7 +35,7 @@ function harness({ fileSupport = true, result = 'share' } = {}) {
       '.invoice-document__metadata div': [row('Invoice number', invoice.displayNumber)],
       '.invoice-document__amount-row': [
         row('Delivery (included in total)', '10.00 NZD'), row('GST (15%)', '15.00 NZD'),
-        row('Total including GST', '115.00 NZD'), row('Deposit received', '25.00 NZD'), row('Balance', '90.00 NZD')
+        row('Total including GST', '115.00 NZD'), row('Deposit received', '25.00 NZD'), paid ? row('Paid in full', '') : row('Balance', '90.00 NZD')
       ],
       '.invoice-document__payments tr': [{ querySelectorAll: () => [
         block('Payment'), block('Date'), block('Amount')
@@ -57,6 +57,7 @@ function harness({ fileSupport = true, result = 'share' } = {}) {
   };
   const downloads = [];
   const shares = [];
+  const copiedAddresses = [];
   let definition;
   let blob;
   const window = {
@@ -80,8 +81,12 @@ function harness({ fileSupport = true, result = 'share' } = {}) {
     }
   };
   const context = vm.createContext({
-    window, document, quote, Blob, File: fileSupport ? File : undefined, console,
+    window, document, quote, businessProfile: { businessName: 'Example Rods', contactName: 'Alex Builder' }, Blob, File: fileSupport ? File : undefined, console,
     navigator: {
+      clipboard: { async writeText(address) {
+        if (clipboardFails) throw new Error('Clipboard denied');
+        copiedAddresses.push(address);
+      } },
       canShare: result === 'no Web Share API' ? undefined : (payload) => {
         assert.deepEqual(Object.keys(payload), ['files']);
         const { files } = payload;
@@ -101,6 +106,8 @@ function harness({ fileSupport = true, result = 'share' } = {}) {
   vm.runInContext(pdfScript + '\n' + emailAction, context);
   return {
     sheet, quote, email, pdfButton, draft, status, window, downloads, shares, documentNode,
+    copiedAddresses,
+    copyEmail: () => context.copyInvoiceCustomerEmail(sheet, { hidden: false }),
     prepare: () => window.KLABS_INVOICE_PDF.prepare(documentNode, null, email, pdfButton),
     action: (openDraft = false) => context.emailInvoicePreview(sheet, openDraft),
     savePdf: () => context.shareInvoicePreviewPdf(sheet, pdfButton),
@@ -119,10 +126,13 @@ test('email shares the actual issued PDF with the original invoice figures and l
   assert.equal(view.shares.length, 1, 'share starts directly in the click gesture');
   await action;
   const {files:[file],title,text} = view.shares[0];
-  assert.equal(title, 'Example Rods — Invoice INV-1042');
-  assert.match(text, /^Hi Synthetic,/);
-  assert.match(text, /Deposit received: 25.00 NZD\nBalance: 90.00 NZD/);
-  assert.match(text, /Kind regards,\nExample Rods$/);
+  assert.equal(title, 'Invoice INV-1042 – Example Rods');
+  assert.equal(text, [
+    'Hi Synthetic,', '', 'Please find attached your invoice.', '',
+    'Thank you for choosing Example Rods. Your business is greatly appreciated.', '',
+    'If you have any questions, please feel free to get in touch.', '',
+    'Kind regards,', 'Alex Builder', 'Example Rods'
+  ].join('\n'));
   assert.match(view.status.textContent, /use buyer\+rods@example.test/);
   assert.equal(file.name, 'Invoice-INV-1042.pdf');
   assert.equal(file.type, 'application/pdf');
@@ -150,11 +160,11 @@ for (const options of [{ result: 'unsupported' }, { result: 'no Web Share API' }
     view.action(true);
     const [recipient, params] = view.window.location.href.slice('mailto:'.length).split('?');
     assert.equal(decodeURIComponent(recipient), view.quote.email);
-    assert.equal(new URLSearchParams(params).get('subject'), 'Example Rods — Invoice INV-1042');
+    assert.equal(new URLSearchParams(params).get('subject'), 'Invoice INV-1042 – Example Rods');
     const body = new URLSearchParams(params).get('body');
     assert.doesNotMatch(body, /attached|please find/i);
-    assert.match(body, /Total including GST: 115.00 NZD/);
-    assert.match(body, /Balance: 90.00 NZD/);
+    assert.match(body, /^Hi Synthetic,/);
+    assert.match(body, /Kind regards,\nAlex Builder\nExample Rods$/);
     assert.equal(view.downloads.length, 1);
   });
 }
@@ -238,4 +248,30 @@ test('direct PDF save handles a cancelled or failed share and refuses a removed 
   await stale.savePdf();
   assert.equal(stale.shares.length, 0);
   assert.match(stale.status.textContent, /out of date/);
+});
+
+test('copy uses the current customer address, rejects stale recipients and reports clipboard denial', async () => {
+  const view = harness();
+  await view.copyEmail();
+  assert.deepEqual(view.copiedAddresses, [view.quote.email]);
+  assert.equal(view.status.textContent, 'Customer email copied.');
+  view.quote.email = 'changed@example.test';
+  await view.copyEmail();
+  assert.equal(view.copiedAddresses.length, 1);
+  assert.match(view.status.textContent, /out of date/);
+  const denied = harness({ clipboardFails: true });
+  await denied.copyEmail();
+  assert.deepEqual(denied.copiedAddresses, []);
+  assert.equal(denied.status.textContent, `Copy this address manually: ${denied.quote.email}`);
+});
+
+test('paid status without an amount survives export to an actual PDF', async () => {
+  const view = harness({ paid: true });
+  await view.prepare();
+  await view.action();
+  const file = view.shares[0].files[0];
+  assert.match(Buffer.from(await file.arrayBuffer()).subarray(0, 8).toString(), /^%PDF-/);
+  const contents = JSON.stringify(view.definition());
+  assert.match(contents, /Paid in full/);
+  assert.doesNotMatch(contents, /"text":"0\.00 NZD"/);
 });

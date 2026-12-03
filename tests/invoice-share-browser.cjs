@@ -7,13 +7,15 @@ const playwright = require(process.env.PLAYWRIGHT_MODULE);
 const root = path.join(__dirname, '..');
 const source = fs.readFileSync(path.join(root, 'js/ui.js'), 'utf8');
 function extract(name) {
-  const start = source.indexOf(`function ${name}(`);
-  const end = source.indexOf('\nfunction ', start + 1);
-  assert.ok(start >= 0 && end > start, name);
-  return source.slice(start, end);
+  const signature = source.indexOf(`function ${name}(`);
+  const start = source.lastIndexOf('\n', signature) + 1;
+  const end = source.indexOf('\nfunction ', signature + 1);
+  const asyncEnd = source.indexOf('\nasync function ', signature + 1);
+  assert.ok(signature >= 0 && end > start, name);
+  return source.slice(start, asyncEnd > start ? Math.min(end, asyncEnd) : end);
 }
 const functions = ['customerPaymentLabels', 'invoiceDocumentMarkup', 'invoiceDisplayNumber', 'readableInvoiceNumberForJob', 'issuedInvoiceRecordsForReadableNumber', 'isCustomerEmailAddress', 'invoiceEmailMessage', 'refreshInvoicePreview', 'updateInvoicePreview',
-  'openInvoicePreview', 'openPaymentStatement', 'printInvoicePreview', 'emailInvoicePreview', 'shareInvoicePreviewPdf'].map(extract).join('\n');
+  'openInvoicePreview', 'openPaymentStatement', 'printInvoicePreview', 'emailInvoicePreview', 'invoiceEmailContextIsCurrent', 'copyInvoiceCustomerEmail', 'fallbackCopyText', 'shareInvoicePreviewPdf'].map(extract).join('\n');
 const invoice = {
   number: `INV-${'a'.repeat(32)}-${Buffer.from('12345678-1234-1234-1234-123456789012').toString('hex')}`,
   issuedDate: '2026-11-11', businessName: 'K-Labs',
@@ -43,6 +45,7 @@ async function main() {
     await page.evaluate(data => {
       window.syntheticInvoice = data;
       window.quote = { issuedInvoice: data, payments: data.payments, email: 'buyer+invoice@example.test' };
+      window.businessProfile = { businessName: data.businessName, contactName: 'Synthetic Builder' };
       window.$ = id => document.getElementById(id);
       window.roundMoney = n => Math.round(n * 100) / 100;
       window.numberOrZero = n => Number(n) || 0;
