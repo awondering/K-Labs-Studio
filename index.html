@@ -21,7 +21,7 @@
      a blank Total Price, old payment buttons). If Studio's code is not this release, clear the cached files and reload
      once; if that does not help, say so plainly instead of showing a half-working screen. */
   (function () {
-    var BUILD = 'build148-v338';
+    var BUILD = 'build148-v339';
     window.KLABS_SHELL_BUILD = BUILD;
     function notice(text) {
       var show = function () {
@@ -1656,7 +1656,7 @@
     <div class="demo-intro__card">
       <p class="demo-intro__eyebrow">K-LABS STUDIO DEMONSTRATION</p>
       <h2 id="demoIntroTitle">Explore Studio</h2>
-      <p>Choose a demonstration. Pause, replay or jump to a chapter at any time. The business and customer are fictional, and nothing is saved or sent.</p>
+      <p>Choose a demonstration. Pause, replay or jump to a chapter at any time. The fictional business and customer records stay in the demo.</p>
       <div class="demo-intro__actions">
         <div class="demo-intro__area">
           <button id="demoStartSettingsBtn" type="button" class="primary-action demo-intro__start" aria-describedby="demoStartSettingsBtnDescription">BUSINESS SETTINGS</button>
@@ -1678,10 +1678,10 @@
       </div>
     </div>
   </section>
-  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v338" hidden>
+  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v339" hidden>
     <div class="demo-dock__bar" role="status">
       <strong class="demo-dock__tag">DEMO</strong>
-      <span id="demoModeMessage" class="demo-dock__message">Fictional data. Nothing here is saved, sent or synced.</span>
+      <span id="demoModeMessage" class="demo-dock__message">Fictional records stay in the demo.</span>
       <button id="demoModeExitBtn" type="button" class="ghost-action demo-dock__exit">Exit demo</button>
     </div>
     <div id="demoPlayer" class="demo-player" hidden>
@@ -1740,13 +1740,14 @@
       </div>
     </div>
   </div><!-- /demoModeBar -->
-  <script src="js/demo-mode.js"></script>
-  <script src="js/build-tab-lock.js"></script>
-  <script src="js/billing.js"></script>
-  <script src="js/account-profile.js"></script>
-  <script src="js/public-entry.js"></script>
-  <script src="js/vendor/supabase-2.119.0.js"></script>
- <script src="js/supabase-config.js"></script>
- <script src="js/supabase-client.js"></script>
+  <script src="js/studio-analytics.js" defer></script>
+  <script src="js/demo-mode.js" defer></script>
+  <script src="js/build-tab-lock.js" defer></script>
+  <script src="js/billing.js" defer></script>
+  <script src="js/account-profile.js" defer></script>
+  <script src="js/public-entry.js" defer></script>
+  <script src="js/vendor/supabase-2.119.0.js" defer></script>
+  <script src="js/supabase-config.js" defer></script>
+  <script src="js/supabase-client.js" defer></script>
 </body>
 </html>

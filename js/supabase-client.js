@@ -625,6 +625,11 @@ async function klabsSignUp() {
       return;
     }
 
+    // A duplicate with an obfuscated user has no identities. Keep the same message in either case.
+    if (Array.isArray(data?.user?.identities) && data.user.identities.length > 0) {
+      window.KLABS_ANALYTICS?.signup?.();
+    }
+
     document.getElementById("signUpPassword").value = "";
     document.getElementById("signUpConfirm").value = "";
 
@@ -763,7 +768,7 @@ document.addEventListener("DOMContentLoaded", () => {
       event.stopImmediatePropagation();
       const bar = document.getElementById("demoModeMessage");
       if (bar) {
-        const resting = "Fictional data. Nothing here is saved, sent or synced.";
+        const resting = "Fictional records stay in the demo.";
         bar.textContent = "Editing, saving and customer documents are not available in the demonstration.";
         window.clearTimeout(klabsDemoMessageTimer);
         klabsDemoMessageTimer = window.setTimeout(() => { bar.textContent = resting; }, 4000);

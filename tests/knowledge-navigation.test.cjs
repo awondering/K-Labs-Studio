@@ -25,10 +25,10 @@ test('every public Knowledge Base page has Back to Studio in its brand bar, link
 test('demo links use only the Workshop demonstration\'s own chapter address, within its real chapters', () => {
   const director = read('js/demo-director.js');
   // The address the demonstration itself builds for Replay and its chapter buttons, and reads back on load.
-  assert.match(director, /window\.location\.replace\(`\$\{window\.KLABS_DEMO\.enterUrl\(\)\}\$\{name !== "rod" && JOURNEYS\[name\] \? `&tour=\$\{name\}` : ""\}&chapter=\$\{chapter\}`\)/);
-  assert.match(director, /tour=\(components\|workshop\)/);
+  assert.match(director, /window\.location\.replace\(`\$\{window\.KLABS_DEMO\.enterUrl\(\)\}\$\{name !== "rod" && JOURNEYS\[name\] \? `&tour=\$\{name\}` : ""\}&chapter=\$\{chapter\}\$\{playbackSpeed === 1 \? "" : `&speed=\$\{playbackSpeed\}`\}`\)/);
+  assert.match(director, /tour=\(components\|workshop\|settings\)/);
   assert.match(director, /return n >= 1 && n <= JOURNEYS\[name\]\.length \? n : 0;/);
-  const journey = director.slice(director.indexOf('const WORKSHOP_JOURNEY = freeze(['), director.indexOf('const JOURNEYS = freeze('));
+  const journey = director.slice(director.indexOf('const WORKSHOP_JOURNEY = freeze(['), director.indexOf('const settingsCard ='));
   const titles = [...journey.matchAll(/\{ title: "([^"]+)", steps: \[/g)].map((m) => m[1]);
   assert.deepEqual(titles, gen.WORKSHOP_DEMO_CHAPTERS, 'chapter names match the demonstration');
   for (const [id, [chapter, label]] of Object.entries(gen.DEMO_LINKS)) {
