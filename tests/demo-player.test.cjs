@@ -1056,3 +1056,44 @@ test('Q44: the finished message and the Workshop chapters\' skip messages are sh
   for (const chapter of workshopJourney(h)) assert.ok(messages.includes(`Skipping ahead to chapter ${workshopJourney(h).indexOf(chapter) + 1}: ${chapter.title}...`));
   for (const caption of workshopJourney(h).flatMap((c) => Array.from(c.steps)).filter((s) => s[0] === 'caption')) assert.ok(caption[1].length <= 72, caption[1]);
 });
+
+test('Settings plays each builder card, explains protected actions, and replays the same tour', async () => {
+  const h = stage({ search: '?demo&tour=settings&chapter=2' });
+  const journey = player(h).journeys.settings;
+  const steps = journey.flatMap((chapter) => chapter.steps);
+  const screen = html.slice(html.indexOf('id="settingsScreen"'), html.indexOf('id="settingsAdminEntry"'));
+  const cards = [...screen.matchAll(/<details[^>]* id="(settings\w+Card)"/g)].map((match) => match[1]);
+  const demonstrated = steps.filter(([kind, selector]) => kind === 'tap' && selector.endsWith(' > summary'))
+    .map(([, selector]) => selector.split(' ')[0].slice(1));
+  assert.deepEqual([...new Set(demonstrated)].sort(), cards.filter((id) => !['settingsAccountCard', 'settingsRecoveryCard'].includes(id)).sort());
+  assert.match(screen, /id="settingsMeasurementUnitsCard"[\s\S]*?id="settingsDateFormatCard"[\s\S]*?id="settingsAppearanceCard"[\s\S]*?id="settingsRecoveryCard"/);
+  assert.deepEqual(plain(steps.filter(([kind, selector]) => kind === 'tap' && selector.startsWith('#studioAppearance')).map(([, selector]) => selector.split('=')[1])), ['dark]', 'light]']);
+  assert.ok(steps.filter(([kind]) => kind === 'caption').every(([, caption]) => caption.length <= 72));
+  assert.match(directorSource, /Export Studio Data/);
+  assert.match(directorSource, /Manage billing, when shown/);
+  assert.ok(steps.every(([, selector]) => !/^#(?:settingsAdmin|settingsSignOut|settingsProfileSave|studioRecoveryExportBtn|componentSyncRetryBtn)/.test(selector)));
+  assert.match(html, /id="demoStartSettingsBtn"[^>]*>SETTINGS</);
+  assert.equal((html.match(/data-demo-settings-chapter="\d+"/g) || []).length, journey.length);
+  const currencyTrigger = h.get('#settingsPricingTaxCard .studio-custom-select-trigger[aria-label^="Currency:"]');
+  const option = h.get('aud-demo-option');
+  option.textContent = 'AUD — Australian dollar';
+  option.attributes['data-studio-select-option'] = '4';
+  const findAll = h.document.querySelectorAll;
+  h.document.querySelectorAll = (selector) => selector === '#studioCustomSelectList [data-studio-select-option]' ? [option] : findAll(selector);
+  h.get('#studioCustomSelectList [data-studio-select-option="4"]').listeners.click = [() => {
+    currencyTrigger.attributes['aria-label'] = 'Currency: AUD — Australian dollar';
+    h.get('#settingsCurrency').value = 'AUD';
+  }];
+  for (const [value, label] of [['dark', 'Dark Carbon'], ['light', 'Light Titanium']]) {
+    h.get(`#studioAppearance [data-studio-appearance=${value}]`).listeners.click = [
+      () => { h.get('#settingsAppearanceCurrent').textContent = label; },
+    ];
+  }
+  player(h).open(h.director);
+  await settle(h, () => h.get('#demoCaption').textContent.startsWith("That's Studio Settings"));
+  assert.match(h.get('#demoCaption').textContent, /^That's Studio Settings/);
+  assert.equal(h.get('#settingsAppearanceCurrent').textContent, 'Light Titanium');
+  assert.equal(h.writable(), false);
+  h.get('#demoReplayBtn').click();
+  assert.deepEqual(h.replaced, ['/?demo&tour=settings&chapter=1']);
+});

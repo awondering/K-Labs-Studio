@@ -47,16 +47,21 @@
   apply(selectedAppearance());
   document.addEventListener('DOMContentLoaded', () => {
     syncChoices(root.dataset.appearance === 'light');
-    if (window.KLABS_DEMO?.active) return;
+    const demo = window.KLABS_DEMO;
     for (const button of choices()) {
-      button.addEventListener('click', () => {
+      button.addEventListener('click', (event) => {
         const value = button.dataset.studioAppearance;
+        if (demo?.active) {
+          if (demo.isolated && demo.shielded && !event.isTrusted) apply(value, true);
+          return;
+        }
         apply(value, true);
         try { localStorage.setItem(key, value); } catch { /* Keep the current view usable. */ }
       });
     }
   });
   window.addEventListener('storage', (event) => {
+    if (window.KLABS_DEMO?.active) return;
     if (event.key === key || event.key === null) apply(selectedAppearance(), true);
   });
 })();
