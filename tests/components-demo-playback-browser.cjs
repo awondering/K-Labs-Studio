@@ -120,7 +120,7 @@ async function run() {
         bothVisible: ['demoStartBtn', 'demoStartComponentsBtn'].every((id) => document.getElementById(id).getClientRects().length > 0),
         sideways: document.documentElement.scrollWidth > window.innerWidth + 1,
       }));
-      ck(`${name}: the introduction offers Build a Rod | Components Library`, intro.rod === 'BUILD A ROD' && intro.components === 'COMPONENTS LIBRARY' && intro.bothVisible && !intro.sideways, intro);
+      ck(`${name}: the introduction offers Build a Rod | Components Library`, intro.rod === 'ROD STUDIO' && intro.components === 'Components Library' && intro.bothVisible && !intro.sideways, intro);
       const before = await page.evaluate(() => componentLibraryRecords().filter((r) => /Fuji/.test(r.name)).length);
       ck(`${name}: fresh demonstration data has no Fuji guides yet`, before === 0, before);
       // The visitor chooses the Components Library.

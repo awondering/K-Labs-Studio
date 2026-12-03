@@ -977,7 +977,7 @@ test('Q24: the page offers Build a Rod | Components Library, with an eight-chapt
   assert.match(row, /<ol class="demo-player__chapters" aria-label="Chapters" data-demo-tour-chapters="components" hidden>/);
   assert.equal((row.match(/data-demo-components-chapter="\d"/g) || []).length, 8);
   assert.equal((html.match(/data-demo-chapter="\d+"/g) || []).length, 10, 'the rod build row is unchanged');
-  assert.match(html, /id="demoStartComponentsBtn"[^>]*>COMPONENTS LIBRARY</);
+  assert.match(html, /id="demoStartComponentsBtn"[^>]*>Components Library</);
   const client = read('js/supabase-client.js');
   assert.match(/const DEMO_DIRECTOR_CONTROLS = \[[\s\S]*?\]\.join/.exec(client)[0], /"#studioComponentsGenerateSizesBtn"/);
   const data = read('js/demo-data.js');
@@ -1000,7 +1000,7 @@ test('Q44: the introduction offers Workshop Tools, with an eight-chapter row nam
   const labels = [...row.matchAll(/data-demo-workshop-chapter="(\d)" aria-label="Chapter \1: ([^"]+)"><b>\1<\/b><span>([^<]+)<\/span>/g)];
   assert.deepEqual(labels.map((m) => m[2]), plain(journey.map((c) => c.title)));
   assert.deepEqual(labels.map((m) => m[3]), plain(journey.map((c) => c.title)));
-  assert.match(html, /id="demoStartWorkshopBtn" type="button" class="primary-action demo-intro__start">WORKSHOP TOOLS</);
+  assert.match(html, /id="demoStartWorkshopBtn" type="button" class="primary-action demo-intro__start">WORKSHOP</);
   assert.equal((html.match(/data-demo-chapter="\d+"/g) || []).length, 10, 'the rod build row is unchanged');
   assert.equal((html.match(/data-demo-components-chapter="\d"/g) || []).length, 8, 'the Components row is unchanged');
 });
@@ -1072,7 +1072,7 @@ test('Settings plays each builder card, explains protected actions, and replays 
   assert.match(directorSource, /Export Studio Data/);
   assert.match(directorSource, /Manage billing, when shown/);
   assert.ok(steps.every(([, selector]) => !/^#(?:settingsAdmin|settingsSignOut|settingsProfileSave|studioRecoveryExportBtn|componentSyncRetryBtn)/.test(selector)));
-  assert.match(html, /id="demoStartSettingsBtn"[^>]*>SETTINGS</);
+  assert.match(html, /id="demoStartSettingsBtn"[^>]*>BUSINESS SETTINGS</);
   assert.equal((html.match(/data-demo-settings-chapter="\d+"/g) || []).length, journey.length);
   const currencyTrigger = h.get('#settingsPricingTaxCard .studio-custom-select-trigger[aria-label^="Currency:"]');
   const option = h.get('aud-demo-option');

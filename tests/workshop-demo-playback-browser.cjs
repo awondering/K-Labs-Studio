@@ -149,7 +149,7 @@ async function run() {
       await page.goto(`${base}?demo`);
       await page.waitForSelector('#demoIntro:not([hidden])');
       const intro = await page.evaluate(() => {
-        const ids = ['demoStartBtn', 'demoStartComponentsBtn', 'demoStartWorkshopBtn'];
+        const ids = ['demoStartBtn', 'demoStartComponentsBtn', 'demoStartWorkshopBtn', 'demoStartSettingsBtn'];
         return {
           labels: ids.map((id) => document.getElementById(id).textContent),
           heights: ids.map((id) => Math.round(document.getElementById(id).getBoundingClientRect().height)),
@@ -158,7 +158,7 @@ async function run() {
         };
       });
       ck(`${name}: the introduction offers Build a Rod | Components Library | Workshop Tools, each a full-size touch target`,
-        JSON.stringify(intro.labels) === JSON.stringify(['BUILD A ROD', 'COMPONENTS LIBRARY', 'WORKSHOP TOOLS']) && intro.visible && intro.heights.every((h) => h >= 44) && !intro.sideways, intro);
+        JSON.stringify(intro.labels) === JSON.stringify(['ROD STUDIO', 'Components Library', 'WORKSHOP', 'BUSINESS SETTINGS']) && intro.visible && intro.heights.every((h) => h >= 44) && !intro.sideways, intro);
       // The Workshop Tools choice can be reached on the smallest screen (the introduction scrolls if it must).
       await page.evaluate(() => document.getElementById('demoStartWorkshopBtn').scrollIntoView({ block: 'center' }));
       const reachable = await page.evaluate(() => { const r = document.getElementById('demoStartWorkshopBtn').getBoundingClientRect(); return r.top >= 0 && r.bottom <= window.innerHeight; });
