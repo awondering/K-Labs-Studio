@@ -4,7 +4,7 @@ This is a one-time optional email. The unchecked signup choice is recorded only 
 
 ## Compliance correction for the installed production worker
 
-The original Q62 migration and worker are installed. Leave Cron disabled. Confirm the full business mailing address for publication, then release the revised signup disclosure and deploy only the updated Q62 worker to pick up the matching HTML and plain-text footer. Keep the worker’s JWT setting and existing credentials. The original installation steps below are retained for reference. Before scheduling, check that pending jobs stem from the corrected consent disclosure. If any predate it, leave Cron disabled and resolve those entries without sending under the earlier consent.
+The original Q62 migration and worker are installed. Leave Cron disabled. Release the revised signup disclosure and deploy only the updated Q62 worker to pick up the matching HTML and plain-text footer. The owner approved the public location Waitakaruru, Thames RD6, Waikato, New Zealand. Its sufficiency as a deliverable mailing address for international sending is unresolved. Automatic follow-up is optional and does not block commercial launch. Keep Cron disabled while this is unresolved. Keep the worker’s JWT setting and existing credentials. The original installation steps below are retained for reference. Before scheduling, check that pending jobs stem from the corrected consent disclosure. If any predate it, leave Cron disabled and resolve those entries without sending under the earlier consent.
 
 ## Activation after owner approval
 
