@@ -77,9 +77,9 @@ test('proof: a verified article becomes a crawlable page with readable text, met
   assert.equal((page.match(/<h2 class="knowledge-article__heading">/g) || []).length, a.sections.length);
   assert.match(page, /<main[\s\S]*<article class="knowledge-article">[\s\S]*<\/article>[\s\S]*<\/main>/);
   assert.match(page, /<nav class="knowledge-crumbs" aria-label="Breadcrumb">/);
-  // The only script is structured data, and it is valid.
+  // The shared appearance preference and structured data are the only scripts on articles.
   const scripts = page.match(/<script[^>]*>/g);
-  assert.deepEqual(scripts, ['<script type="application/ld+json">']);
+  assert.deepEqual(scripts, ['<script src="/js/appearance.js">', '<script type="application/ld+json">']);
   const ld = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   const [article, crumbs] = ld['@graph'];
   assert.equal(article['@type'], 'Article');
@@ -200,7 +200,7 @@ test('one shared stylesheet: Studio and the public pages both load css/knowledge
   assert.match(read('service-worker.js'), /'css\/knowledge\.css'/);
   assert.doesNotMatch(read('css/studio.css'), /\.knowledge-/);
   const page = gen.generate(verifiedCopy([PROOF]))[`knowledge/${PROOF}/index.html`];
-  assert.match(page, /href="\/css\/theme\.css" \/>\n\s*<link rel="stylesheet" href="\/css\/layout\.css" \/>\n\s*<link rel="stylesheet" href="\/css\/studio\.css" \/>\n\s*<link rel="stylesheet" href="\/css\/knowledge\.css" \/>/);
+  assert.match(page, /href="\/css\/theme\.css" \/>\n\s*<link rel="stylesheet" href="\/css\/appearance\.css" \/>\n\s*<link rel="stylesheet" href="\/css\/layout\.css" \/>\n\s*<link rel="stylesheet" href="\/css\/studio\.css" \/>\n\s*<link rel="stylesheet" href="\/css\/knowledge\.css" \/>/);
   assert.doesNotMatch(page, /style=|<style/);
 });
 

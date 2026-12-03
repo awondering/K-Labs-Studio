@@ -346,8 +346,10 @@ test('Q18 2A: one dock at the top identifies Demo Mode, holds the player and the
   assert.match(entrySource, /getElementById\("demoModeExitBtn"\)\.addEventListener\("click", \(\) => window\.KLABS_DEMO\?\.exit\(\)\)/);
   // Fixed at the top; the page and every sheet are moved down by the dock's height so titles and close buttons stay clear.
   assert.match(css, /html\.klabs-demo #demoModeBar \{[^}]*position:fixed;[^}]*top:0;/);
-  assert.match(css, /html\.klabs-demo body \{[^}]*padding-top:var\(--demo-dock-height,0px\)/);
-  assert.match(css, /html\.klabs-demo \.component-sheet \{[^}]*padding-top:calc\(var\(--demo-dock-height,0px\) \+ 8px\) !important;/);
+  assert.match(css, /--studio-top-clearance:max\(var\(--safe-top\),var\(--demo-dock-height,0px\)\)/);
+  assert.match(read('css/layout.css'), /padding:calc\(12px \+ var\(--studio-top-clearance\)\)/);
+  assert.doesNotMatch(css, /html\.klabs-demo body \{[^}]*padding-top/);
+  assert.match(css, /html\.klabs-demo \.component-sheet \{[^}]*padding-top:calc\(var\(--studio-top-clearance\) \+ 8px\) !important;/);
   assert.match(css, /html\.klabs-demo \.component-sheet \.component-sheet__panel \{[^}]*max-height:min\(100%,var\(--component-sheet-panel-max-height,100%\)\) !important;/,
     'every sheet panel (including the customer quote) fits in the space below the dock');
   assert.match(read('js/demo-director.js'), /--demo-dock-height/);
@@ -498,18 +500,22 @@ test('Q18 2B: every document shown in the demonstration carries a DEMO watermark
   assert.doesNotMatch(css.replace(/html\.klabs-demo [^{]*\{[^}]*\}/g, ''), /content:"DEMO/, 'nothing outside Demo Mode');
 });
 
-test('Q18 2B: the iPhone strip is slim while playing - caption above one row of controls (DEMO, Pause, Replay, chapters, Exit demo)', () => {
+test('Q18 2B: the iPhone dock keeps controls full size and gives chapters their own row', () => {
   const dock = html.slice(html.indexOf('<div id="demoModeBar"'), html.indexOf('<!-- /demoModeBar -->'));
   const controls = dock.slice(dock.indexOf('<div class="demo-player__controls">'));
   assert.match(controls, /<strong class="demo-player__tag"[^>]*>DEMO<\/strong>/);
   assert.match(controls, /<button id="demoPlayerExitBtn" type="button" class="ghost-action demo-player__exit">Exit demo<\/button>/);
-  const phone = css.slice(css.indexOf('/* Q18 2B: iPhone strip'));
+  const phone = css.slice(css.indexOf('/* The phone dock'));
   assert.ok(phone.length > 0);
   const block = phone.slice(0, phone.indexOf('/* end iPhone strip */'));
   assert.match(block, /@media \(max-width:620px\)/);
   // Phase 3 change: the DEMO bar row is hidden while the player is open at every width (see the slim dock test below),
   // so the iPhone block no longer needs its own rule for it (2B: the rule was here, for phones only).
-  assert.match(block, /html\.klabs-demo \.demo-dock\[data-player-open="true"\] \.demo-player__caption \{[^}]*-webkit-line-clamp:2;/);
+  assert.doesNotMatch(block, /line-clamp/);
+  assert.match(block, /\.demo-player__controls \{ flex-wrap:wrap;/);
+  assert.match(block, /\.demo-player__chapters \{ order:1;flex:1 0 100%;/);
+  assert.match(block, /\.demo-player__exit \{ min-height:44px;/);
+  assert.match(block, /\.demo-player__chapter \{ min-width:44px;min-height:44px;/);
   assert.match(read('js/demo-director.js'), /dock\.setAttribute\("data-player-open", "true"\)/, 'from Start, and still after the end');
 });
 
@@ -521,7 +527,7 @@ test('Q18 Phase 3: the Mac dock is slim too - while the player is open the DEMO 
   assert.match(block, /html\.klabs-demo \.demo-dock\[data-player-open="true"\] \.demo-dock__bar \{ display:none; \}/);
   assert.match(block, /html\.klabs-demo \.demo-dock\[data-player-open="true"\] \.demo-player__tag \{[^}]*display:block;/);
   assert.match(block, /html\.klabs-demo \.demo-dock\[data-player-open="true"\] \.demo-player__exit \{[^}]*display:block;/);
-  assert.ok(css.indexOf('/* Q18 2B: iPhone strip') > start, 'the phone sizes still follow it');
+  assert.ok(css.indexOf('/* The phone dock') > start, 'the phone sizes still follow it');
 });
 
 test('Q18 Phase 3: the control the director is using is highlighted (a visible outline and glow, Demo Mode only)', () => {

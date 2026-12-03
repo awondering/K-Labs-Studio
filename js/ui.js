@@ -2172,12 +2172,12 @@ function openWorkshopTool(tool){
   // Guide Orientation now lives on the Guide Setup (layoutScreen) page alongside Guide Spacing.
   if(tool==='guide-spacing' || tool==='spiral'){
     clearLayoutEntryOrigin();
-    goScreen('layoutScreen');
+    goScreen('layoutScreen',{resetScroll:true});
     return;
   }
   workshopToolsState.activeTool=tool==='knowledge'?'knowledge':tool==='grip'?'grip':tool==='thread-wrap'?'thread-wrap':tool==='guide-train'?'guide-train':tool==='thread-studio'?'thread-studio':tool==='kr-guide'?'kr-guide':'diameter';
   workshopLandingReturnFocusTool=workshopToolsState.activeTool;
-  goScreen('workshopLandingScreen');
+  goScreen('workshopLandingScreen',{resetScroll:true,scrollKey:`workshopLandingScreen:${workshopToolsState.activeTool}`});
   window.setTimeout(()=>{
     renderWorkshopCalculator();
     dismissWorkshopToolPrimaryInputFocus(workshopToolsState.activeTool);
@@ -13201,7 +13201,7 @@ function safeAreaInsetTop(){
   return Math.max(0,numberOrZero(parseFloat(raw)));
 }
 function topOverlayDepth(){
-  const selectors=['.workshop-tool-nav-back','.topbar'];
+  const selectors=['#demoModeBar','.workshop-tool-nav-back','.topbar'];
   let depth=safeAreaInsetTop();
   selectors.forEach((selector)=>{
     document.querySelectorAll(selector).forEach((el)=>{
@@ -17668,7 +17668,7 @@ function renderRodBuildLayout(options){
   }
 }
 function workshopTopUiOffset(){
-  const candidates=['.topbar','.live-build-status','.offline-ready-status'];
+  const candidates=['#demoModeBar','.topbar','.live-build-status','.offline-ready-status'];
   let maxBottom=0;
   candidates.forEach((selector)=>{
     const el=document.querySelector(selector);
@@ -20158,7 +20158,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('focus',()=>{refreshServerQuoteCounter();});
 // Q33 production fix: the release this code belongs to. index.html compares it with its own release the moment KLABS_UI is set.
-window.KLABS_UI_BUILD='build148-v346';
+window.KLABS_UI_BUILD='build148-v347';
 // An older page (before v279) has no such check; it names its release on the demo bar. Older page + this code: reload the whole release.
 (function checkShellRelease(){
   if(window.KLABS_SHELL_BUILD)return;

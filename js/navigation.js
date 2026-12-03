@@ -18,28 +18,30 @@ function activeNavTargetForScreen(screenId){
 
 // Remembers where the user was reading on each screen so bottom-nav round trips resume in place.
 const screenScrollPositions=new Map();
+let activeScrollKey;
 
 function rememberActiveScreenScroll(){
 	const active=document.querySelector('.screen.active');
 	if(!active)return;
-	screenScrollPositions.set(active.id,window.scrollY||window.pageYOffset||0);
+	screenScrollPositions.set(activeScrollKey||active.id,window.scrollY||window.pageYOffset||0);
 }
 
 function forgetScreenScroll(id){
 	screenScrollPositions.delete(id);
 }
 
-function goScreen(id,{resetScroll=false}={}){
+function goScreen(id,{resetScroll=false,scrollKey=id}={}){
 	const activeNavId=activeNavTargetForScreen(id);
 	rememberActiveScreenScroll();
-	if(resetScroll)forgetScreenScroll(id);
+	if(resetScroll)forgetScreenScroll(scrollKey);
+	activeScrollKey=scrollKey;
 	document.querySelectorAll('.screen').forEach((screen)=>screen.classList.toggle('active',screen.id===id));
 	document.querySelectorAll('[data-nav]').forEach((button)=>button.classList.toggle('active',button.dataset.nav===activeNavId));
 	syncHomeScreenClass(id);
 	if(window.KLABS_UI && typeof window.KLABS_UI.onScreenChange==='function'){
 		window.KLABS_UI.onScreenChange(id);
 	}
-	const restoreY=screenScrollPositions.get(id)||0;
+	const restoreY=screenScrollPositions.get(scrollKey)||0;
 	scrollTo(0,restoreY);
 	if(restoreY>0){
 		requestAnimationFrame(()=>scrollTo(0,restoreY));

@@ -75,3 +75,13 @@ test('styles use Studio\'s global tokens only', () => {
   assert.doesNotMatch(added, /rgba?\(\s*\d/);
   assert.match(added, /min-height:44px/);
 });
+
+test('public Back to Studio is inside the safe area and uses the shared appearance', () => {
+  const css = read('css/knowledge.css');
+  assert.match(css, /\.knowledge-public \.topbar\{[^}]*padding:calc\(var\(--ds-space-6\) \+ var\(--safe-top\)\)/);
+  assert.match(css, /\.knowledge-public \.knowledge-back-to-studio\{[^}]*min-height:44px/);
+  for (const file of pages) {
+    assert.match(files[file], /<script src="\/js\/appearance\.js"><\/script>/, file);
+    assert.match(files[file], /<link rel="stylesheet" href="\/css\/appearance\.css"/, file);
+  }
+});
