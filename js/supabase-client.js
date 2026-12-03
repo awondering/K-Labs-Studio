@@ -437,7 +437,8 @@ function klabsShowAuthMode(mode, setup = "", email = "") {
     if (!lead.dataset.signInText) lead.dataset.signInText = lead.textContent;
     const account = email || "your account";
     lead.hidden = confirmation || emailAction;
-    lead.textContent = !password ? lead.dataset.signInText
+    if (signUp) lead.textContent = "Create your K-Labs Studio account";
+    else lead.textContent = !password ? lead.dataset.signInText
       : setup === "invite" ? `Welcome to K-Labs Studio. Create a password for ${account} to finish setting up your account.`
       : `Choose a new password for ${account}.`;
   }
