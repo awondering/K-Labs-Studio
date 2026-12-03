@@ -83,12 +83,12 @@ function harness({storage={}}={}){
 }
 
 test('public markup does not load private application scripts',()=>{
-  assert.match(html,/<script src="js\/public-entry\.js"><\/script>/);
+  assert.match(html,/<script src="js\/public-entry\.js" defer><\/script>/);
   // Q24: Explore Studio no longer carries the 7-day trial note (was: EXPLORE STUDIO / 7-day trial available).
   assert.match(html,/<button id="publicExploreBtn" class="home-enter-rod-button primary-action" type="button">\s*<span class="home-public-entry__primary-label">EXPLORE STUDIO<\/span>\s*<\/button>/);
   assert.doesNotMatch(html,/7-day trial available|home-public-entry__trial-note/);
   for(const name of ['storage','ui','navigation','component-sync','build-sync','settings-sync','app']){
-    assert.doesNotMatch(html,new RegExp(`<script src="js/${name}\\.js">`));
+    assert.doesNotMatch(html,new RegExp(`<script src="js/${name}\\.js"(?:\\s[^>]*)?>`));
   }
 });
 

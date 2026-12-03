@@ -161,7 +161,7 @@ test('Thread Wrap markup, styles and UI code contain no raw non-ASCII characters
   const launcher=between(html,'data-workshop-tool-open="thread-studio"','</button>');
   assert.equal(nonAscii(launcher).join(''),'');
   assert.equal(nonAscii(fs.readFileSync(path.join(__dirname,'..','js','public-entry.js'),'utf8')).join(''),'');
-  assert.equal(nonAscii(between(css,'/* Thread Wrap Designer (Workshop)')).join(''),'');
+  assert.equal(nonAscii(between(css,'/* Thread Wrap Designer (Workshop)','/* Settings touch targets (v316)')).join(''),'');
   for(const name of ['threadWrapEngine','threadWrapFormatter','readThreadWrapMeasurement','threadWrapRequest','threadWrapEffectiveRepeats','ensureThreadWrapSwatches','renderThreadWrapMethod','renderThreadWrapTool','bindThreadWrapControls']){
     assert.equal(nonAscii(functionSource(name)).join(''),'',name);
   }

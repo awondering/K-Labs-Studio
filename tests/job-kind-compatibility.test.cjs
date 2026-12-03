@@ -69,9 +69,11 @@ function atRest(record){
 for(const name of Object.keys(fixtures.raw)){
   const original=fixtures.canonical[name];
   // Q20 excludes the saved $12 freight from this Collection job and keeps all other fields.
-  const canonical=name==='rodBuildActiveDepositOnly'
-    ?{...original,finalCustomerPrice:158,naturalCustomerPrice:158}
-    :original;
+  const canonical={...original,jobCurrency:original.issuedInvoice?.currency||'NZD'};
+  if(name==='rodBuildActiveDepositOnly'){
+    canonical.finalCustomerPrice=158;
+    canonical.naturalCustomerPrice=158;
+  }
   test(`v241 snapshot: ${name} saves to the expected form`,()=>{
     assert.deepEqual(atRest(fixtures.raw[name]),canonical);
   });

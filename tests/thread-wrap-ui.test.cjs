@@ -434,7 +434,10 @@ test('desktop layout: the wider shell applies only while this tool is open, insi
 });
 
 test('every new style rule is scoped to the Thread Wrap Designer so other Workshop tools are untouched',()=>{
-  const block=css.slice(css.indexOf('/* Thread Wrap Designer (Workshop)')).replace(/\/\*[\s\S]*?\*\//g,'');
+  const start=css.indexOf('/* Thread Wrap Designer (Workshop)');
+  const end=css.indexOf('/* Settings touch targets (v316)',start);
+  assert.ok(start>=0 && end>start);
+  const block=css.slice(start,end).replace(/\/\*[\s\S]*?\*\//g,'');
   const allowed=['#workshopToolThreadWrap','.app-shell:has(#workshopLandingScreen.active #workshopToolThreadWrap'];
   let checked=0;
   for(const match of block.matchAll(/(^|[}{])\s*([^{}@][^{}]*)\{/g)){

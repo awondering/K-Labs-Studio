@@ -100,13 +100,17 @@ test('claims about Studio match Studio: tools, pricing, documents, units and the
   const ui = read('js/ui.js');
   const demo = read('js/demo-director.js');
   for (const label of ['Guide Setup', 'KR Guide Layout', 'Grip Wrap', 'Diameter &amp; Circumference', 'Thread Design Studio', 'Components Cost', 'Your Return',
-    'Target Return', 'Target Margin', 'Courier / Shipping', 'Deposit Required', 'REPAIR / REFURB', 'Reel Seat Position &mdash; From Butt', 'BUILD A ROD',
-    'COMPONENTS LIBRARY', 'WORKSHOP TOOLS', 'settingsUnitsImperialFractional']) assert.ok(app.includes(label), label);
+    'Target Return', 'Target Margin', 'Courier / Shipping', 'Deposit Required', 'REPAIR / REFURB', 'Reel Seat Position &mdash; From Butt', 'settingsUnitsImperialFractional']) assert.ok(app.includes(label), label);
   for (const word of ['Customer Quote', 'Build Confirmation', 'Build Summary', 'Customer Invoice', 'Active Jobs']) assert.ok(ui.includes(word) || app.includes(word), word);
   for (const caption of ['Guide Setup works out where every guide goes.', 'Progressive spiral', 'Acute', 'Offset: the stripper set off the reel line.',
     'Spiral to the left or the right.', "Each guide's distance from the tip and its turn from the reel side.", 'KR Guide Layout: a starting layout from the Fuji KR chart.',
     'Stripper, reduction train, choke point and running guides.', 'The layout from the tip, drawn to scale.', 'A diamond cross wrap.',
     'Private workshop notes. Jordan never sees these.', 'Set the expected completion date and add a note.', 'Delivery is charged on top.']) assert.ok(demo.includes(caption), caption);
+  const tours = [...app.matchAll(/<button[^>]+class="primary-action demo-intro__start"[^>]*>([^<]+)<\/button>/g)]
+    .map(match => match[1].toLowerCase());
+  assert.deepEqual(tours, ['business settings', 'components library', 'rod studio', 'workshop']);
+  assert.match(text, /four tours on Studio's real screens: Business Settings, Components Library, Rod Studio and Workshop\./);
+  assert.match(text, /choose Rod Studio\./);
   // The example build is the demonstration's own build.
   for (const [selectorOrPick, value] of [['#quoteSpecFinishedRodLength', '2134'], ['#quoteSpecReelSeatPosition', '330 mm'], ['#quoteSpecRearGripLength', '75 mm'],
     ['#quoteSpecGripBelowReelSeatLength', '75 mm'], ['#quoteSpecForeGripLength', '100 mm'], ['#quoteTotal', '780']]) {

@@ -37,7 +37,8 @@ test('Reel Seat Position is followed by the reference selector, labelled from th
   const rear=html.indexOf('id="quoteSpecRearGripLength"');
   assert.ok(seat>0 && seat<ref && ref<rear);
   assert.doesNotMatch(html,/quoteSpecHookKeeperPosition/);
-  assert.match(html,/Measured from the rod butt to the/);
+  assert.match(html,/Reel Seat Position &mdash; From Butt[^<]*<em[^>]*>[^<]*<\/em><\/span><input[^>]*aria-describedby="quoteSpecReelSeatRefNote"/);
+  assert.match(html,/<span id="quoteSpecReelSeatRefNote">Seat Reference<\/span>/);
   assert.match(fn('rodLayoutSeatRefLabels'),/Rear of seat.*Centre of seat.*Front of seat/);
 });
 
