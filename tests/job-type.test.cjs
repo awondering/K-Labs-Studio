@@ -17,7 +17,7 @@ const money=(v)=>`$${Number(v).toFixed(2)}`;
 const profile={businessName:'K-Labs',contactName:'Kevin',phone:'027 000 0000',email:'k@example.test',website:'www.example.test',paymentAccountName:'K-Labs Ltd',paymentAccountNumber:'12-3456-7890123-00'};
 
 function ctx(status,jobType){
-  const quote={customerName:'Bren Pine',quoteNumber:'Q-1001',jobType,estimatedCompletionDate:'2026-12-01',payments:[],components:[{category:'Guide',quantity:2,cost:9}]};
+  const quote={customerName:'Bren Pine',email:'bren@example.test',quoteNumber:'Q-1001',jobType,estimatedCompletionDate:'2026-12-01',payments:[],components:[{category:'Guide',quantity:2,cost:9}]};
   const c={
     quoteTaxAvailable:()=>false,activeTaxName:()=>'GST',
     quote,businessProfile:profile,studioSettings:{},
@@ -43,7 +43,7 @@ function ctx(status,jobType){
     updateBuildSpecSummary:()=>{},
   };
   vm.createContext(c);
-  vm.runInContext(['normalizeJobType','normalizeJobKind','isComponentsJob','deletionNoun','quotePricePending','normalizeNewJobRequest','normalizeFulfilmentMethod','customerDeliveryAddressLines','customerFulfilmentSection','customerFulfilmentCheck','deliveryAddressIncomplete','runWithFulfilmentCheck','jobTypeLabel','customerDocumentLabels','customerDocumentConfirmationText','activeEmailIncludeSignature','customerEmailSignatureLines','normalizeCustomerMeasurements','isLikelyJunkCustomerText','customerRequestText','customerBuildNotesText','roundMoney','numberOrZero','customerPaymentLabels','customerPaymentStatus','customerTaxName','customerTotalLabel','paidInFullAcknowledgement','customerEmailLines','emailCurrentQuote','customerIncludedPartsMarkup','syncJobTypeSelector','scrollWorkshopWindowTo','holdWorkshopScrollAnchor','workshopVisibleAnchor','runWithWorkshopScrollAnchor','setQuoteJobType','applyCustomerFieldsToQuoteFromRecord'].map(fn).join('\n'),c);
+  vm.runInContext(['normalizeJobType','normalizeJobKind','isComponentsJob','deletionNoun','quotePricePending','normalizeNewJobRequest','normalizeFulfilmentMethod','customerDeliveryAddressLines','customerFulfilmentSection','customerFulfilmentCheck','deliveryAddressIncomplete','runWithFulfilmentCheck','jobTypeLabel','customerDocumentLabels','customerDocumentConfirmationText','activeEmailIncludeSignature','customerEmailSignatureLines','normalizeCustomerMeasurements','isLikelyJunkCustomerText','customerRequestText','customerBuildNotesText','roundMoney','numberOrZero','customerPaymentLabels','customerPaymentStatus','customerTaxName','customerTotalLabel','paidInFullAcknowledgement','customerEmailLines','isCustomerEmailAddress','emailCurrentQuote','customerIncludedPartsMarkup','syncJobTypeSelector','scrollWorkshopWindowTo','holdWorkshopScrollAnchor','workshopVisibleAnchor','runWithWorkshopScrollAnchor','setQuoteJobType','applyCustomerFieldsToQuoteFromRecord'].map(fn).join('\n'),c);
   return c;
 }
 
@@ -125,7 +125,10 @@ test('email subjects',()=>{
     c.window={location:{}};
     vm.runInContext('window.location',c);
     c.emailCurrentQuote();
-    return decodeURIComponent(c.window.location.href.match(/subject=([^&]*)/)[1]);
+    const draft=new URL(c.window.location.href);
+    assert.equal(draft.protocol,'mailto:');
+    assert.equal(decodeURIComponent(draft.pathname),'bren@example.test');
+    return draft.searchParams.get('subject');
   };
   assert.equal(subject('quote','build'),'K-Labs Custom Rod Build Quote — Q-1001');
   assert.equal(subject('active','build'),'K-Labs Build Confirmation — Q-1001');
@@ -175,5 +178,6 @@ test('email has exactly one signature and no legacy footer',()=>{
     assert.equal(body.split('027 000 0000').length-1,1);
     assert.ok(body.trimEnd().endsWith('www.example.test'));
   }
-  assert.equal(source.split("'Kind regards,'").length-1,1);
+  assert.doesNotMatch(fn('customerEmailSignatureLines'),/'Kind regards,'/);
+  assert.equal(fn('customerEmailLines').split("'Kind regards,'").length-1,1);
 });

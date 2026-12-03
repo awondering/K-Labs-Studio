@@ -14,7 +14,7 @@ const library='js/vendor/supabase-2.119.0.js';
 test('pinned Supabase client matches the upstream npm bundle and is loaded locally',()=>{
   const hash=crypto.createHash('sha256').update(fs.readFileSync(path.join(root,library))).digest('hex');
   assert.equal(hash,'a867edbcfb029370aeec7223dd6180b560b621fbe3bc64c6584fb0369d1b7bce');
-  assert.ok(html.includes(`<script src="${library}"></script>`));
+  assert.ok(html.includes(`<script src="${library}" defer></script>`));
   assert.doesNotMatch(html,/https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase/);
   assert.match(fs.readFileSync(path.join(root,'js/vendor/supabase-LICENSE.txt'),'utf8'),/MIT License/);
 });

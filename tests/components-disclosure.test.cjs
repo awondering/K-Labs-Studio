@@ -47,13 +47,6 @@ function harness(){
     workshopSectionExpandTimers:new Map(),
     scrollWorkshopSectionIntoView(){},
     quote:{components:[record]},
-    pendingComponentDraftRows:new Set(),
-    componentRowIsEffectivelyEmpty:item=>!item.description,
-    pruneComponentDraftRows:index=>({preserveIndex:index,changed:false}),
-    defaultComponentRow:()=>({description:'',cost:0}),
-    persistComponentDraftCleanup:changed=>calls.push(['persist',changed]),
-    renderQuoteComponents:()=>calls.push(['render']),
-    updateQuoteSummary:()=>calls.push(['summary']),
     openChoicePicker:(...args)=>calls.push(['picker',...args]),
   });
   const registry=source.match(/const WORKSHOP_COLLAPSIBLE_SECTION_IDS=\[[^\n]+;/);
@@ -67,20 +60,20 @@ function harness(){
   const end=source.indexOf("  const toggleStatusBtn=",start);
   assert.ok(start>=0 && end>start);
   vm.runInContext(source.slice(start,end),c);
-  return {c,attributes,listeners,addListeners,record,input,body,calls};
+  return {c,attributes,listeners,add,addListeners,record,input,body,calls};
 }
 
-test('Components uses a separate native heading and Add button within its controlled body',()=>{
+test('Components uses a separate native heading and Add button alongside the disclosure trigger',()=>{
   const section=html.slice(html.indexOf('<article id="workshopComponentsSection"'),html.indexOf('<article id="workshopPricingSection"'));
   const heading=section.slice(0,section.indexOf('<div id="workshopComponentsBody"'));
   assert.match(heading,/<button[^>]+type="button"[^>]+data-collapsible-trigger[^>]+aria-expanded="false"[^>]+aria-controls="workshopComponentsBody"/);
   assert.match(heading,/id="workshopComponentsCountText"/);
   assert.match(heading,/class="quote-section__chevron" aria-hidden="true"/);
-  assert.doesNotMatch(heading,/id="addComponentBtn"/);
-  assert.match(section,/<div id="workshopComponentsBody" class="quote-section__body">\s*<button id="addComponentBtn"[^>]+type="button"[\s\S]+<div id="quoteComponentsList" class="quote-components"><\/div>/);
+  assert.match(heading,/<\/button>\s*<button id="addComponentBtn"[^>]+type="button"/);
+  assert.match(section,/<div id="workshopComponentsBody" class="quote-section__body">\s*<div id="quoteComponentsList" class="quote-components"><\/div>/);
   assert.match(css,/#workshopScreen #workshopComponentsSection\.quote-section--collapsed #workshopComponentsBody\{\s*display:none;/);
   assert.match(css,/#workshopScreen #addComponentBtn\{[^}]*min-height:44px;/);
-  assert.match(css,/#workshopScreen \.quote-section__components-toggle\{\s*min-height:50px;/);
+  assert.match(css,/#workshopScreen \.quote-section__components-toggle\{[^}]*min-height:50px;/);
   assert.match(css,/#workshopScreen \.quote-section__components-toggle:focus-visible,\s*#workshopScreen #addComponentBtn:focus-visible\{\s*outline:/);
 });
 
@@ -104,18 +97,21 @@ test('Heading toggles expanded state without rendering or discarding unsaved com
 
 test('Add opens the existing category flow once without collapsing or modifying existing records',()=>{
   const h=harness();
-  h.listeners.click();
+  assert.equal(h.attributes['aria-expanded'],'false');
   const before=JSON.stringify(h.record);
   let stopped=0;
   h.addListeners.click({stopPropagation(){stopped++;}});
   assert.equal(stopped,1);
   assert.equal(h.attributes['aria-expanded'],'true');
-  assert.equal(h.c.quote.components.length,2);
-  assert.equal(h.c.quote.components[1],h.record);
+  assert.equal(h.c.quote.components.length,1);
+  assert.equal(h.c.quote.components[0],h.record);
   assert.equal(JSON.stringify(h.record),before);
-  assert.equal(h.c.pendingComponentDraftRows.has(h.c.quote.components[0]),true);
-  assert.equal(h.c.expandedComponentRowIndex,0);
-  assert.deepEqual(h.calls.map(call=>call[0]),['persist','render','summary','picker']);
-  assert.deepEqual(h.calls[3],['picker','category',0,h.input]);
+  assert.equal(h.calls.length,1);
+  const [action,picker,index,opener,options]=h.calls[0];
+  assert.equal(action,'picker');
+  assert.equal(picker,'category');
+  assert.equal(index,-1);
+  assert.equal(opener,h.add);
+  assert.equal(options.isAddFlow,true);
   assert.equal(h.input.value,'Unsaved wrap description');
 });

@@ -53,5 +53,5 @@ test('history fade appears only while history rows extend below the detail viewp
 test('history scroll cue uses a restrained bottom fade without intercepting interaction',()=>{
   assert.match(css,/\.customer-finder__detail\.has-history-more::after\s*\{[^}]*position:sticky;[^}]*bottom:0;[^}]*pointer-events:none;/s);
   assert.match(css,/\.customer-finder__detail\.has-history-more::after\s*\{[^}]*margin-right:64px;/s);
-  assert.match(css,/background:linear-gradient\(180deg,rgba\(11,14,16,0\),rgba\(11,14,16,\.98\)\)/);
+  assert.match(css,/background:linear-gradient\(180deg,rgba\(11,14,16,0\),var\(--appearance-panel,rgba\(11,14,16,\.98\)\)\)/);
 });

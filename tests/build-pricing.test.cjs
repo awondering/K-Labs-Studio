@@ -65,7 +65,10 @@ function pricingHarness(overrides={}){
     specificationValue:value=>String(value||'').trim(),
     migrateBlankWorkflow(){},
   });
-  ['normalizeJobType','normalizeJobKind','isComponentsJob','deliveryAmounts','naturalCustomerPrice','quoteMaths','setDeliveryBreakdown','applyManualFinalCustomerPrice','depositMaths']
+  const currencyOptions=source.match(/const CURRENCY_OPTIONS=\[[\s\S]*?^\];/m);
+  assert.ok(currencyOptions,'Currency options are available to the pricing harness');
+  vm.runInContext(currencyOptions[0],context);
+  ['normalizeCurrency','activeCurrencyCode','normalizeJobType','normalizeJobKind','isComponentsJob','deliveryAmounts','naturalCustomerPrice','quoteMaths','setDeliveryBreakdown','applyManualFinalCustomerPrice','depositMaths']
     .forEach(name=>vm.runInContext(extractFunction(name),context));
   return context;
 }
