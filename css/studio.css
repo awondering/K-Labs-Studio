@@ -10725,11 +10725,8 @@ body:not(.klabs-logged-out) .home-public-entry {
   border-color:rgba(194,151,153,.36);
 }
 .home-public-entry__primary-label {
-  font-size:13px;
-  font-weight:700;
-  letter-spacing:.14em;
-  line-height:1.1;
-  text-transform:uppercase;
+  font:inherit;
+  letter-spacing:inherit;
 }
 .home-public-entry__secondary,
 .home-public-entry__signin {
@@ -10775,6 +10772,20 @@ body:not(.klabs-logged-out) .home-public-entry {
   justify-content:center;
   text-align:center;
   text-decoration:none;
+}
+#homeScreen .home-public-entry > :is(button,a) {
+  display:grid;
+  place-items:center;
+  min-height:60px;
+  padding:8px 16px;
+  border-width:1px;
+  border-radius:6px;
+  font-family:inherit;
+  font-size:13px;
+  font-weight:700;
+  line-height:1.25;
+  letter-spacing:.1em;
+  text-align:center;
 }
 .home-public-entry__secondary:focus-visible,
 .home-public-entry__signin:focus-visible {
@@ -12561,7 +12572,8 @@ body.klabs-read-only #app [data-write-action] { opacity:.5;pointer-events:none; 
   padding:0;
   border:0;
 }
-#settingsScreen #settingsBillingPanel > .studio-policy-links a{
+#settingsScreen #settingsBillingPanel > .studio-policy-links a,
+#settingsAccountCard .settings-account-card__row > .studio-policy-links a{
   display:inline-flex;
   align-items:center;
   min-height:44px;

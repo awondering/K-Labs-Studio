@@ -32,7 +32,9 @@ test('signup and rod tools link to the relevant sections without navigating away
     const section = app.slice(app.indexOf(`id="${screen}"`), app.indexOf('</section>', app.indexOf(`id="${screen}"`)));
     assert.match(section, /href="policies\/#calculations" target="_blank" rel="noopener noreferrer"/, screen);
   }
-  assert.match(app, /href="policies\/">Studio Policies<\/a>/);
+  const account = app.match(/<details [^>]*id="settingsAccountCard"[^>]*>[\s\S]*?<\/details>/)[0];
+  assert.match(account, /id="settingsSignOut"[\s\S]*?<a href="policies\/">Studio Policies<\/a>/);
+  assert.equal((app.match(/href="policies\/">Studio Policies<\/a>/g) || []).length, 1);
 });
 
 test('policy describes paid-period cancellation without an absolute refund exclusion', () => {

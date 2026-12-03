@@ -102,6 +102,20 @@ test('visitor actions share the authenticated homepage width and preserve its co
   assert.doesNotMatch(css,/body\.klabs-logged-out #homeScreen \.home-premium-shell|body\.klabs-logged-out #homeScreen \.home-premium-hero h1/);
 });
 
+test('the four public homepage actions share one size and typography rule without changing their order',()=>{
+  const entry=html.match(/<div class="home-public-entry">[\s\S]*?<\/div>/)[0];
+  assert.deepEqual([...entry.matchAll(/<(?:button|a) id="([^"]+)"/g)].map(match=>match[1]),
+    ['publicExploreBtn','publicKnowledgeLink','publicSignInBtn','publicToolsLink']);
+  assert.doesNotMatch(entry,/href="policies\/"/);
+  const shared=css.match(/#homeScreen \.home-public-entry > :is\(button,a\) \{([^}]+)\}/)[1];
+  for(const declaration of ['place-items:center','min-height:60px','padding:8px 16px','border-width:1px',
+    'border-radius:6px','font-size:13px','font-weight:700','line-height:1.25','text-align:center']){
+    assert.ok(shared.includes(declaration),declaration);
+  }
+  assert.doesNotMatch(shared,/grid-column|background|(?:^|\s)width:/);
+  assert.match(css,/\.home-public-entry__primary-label \{\s*font:inherit;\s*letter-spacing:inherit;/);
+});
+
 test('signed-out entry and public interactions do not initialize private scripts',async()=>{
   const h=harness();
   await h.window.KLABS_PUBLIC_ENTRY.applySession(null,()=>assert.fail('must not initialize'));
