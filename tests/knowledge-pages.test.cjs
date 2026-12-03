@@ -77,9 +77,9 @@ test('proof: a verified article becomes a crawlable page with readable text, met
   assert.equal((page.match(/<h2 class="knowledge-article__heading">/g) || []).length, a.sections.length);
   assert.match(page, /<main[\s\S]*<article class="knowledge-article">[\s\S]*<\/article>[\s\S]*<\/main>/);
   assert.match(page, /<nav class="knowledge-crumbs" aria-label="Breadcrumb">/);
-  // The optional first-party measurement code does not replace crawlable content or structured data.
+  // The only script is structured data, and it is valid.
   const scripts = page.match(/<script[^>]*>/g);
-  assert.deepEqual(scripts, ['<script src="/js/studio-analytics.js" defer>', '<script type="application/ld+json">']);
+  assert.deepEqual(scripts, ['<script type="application/ld+json">']);
   const ld = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   const [article, crumbs] = ld['@graph'];
   assert.equal(article['@type'], 'Article');
