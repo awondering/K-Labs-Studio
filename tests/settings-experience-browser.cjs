@@ -111,7 +111,7 @@ async function checkAccountFlow(card, mobile) {
     '#settingsProfileName', '#settingsProfileCountry', '#settingsProfileSave',
     '.settings-billing > .settings-billing__title', '#settingsBillingPanel .billing-status',
     '#settingsBillingPanel .billing-manage', '#settingsBillingPanel .studio-policy-links a',
-    ...(accountOnly ? ['#componentSyncStatusLine', '#componentSyncRetryBtn'] : []),
+    '#componentSyncStatusLine', '#componentSyncRetryBtn',
     '#settingsSignOut',
   ];
   const boxes = [];
@@ -120,6 +120,14 @@ async function checkAccountFlow(card, mobile) {
     assert.ok(box, `${selector} must remain visible`);
     boxes.push(box);
   }
+  const billingLayout = await card.locator('#settingsBillingPanel').evaluate((panel) => {
+    const css = getComputedStyle(panel);
+    return [css.display, css.gridTemplateColumns, css.paddingBlockStart, css.paddingBlockEnd];
+  });
+  report(`Computed billing panel: ${billingLayout.join(' / ')}`);
+  assert.equal(billingLayout[0], 'grid', 'Subscription content must use the Account grid');
+  assert.equal(billingLayout[1].trim().split(/\s+/).length, 1, 'Subscription content must use one column');
+  assert.deepEqual(billingLayout.slice(2), ['0px', '0px'], 'Subscription content must not inherit row padding');
   for (let index = mobile ? 1 : 2; index < boxes.length; index++) {
     assert.ok(boxes[index].y >= boxes[index - 1].y + boxes[index - 1].height - 1,
       `${selectors[index]} must follow ${selectors[index - 1]} vertically`);
@@ -143,36 +151,46 @@ async function checkAccountFlow(card, mobile) {
 }
 
 async function checkLayouts(browser, baseline) {
+  const failures = [];
   for (const [size, viewport] of [['desktop', { width: 1440, height: 900 }], ['iphone', { width: 390, height: 844 }]]) {
     const { page, context, useBaseline } = await open(browser, viewport);
-    for (const theme of ['dark', 'light']) {
-      useBaseline(null);
-      await page.goto(origin);
-      await page.evaluate(([key, value]) => localStorage.setItem(key, value), [appearanceKey, theme]);
-      await page.reload();
-      const card = await showAccount(page, accountOnly);
-      await checkAccountFlow(card, size === 'iphone');
-      const height = (await card.boundingBox()).height;
-      await card.screenshot({ path: path.join(output, `${size}-${theme}-account.png`) });
-      await card.locator('summary').click();
-      assert.equal(await card.locator('#settingsProfileForm').isVisible(), false);
-      if (accountOnly) {
-        report(`PASS ${size} ${theme} Account layout (${Math.round(height)}px)`);
-        continue;
+    try {
+      for (const theme of ['dark', 'light']) {
+        try {
+          useBaseline(null);
+          await page.goto(origin);
+          await page.evaluate(([key, value]) => localStorage.setItem(key, value), [appearanceKey, theme]);
+          await page.reload();
+          const card = await showAccount(page, true);
+          const height = (await card.boundingBox()).height;
+          await card.screenshot({ path: path.join(output, `${size}-${theme}-account.png`) });
+          await checkAccountFlow(card, size === 'iphone');
+          await card.locator('summary').click();
+          assert.equal(await card.locator('#settingsProfileForm').isVisible(), false);
+          if (accountOnly) {
+            report(`PASS ${size} ${theme} Account layout (${Math.round(height)}px)`);
+            continue;
+          }
+          useBaseline(baseline);
+          await page.goto(origin);
+          const old = await showAccount(page, true);
+          const previous = (await old.boundingBox()).height;
+          await old.screenshot({ path: path.join(output, `${size}-${theme}-account-v337.png`) });
+          report(`${size} ${theme} Account: ${Math.round(previous)}px → ${Math.round(height)}px with sync notice`);
+          useBaseline(null);
+          await showMenu(page);
+          await page.locator('#demoIntro .demo-intro__card').screenshot({ path: path.join(output, `${size}-${theme}-menu.png`) });
+          report(`PASS ${size} ${theme} Account and demo menu layout`);
+        } catch (error) {
+          failures.push(`${size} ${theme} layout`);
+          report(`FAIL ${size} ${theme} layout: ${error.stack || error}`);
+        }
       }
-      useBaseline(baseline);
-      await page.goto(origin);
-      const old = await showAccount(page);
-      const previous = (await old.boundingBox()).height;
-      await old.screenshot({ path: path.join(output, `${size}-${theme}-account-v337.png`) });
-      report(`${size} ${theme} Account: ${Math.round(previous)}px → ${Math.round(height)}px (${((previous - height) / previous * 100).toFixed(1)}% shorter)`);
-      useBaseline(null);
-      await showMenu(page);
-      await page.locator('#demoIntro .demo-intro__card').screenshot({ path: path.join(output, `${size}-${theme}-menu.png`) });
-      report(`PASS ${size} ${theme} Account and demo menu layout`);
+    } finally {
+      await context.close();
     }
-    await context.close();
   }
+  return failures;
 }
 
 async function waitForFinish(page, expected) {
@@ -187,13 +205,12 @@ async function waitForFinish(page, expected) {
 const speedValues = ['0.75', '1', '1.5', '2'];
 
 async function chooseSpeed(speed, value) {
-  // Require a real, hit-testable control and use the native selector's keyboard interaction.
+  // Hit-test the control first, then let Playwright select an option and emit input/change.
+  // Chromium's native popup can own the arrow keys instead of committing a new DOM value.
   await speed.click({ trial: true });
-  const change = speedValues.indexOf(value) - speedValues.indexOf(await speed.inputValue());
-  for (let index = 0; index < Math.abs(change); index++) {
-    await speed.press(change < 0 ? 'ArrowUp' : 'ArrowDown');
-  }
+  assert.deepEqual(await speed.selectOption({ value }), [value]);
   assert.equal(await speed.inputValue(), value);
+  report(`PASS visible playback speed changed to ${value}×`);
 }
 
 async function navigateWith(page, button) {
@@ -286,10 +303,8 @@ async function main() {
   ]));
   const browser = await chromium.launch({ channel: 'chrome', timeout: 10000 });
   try {
-    await checkLayouts(browser, baseline);
-    if (accountOnly) return;
-    const failures = [];
-    const runs = [...demos.map((demo) => [false, demo]), [true, demos[0]]];
+    const failures = await checkLayouts(browser, baseline);
+    const runs = accountOnly ? [] : [...demos.map((demo) => [false, demo]), [true, demos[0]]];
     for (const [mobile, demo] of runs) {
       try {
         await checkPlayback(browser, mobile, demo);
@@ -297,7 +312,7 @@ async function main() {
         failures.push(`${mobile ? 'iPhone' : 'desktop'} ${demo[1]}`);
       }
     }
-    assert.equal(failures.length, 0, `Playback failures: ${failures.join(', ')}`);
+    assert.equal(failures.length, 0, `Verification failures: ${failures.join(', ')}`);
     report('PASS all layout and playback checks');
   } finally {
     await browser.close();

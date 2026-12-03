@@ -12493,6 +12493,13 @@ body.klabs-read-only #app [data-write-action] { opacity:.5;pointer-events:none; 
   margin:0;
   overflow-wrap:anywhere;
 }
+#settingsScreen #settingsBillingPanel:not(:empty){
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:8px;
+  padding:0;
+  border:0;
+}
 #settingsScreen #settingsBillingPanel > .studio-policy-links a{
   display:inline-flex;
   align-items:center;
