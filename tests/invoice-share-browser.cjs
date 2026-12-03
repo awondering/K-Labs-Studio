@@ -13,7 +13,7 @@ function extract(name) {
   return source.slice(start, end);
 }
 const functions = ['customerPaymentLabels', 'invoiceDocumentMarkup', 'invoiceDisplayNumber', 'readableInvoiceNumberForJob', 'issuedInvoiceRecordsForReadableNumber', 'isCustomerEmailAddress', 'invoiceEmailMessage', 'refreshInvoicePreview', 'updateInvoicePreview',
-  'openInvoicePreview', 'openPaymentStatement', 'printInvoicePreview', 'emailInvoicePreview'].map(extract).join('\n');
+  'openInvoicePreview', 'openPaymentStatement', 'printInvoicePreview', 'emailInvoicePreview', 'shareInvoicePreviewPdf'].map(extract).join('\n');
 const invoice = {
   number: `INV-${'a'.repeat(32)}-${Buffer.from('12345678-1234-1234-1234-123456789012').toString('hex')}`,
   issuedDate: '2026-11-11', businessName: 'K-Labs',
@@ -52,7 +52,7 @@ async function main() {
       window.lockModalLayer = () => {};
       window.unlockModalLayer = () => {};
       window.openInfoDialog = (title, message) => { window.pdfFailure = `${title}: ${message}`; };
-      Object.defineProperty(navigator, 'standalone', { value: true });
+      Object.defineProperty(navigator, 'standalone', { configurable: true, value: true });
       navigator.canShare = ({ files }) => files.length === 1 && files[0].type === 'application/pdf';
       navigator.share = async ({ files }) => {
         window.sharedWithActivation = navigator.userActivation ? navigator.userActivation.isActive : null;
@@ -109,6 +109,12 @@ async function main() {
     assert.doesNotMatch(result.text, /DRAFT|NOT ISSUED/);
     assert.match(result.text, /GST Number: SYNTHETIC/, 'Footer must be on the A4 page');
 
+    await page.evaluate(() => Object.defineProperty(navigator, 'standalone', { configurable: true, value: false }));
+    await page.evaluate(() => openInvoicePreview());
+    assert.equal(await page.locator('[data-invoice-preview-action="print"]').innerText(), 'Print Invoice');
+    const directPdf = await sharedPdf('share-pdf');
+    assert.equal(directPdf.name, result.name);
+    assert.equal(directPdf.text, result.text);
     const emailPdf = await sharedPdf('email');
     assert.equal(emailPdf.name, result.name);
     assert.equal(emailPdf.text, result.text, 'Email shares the same customer PDF as the PDF action');
@@ -119,7 +125,10 @@ async function main() {
     assert.equal(downloaded.suggestedFilename(), emailPdf.name);
     assert.match(await page.locator('.invoice-preview__email-status').textContent(), /attach it to the email draft/);
     assert.ok(await page.locator('[data-invoice-preview-action="email-draft"]').isVisible());
-    await page.evaluate(() => { navigator.canShare = ({ files }) => files[0].type === 'application/pdf'; });
+    await page.evaluate(() => {
+      navigator.canShare = ({ files }) => files[0].type === 'application/pdf';
+      Object.defineProperty(navigator, 'standalone', { configurable: true, value: true });
+    });
 
     await page.evaluate(() => {
       quote.issuedInvoice = null;

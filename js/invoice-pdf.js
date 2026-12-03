@@ -220,15 +220,12 @@
     });
   }
 
-  function prepare(node, printButton, emailButton) {
+  function prepare(node, ...controls) {
     const serial = ++generation;
     const markup = node.outerHTML;
     prepared = null;
-    if (printButton) {
-      printButton.disabled = true;
-      printButton.textContent = 'Preparing PDF...';
-    }
-    if (emailButton) emailButton.disabled = true;
+    const buttons = controls.filter(Boolean);
+    buttons.forEach((button) => { button.disabled = true; });
     const copy = node.cloneNode(true);
     return create(copy).then((blob) => {
       if (serial !== generation) return;
@@ -238,19 +235,11 @@
       const file = copy.getAttribute('data-invoice-file') || '';
       const name = !draft && /^[A-Za-z0-9-]+$/.test(file) ? `${file}.pdf` : statement ? 'Payment-Statement.pdf' : draft ? 'Draft-Invoice.pdf' : 'Invoice.pdf';
       prepared = { markup, blob, name, file: typeof File === 'function' ? new File([blob], name, { type: 'application/pdf' }) : null };
-      if (printButton) {
-        printButton.disabled = false;
-        printButton.textContent = 'PDF';
-      }
-      if (emailButton) emailButton.disabled = false;
+      buttons.forEach((button) => { button.disabled = false; });
     }).catch((error) => {
       if (serial !== generation) return;
       console.error('[K-Labs Studio] PDF preparation failed:', error);
-      if (printButton) {
-        printButton.disabled = false;
-        printButton.textContent = 'PDF';
-      }
-      if (emailButton) emailButton.disabled = false;
+      buttons.forEach((button) => { button.disabled = false; });
       prepared = { markup, error };
     });
   }
@@ -264,7 +253,7 @@
     const shareData = { files: [file], title: title || name, ...(text ? { text } : {}) };
     let shareable = false;
     if (!downloadOnly && file && typeof navigator.share === 'function' && typeof navigator.canShare === 'function') {
-      try { shareable = navigator.canShare(shareData); }
+      try { shareable = navigator.canShare({ files: [file] }); }
       catch { /* File sharing is unavailable. Offer the download instead. */ }
     }
     if (shareable) {
@@ -275,7 +264,7 @@
     }
     const link = document.createElement('a');
     if (!('download' in link) || typeof URL.createObjectURL !== 'function') {
-      throw new Error('Use the PDF action to save a copy on this device.');
+      throw new Error('This browser cannot download the PDF directly. Try printing or use a browser with PDF downloads.');
     }
     const url = URL.createObjectURL(blob);
     link.href = url;
