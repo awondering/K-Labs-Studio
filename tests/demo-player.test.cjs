@@ -170,6 +170,8 @@ function stage({ search = '?demo', nearestFails = [], coveredOnce = [], localDay
       // The new build is named as it is created (no Rename on screen); the heading then shows the name.
       nameCurrentBuild: (name) => { log.push(['name', name]); get('#quoteBuilderTitle').textContent = `Jordan Ellis — ${name}`; return true; } },
     ResizeObserver: class { observe() {} },
+    addEventListener(type, handler) { this.listeners.set(type, handler); },
+    listeners: new Map(),
     innerWidth: 1280, innerHeight: 860,
     getComputedStyle: () => ({ overflowX: 'visible', overflowY: 'visible', position: 'static', outlineStyle: 'solid' }),
     console: { warn: (...a) => log.push(['warn', a.map(String).join(' ')]), error() {} },

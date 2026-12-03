@@ -356,6 +356,13 @@ main[data-screen=edit]>.stage,main[data-screen=work]>.stage{grid-column:1;grid-r
 .tile.upl{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;min-height:110px}.tile.upl input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.tile.upl em{font:normal 28px var(--mi);color:var(--red2);margin-top:4px}.tile.upl:focus-within{outline:2px solid var(--red2);outline-offset:2px}
 .tilewrap{position:relative}.tilewrap .tile{width:100%}.tilewrap .del{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--appearance-panel,rgba(0,0,0,.6));color:var(--ti);font:600 18px var(--sans);cursor:pointer;line-height:1}
 input[type=range]{width:100%;min-height:36px;accent-color:#c8323f}
+
+@media (pointer:coarse), (max-width:640px){
+  .btn.sm,.chip,.stp button,input[type=range]{min-height:44px}
+  .btn.sm,.chip,.stp button,.tilewrap .del{min-width:44px}
+  .tilewrap .del{min-height:44px}
+  .viewbar,.top,.top .pair{flex-wrap:wrap}
+}
 </style></head>
 <body><main id="app"></main><div id="print"></div>
 <script>/* K-Labs Thread Design Studio: engine (pure, no DOM).

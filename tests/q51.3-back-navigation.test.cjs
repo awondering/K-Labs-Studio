@@ -256,3 +256,40 @@ for(const theme of ['dark','light']){
     assert.equal(landing.hidden,false);
   });
 }
+
+test('Workshop tools start at the top and keep the launcher scroll separate from tool scroll',()=>{
+  let active='workshopLandingScreen';
+  const screens=['workshopLandingScreen','layoutScreen','homeScreen'].map(id=>({
+    id, classList:{toggle(_name,on){if(on)active=id;}}
+  }));
+  const window={scrollY:180};
+  const context=vm.createContext({
+    document:{
+      body:{classList:{toggle(){}}},
+      querySelector:()=>screens.find(screen=>screen.id===active),
+      querySelectorAll:selector=>selector==='.screen'?screens:[],
+      addEventListener(){},
+    },
+    window, scrollTo(_x,y){window.scrollY=y;}, requestAnimationFrame(callback){callback();}
+  });
+  vm.runInContext(fs.readFileSync(path.join(__dirname,'../js/navigation.js'),'utf8'),context);
+  vm.runInContext(`${functionSource('openWorkshopTool')}\n${functionSource('goToWorkshopLandingScreen')}
+    const workshopToolsState={activeTool:'list'};
+    let workshopLandingReturnFocusTool='';
+    function clearLayoutEntryOrigin(){}
+  `,context);
+  window.setTimeout=()=>{};
+  const run=code=>vm.runInContext(code,context);
+  run("openWorkshopTool('grip')");
+  assert.equal(window.scrollY,0);
+  window.scrollY=510;
+  run('goToWorkshopLandingScreen()');
+  assert.equal(window.scrollY,180);
+  run("openWorkshopTool('diameter')");
+  assert.equal(window.scrollY,0);
+  window.scrollY=260;
+  run('goToWorkshopLandingScreen()');
+  assert.equal(window.scrollY,180);
+  run("openWorkshopTool('grip')");
+  assert.equal(window.scrollY,0);
+});

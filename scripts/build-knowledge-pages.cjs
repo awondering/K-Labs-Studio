@@ -72,7 +72,9 @@ function head({ title, description, canonical, type }) {
   <meta property="og:url" content="${SITE}${canonical}" />
   <meta name="theme-color" content="#020303" />
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
+  <script src="/js/appearance.js"></script>
   <link rel="stylesheet" href="/css/theme.css" />
+  <link rel="stylesheet" href="/css/appearance.css" />
   <link rel="stylesheet" href="/css/layout.css" />
   <link rel="stylesheet" href="/css/studio.css" />
   <link rel="stylesheet" href="/css/knowledge.css" />`;
