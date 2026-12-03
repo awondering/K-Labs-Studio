@@ -12481,6 +12481,17 @@ body.klabs-read-only #app [data-write-action] { opacity:.5;pointer-events:none; 
 }
 #authScreen .auth-link-button:hover,#authScreen .auth-link-button:focus-visible{color:var(--appearance-ink,#f1eee7);outline:none}
 #authScreen input{font-size:16px}
+#authScreen .auth-follow-up-choice{
+  display:flex;align-items:center;gap:10px;min-height:44px;
+  letter-spacing:normal;text-transform:none;cursor:pointer;
+}
+#authScreen .auth-follow-up-choice input{
+  width:18px;height:18px;flex:none;margin:0;padding:0;accent-color:var(--appearance-accent,#b82339);
+}
+#authScreen .auth-follow-up-choice input:focus-visible{
+  outline:2px solid var(--appearance-ink,#f1eee7);outline-offset:3px;
+}
+
 
 /* Account sections follow the same spacing as the other expanded Settings cards. */
 #settingsScreen .settings-account-card__row{

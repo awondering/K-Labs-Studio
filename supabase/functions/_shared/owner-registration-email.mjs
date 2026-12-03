@@ -1,6 +1,6 @@
 import { sendWithResend } from "./access-email.mjs";
 
-const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (char) =>
+export const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (char) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
 const regions = new Intl.DisplayNames(["en-NZ"], { type: "region", fallback: "none" });
 const registrationDate = new Intl.DateTimeFormat("en-NZ", {
@@ -29,7 +29,7 @@ export function registrationMessage({ details, registered_at: registeredAt }) {
   return { subject, html, text };
 }
 
-async function matchesSecret(supplied, expected) {
+export async function matchesSecret(supplied, expected) {
   if (!expected || expected.length < 32 || !supplied || supplied.length > 256) return false;
   const encoder = new TextEncoder();
   const digests = await Promise.all([supplied, expected].map((value) => crypto.subtle.digest("SHA-256", encoder.encode(value))));

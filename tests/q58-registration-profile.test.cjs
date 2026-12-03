@@ -84,7 +84,7 @@ test('sign-up validates name and country before calling Supabase, then sends the
   const call = body.indexOf('auth.signUp(');
   assert.ok(check > 0 && call > check, 'validation precedes account creation');
   assert.match(body, /if \(profileProblem\) \{\s*message\.textContent = profileProblem;\s*return;\s*\}/);
-  assert.match(body, /data: \{ full_name: fullName, country_code: countryCode \}/);
+  assert.match(body, /data: \{\s*full_name: fullName, country_code: countryCode\s*[,}]/);
   assert.match(body, /\.\.\.\(klabsAuthRedirectOptions\("emailRedirectTo"\) \|\| \{\}\)/, 'verification redirect kept');
   // The existing email, password and verification messages are unchanged.
   assert.match(body, /Enter a valid email address\./);
