@@ -15,12 +15,45 @@ export function registrationFollowUpMessage(firstName) {
   ];
   const optOut = "To unsubscribe from Studio follow-up emails, reply with Unsubscribe in the subject.";
   const text = [...paragraphs, optOut, replyTo].join("\n\n");
-  const html = `<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>${subject}</title></head>
-<body style="margin:0;background:#E5E6E8;color:#30353B;font:16px Arial,sans-serif"><main style="max-width:560px;margin:auto;padding:24px;background:#F5F5F6">
-<p style="color:#8F1F2B;font-weight:bold">K-Labs Studio</p>
-${paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph).replaceAll("\n", "<br>")}</p>`).join("\n")}
-<p style="color:#646B73;font-size:14px">${optOut} <a href="mailto:${replyTo}?subject=Unsubscribe" style="color:#8F1F2B">${replyTo}</a></p>
-</main></body></html>`;
+  const font = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif";
+  const paragraphsHtml = paragraphs.map((paragraph, index) =>
+    `<p style="margin:0 0 ${index === paragraphs.length - 1 ? "0" : "16px"};font-family:${font};font-size:16px;line-height:1.6;color:#ddd6c9;">${escapeHtml(paragraph).replaceAll("\n", "<br>")}</p>`).join("\n");
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="x-apple-disable-message-reformatting">
+  <meta name="color-scheme" content="dark">
+  <meta name="supported-color-schemes" content="dark">
+  <title>${subject}</title>
+  <style>@media (max-width:520px) { .kl-card { padding:30px 22px !important; } }</style>
+</head>
+<body style="margin:0;padding:0;background-color:#060708;" bgcolor="#060708">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#060708" style="background-color:#060708;">
+    <tr><td align="center" style="padding:40px 12px;">
+      <!--[if mso]><table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
+        <tr><td style="padding:0 6px 18px;">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+            <tr>
+              <td width="40" style="width:40px;padding:0 14px 0 0;"><img src="https://studio.klabs.co.nz/assets/email/k-labs-studio-mark-144.png" width="40" height="40" alt="" style="display:block;width:40px;height:40px;border:0;outline:none;text-decoration:none;border-radius:9px;"></td>
+              <td style="font-family:${font};font-size:12px;line-height:16px;font-weight:600;letter-spacing:0.32em;text-transform:uppercase;color:#ada99d;">K-Labs Studio</td>
+            </tr>
+          </table>
+        </td></tr>
+        <tr><td class="kl-card" bgcolor="#0d1012" style="background-color:#0d1012;border:1px solid #242a2d;border-radius:16px;padding:36px 34px;">
+          ${paragraphsHtml}
+        </td></tr>
+        <tr><td style="padding:20px 6px 0;font-family:${font};font-size:12px;line-height:1.6;color:#9a9c94;">
+          ${optOut} <a href="mailto:${replyTo}?subject=Unsubscribe" style="color:#cfc8ba;text-decoration:underline;overflow-wrap:anywhere;">${replyTo}</a>
+        </td></tr>
+      </table>
+      <!--[if mso]></td></tr></table><![endif]-->
+    </td></tr>
+  </table>
+</body>
+</html>`;
   return { subject, text, html };
 }
 
