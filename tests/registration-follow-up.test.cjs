@@ -5,10 +5,15 @@ const { join } = require('node:path');
 
 test('Q62 signup consent is optional and records only a checked selection', () => {
   const read = (file) => readFileSync(join(__dirname, '..', file), 'utf8');
-  const checkbox = read('index.html').match(/<input id="signUpFollowUpConsent"[^>]*>/)[0];
+  const html = read('index.html');
+  const checkbox = html.match(/<input id="signUpFollowUpConsent"[^>]*>/)[0];
   assert.match(checkbox, /type="checkbox"/);
   assert.doesNotMatch(checkbox, /checked|required/);
-  assert.match(read('index.html'), /Email me one follow-up from Kevin about K-Labs Studio\./);
+  assert.match(html, /Email me one follow-up from Kevin about K-Labs Studio\./);
+  assert.match(checkbox, /aria-describedby="signUpFollowUpDisclosure"/);
+  const disclosure = html.match(/<p id="signUpFollowUpDisclosure"[^>]*>([\s\S]*?)<\/p>/)[1];
+  assert.match(disclosure, /From K-Labs Studio\. You can withdraw consent anytime/);
+  assert.match(disclosure, /href="mailto:kevin@klabs\.co\.nz"/);
   assert.match(read('js/supabase-client.js'), /registration_follow_up_v1: document\.getElementById\("signUpFollowUpConsent"\)\?\.checked === true/);
 });
 
@@ -24,7 +29,8 @@ test('Q62 renders the approved subject, personal greeting, fallback and opt-out'
     'https://studio.klabs.co.nz/assets/email/k-labs-studio-mark-144.png']) {
     assert.ok(authTemplate.includes(designToken) && message.html.includes(designToken), designToken);
   }
-  assert.match(message.html, /mailto:kevin@klabs\.co\.nz\?subject=Unsubscribe/);
+  assert.match(message.text, /K-Labs Studio · kevin@klabs\.co\.nz$/);
+  assert.match(message.html, /K-Labs Studio &middot; <a href="mailto:kevin@klabs\.co\.nz\?subject=Unsubscribe/);
   assert.match(registrationFollowUpMessage('').text, /^Hi there,/);
 });
 

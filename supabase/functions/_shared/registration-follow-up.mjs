@@ -14,7 +14,8 @@ export function registrationFollowUpMessage(firstName) {
     "Kind regards,\nKevin\nK-Labs Studio"
   ];
   const optOut = "To unsubscribe from Studio follow-up emails, reply with Unsubscribe in the subject.";
-  const text = [...paragraphs, optOut, replyTo].join("\n\n");
+  const contactName = "K-Labs Studio";
+  const text = [...paragraphs, optOut, `${contactName} · ${replyTo}`].join("\n\n");
   const font = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif";
   const paragraphsHtml = paragraphs.map((paragraph, index) =>
     `<p style="margin:0 0 ${index === paragraphs.length - 1 ? "0" : "16px"};font-family:${font};font-size:16px;line-height:1.6;color:#ddd6c9;">${escapeHtml(paragraph).replaceAll("\n", "<br>")}</p>`).join("\n");
@@ -46,7 +47,8 @@ export function registrationFollowUpMessage(firstName) {
           ${paragraphsHtml}
         </td></tr>
         <tr><td style="padding:20px 6px 0;font-family:${font};font-size:12px;line-height:1.6;color:#9a9c94;">
-          ${optOut} <a href="mailto:${replyTo}?subject=Unsubscribe" style="color:#cfc8ba;text-decoration:underline;overflow-wrap:anywhere;">${replyTo}</a>
+          ${optOut}<br>
+          ${contactName} &middot; <a href="mailto:${replyTo}?subject=Unsubscribe" style="color:#cfc8ba;text-decoration:underline;overflow-wrap:anywhere;">${replyTo}</a>
         </td></tr>
       </table>
       <!--[if mso]></td></tr></table><![endif]-->
