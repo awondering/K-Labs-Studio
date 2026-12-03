@@ -102,6 +102,43 @@ test('Q62 queues only new consent, waits 24 hours, leases once and checks curren
     await db.query("update public.klabs_registration_follow_ups set first_attempt_at=now()-interval '23 hours' where user_id=$1", [id(32)]);
     assert.equal(await claim(), null, 'fails closed within the provider idempotency window');
     assert.equal((await read('select status from public.klabs_registration_follow_ups where user_id=$1', [id(32)])).status, 'failed');
+
+    await signup(33, true);
+    await db.exec(readFileSync(join(__dirname, '../supabase/migrations/20261203030000_q62_schedule_after_verification.sql'), 'utf8'));
+    const state = async n => read(`select status, next_attempt_at::text as due
+      from public.klabs_registration_follow_ups where user_id=$1`, [id(n)]);
+    assert.equal((await state(33)).status, 'suppressed');
+    assert.equal((await state(30)).status, 'accepted');
+    await signup(34, true, { ageHours: 25 });
+    assert.equal(await state(34), undefined, 'legacy signup metadata cannot queue');
+
+    const signupCurrent = (n, confirmed = null) => db.query(`insert into auth.users
+      (id,email,email_confirmed_at,is_anonymous,raw_user_meta_data)
+      values ($1,$2,$3,false,'{"registration_follow_up_version":3,"full_name":"New Builder"}')`,
+      [id(n), `builder-${n}@example.test`, confirmed]);
+    await signupCurrent(35);
+    assert.equal((await state(35)).due, 'infinity', 'new signup is not scheduled before verification');
+    assert.equal(await claim(), null);
+    await db.query("update auth.users set email_confirmed_at=now()-interval '23 hours' where id=$1", [id(35)]);
+    const due = (await state(35)).due;
+    assert.equal((await read(`select q.next_attempt_at=u.email_confirmed_at+interval '24 hours' as matches
+      from auth.users u join public.klabs_registration_follow_ups q on u.id=q.user_id where u.id=$1`, [id(35)])).matches, true);
+    assert.equal(await claim(), null, '23 hours is too early');
+    await db.query("update auth.users set email_confirmed_at=now() where id=$1", [id(35)]);
+    assert.equal((await state(35)).due, due, 'later updates do not restart the clock');
+    await db.query(`update auth.users set email_confirmed_at=now()-interval '25 hours',
+      raw_user_meta_data='{"registration_follow_up_version":3}' where id=$1`, [id(34)]);
+    assert.equal(await state(34), undefined, 'metadata edits and later verification do not enrol legacy signups');
+
+    await signupCurrent(36);
+    await db.query("insert into public.account_entitlements values ($1,'trial_eligible')", [id(36)]);
+    await db.query("update auth.users set email_confirmed_at=now()-interval '25 hours' where id=$1", [id(36)]);
+    const automatic = await claim();
+    assert.equal(automatic.id, id(36));
+    assert.equal((await prepare(automatic)).email, 'builder-36@example.test');
+    assert.equal(await finish(automatic, 'automatic-message'), 'accepted');
+    assert.equal(await claim(), null, 'accepted automatic message cannot be repeated');
+
   } finally {
     await db.close();
   }

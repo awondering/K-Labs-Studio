@@ -619,7 +619,7 @@ async function klabsSignUp() {
     // Q58: stored with the new Auth user as its sign-up data; informational only (never sets price or currency).
     const options = { ...(klabsAuthRedirectOptions("emailRedirectTo") || {}), data: {
       full_name: fullName, country_code: countryCode,
-      registration_follow_up_v1: document.getElementById("signUpFollowUpConsent")?.checked === true
+      registration_follow_up_version: 3
     } };
     const { data, error } = await window.KLABS_SUPABASE_CLIENT.auth.signUp({ email, password, options });
 
@@ -630,8 +630,6 @@ async function klabsSignUp() {
 
     document.getElementById("signUpPassword").value = "";
     document.getElementById("signUpConfirm").value = "";
-    const followUpConsent = document.getElementById("signUpFollowUpConsent");
-    if (followUpConsent) followUpConsent.checked = false;
 
     if (data?.session) {
       message.textContent = "";

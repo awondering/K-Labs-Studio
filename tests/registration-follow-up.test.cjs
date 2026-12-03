@@ -3,25 +3,20 @@ const { test } = require('node:test');
 const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 
-test('Q62 signup consent is optional and records only a checked selection', () => {
+test('Q62 keeps one standard Create Account action and marks only the current signup flow', () => {
   const read = (file) => readFileSync(join(__dirname, '..', file), 'utf8');
-  const html = read('index.html');
-  const checkbox = html.match(/<input id="signUpFollowUpConsent"[^>]*>/)[0];
-  assert.match(checkbox, /type="checkbox"/);
-  assert.doesNotMatch(checkbox, /checked|required/);
-  assert.match(html, /Email me one follow-up from Kevin about K-Labs Studio\./);
-  assert.match(checkbox, /aria-describedby="signUpFollowUpDisclosure"/);
-  const disclosure = html.match(/<p id="signUpFollowUpDisclosure"[^>]*>([\s\S]*?)<\/p>/)[1];
-  assert.match(disclosure, /K-Labs Studio · Waitakaruru, Thames RD6 · Waikato, New Zealand\.<br>\s*You can withdraw consent anytime/);
-  assert.match(disclosure, /href="mailto:kevin@klabs\.co\.nz"/);
-  assert.match(read('js/supabase-client.js'), /registration_follow_up_v1: document\.getElementById\("signUpFollowUpConsent"\)\?\.checked === true/);
+  const html = read('index.html').match(/<form id="authSignUpForm"[\s\S]*?<\/form>/)[0];
+  assert.doesNotMatch(html, /type="checkbox"|signUpFollowUp/);
+  assert.deepEqual([...html.matchAll(/<button id="([^"]+)"[^>]*type="submit"/g)].map(match => match[1]), ['authSignUp']);
+  assert.match(read('js/supabase-client.js'), /registration_follow_up_version: 3/);
+  assert.doesNotMatch(read('js/supabase-client.js'), /registration_follow_up_v[12]|signUpFollowUp/);
 });
 
 test('Q62 renders the approved subject, personal greeting, fallback and opt-out', async () => {
   const { registrationFollowUpMessage } = await import('../supabase/functions/_shared/registration-follow-up.mjs');
   const message = registrationFollowUpMessage('Aroha <');
-  assert.equal(message.subject, 'Thanks for exploring K-Labs Studio');
-  assert.match(message.text, /^Hi Aroha <,[\s\S]*I'd be happy to help\.[\s\S]*Kind regards,\nKevin\nK-Labs Studio/);
+  assert.equal(message.subject, 'Can we help with K-Labs Studio?');
+  assert.match(message.text, /^Hi Aroha <,[\s\S]*I just wanted to check whether you need any assistance getting started or completing your subscription\.[\s\S]*If you have any questions, please feel free to get in touch\.[\s\S]*Kind regards,\nKevin\nK-Labs Studio/);
   assert.match(message.html, /Hi Aroha &lt;,/);
   const authTemplate = readFileSync(join(__dirname, '../supabase/templates/confirm-signup.html'), 'utf8');
   for (const designToken of ['bgcolor="#060708"', 'bgcolor="#0d1012"', 'border:1px solid #242a2d',
