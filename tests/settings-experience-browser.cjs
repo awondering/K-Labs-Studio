@@ -15,6 +15,7 @@ const report = (message) => {
 };
 const origin = 'http://localhost';
 const accountOnly = process.argv.includes('--account-layout');
+const remainingOnly = process.argv.includes('--remaining');
 const current = (page) => page.locator('#demoChapterLabel').textContent();
 const appearanceKey = 'klabs-studio-appearance';
 const privateKey = 'klabs-settings-verification-sentinel';
@@ -140,19 +141,21 @@ async function checkAccountFlow(card, mobile) {
   const policy = boxes[selectors.indexOf('#settingsBillingPanel .studio-policy-links a')];
   assert.ok(policy.height >= 44, 'Subscription policy link must provide a 44px tap target');
   for (const selector of selectors.slice(0, 2)) {
-    assert.ok(await card.locator(selector).evaluate((input) => {
+    const [required, available] = await card.locator(selector).evaluate((input) => {
       const css = getComputedStyle(input);
       const canvas = document.createElement('canvas').getContext('2d');
       canvas.font = `${css.fontWeight} ${css.fontSize} ${css.fontFamily}`;
       const space = input.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight);
-      return canvas.measureText(input.value).width <= space;
-    }), `${selector} must display the complete sample value`);
+      return [canvas.measureText(input.value).width, space];
+    });
+    assert.ok(required <= available, `${selector} must display the complete sample value (${required.toFixed(1)}px in ${available.toFixed(1)}px)`);
   }
 }
 
 async function checkLayouts(browser, baseline) {
   const failures = [];
-  for (const [size, viewport] of [['desktop', { width: 1440, height: 900 }], ['iphone', { width: 390, height: 844 }]]) {
+  const layouts = [['desktop', { width: 1440, height: 900 }], ['iphone', { width: 390, height: 844 }]];
+  for (const [size, viewport] of remainingOnly ? layouts.slice(0, 1) : layouts) {
     const { page, context, useBaseline } = await open(browser, viewport);
     try {
       for (const theme of ['dark', 'light']) {
@@ -167,7 +170,7 @@ async function checkLayouts(browser, baseline) {
           await checkAccountFlow(card, size === 'iphone');
           await card.locator('summary').click();
           assert.equal(await card.locator('#settingsProfileForm').isVisible(), false);
-          if (accountOnly) {
+          if (accountOnly || remainingOnly) {
             report(`PASS ${size} ${theme} Account layout (${Math.round(height)}px)`);
             continue;
           }
@@ -233,15 +236,20 @@ async function checkPlayback(browser, mobile, [id, name, finished]) {
       localStorage.setItem(appearance, 'dark');
       localStorage.setItem(marker, 'preserve');
     }, [appearanceKey, privateKey]);
-    await showMenu(page);
-    assert.equal(await page.evaluate((key) => localStorage.getItem(key), privateKey), null);
-    assert.ok(await page.evaluate(() => window.KLABS_DEMO.isolated && !window.KLABS_SUPABASE_CLIENT));
-    await page.locator(`#${id}`).click();
+    if (remainingOnly) {
+      // The chapter route runs the preceding steps at skip pace on the real screens.
+      await page.goto(`${origin}/?demo&tour=settings&chapter=4&speed=2`);
+    } else {
+      await showMenu(page);
+      await page.locator(`#${id}`).click();
+    }
     const speed = page.getByRole('combobox', { name: 'Playback speed', exact: true });
     await speed.waitFor({ state: 'visible' });
     assert.deepEqual(await speed.locator('option').evaluateAll((options) => options.map((option) => option.value)), speedValues);
-    assert.equal(await speed.inputValue(), '1');
-    if (id === 'demoStartSettingsBtn') {
+    assert.equal(await page.evaluate((key) => localStorage.getItem(key), privateKey), null);
+    assert.ok(await page.evaluate(() => window.KLABS_DEMO.isolated && !window.KLABS_SUPABASE_CLIENT));
+    assert.equal(await speed.inputValue(), remainingOnly ? '2' : '1');
+    if (!remainingOnly && id === 'demoStartSettingsBtn') {
       await chooseSpeed(speed, '0.75');
       await page.locator('#demoPlayPauseBtn').click();
       await page.waitForFunction(() => document.getElementById('demoCaption').textContent.startsWith('Paused.'));
@@ -250,30 +258,34 @@ async function checkPlayback(browser, mobile, [id, name, finished]) {
       assert.equal(await current(page), paused);
       await page.locator('#demoPlayPauseBtn').click();
     }
-    await chooseSpeed(speed, '2');
+    if (!remainingOnly) await chooseSpeed(speed, '2');
     await waitForFinish(page, finished);
     if (id === 'demoStartSettingsBtn') {
       assert.equal(await page.locator('#settingsTaxRegistrationLabel').textContent(), 'VAT Number');
       assert.equal(await page.locator('#settingsCurrency').inputValue(), 'GBP');
       assert.equal(await page.locator('#settingsTaxRate').inputValue(), '20');
+      assert.equal(await page.locator('#quoteDeliverySummary').textContent(), 'Collection');
+      assert.match(await page.locator('#quoteGst').textContent(), /£50\.00/);
       const quoteSheet = page.locator('#viewQuoteSheet');
       await quoteSheet.waitFor({ state: 'visible' });
       const quote = await quoteSheet.innerText();
       assert.match(quote, /Harbourline Rodworks/);
       assert.match(quote, /VAT/);
-      assert.match(quote, /£300\.00/);
+      assert.match(quote, /£300\.00 GBP/);
       assert.equal(await page.locator('html').getAttribute('data-appearance'), 'light');
       assert.equal(await page.locator('#settingsAdminEntry').isVisible(), false);
       await page.screenshot({ path: path.join(output, `${size}-settings-quote.png`) });
-      const chapter = (number) => page.locator(`[data-demo-settings-chapter="${number}"][aria-current="step"]`);
-      await navigateWith(page, page.locator('[data-demo-settings-chapter="4"]'));
-      await chapter(4).waitFor({ state: 'visible' });
-      await speed.waitFor({ state: 'visible' });
-      assert.equal(await speed.inputValue(), '2');
-      await navigateWith(page, page.locator('#demoReplayBtn'));
-      await chapter(1).waitFor({ state: 'visible' });
-      await speed.waitFor({ state: 'visible' });
-      assert.equal(await speed.inputValue(), '2');
+      if (!remainingOnly) {
+        const chapter = (number) => page.locator(`[data-demo-settings-chapter="${number}"][aria-current="step"]`);
+        await navigateWith(page, page.locator('[data-demo-settings-chapter="4"]'));
+        await chapter(4).waitFor({ state: 'visible' });
+        await speed.waitFor({ state: 'visible' });
+        assert.equal(await speed.inputValue(), '2');
+        await navigateWith(page, page.locator('#demoReplayBtn'));
+        await chapter(1).waitFor({ state: 'visible' });
+        await speed.waitFor({ state: 'visible' });
+        assert.equal(await speed.inputValue(), '2');
+      }
     }
     await navigateWith(page, page.locator('#demoPlayerExitBtn'));
     await page.locator('#publicExploreBtn').waitFor();
@@ -298,13 +310,15 @@ async function checkPlayback(browser, mobile, [id, name, finished]) {
 async function main() {
   mkdirSync(output, { recursive: true });
   report(`Screenshots and verification log: ${output}`);
-  const baseline = accountOnly ? null : new Map(['index.html', 'css/studio.css', 'css/components.css'].map((file) => [
+  const baseline = accountOnly || remainingOnly ? null : new Map(['index.html', 'css/studio.css', 'css/components.css'].map((file) => [
     file, execFileSync('git', ['show', `e851b5e:${file}`], { cwd: root, encoding: 'utf8' }),
   ]));
   const browser = await chromium.launch({ channel: 'chrome', timeout: 10000 });
   try {
     const failures = await checkLayouts(browser, baseline);
-    const runs = accountOnly ? [] : [...demos.map((demo) => [false, demo]), [true, demos[0]]];
+    const runs = accountOnly ? [] : remainingOnly
+      ? [[false, demos[0]], [true, demos[0]]]
+      : [...demos.map((demo) => [false, demo]), [true, demos[0]]];
     for (const [mobile, demo] of runs) {
       try {
         await checkPlayback(browser, mobile, demo);

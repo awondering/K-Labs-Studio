@@ -14549,7 +14549,9 @@ body.klabs-read-only #app [data-write-action] { opacity:.5;pointer-events:none; 
 }
 #settingsScreen #settingsProfileStatus:empty { display:none; }
 @media (min-width:760px){
-  #settingsScreen .settings-profile{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #settingsScreen .settings-profile{
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));
+  }
   #settingsScreen .settings-profile > :is(.settings-billing__title,.settings-profile__missing,.settings-profile__actions){
     grid-column:1 / -1;
   }

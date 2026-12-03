@@ -1099,9 +1099,20 @@ test('Settings plays each builder card, explains protected actions, and replays 
       () => { h.get('#settingsAppearanceCurrent').textContent = label; },
     ];
   }
+  const deliveryToggle = h.get('#quoteDeliveryToggle');
+  const collection = h.get('#quoteFulfilmentGroup [data-fulfilment-method=collection]');
+  deliveryToggle.attributes['aria-expanded'] = 'true';
+  deliveryToggle.listeners.click = [() => { collection.hidden = true; }];
+  collection.listeners.click = [() => {
+    h.get('#quoteDeliverySummary').textContent = 'Collection';
+    collection.hidden = true;
+  }];
   player(h).open(h.director);
   await settle(h, () => h.get('#demoCaption').textContent.startsWith("That's Studio Settings"));
   assert.match(h.get('#demoCaption').textContent, /^That's Studio Settings/);
+  assert.equal(h.get('#quoteDeliverySummary').textContent, 'Collection');
+  assert.ok(!h.log.some(([kind, selector]) => kind === 'click' && selector === '#quoteDeliveryToggle'));
+
   assert.equal(h.get('#settingsAppearanceCurrent').textContent, 'Light Titanium');
   assert.equal(h.writable(), false);
   const speed = h.get('#demoSpeed');
