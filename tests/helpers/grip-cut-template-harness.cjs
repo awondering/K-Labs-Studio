@@ -30,7 +30,7 @@ function loadGripCutTemplate() {
   });
   ['numberOrZero', 'mmToInches', 'trimTrailingZeroes', 'gcd', 'formatDecimal', 'escapeHtml', 'normalizeWorkshopUnit', 'normalizeWorkshopImperialDisplay',
     'workshopUnitSuffix', 'formatImperialFractionInches', 'formatWorkshopMeasurementNumber', 'formatWorkshopMeasurementValue',
-    'gripSquareCutGeometry', 'gripCutAngleDegrees', 'gripCutAngleLabel', 'buildGripCutEndGuideSvg', 'gripTemplateInstructionItems', 'openGripCutTemplatePrint']
+    'gripWrapCoverage', 'gripSquareCutGeometry', 'gripCutAngleDegrees', 'gripCutAngleLabel', 'buildGripCutEndGuideSvg', 'gripTemplateInstructionItems', 'openGripCutTemplatePrint']
     .forEach((name) => vm.runInContext(extract(name), context));
   ['GRIP_TEMPLATE_MAX_WIDTH_MM', 'GRIP_TEMPLATE_MAX_HEIGHT_MM'].forEach((name) => vm.runInContext(extractConst(name).replace(/^const /, 'var '), context));
 

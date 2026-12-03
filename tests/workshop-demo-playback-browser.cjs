@@ -107,12 +107,14 @@ async function results(page) {
       cards,
       spiral: { rodStyle: spiral.rodStyle, method: spiral.method, direction: spiral.direction, angles: spiral.guides.map((g) => g.angleDeg), positions: spiral.guides.map((g) => Math.round(g.positionMm)) },
       grip: { ...grip },
-      // Grip Wrap's own engine for the tapered grip; the straight grip by its formula (Studio renders it inline).
-      taperRequired: fmt(taperSpiralWrapLengthMm(TAPER.start, TAPER.end, STRAIGHT.length, STRAIGHT.cover) * (1 + STRAIGHT.allowance / 100)),
+      // Independent lateral surface area of a conical frustum divided by tape width.
+      taperRequired: fmt(Math.PI * (TAPER.start + TAPER.end) / 2 *
+        Math.hypot(STRAIGHT.length, (TAPER.start - TAPER.end) / 2) /
+        STRAIGHT.cover * (1 + STRAIGHT.allowance / 100)),
       taperStart: gripCutAngleLabel(gripCutAngleDegrees(Math.PI * TAPER.start, STRAIGHT.cover)),
       taperFinish: gripCutAngleLabel(gripCutAngleDegrees(Math.PI * TAPER.end, STRAIGHT.cover)),
       straightStart: gripCutAngleLabel(gripCutAngleDegrees(Math.PI * STRAIGHT.diameter, STRAIGHT.cover)),
-      fmtStraight: fmt((STRAIGHT.length / STRAIGHT.cover) * Math.hypot(Math.PI * STRAIGHT.diameter, STRAIGHT.cover) * (1 + STRAIGHT.allowance / 100)),
+      fmtStraight: fmt(STRAIGHT.length * Math.PI * STRAIGHT.diameter / STRAIGHT.cover * (1 + STRAIGHT.allowance / 100)),
       shown: {
         required: document.getElementById('workshopGripMaterialRequired')?.textContent.trim(),
         start: document.getElementById('workshopGripStartCutAngle')?.textContent.trim(),
