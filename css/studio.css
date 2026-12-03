@@ -10894,6 +10894,7 @@ html.klabs-demo .component-sheet .component-sheet__panel { max-height:min(100%,v
 .demo-player__chapter-label { color:var(--appearance-caution,#d8c08c);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase; }
 .demo-player__controls { display:flex;align-items:center;gap:6px; }
 .demo-player__button { flex:none;min-width:72px;min-height:38px;padding:0 12px; }
+#demoSpeed { min-width:0; flex:none; }
 .demo-player__button[hidden] { display:none; }
 .demo-player__chapters { display:flex;flex:1 1 auto;gap:4px;min-width:0;margin:0;padding:0;list-style:none;overflow-x:auto;scrollbar-width:none; }
 .demo-player__chapters li { flex:none; }
@@ -10959,7 +10960,6 @@ html.klabs-demo .view-quote::after { content:"DEMO";position:absolute;inset:0;di
 .demo-intro__area { display:grid;gap:6px; }
 .demo-intro__card .demo-intro__area p { margin:0; }
 .demo-intro__start,
-.demo-intro__secondary,
 .demo-intro__exit { width:100%;min-height:48px; }
 .home-public-entry__notice[hidden] { display:none; }
 .build-sync-review { width:min(920px,94vw);max-height:85vh;overflow:auto;background:var(--appearance-panel,#17191a);color:var(--appearance-ink,#ddd);border:1px solid #6b5152;border-radius:8px; }
@@ -12501,7 +12501,7 @@ body.klabs-read-only #app [data-write-action] { opacity:.5;pointer-events:none; 
   overflow-wrap:anywhere;
 }
 #settingsScreen .settings-account-card__row > .settings-field-note[hidden]{display:none}
-#settingsScreen .settings-disclosure > .settings-account-card__row > .settings-account-card__actions{
+#settingsScreen .settings-account-card__row > .settings-account-card__actions{
   margin:0 0 0 auto;
   display:flex;
   flex-wrap:wrap;
@@ -14560,6 +14560,50 @@ body.klabs-read-only #app [data-write-action] { opacity:.5;pointer-events:none; 
   #settingsScreen .settings-profile > .settings-profile__missing,
   #settingsScreen .settings-profile > .settings-profile__actions{grid-column:1 / -1}
 }
+/* Account reuses the existing fields and actions. Share rows when all controls fit side by side. */
+@media (min-width:760px) {
+  #settingsScreen .settings-account-card__service {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:start;
+    gap:0 12px;
+  }
+  #settingsScreen .settings-account-card__session { grid-column:2; }
+  #settingsScreen .settings-account-card__service:has(#componentSyncStatusLine:not([hidden])) {
+    grid-template-columns:minmax(0,1fr);
+  }
+  #settingsScreen .settings-account-card__service:has(#componentSyncStatusLine:not([hidden])) .settings-account-card__session {
+    grid-column:1;
+  }
+  #settingsScreen .settings-account-card__row.settings-profile {
+    grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) auto;
+    align-items:end;
+  }
+  #settingsScreen .settings-profile > .settings-billing__title {
+    grid-column:auto;
+    align-self:center;
+  }
+  #settingsScreen .settings-profile > .settings-profile__actions { grid-column:auto; }
+  #settingsScreen .settings-profile:has(.settings-profile__missing:not([hidden])) {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  #settingsScreen .settings-profile:has(.settings-profile__missing:not([hidden])) >
+    :is(.settings-billing__title,.settings-profile__actions) { grid-column:1 / -1; }
+  #settingsScreen .settings-profile > .settings-profile__actions:has(.settings-field-note:not(:empty)) {
+    grid-column:1 / -1;
+  }
+  #settingsScreen .settings-profile__actions .settings-field-note:empty { display:none; }
+  #settingsScreen #settingsBillingPanel:has(> .billing-manage) {
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:center;
+    gap:8px 12px;
+  }
+  #settingsScreen #settingsBillingPanel > :is(.billing-error,.billing-plans,.studio-policy-links) {
+    grid-column:1 / -1;
+  }
+  #settingsScreen #settingsBillingPanel > .studio-policy-links { margin:0; }
+}
+
 /* Policy links use the existing secondary text colour and allow wrapping on a phone. */
 .studio-policy-links{
   color:var(--ds-text-muted);

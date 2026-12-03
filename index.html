@@ -21,7 +21,7 @@
      a blank Total Price, old payment buttons). If Studio's code is not this release, clear the cached files and reload
      once; if that does not help, say so plainly instead of showing a half-working screen. */
   (function () {
-    var BUILD = 'build148-v337';
+    var BUILD = 'build148-v338';
     window.KLABS_SHELL_BUILD = BUILD;
     function notice(text) {
       var show = function () {
@@ -1429,16 +1429,18 @@
             <button id="settingsProfileSave" class="ghost-action settings-context-action" type="submit">SAVE DETAILS</button>
           </div>
         </form>
-        <div class="settings-account-card__row settings-billing" hidden>
-          <strong class="settings-billing__title">Subscription</strong>
-          <div id="settingsBillingPanel" class="billing-panel"></div>
-        </div>
-        <div class="settings-account-card__row">
-        <p id="componentSyncStatusLine" class="settings-field-note" role="status" aria-live="polite" hidden></p>
-        <div class="settings-account-card__actions">
-          <button id="componentSyncRetryBtn" class="ghost-action settings-signout-button" type="button" hidden>RETRY SYNC</button>
-          <button id="settingsSignOut" class="ghost-action settings-signout-button" type="button">Log Out</button>
-        </div>
+        <div class="settings-account-card__service">
+          <div class="settings-account-card__row settings-billing" hidden>
+            <strong class="settings-billing__title">Subscription</strong>
+            <div id="settingsBillingPanel" class="billing-panel"></div>
+          </div>
+          <div class="settings-account-card__row settings-account-card__session">
+            <p id="componentSyncStatusLine" class="settings-field-note" role="status" aria-live="polite" hidden></p>
+            <div class="settings-account-card__actions">
+              <button id="componentSyncRetryBtn" class="ghost-action settings-signout-button" type="button" hidden>RETRY SYNC</button>
+              <button id="settingsSignOut" class="ghost-action settings-signout-button" type="button">Log Out</button>
+            </div>
+          </div>
         </div>
       </details>
 
@@ -1658,24 +1660,27 @@
       <h2 id="demoIntroTitle">Explore Studio</h2>
       <p>Choose a demonstration. Pause, replay or jump to a chapter at any time. The business and customer are fictional, and nothing is saved or sent.</p>
       <div class="demo-intro__actions">
-        <div class="demo-intro__area" role="group" aria-label="Rod Studio demonstrations">
-          <button id="demoStartBtn" type="button" class="primary-action demo-intro__start">ROD STUDIO</button>
-          <p>Follow a customer job from quote to build and invoice.</p>
-          <button id="demoStartComponentsBtn" type="button" class="ghost-action demo-intro__secondary">Components Library</button>
+        <div class="demo-intro__area">
+          <button id="demoStartSettingsBtn" type="button" class="primary-action demo-intro__start" aria-describedby="demoStartSettingsBtnDescription">BUSINESS SETTINGS</button>
+          <p id="demoStartSettingsBtnDescription">Configure your business, currency, tax and preferences.</p>
         </div>
         <div class="demo-intro__area">
-          <button id="demoStartWorkshopBtn" type="button" class="primary-action demo-intro__start">WORKSHOP</button>
-          <p>See the rod-building calculators and tools in use.</p>
+          <button id="demoStartComponentsBtn" type="button" class="primary-action demo-intro__start" aria-describedby="demoStartComponentsBtnDescription">COMPONENTS LIBRARY</button>
+          <p id="demoStartComponentsBtnDescription">Create, organise and price your rod-building components.</p>
         </div>
         <div class="demo-intro__area">
-          <button id="demoStartSettingsBtn" type="button" class="primary-action demo-intro__start">BUSINESS SETTINGS</button>
-          <p>Explore business details, pricing, tax, payment and display preferences.</p>
+          <button id="demoStartBtn" type="button" class="primary-action demo-intro__start" aria-describedby="demoStartBtnDescription">ROD STUDIO</button>
+          <p id="demoStartBtnDescription">Follow a customer job from quote to build and invoice.</p>
+        </div>
+        <div class="demo-intro__area">
+          <button id="demoStartWorkshopBtn" type="button" class="primary-action demo-intro__start" aria-describedby="demoStartWorkshopBtnDescription">WORKSHOP</button>
+          <p id="demoStartWorkshopBtnDescription">Explore the rod-building calculators and precision tools.</p>
         </div>
         <button id="demoIntroExitBtn" type="button" class="ghost-action demo-intro__exit">Exit demo</button>
       </div>
     </div>
   </section>
-  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v337" hidden>
+  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v338" hidden>
     <div class="demo-dock__bar" role="status">
       <strong class="demo-dock__tag">DEMO</strong>
       <span id="demoModeMessage" class="demo-dock__message">Fictional data. Nothing here is saved, sent or synced.</span>
@@ -1687,6 +1692,12 @@
         <strong class="demo-player__tag" aria-hidden="true">DEMO</strong>
         <button id="demoPlayPauseBtn" type="button" class="ghost-action demo-player__button">Pause</button>
         <button id="demoReplayBtn" type="button" class="ghost-action demo-player__button">Replay</button>
+        <select id="demoSpeed" class="ghost-action demo-player__button" aria-label="Playback speed">
+          <option value="0.75">0.75×</option>
+          <option value="1" selected>1×</option>
+          <option value="1.5">1.5×</option>
+          <option value="2">2×</option>
+        </select>
         <ol class="demo-player__chapters" aria-label="Chapters">
           <li><button type="button" class="demo-player__chapter" data-demo-chapter="1" aria-label="Chapter 1: Enquiry"><b>1</b><span>Enquiry</span></button></li>
           <li><button type="button" class="demo-player__chapter" data-demo-chapter="2" aria-label="Chapter 2: Rod spec"><b>2</b><span>Rod spec</span></button></li>
@@ -1725,6 +1736,7 @@
           <li><button type="button" class="demo-player__chapter" data-demo-settings-chapter="1" aria-label="Chapter 1: Business setup"><b>1</b><span>Business setup</span></button></li>
           <li><button type="button" class="demo-player__chapter" data-demo-settings-chapter="2" aria-label="Chapter 2: Preferences"><b>2</b><span>Preferences</span></button></li>
           <li><button type="button" class="demo-player__chapter" data-demo-settings-chapter="3" aria-label="Chapter 3: Recovery and account"><b>3</b><span>Recovery and account</span></button></li>
+          <li><button type="button" class="demo-player__chapter" data-demo-settings-chapter="4" aria-label="Chapter 4: Pricing in practice"><b>4</b><span>Pricing in practice</span></button></li>
         </ol>
         <button id="demoPlayerExitBtn" type="button" class="ghost-action demo-player__exit">Exit demo</button>
       </div>
