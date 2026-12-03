@@ -2,6 +2,10 @@
 
 This is a one-time optional email. The unchecked signup choice is recorded only on a new Auth user insert. The queue never scans old registrations for consent. Sending starts 24 hours after email confirmation and stops 48 hours after confirmation. The worker checks current account access, email identity and opt-out status immediately before each Resend call. It holds back any account with a Stripe billing row, including an unfinished checkout, to cover the interval before a payment webhook arrives. There are no Stripe API calls or billing writes.
 
+## Compliance correction for the installed production worker
+
+The original Q62 migration and worker are installed. Leave Cron disabled. Release the revised signup disclosure and deploy only the updated Q62 worker to pick up the matching HTML and plain-text footer. The owner approved the public location Waitakaruru, Thames RD6, Waikato, New Zealand. Its sufficiency as a deliverable mailing address for international sending is unresolved. Automatic follow-up is optional and does not block commercial launch. Keep Cron disabled while this is unresolved. Keep the worker’s JWT setting and existing credentials. The original installation steps below are retained for reference. Before scheduling, check that pending jobs stem from the corrected consent disclosure. If any predate it, leave Cron disabled and resolve those entries without sending under the earlier consent.
+
 ## Activation after owner approval
 
 Before production activation, exercise the same flow in a controlled environment using synthetic addresses only. The automated tests use a local database and a stub Resend transport.
@@ -40,7 +44,16 @@ Before production activation, exercise the same flow in a controlled environment
 
 ## Unsubscribe and delivery operations
 
-Monitor the Reply-To mailbox. Record opt-outs promptly, within five working days, and keep the mailbox working for at least 30 days after sending. In the SQL Editor, call `public.klabs_opt_out_registration_follow_up(text)` with the exact address from the unsubscribe request. The procedure stores a normalized address hash so that an opt-out still applies after account deletion and re-registration. Do not log or copy the address into task notes. [New Zealand Department of Internal Affairs unsubscribe guidance](https://www.dia.govt.nz/spam-frequently-asked-questions)
+1. Kevin monitors `kevin@klabs.co.nz` for replies and direct withdrawal requests. Keep the mailbox and published mailing address valid for at least 60 days after sending.
+2. Record the sender’s address as soon as possible and within five working days. In the production Supabase SQL Editor, run this statement with the actual address in place of the example. If an address contains an apostrophe, double it inside the SQL string.
+
+   ```sql
+   select public.klabs_opt_out_registration_follow_up('builder@example.test');
+   ```
+
+3. A successful call records the suppression. Repeating it is safe. The address is stored as a normalized hash and checked before each send, including for a later registration. Keep unsubscribe requests in the monitored mailbox and leave addresses out of task notes.
+
+[New Zealand Department of Internal Affairs unsubscribe guidance](https://www.dia.govt.nz/spam-frequently-asked-questions) · [Canadian CRTC guidance](https://crtc.gc.ca/eng/com500/faq500.htm)
 
 ```sql
 select status, count(*) as messages, max(last_failure_at) as latest_failure

@@ -28,7 +28,7 @@ test('signup and rod tools link to the relevant sections without navigating away
   assert.match(signup, /By creating an account, you agree to the .*Terms of Service/);
   // Consent to the optional follow-up is separate from accepting Studio's Terms.
   assert.deepEqual([...signup.matchAll(/<input\b[^>]*type="checkbox"[^>]*>/g)].map(match => match[0]),
-    ['<input id="signUpFollowUpConsent" type="checkbox">']);
+    ['<input id="signUpFollowUpConsent" type="checkbox" aria-describedby="signUpFollowUpDisclosure">']);
   for (const screen of ['workshopLandingScreen', 'layoutScreen']) {
     const section = app.slice(app.indexOf(`id="${screen}"`), app.indexOf('</section>', app.indexOf(`id="${screen}"`)));
     assert.match(section, /href="policies\/#calculations" target="_blank" rel="noopener noreferrer"/, screen);
