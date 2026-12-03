@@ -43,9 +43,11 @@ function harness({ fileSupport = true, result = 'share' } = {}) {
     })[selector] || []
   };
   const email = { disabled: false };
+  const pdfButton = { disabled: false };
   const draft = { hidden: true };
   const status = { textContent: '' };
   const sheet = {
+    invoicePdf: { build: quote, issued: invoice, source: documentNode, downloadOnly: false },
     invoiceEmail: { build: quote, issued: invoice, source: documentNode, recipient: quote.email, downloadOnly: false },
     querySelector: (selector) => ({
       '.invoice-preview__email-status': status,
@@ -80,7 +82,9 @@ function harness({ fileSupport = true, result = 'share' } = {}) {
   const context = vm.createContext({
     window, document, quote, Blob, File: fileSupport ? File : undefined, console,
     navigator: {
-      canShare: result === 'no Web Share API' ? undefined : ({ files }) => {
+      canShare: result === 'no Web Share API' ? undefined : (payload) => {
+        assert.deepEqual(Object.keys(payload), ['files']);
+        const { files } = payload;
         if (result === 'canShare throws') throw new TypeError('Files unsupported');
         return result !== 'unsupported' && files[0].type === 'application/pdf';
       },
@@ -96,9 +100,10 @@ function harness({ fileSupport = true, result = 'share' } = {}) {
   });
   vm.runInContext(pdfScript + '\n' + emailAction, context);
   return {
-    sheet, quote, email, draft, status, window, downloads, shares, documentNode,
-    prepare: () => window.KLABS_INVOICE_PDF.prepare(documentNode, null, email),
+    sheet, quote, email, pdfButton, draft, status, window, downloads, shares, documentNode,
+    prepare: () => window.KLABS_INVOICE_PDF.prepare(documentNode, null, email, pdfButton),
     action: (openDraft = false) => context.emailInvoicePreview(sheet, openDraft),
+    savePdf: () => context.shareInvoicePreviewPdf(sheet, pdfButton),
     definition: () => definition
   };
 }
@@ -184,4 +189,53 @@ test('recipient changes, missing addresses and removed invoices prevent email or
     view.action(true);
     assert.equal(view.window.location.href, undefined);
   }
+});
+
+
+test('Share / Save PDF hands the same prepared file to the device even without a customer email', async () => {
+  const view = harness();
+  view.quote.email = '';
+  const before = structuredClone(view.quote);
+  const ready = view.prepare();
+  assert.equal(view.pdfButton.disabled, true);
+  await ready;
+  const saving = view.savePdf();
+  view.savePdf();
+  assert.equal(view.shares.length, 1, 'the tap starts the share and a duplicate tap is ignored');
+  await saving;
+  const [file] = view.shares[0].files;
+  assert.equal(file.name, 'Invoice-INV-1042.pdf');
+  assert.equal(file.type, 'application/pdf');
+  assert.match(Buffer.from(await file.arrayBuffer()).toString('ascii', 0, 5), /^%PDF-/);
+  assert.equal(view.shares[0].text, undefined);
+  assert.deepEqual(view.quote, before);
+});
+
+test('direct PDF save downloads without Web Share and does not open an email draft', async () => {
+  const view = harness({ result: 'no Web Share API' });
+  await view.prepare();
+  await view.savePdf();
+  assert.equal(view.downloads[0].filename, 'Invoice-INV-1042.pdf');
+  assert.equal(view.downloads[0].blob.type, 'application/pdf');
+  assert.equal(view.window.location.href, undefined);
+  assert.equal(view.draft.hidden, true);
+});
+
+test('direct PDF save handles a cancelled or failed share and refuses a removed invoice', async () => {
+  const cancelled = harness({ result: 'cancel' });
+  await cancelled.prepare();
+  await cancelled.savePdf();
+  assert.equal(cancelled.downloads.length, 0);
+  const failed = harness({ result: 'fail' });
+  await failed.prepare();
+  await failed.savePdf();
+  assert.equal(failed.pdfButton.textContent, 'Download PDF');
+  await failed.savePdf();
+  assert.equal(failed.downloads.length, 1);
+  const stale = harness();
+  await stale.prepare();
+  stale.quote.issuedInvoice = null;
+  await stale.savePdf();
+  assert.equal(stale.shares.length, 0);
+  assert.match(stale.status.textContent, /out of date/);
 });
