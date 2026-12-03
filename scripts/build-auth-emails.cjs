@@ -22,6 +22,8 @@ const C = {
   heading: '#f1eee7', text: '#ddd6c9', titanium: '#ada99d', muted: '#9a9c94', link: '#cfc8ba',
   button: '#8f1f2b', buttonEdge: '#b42736', buttonText: '#ffffff',
 };
+const SUPPORT_URL = 'mailto:kevin@klabs.co.nz';
+const SUPPORT_FOOTER = `              Need help? Email <a href="${SUPPORT_URL}" style="color:${C.link};text-decoration:underline;overflow-wrap:anywhere;">kevin@klabs.co.nz</a>. Replies to this automated email aren't monitored.<br>\n`;
 const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif";
 const MONO = "'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace";
 
@@ -179,7 +181,7 @@ function render(t) {
           <tr>
             <td style="padding:20px 6px 0;font-family:${FONT};font-size:12px;line-height:1.6;color:${C.muted};">
               ${t.reason}<br>
-              K-Labs Studio &middot; <a href="${STUDIO_URL}" target="_blank" style="color:${C.muted};text-decoration:underline;">studio.klabs.co.nz</a>
+${SUPPORT_FOOTER}              K-Labs Studio &middot; <a href="${STUDIO_URL}" target="_blank" style="color:${C.muted};text-decoration:underline;">studio.klabs.co.nz</a>
             </td>
           </tr>
         </table>
@@ -217,7 +219,8 @@ ${rows}
   The templates describe expiry without promising a duration that could differ from the dashboard.
 - One image: the canonical K-Labs Studio mark, hosted at ${LOGO_URL} (from \`assets/logo.svg\`). Deploy Studio
   before installing these templates so the image is live. If images are blocked, the K-Labs Studio wordmark beside it still shows.
-- No web fonts, scripts or other external files. The footer links to ${STUDIO_URL}.
+- No web fonts, scripts or other external files. The footer links to ${STUDIO_URL} and to ${SUPPORT_URL}.
+- The support-footer-only update uses \`node deploy-auth-support-contact.cjs\` from the Studio worktree. It patches only the six template bodies and verifies the subject and body readback. The deployed v331 template baseline already uses the required Auth functionality.
 - Email click tracking must stay **off** for the sending domain: Supabase notes that tracking rewrites links and the
   rewritten links do not work.
 `;
@@ -237,4 +240,4 @@ if (require.main === module) {
   console.log(`Auth emails: wrote ${Object.keys(files).length} files to supabase/templates/.`);
 }
 
-module.exports = { TEMPLATES, COLORS: C, STUDIO_URL, SIGNUP_URL, LOGO_URL, generate, render };
+module.exports = { TEMPLATES, COLORS: C, STUDIO_URL, SIGNUP_URL, LOGO_URL, SUPPORT_URL, SUPPORT_FOOTER, generate, render };

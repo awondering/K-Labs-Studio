@@ -49,12 +49,14 @@ test('each email uses exactly the Supabase variables for its type, in Go-templat
   assert.ok(read('change-email.html').includes('{{ .NewEmail }}'));
 });
 
-test('links go only to Studio; the only image is the hosted K-Labs mark; no fonts, scripts or other files', () => {
+test('links go only to Studio or its support mailbox; the only image is the hosted K-Labs mark; no fonts, scripts or other files', () => {
   for (const t of emails.TEMPLATES) {
     const html = read(t.file);
     const hrefs = [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
-    assert.ok(hrefs.every((h) => (!t.code && h === actionUrl(t)) || h === 'https://studio.klabs.co.nz/' || (t.codeLink && h === emails.SIGNUP_URL)), `${t.file}: ${hrefs}`);
+    assert.ok(hrefs.every((h) => (!t.code && h === actionUrl(t)) || h === 'https://studio.klabs.co.nz/' || h === 'mailto:kevin@klabs.co.nz' || (t.codeLink && h === emails.SIGNUP_URL)), `${t.file}: ${hrefs}`);
     assert.ok(hrefs.includes('https://studio.klabs.co.nz/'));
+    assert.equal(hrefs.filter((h) => h === 'mailto:kevin@klabs.co.nz').length, 1, t.file);
+    assert.ok(html.replace(/<[^>]+>/g, '').includes("Need help? Email kevin@klabs.co.nz. Replies to this automated email aren't monitored."), t.file);
     const urls = [...html.matchAll(/https?:\/\/[^\s"'<)]+/g)].map((m) => m[0]);
     assert.ok(urls.every((u) => u === 'https://studio.klabs.co.nz/' || u === emails.LOGO_URL || (!t.code && actionUrl(t).startsWith(u)) || (t.codeLink && u === emails.SIGNUP_URL)), `${t.file}: ${urls}`);
     assert.equal((html.match(/<img\b/g) || []).length, 1, `${t.file}: one image, the logo`);

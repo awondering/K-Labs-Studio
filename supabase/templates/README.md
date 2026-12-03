@@ -26,6 +26,7 @@ Install in Supabase → Authentication → Emails → Templates. For each email,
   The templates describe expiry without promising a duration that could differ from the dashboard.
 - One image: the canonical K-Labs Studio mark, hosted at https://studio.klabs.co.nz/assets/email/k-labs-studio-mark-144.png (from `assets/logo.svg`). Deploy Studio
   before installing these templates so the image is live. If images are blocked, the K-Labs Studio wordmark beside it still shows.
-- No web fonts, scripts or other external files. The footer links to https://studio.klabs.co.nz/.
+- No web fonts, scripts or other external files. The footer links to https://studio.klabs.co.nz/ and to mailto:kevin@klabs.co.nz.
+- The support-footer-only update uses `node deploy-auth-support-contact.cjs` from the Studio worktree. It patches only the six template bodies and verifies the subject and body readback. The deployed v331 template baseline already uses the required Auth functionality.
 - Email click tracking must stay **off** for the sending domain: Supabase notes that tracking rewrites links and the
   rewritten links do not work.
