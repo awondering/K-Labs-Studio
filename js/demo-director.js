@@ -40,11 +40,11 @@
  * through the same way inside their frames (ftap, fshow, funtil). Replay and chapters reload ?demo&tour=workshop&chapter=N. */
 (function () {
   "use strict";
-  const DEMO_BUILD = "build148-v337";
+  const DEMO_BUILD = "build148-v338";
   // Milliseconds. key: every typed character; beat: before and after every action, and between chapters; a caption is
   // read for captionBase + captionPerChar per character; scroll: reading down a document; view: the longest wait for a
   // control to come fully into view.
-  const PACE = Object.freeze({ key: 60, beat: 540, captionBase: 800, captionPerChar: 22, scroll: 2400, view: 1500 });
+  const PACE = Object.freeze({ key: 60, beat: 600, transition: 1850, captionBase: 2700, captionPerChar: 26, scroll: 4600, view: 1500 });
   const STEP_TIMEOUT_MS = 10000;
   const WATCHDOG_MS = 20000;
   const SETTLE_LIMIT_MS = 5000;
@@ -180,7 +180,7 @@
       ["until", "#viewQuoteSheet"],
       ["caption", "Parts, spec, delivery and price, under your name."],
       ["scroll", "#viewQuoteSheet .component-sheet__body"],
-      ["hold", 1500],
+      ["hold", 2400],
       ["caption", "Marked DEMO here. In Studio it's ready to send."],
     ] },
     { title: "Accepted", steps: [
@@ -237,7 +237,7 @@
       ["tap", "#confirmSheet [data-confirm-action=\"issue\"]"],
       ["untilText", "#invoicePreviewBody .invoice-document[data-invoice-issued=\"true\"]", "Invoice"],
       ["caption", "Marked DEMO here. In Studio it's ready to print or send."],
-      ["hold", 1800],
+      ["hold", 3000],
       ["tap", "#invoicePreviewSheet .invoice-preview__actions [data-invoice-preview-action=\"close\"]"],
       ["untilHidden", "#invoicePreviewSheet"],
       ["caption", "And the completed build summary, for your records."],
@@ -375,7 +375,7 @@
       ["open", toggle("workshopQuoteSummaryBody")],
       ["show", "#quoteCostBeforeMarginField", 1500],
       ["caption", "Job Price, from each part's Sell Price, before GST."],
-      ["show", ["#quoteTotalField", "#quoteEarningsSummary"], 2000],
+      ["show", ["#quoteTotalField", "#quoteEarningsSummary"], 4200],
     ] },
   ]);
   // Q44: the Workshop tools. Steps added for it: edit(field, text) types into one of Guide Setup's value boxes, and
@@ -428,7 +428,7 @@
       ["caption", "The guides on the blank, from the tip."],
       ["show", "#studioRodContainer", 1800],
       ["caption", "Each guide's distance from the tip and its turn from the reel side."],
-      ["show", "#guideSpacingCards", 2400],
+      ["show", "#guideSpacingCards", 4200],
     ] },
     { title: "Straight grip", steps: [
       ["caption", "Grip Wrap: how much material a wrapped grip needs."],
@@ -486,7 +486,7 @@
       ["caption", "The layout from the tip, drawn to scale."],
       ["fshow", KR, ".s-dia", 2000],
       ["caption", "Every guide's model and distance from the tip."],
-      ["fshow", KR, ".s-gui", 2400],
+      ["fshow", KR, ".s-gui", 4200],
     ] },
     { title: "Thread design", steps: [
       ["caption", "Thread Design Studio: decorative wraps you can follow at the bench."],
@@ -533,7 +533,7 @@
       ["tap", settingsCard("BusinessProfile")],
       ["caption", "Your business name and contact details identify you on documents."],
       ["caption", "Add your website and postal address if customers need them."],
-      ["show", "#settingsBusinessName", 900],
+      ["type", "#settingsBusinessName", "Harbourline Rodworks"],
       ["type", "#settingsBusinessPhone", "09 555 0176"],
       ["show", "#settingsBusinessCountry", 900],
       ["caption", "Upload or remove your logo here. The demo keeps the picker closed."],
@@ -542,22 +542,34 @@
       ["tap", settingsCard("PricingTax")],
       ["caption", "Turn default tax on or off for new work."],
       ["caption", "Enter the tax rate, name and optional registration number."],
-      ["tap", "#settingsTaxEnabled"],
-      ["tap", "#settingsTaxEnabled"],
-      ["type", "#settingsTaxRate", "15.5"],
-      ["show", "#settingsTaxName", 900],
-      ["show", "#settingsBusinessGstNumber", 900],
+      ["tap", "#settingsTaxEnabled:checked"],
+      ["caption", "Tax is now off by default. Switch it on for taxable work."],
+      ["tap", "#settingsTaxEnabled:not(:checked)"],
+      ["untilText", "#settingsTaxRegistrationLabel", "GST Number"],
+      ["caption", "Change GST to Sales Tax for this fictional US example."],
+      ["type", "#settingsTaxName", "Sales Tax"],
+      ["untilText", "#settingsTaxRegistrationLabel", "Sales Tax Number"],
+      ["type", "#settingsTaxRate", "8.25"],
+      ["show", "#settingsTaxRegistrationLabel", 1200],
+      ["caption", "A custom name also changes the matching registration label."],
+      ["type", "#settingsTaxName", "Local Levy"],
+      ["untilText", "#settingsTaxRegistrationLabel", "Local Levy Number"],
+      ["show", "#settingsTaxRegistrationLabel", 1200],
+      ["caption", "For this VAT example, enter 20% and a sample VAT number."],
+      ["type", "#settingsTaxName", "VAT"],
+      ["untilText", "#settingsTaxRegistrationLabel", "VAT Number"],
+      ["type", "#settingsTaxRate", "20"],
+      ["type", "#settingsBusinessGstNumber", "DEMO VAT 001"],
       ["caption", "Set the default hourly rate used when you add labour."],
-      ["type", "#settingsDefaultLabourRate", "95"],
-      ["caption", "Choose the currency for new work. Existing jobs keep their currency."],
-      ["caption", "Changing the currency never converts amounts."],
-      ["select", "Currency", "AUD — Australian dollar", "#settingsPricingTaxCard"],
-      ["untilValue", "#settingsCurrency", "AUD"],
+      ["type", "#settingsDefaultLabourRate", "45"],
+      ["caption", "New work will be in pounds. Existing jobs keep their currency."],
+      ["select", "Currency", "GBP — British pound", "#settingsPricingTaxCard"],
+      ["untilValue", "#settingsCurrency", "GBP"],
       ["tap", settingsCard("PaymentDetails")],
       ["caption", "Enter the payee name and bank account for bank transfers."],
       ["caption", "Quotes show these details when both fields are filled."],
       ["type", "#settingsPaymentAccountName", "Harbourline Rods"],
-      ["show", "#settingsPaymentAccountNumber", 900],
+      ["type", "#settingsPaymentAccountNumber", "00-0000-0000000-00"],
       ["tap", settingsCard("QuoteNumbering")],
       ["caption", "Set a prefix for future quotes."],
       ["caption", "Studio assigns the next number for signed-in builders."],
@@ -581,6 +593,7 @@
       ["tap", settingsCard("DateFormat")],
       ["caption", "Choose how dates display. For example, 23 July is 23/07 or 07/23."],
       ["tap", "#settingsDateFormatCard [data-settings-date-format='mm/dd/yyyy']"],
+      ["tap", "#settingsDateFormatCard [data-settings-date-format='dd/mm/yyyy']"],
       ["tap", settingsCard("Appearance")],
       ["caption", "Switch between Dark Carbon and Light Titanium instantly."],
       ["tap", "#studioAppearance [data-studio-appearance=dark]"],
@@ -603,6 +616,43 @@
       ["caption", "Use Log Out when you finish on a shared device."],
       ["caption", "This demo leaves your account, subscription and device data alone."],
     ] },
+    { title: "Pricing in practice", steps: [
+      ["caption", "Let's see those settings on a new quote for Jordan's rod."],
+      ["tap", ".bottom-nav [data-nav=homeScreen]"],
+      ["until", "#homeScreen.active"],
+      ...JOURNEY[0].steps.slice(1),
+      ["caption", "Add a pair of EVA grips to give the job a real component cost."],
+      ["pick", ["Grips", "EVA Grips", "EVA Grip 75 mm"], 2],
+      ["open", toggle("workshopQuoteSummaryBody")],
+      ["caption", "Enter £250 before VAT. At 20%, the customer total is £300."],
+      ["type", "#quoteTotal", "250"],
+      ["untilText", "#quoteTotalPrice", "£300.00"],
+      ["show", "#quoteTotalPriceRow", 4400],
+      ["tap", "#quoteIncludeGst:checked"],
+      ["caption", "Without VAT, the customer total drops to £250."],
+      ["untilText", "#quoteTotalPrice", "£250.00"],
+      ["show", "#quoteTotalPriceRow", 4200],
+      ["tap", "#quoteIncludeGst:not(:checked)"],
+      ["caption", "Advanced Pricing can work backwards from the return you need."],
+      ["tap", "#quoteAdvancedToggle"],
+      ["tap", "[data-advanced-method=return]"],
+      ["type", "#quoteAdvancedTarget", "120"],
+      ["show", "#quoteAdvancedProposed", 4200],
+      ["caption", "Or set a target margin. Apply the proposal if it suits the job."],
+      ["tap", "[data-advanced-method=percent]"],
+      ["type", "#quoteAdvancedTarget", "40"],
+      ["show", "#quoteAdvancedProposed", 4200],
+      ["tap", "#quoteAdvancedToggle"],
+      ["caption", "The original £250 job price stays until a proposal is applied."],
+      ["open", "#quoteDeliveryToggle"],
+      ["tap", "#quoteFulfilmentGroup [data-fulfilment-method=collection]"],
+      ["untilText", "#quoteDeliverySummary", "Collection"],
+      ["tap", "#viewQuoteBtn"],
+      ["until", "#viewQuoteSheet"],
+      ["caption", "The quote carries your business details and the VAT total in GBP."],
+      ["scroll", "#viewQuoteSheet .component-sheet__body"],
+      ["hold", 2600],
+    ] },
   ]);
   const FINISHED_SETTINGS = "That's Studio Settings. Replay or pick a chapter.";
   const JOURNEYS = freeze({ rod: JOURNEY, components: COMPONENTS_JOURNEY, workshop: WORKSHOP_JOURNEY, settings: SETTINGS_JOURNEY });
@@ -620,6 +670,8 @@
   const visible = (el) => !!el && el.isConnected && !el.hidden && !el.closest("[hidden]") && el.getClientRects().length > 0;
 
   // Playback state. The director only moves while playing; a pause can fall anywhere, even mid-word.
+  const SPEEDS = [0.75, 1, 1.5, 2];
+  let playbackSpeed = 1;
   let paused = false;
   let skipping = false;
   let resume = [];
@@ -634,8 +686,9 @@
     let remaining = skipping ? 0 : Math.max(0, ms);
     await gate();
     while (remaining > 0) {
-      const slice = Math.min(remaining, 100);
-      await sleep(slice);
+      const speed = playbackSpeed;
+      const slice = Math.min(remaining, 100 * speed);
+      await sleep(slice / speed);
       remaining -= slice;
       await gate();
     }
@@ -758,7 +811,15 @@
   async function tap(selector) {
     const el = await control(selector);
     if (el.disabled) throw new Error(`${selector} is not available.`);
-    el.click();
+    if (el.type === "checkbox") {
+      // Browser-generated change events can be trusted even after a scripted click.
+      // Dispatch the same field events as typing so the visitor shield can stay enabled.
+      el.checked = !el.checked;
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+    } else {
+      el.click();
+    }
     await wait(PACE.beat);
     highlight([el], false);
   }
@@ -1122,14 +1183,14 @@
         skipping = i < startAt;
         if (!skipping) showChapter(i);
         for (const step of journey[i].steps) await watched(step);
-        await wait(PACE.beat);
+        if (i + 1 < journey.length) await wait(PACE.transition);
       }
       // Let Studio finish saving the last change before the write window closes.
       await sleep(1500);
     });
   }
   function restartAt(chapter, name = tour) {
-    window.location.replace(`${window.KLABS_DEMO.enterUrl()}${name !== "rod" && JOURNEYS[name] ? `&tour=${name}` : ""}&chapter=${chapter}`);
+    window.location.replace(`${window.KLABS_DEMO.enterUrl()}${name !== "rod" && JOURNEYS[name] ? `&tour=${name}` : ""}&chapter=${chapter}${playbackSpeed === 1 ? "" : `&speed=${playbackSpeed}`}`);
   }
   const requestedTour = () => {
     const match = /(?:^|[?&])tour=(components|workshop|settings)(?:&|$)/.exec(window.location.search || "");
@@ -1181,6 +1242,16 @@
         restartAt(chapter, name);
       });
     }));
+    const speedControl = byId("demoSpeed");
+    if (speedControl) {
+      const requestedSpeed = Number(/(?:^|[?&])speed=([^&]+)(?:&|$)/.exec(window.location.search)?.[1]);
+      playbackSpeed = SPEEDS.includes(requestedSpeed) ? requestedSpeed : 1;
+      speedControl.value = String(playbackSpeed);
+      speedControl.addEventListener("change", () => {
+        const next = Number(speedControl.value);
+        if (SPEEDS.includes(next)) playbackSpeed = next;
+      });
+    }
     watchDockHeight(dock);
     let started = false;
     const startComponents = byId("demoStartComponentsBtn");
@@ -1228,7 +1299,7 @@
       return;
     }
     intro.hidden = false;
-    try { start.focus({ preventScroll: true }); } catch (error) { /* focus is a convenience only */ }
+    try { (startSettings || start).focus({ preventScroll: true }); } catch (error) { /* focus is a convenience only */ }
   }
 
   // messages: everything else the caption line can show (the browser test checks none of it is cut off either).

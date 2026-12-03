@@ -489,9 +489,8 @@ test('Q18 2B: steps 6-10 on the real controls in workflow order - accept, deposi
   const typedAmounts = flat.filter(({ step }) => step[0] === 'type' && step[1] === '#quoteBalanceReceivedAmount');
   assert.equal(typedAmounts.length, 1, 'only the deposit amount is typed');
   // Holds on the key moments: live pricing, delivery, the quote, the final invoice.
-  // Phase 3 change: a key-moment hold is 1-2 s, as a plain hold or a highlighted "show" (2B: a hold of at least 1.5 s,
-  // and at least 2 s on the invoice).
-  const keyHold = ({ step }) => (step[0] === 'hold' && step[1] >= 1000 && step[1] <= 2000) || (step[0] === 'show' && step[2] >= 1000 && step[2] <= 2000);
+  // Document captions and scroll time add to these holds so readers can inspect the finished document.
+  const keyHold = ({ step }) => (step[0] === 'hold' && step[1] >= 1000 && step[1] <= 3000) || (step[0] === 'show' && step[2] >= 1000 && step[2] <= 2000);
   const holdAfter = (index) => flat.slice(index + 1, index + 4).some(keyHold);
   assert.ok(holdAfter(at((s) => s[0] === 'type' && s[1] === '#quoteTotal')), 'hold on live pricing');
   assert.ok(holdAfter(at((s) => s[0] === 'scroll' && /viewQuoteSheet/.test(s[1]))), 'hold on the quote');
@@ -576,7 +575,7 @@ test('Q18 2B/3: one steady typing speed and one short beat; the iPhone strip has
   // Phase 3 change: one typing speed and one beat between actions (2B: separate field, tap and chapter gaps, key <= 45).
   assert.equal(pace.field, undefined, 'no separate per-field gap');
   assert.equal(pace.tap, undefined, 'no separate per-tap gap');
-  assert.equal(pace.chapter, undefined, 'no separate gap between chapters');
+  assert.ok(pace.transition >= 1500 && pace.transition <= 2200, 'chapters get a short reading break');
   assert.ok(pace.key >= 40 && pace.key <= 70, `steady, readable typing (${pace.key} ms a character)`);
   assert.ok(pace.beat >= 300 && pace.beat <= 600, `a short beat (${pace.beat} ms)`);
   player(h).open(h.director);
@@ -660,13 +659,13 @@ test('Q18 Phase 3: one steady typing speed throughout and the same short beat be
   assert.deepEqual([...gaps].filter((g) => g !== pace.key && g !== 0), [], `typing gaps ${[...gaps]}`);
 });
 
-test('Q27: the expanded demonstration runs about four minutes, with key moments held 1-2 s', async () => {
+test('Q27: the expanded demonstration gives viewers time to read and holds key documents', async () => {
   const h = await playThrough();
   // The virtual clock leaves out Studio's own work and the browser's scrolling, which the real run adds on top.
-  assert.ok(h.clock() >= 195000 && h.clock() <= 255000, `about four minutes of playback (${h.clock()} ms virtual)`);
+  assert.ok(h.clock() >= 285000 && h.clock() <= 390000, `about five to six minutes of default playback (${h.clock()} ms virtual)`);
   const flat = flatJourney(h);
   const holds = flat.filter(({ step }) => step[0] === 'hold').map(({ step }) => step[1]).concat(flat.filter(({ step }) => step[0] === 'show').map(({ step }) => step[2]));
-  assert.ok(holds.length >= 5 && holds.every((ms) => ms >= 600 && ms <= 2000), `short holds only ${holds}`);
+  assert.ok(holds.length >= 5 && holds.every((ms) => ms >= 600 && ms <= 3000), `short holds only ${holds}`);
 });
 
 test('Q18 Phase 3: the courier choice is shown and held, then Courier, Freight, Packaging, the delivery total, the customer total and the unchanged Your Return are each highlighted', async () => {
@@ -977,7 +976,7 @@ test('Q24: the page offers Build a Rod | Components Library, with an eight-chapt
   assert.match(row, /<ol class="demo-player__chapters" aria-label="Chapters" data-demo-tour-chapters="components" hidden>/);
   assert.equal((row.match(/data-demo-components-chapter="\d"/g) || []).length, 8);
   assert.equal((html.match(/data-demo-chapter="\d+"/g) || []).length, 10, 'the rod build row is unchanged');
-  assert.match(html, /id="demoStartComponentsBtn"[^>]*>Components Library</);
+  assert.match(html, /id="demoStartComponentsBtn"[^>]*>COMPONENTS LIBRARY</);
   const client = read('js/supabase-client.js');
   assert.match(/const DEMO_DIRECTOR_CONTROLS = \[[\s\S]*?\]\.join/.exec(client)[0], /"#studioComponentsGenerateSizesBtn"/);
   const data = read('js/demo-data.js');
@@ -1000,7 +999,7 @@ test('Q44: the introduction offers Workshop Tools, with an eight-chapter row nam
   const labels = [...row.matchAll(/data-demo-workshop-chapter="(\d)" aria-label="Chapter \1: ([^"]+)"><b>\1<\/b><span>([^<]+)<\/span>/g)];
   assert.deepEqual(labels.map((m) => m[2]), plain(journey.map((c) => c.title)));
   assert.deepEqual(labels.map((m) => m[3]), plain(journey.map((c) => c.title)));
-  assert.match(html, /id="demoStartWorkshopBtn" type="button" class="primary-action demo-intro__start">WORKSHOP</);
+  assert.match(html, /id="demoStartWorkshopBtn" type="button" class="primary-action demo-intro__start"[^>]*>WORKSHOP</);
   assert.equal((html.match(/data-demo-chapter="\d+"/g) || []).length, 10, 'the rod build row is unchanged');
   assert.equal((html.match(/data-demo-components-chapter="\d"/g) || []).length, 8, 'the Components row is unchanged');
 });
@@ -1076,24 +1075,68 @@ test('Settings plays each builder card, explains protected actions, and replays 
   assert.equal((html.match(/data-demo-settings-chapter="\d+"/g) || []).length, journey.length);
   const currencyTrigger = h.get('#settingsPricingTaxCard .studio-custom-select-trigger[aria-label^="Currency:"]');
   const option = h.get('aud-demo-option');
-  option.textContent = 'AUD — Australian dollar';
+  option.textContent = 'GBP — British pound';
   option.attributes['data-studio-select-option'] = '4';
   const findAll = h.document.querySelectorAll;
   h.document.querySelectorAll = (selector) => selector === '#studioCustomSelectList [data-studio-select-option]' ? [option] : findAll(selector);
   h.get('#studioCustomSelectList [data-studio-select-option="4"]').listeners.click = [() => {
-    currencyTrigger.attributes['aria-label'] = 'Currency: AUD — Australian dollar';
-    h.get('#settingsCurrency').value = 'AUD';
+    currencyTrigger.attributes['aria-label'] = 'Currency: GBP — British pound';
+    h.get('#settingsCurrency').value = 'GBP';
+  }];
+  const taxName = h.get('#settingsTaxName');
+  h.get('#settingsTaxRegistrationLabel').textContent = 'GST Number';
+  taxName.listeners.change = [() => { h.get('#settingsTaxRegistrationLabel').textContent = `${taxName.value} Number`; }];
+  h.get('#quoteTotalPrice').textContent = '£300.00';
+  const quoteTaxToggle = h.get('#quoteIncludeGst:checked');
+  quoteTaxToggle.type = 'checkbox';
+  quoteTaxToggle.checked = true;
+  quoteTaxToggle.listeners.change = [() => {
+    assert.equal(quoteTaxToggle.checked, false);
+    h.get('#quoteTotalPrice').textContent = '£250.00';
   }];
   for (const [value, label] of [['dark', 'Dark Carbon'], ['light', 'Light Titanium']]) {
     h.get(`#studioAppearance [data-studio-appearance=${value}]`).listeners.click = [
       () => { h.get('#settingsAppearanceCurrent').textContent = label; },
     ];
   }
+  const deliveryToggle = h.get('#quoteDeliveryToggle');
+  const collection = h.get('#quoteFulfilmentGroup [data-fulfilment-method=collection]');
+  deliveryToggle.attributes['aria-expanded'] = 'true';
+  deliveryToggle.listeners.click = [() => { collection.hidden = true; }];
+  collection.listeners.click = [() => {
+    h.get('#quoteDeliverySummary').textContent = 'Collection';
+    collection.hidden = true;
+  }];
   player(h).open(h.director);
   await settle(h, () => h.get('#demoCaption').textContent.startsWith("That's Studio Settings"));
   assert.match(h.get('#demoCaption').textContent, /^That's Studio Settings/);
+  assert.equal(h.get('#quoteDeliverySummary').textContent, 'Collection');
+  assert.ok(!h.log.some(([kind, selector]) => kind === 'click' && selector === '#quoteDeliveryToggle'));
+
   assert.equal(h.get('#settingsAppearanceCurrent').textContent, 'Light Titanium');
   assert.equal(h.writable(), false);
+  const speed = h.get('#demoSpeed');
+  assert.equal(speed.value, '1');
+  speed.value = '2';
+  speed.dispatchEvent({ type: 'change' });
   h.get('#demoReplayBtn').click();
-  assert.deepEqual(h.replaced, ['/?demo&tour=settings&chapter=1']);
+  assert.deepEqual(h.replaced, ['/?demo&tour=settings&chapter=1&speed=2']);
+});
+
+test('playback speeds scale presentation waits without changing the completed actions', async () => {
+  const runs = [];
+  for (const speed of [0.75, 2]) {
+    const h = stage({ search: `?demo&speed=${speed}` });
+    player(h).open(h.director);
+    assert.equal(h.get('#demoSpeed').value, String(speed));
+    h.get('#demoStartBtn').click();
+    await settle(h, () => finished(h), 600000);
+    assert.ok(finished(h));
+    runs.push({
+      duration: h.clock(),
+      actions: h.log.filter(([kind]) => ['click', 'change', 'input'].includes(kind)),
+    });
+  }
+  assert.ok(runs[0].duration > 2 * runs[1].duration);
+  assert.deepEqual(runs[0].actions, runs[1].actions);
 });
