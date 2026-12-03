@@ -8,7 +8,7 @@ const read = (filename) => readFileSync(join(__dirname, '..', filename), 'utf8')
 const source = read('js/appearance.js');
 const key = 'klabs-studio-appearance';
 
-function boot(storage = new Map(), { demo = false, outerRoot } = {}) {
+function boot(storage = new Map(), { demo = false, isolated = true, outerRoot } = {}) {
   const root = { dataset: {} }, meta = {}, current = {};
   const listeners = {};
   const buttons = Object.fromEntries(['dark', 'light'].map((value) => [value, {
@@ -18,7 +18,7 @@ function boot(storage = new Map(), { demo = false, outerRoot } = {}) {
     addEventListener: (event, callback) => { listeners[value] = callback; }
   }]));
   const window = {
-    KLABS_DEMO: { active: demo },
+    KLABS_DEMO: { active: demo, isolated, shielded: isolated },
     frameElement: outerRoot && { ownerDocument: { documentElement: outerRoot } },
     addEventListener: (event, callback) => { listeners[event] = callback; }
   };
@@ -61,14 +61,20 @@ test('Dark Carbon is default and user changes apply synchronously and persist on
   assert.equal(storage.size, 1);
 });
 
-test('demo only reads the appearance and Workshop frames track the parent without storage', () => {
+test('isolated demo theme changes stay on the demo page and Workshop frames follow them', () => {
   const storage = new Map([[key, 'light']]);
   const page = boot(storage, { demo: true });
   assert.equal(page.root.dataset.appearance, 'light');
-  assert.equal(page.listeners.light, undefined);
+  page.listeners.dark({ isTrusted: true });
+  assert.equal(page.root.dataset.appearance, 'light');
+  boot(storage, { demo: true, isolated: false }).listeners.dark({ isTrusted: false });
+  assert.equal(storage.get(key), 'light');
   const frame = boot(new Map([[key, 'dark']]), { outerRoot: page.root });
   assert.equal(frame.root.dataset.appearance, 'light');
-  delete page.root.dataset.appearance;
+  page.listeners.dark({ isTrusted: false });
+  assert.equal(page.current.textContent, 'Dark Carbon');
+  assert.equal(storage.get(key), 'light');
+  assert.equal(boot(storage).root.dataset.appearance, 'light');
   frame.listeners.observe();
   assert.equal(frame.root.dataset.appearance, undefined);
 });

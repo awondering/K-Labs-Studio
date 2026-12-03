@@ -40,7 +40,7 @@
  * through the same way inside their frames (ftap, fshow, funtil). Replay and chapters reload ?demo&tour=workshop&chapter=N. */
 (function () {
   "use strict";
-  const DEMO_BUILD = "build148-v335";
+  const DEMO_BUILD = "build148-v336";
   // Milliseconds. key: every typed character; beat: before and after every action, and between chapters; a caption is
   // read for captionBase + captionPerChar per character; scroll: reading down a document; view: the longest wait for a
   // control to come fully into view.
@@ -524,9 +524,90 @@
       ["fshow", THREAD, "section.card:not(.stage)", 2000],
     ] },
   ]);
-  const JOURNEYS = freeze({ rod: JOURNEY, components: COMPONENTS_JOURNEY, workshop: WORKSHOP_JOURNEY });
-  const CHAPTER_ATTRIBUTE = Object.freeze({ rod: "data-demo-chapter", components: "data-demo-components-chapter", workshop: "data-demo-workshop-chapter" });
-  const FINISHED_FOR = Object.freeze({ rod: FINISHED, components: FINISHED_COMPONENTS, workshop: FINISHED_WORKSHOP });
+  const settingsCard = (name) => `#settings${name}Card > summary`;
+  const SETTINGS_JOURNEY = freeze([
+    { title: "Business setup", steps: [
+      ["caption", "Open Settings to configure the fictional Harbourline workshop."],
+      ["tap", ".bottom-nav [data-nav=settingsScreen]"],
+      ["until", "#settingsScreen.active"],
+      ["tap", settingsCard("BusinessProfile")],
+      ["caption", "Your business name and contact details identify you on documents."],
+      ["caption", "Add your website and postal address if customers need them."],
+      ["show", "#settingsBusinessName", 900],
+      ["type", "#settingsBusinessPhone", "09 555 0176"],
+      ["show", "#settingsBusinessCountry", 900],
+      ["caption", "Upload or remove your logo here. The demo keeps the picker closed."],
+      ["caption", "Without a logo, documents use your business name."],
+      ["show", "#settingsBusinessLogoChoose", 900],
+      ["tap", settingsCard("PricingTax")],
+      ["caption", "Turn default tax on or off for new work."],
+      ["caption", "Enter the tax rate, name and optional registration number."],
+      ["tap", "#settingsTaxEnabled"],
+      ["tap", "#settingsTaxEnabled"],
+      ["type", "#settingsTaxRate", "15.5"],
+      ["show", "#settingsTaxName", 900],
+      ["show", "#settingsBusinessGstNumber", 900],
+      ["caption", "Set the default hourly rate used when you add labour."],
+      ["type", "#settingsDefaultLabourRate", "95"],
+      ["caption", "Choose the currency for new work. Existing jobs keep their currency."],
+      ["caption", "Changing the currency never converts amounts."],
+      ["select", "Currency", "AUD — Australian dollar", "#settingsPricingTaxCard"],
+      ["untilValue", "#settingsCurrency", "AUD"],
+      ["tap", settingsCard("PaymentDetails")],
+      ["caption", "Enter the payee name and bank account for bank transfers."],
+      ["caption", "Quotes show these details when both fields are filled."],
+      ["type", "#settingsPaymentAccountName", "Harbourline Rods"],
+      ["show", "#settingsPaymentAccountNumber", 900],
+      ["tap", settingsCard("QuoteNumbering")],
+      ["caption", "Set a prefix for future quotes."],
+      ["caption", "Studio assigns the next number for signed-in builders."],
+      ["type", "#settingsQuotePrefix", "HR-"],
+      ["show", "#settingsQuoteNextNumber", 900],
+      ["show", "#settingsQuoteNumberPreview", 1000],
+    ] },
+    { title: "Preferences", steps: [
+      ["tap", settingsCard("TrackStock")],
+      ["caption", "Track stock to see how many parts are on hand or committed to builds."],
+      ["tap", "#settingsTrackComponentStock"],
+      ["tap", settingsCard("EmailSignature")],
+      ["caption", "Turn off the Studio signature if your email app already adds one."],
+      ["tap", "#settingsEmailIncludeSignature"],
+      ["tap", settingsCard("MeasurementUnits")],
+      ["caption", "Choose millimetres, decimal inches or fractional inches."],
+      ["caption", "The way measurements display changes. The underlying sizes stay put."],
+      ["tap", "#settingsUnitsImperialDecimal"],
+      ["tap", "#settingsUnitsImperialFractional"],
+      ["tap", "#settingsUnitsMetric"],
+      ["tap", settingsCard("DateFormat")],
+      ["caption", "Choose how dates display. For example, 23 July is 23/07 or 07/23."],
+      ["tap", "#settingsDateFormatCard [data-settings-date-format='mm/dd/yyyy']"],
+      ["tap", settingsCard("Appearance")],
+      ["caption", "Switch between Dark Carbon and Light Titanium instantly."],
+      ["tap", "#studioAppearance [data-studio-appearance=dark]"],
+      ["untilText", "#settingsAppearanceCurrent", "Dark Carbon"],
+      ["hold", 1100],
+      ["tap", "#studioAppearance [data-studio-appearance=light]"],
+      ["untilText", "#settingsAppearanceCurrent", "Light Titanium"],
+      ["caption", "Studio remembers your theme on this device, including offline."],
+      ["caption", "Your own theme returns when you exit this demo."],
+    ] },
+    { title: "Recovery and account", steps: [
+      ["tap", settingsCard("Appearance")],
+      ["caption", "Open Local Data Recovery to find Export Studio Data."],
+      ["caption", "Export downloads a private copy of data on this device."],
+      ["caption", "In Account, use Your details to set your full name and country."],
+      ["caption", "Choose Save Details when you finish editing."],
+      ["caption", "Account shows your subscription status."],
+      ["caption", "Use Manage billing, when shown, for payment details or cancellation."],
+      ["caption", "Use Retry Sync in Account if Studio reports a sync problem."],
+      ["caption", "Use Log Out when you finish on a shared device."],
+      ["caption", "This demo leaves your account, subscription and device data alone."],
+    ] },
+  ]);
+  const FINISHED_SETTINGS = "That's Studio Settings. Replay or pick a chapter.";
+  const JOURNEYS = freeze({ rod: JOURNEY, components: COMPONENTS_JOURNEY, workshop: WORKSHOP_JOURNEY, settings: SETTINGS_JOURNEY });
+  const CHAPTER_ATTRIBUTE = Object.freeze({ rod: "data-demo-chapter", components: "data-demo-components-chapter", workshop: "data-demo-workshop-chapter", settings: "data-demo-settings-chapter" });
+  const FINISHED_FOR = Object.freeze({ rod: FINISHED, components: FINISHED_COMPONENTS, workshop: FINISHED_WORKSHOP, settings: FINISHED_SETTINGS });
   // The journey playing on this page: chosen on the introduction, or by ?tour= on Replay and the chapter controls.
   let tour = "rod";
   let journey = JOURNEY;
@@ -742,13 +823,13 @@
   }
   // Q24: a choice from one of Studio's lists (a component's Brand), made as a person makes it: tap the list's button,
   // then the option in Studio's own list sheet; the button then shows the choice.
-  const listButton = (field) => `#studioComponentDetails .studio-custom-select-trigger[aria-label^=${cssString(`${field}:`)}]`;
-  async function select(field, label) {
-    await tap(listButton(field));
+  const listButton = (field, scope) => `${scope} .studio-custom-select-trigger[aria-label^=${cssString(`${field}:`)}]`;
+  async function select(field, label, scope = "#studioComponentDetails") {
+    await tap(listButton(field, scope));
     const option = await waitFor(() => Array.from(document.querySelectorAll("#studioCustomSelectList [data-studio-select-option]"))
       .find((button) => visible(button) && button.textContent.trim() === label), `${label} in ${field}`);
     await tap(`#studioCustomSelectList [data-studio-select-option="${option.getAttribute("data-studio-select-option")}"]`);
-    await waitFor(() => document.querySelector(listButton(field))?.getAttribute("aria-label") === `${field}: ${label}`, `${field} showing ${label}`);
+    await waitFor(() => document.querySelector(listButton(field, scope))?.getAttribute("aria-label") === `${field}: ${label}`, `${field} showing ${label}`);
   }
   // Sets a component line's quantity by typing it into the line's own Quantity field. The line's +/- steppers stay
   // blocked in Demo Mode (js/supabase-client.js), so they are not used. Then the quantity is shown and the row closed again.
@@ -990,7 +1071,7 @@
     if (kind === "pick") return pick(a, b);
     if (kind === "choose") return tap(pickOption(a));
     if (kind === "pickQty") return setPick(a, b);
-    if (kind === "select") return select(a, b);
+    if (kind === "select") return select(a, b, step[3]);
     if (kind === "qty") return setQuantity(a, b);
     if (kind === "name") {
       const named = window.KLABS_UI?.nameCurrentBuild?.(a);
@@ -1051,7 +1132,7 @@
     window.location.replace(`${window.KLABS_DEMO.enterUrl()}${name !== "rod" && JOURNEYS[name] ? `&tour=${name}` : ""}&chapter=${chapter}`);
   }
   const requestedTour = () => {
-    const match = /(?:^|[?&])tour=(components|workshop)(?:&|$)/.exec(window.location.search || "");
+    const match = /(?:^|[?&])tour=(components|workshop|settings)(?:&|$)/.exec(window.location.search || "");
     return match ? match[1] : "rod";
   };
   function requestedChapter(name) {
@@ -1104,6 +1185,7 @@
     let started = false;
     const startComponents = byId("demoStartComponentsBtn");
     const startWorkshop = byId("demoStartWorkshopBtn");
+    const startSettings = byId("demoStartSettingsBtn");
     const begin = async (chapter, name = "rod") => {
       if (started) return;
       started = true;
@@ -1112,6 +1194,7 @@
       start.disabled = true;
       if (startComponents) startComponents.disabled = true;
       if (startWorkshop) startWorkshop.disabled = true;
+      if (startSettings) startSettings.disabled = true;
       intro.hidden = true;
       playerPanel.hidden = false;
       dock.setAttribute("data-player-open", "true");
@@ -1134,6 +1217,7 @@
     start.addEventListener("click", () => begin(1));
     if (startComponents) startComponents.addEventListener("click", () => begin(1, "components"));
     if (startWorkshop) startWorkshop.addEventListener("click", () => begin(1, "workshop"));
+    if (startSettings) startSettings.addEventListener("click", () => begin(1, "settings"));
     setMessage(RESTING);
     const requested = requestedTour();
     const chapter = requestedChapter(requested);
@@ -1148,7 +1232,7 @@
   }
 
   // messages: everything else the caption line can show (the browser test checks none of it is cut off either).
-  const MESSAGES = Object.freeze([PAUSED, FINISHED, FINISHED_COMPONENTS, FINISHED_WORKSHOP, STOPPED,
-    ...[JOURNEY, COMPONENTS_JOURNEY, WORKSHOP_JOURNEY].flatMap((steps) => steps.map((chapter, i) => skippingTo(chapter.title, i + 1)))]);
+  const MESSAGES = Object.freeze([PAUSED, FINISHED, FINISHED_COMPONENTS, FINISHED_WORKSHOP, FINISHED_SETTINGS, STOPPED,
+    ...Object.values(JOURNEYS).flatMap((steps) => steps.map((chapter, i) => skippingTo(chapter.title, i + 1)))]);
   window.KLABS_DEMO_PLAYER = Object.freeze({ open, build: DEMO_BUILD, journey: JOURNEY, journeys: JOURNEYS, pace: PACE, watchdog: WATCHDOG_MS, messages: MESSAGES });
 })();

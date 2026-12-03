@@ -21,7 +21,7 @@
      a blank Total Price, old payment buttons). If Studio's code is not this release, clear the cached files and reload
      once; if that does not help, say so plainly instead of showing a half-working screen. */
   (function () {
-    var BUILD = 'build148-v335';
+    var BUILD = 'build148-v336';
     window.KLABS_SHELL_BUILD = BUILD;
     function notice(text) {
       var show = function () {
@@ -1207,19 +1207,6 @@
 
     <section class="screen" id="settingsScreen">
       <div class="screen-head"><h1>Studio Settings</h1><p class="subtle">Configure pricing, units, and date format.</p></div>
-      <details class="settings-card settings-preference-card settings-disclosure" id="settingsAppearanceCard">
-        <summary class="settings-disclosure__summary">
-          <span class="settings-disclosure__copy">
-            <span class="settings-disclosure__title" id="settingsAppearanceLabel">Appearance</span>
-            <span class="settings-disclosure__hint" id="settingsAppearanceCurrent">Dark Carbon</span>
-          </span>
-          <b class="settings-disclosure__chevron" aria-hidden="true">▾</b>
-        </summary>
-        <div id="studioAppearance" class="settings-choice-row settings-segmented" role="group" aria-labelledby="settingsAppearanceLabel">
-          <button class="ghost-action settings-choice-button" type="button" data-studio-appearance="dark" aria-pressed="true">Dark Carbon</button>
-          <button class="ghost-action settings-choice-button" type="button" data-studio-appearance="light" aria-pressed="false">Light Titanium</button>
-        </div>
-      </details>
       <details class="settings-card settings-preference-card settings-disclosure" id="settingsBusinessProfileCard">
         <summary class="settings-disclosure__summary">
           <span class="settings-disclosure__copy">
@@ -1392,6 +1379,19 @@
         <div class="settings-context-actions"><button id="settingsDateFormatSaveBtn" class="ghost-action settings-context-action settings-save-btn is-saved" type="button" hidden>✓ SAVED</button></div>
       </details>
 
+      <details class="settings-card settings-preference-card settings-disclosure" id="settingsAppearanceCard">
+        <summary class="settings-disclosure__summary">
+          <span class="settings-disclosure__copy">
+            <span class="settings-disclosure__title" id="settingsAppearanceLabel">Appearance</span>
+            <span class="settings-disclosure__hint" id="settingsAppearanceCurrent">Dark Carbon</span>
+          </span>
+          <b class="settings-disclosure__chevron" aria-hidden="true">▾</b>
+        </summary>
+        <div id="studioAppearance" class="settings-choice-row settings-segmented" role="group" aria-labelledby="settingsAppearanceLabel">
+          <button class="ghost-action settings-choice-button" type="button" data-studio-appearance="dark" aria-pressed="true">Dark Carbon</button>
+          <button class="ghost-action settings-choice-button" type="button" data-studio-appearance="light" aria-pressed="false">Light Titanium</button>
+        </div>
+      </details>
       <details class="settings-card settings-preference-card settings-disclosure" id="settingsRecoveryCard">
         <summary class="settings-disclosure__summary">
           <span class="settings-disclosure__copy">
@@ -1659,16 +1659,18 @@
       <p>Studio works through a real job on its own screens, as a rod builder would: from a new enquiry, the rod specification, parts, labour and live pricing to the customer quote, the deposit, the workshop, the final payment and the invoice.</p>
       <p>Or watch the Components Library: a new component, a Fuji guide family in seven sizes with their own prices, then a guide set added to a job.</p>
       <p>Or the Workshop tools: guide spacing and spiral layouts, grip wraps, diameter conversions, the KR guide layout and a thread design, worked out live.</p>
+      <p>Or explore Settings for your business, pricing, display, and account.</p>
       <p>You watch while the demonstration does the tapping and typing. Pause, replay or jump to a chapter at any time. The customer and business are fictional, and nothing is saved or sent.</p>
       <div class="demo-intro__actions">
         <button id="demoStartBtn" type="button" class="primary-action demo-intro__start">BUILD A ROD</button>
         <button id="demoStartComponentsBtn" type="button" class="primary-action demo-intro__start">COMPONENTS LIBRARY</button>
         <button id="demoStartWorkshopBtn" type="button" class="primary-action demo-intro__start">WORKSHOP TOOLS</button>
+        <button id="demoStartSettingsBtn" type="button" class="primary-action demo-intro__start">SETTINGS</button>
         <button id="demoIntroExitBtn" type="button" class="ghost-action demo-intro__exit">Exit demo</button>
       </div>
     </div>
   </section>
-  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v335" hidden>
+  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v336" hidden>
     <div class="demo-dock__bar" role="status">
       <strong class="demo-dock__tag">DEMO</strong>
       <span id="demoModeMessage" class="demo-dock__message">Fictional data. Nothing here is saved, sent or synced.</span>
@@ -1713,6 +1715,11 @@
           <li><button type="button" class="demo-player__chapter" data-demo-workshop-chapter="6" aria-label="Chapter 6: Diameter"><b>6</b><span>Diameter</span></button></li>
           <li><button type="button" class="demo-player__chapter" data-demo-workshop-chapter="7" aria-label="Chapter 7: KR layout"><b>7</b><span>KR layout</span></button></li>
           <li><button type="button" class="demo-player__chapter" data-demo-workshop-chapter="8" aria-label="Chapter 8: Thread design"><b>8</b><span>Thread design</span></button></li>
+        </ol>
+        <ol class="demo-player__chapters" aria-label="Chapters" data-demo-tour-chapters="settings" hidden>
+          <li><button type="button" class="demo-player__chapter" data-demo-settings-chapter="1" aria-label="Chapter 1: Business setup"><b>1</b><span>Business setup</span></button></li>
+          <li><button type="button" class="demo-player__chapter" data-demo-settings-chapter="2" aria-label="Chapter 2: Preferences"><b>2</b><span>Preferences</span></button></li>
+          <li><button type="button" class="demo-player__chapter" data-demo-settings-chapter="3" aria-label="Chapter 3: Recovery and account"><b>3</b><span>Recovery and account</span></button></li>
         </ol>
         <button id="demoPlayerExitBtn" type="button" class="ghost-action demo-player__exit">Exit demo</button>
       </div>
