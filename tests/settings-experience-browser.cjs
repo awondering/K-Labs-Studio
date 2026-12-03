@@ -40,20 +40,27 @@ async function open(browser, viewport) {
 }
 
 async function showAccount(page) {
+  // Wait for the real public entry to settle before presenting the synthetic Account fixture.
+  // The public entry lives inside Home, so the screen switch below hides it.
+  await page.locator('#publicExploreBtn').waitFor({ state: 'visible' });
   await page.evaluate(() => {
-    for (const id of ['authScreen', 'accountAccessScreen', 'publicEntryScreen']) {
-      document.getElementById(id).style.display = 'none';
-    }
+    const required = (id) => {
+      const element = document.getElementById(id);
+      if (!element) throw new Error(`Account verification requires #${id}`);
+      return element;
+    };
+    required('authScreen').style.display = 'none';
+    required('accountAccessScreen').hidden = true;
     document.body.classList.remove('klabs-auth-resolving', 'klabs-logged-out', 'klabs-entry-choice');
-    document.getElementById('app').style.display = 'block';
+    required('app').style.display = '';
     document.querySelectorAll('.screen.active').forEach((screen) => screen.classList.remove('active'));
-    document.getElementById('settingsScreen').classList.add('active');
-    document.getElementById('settingsAccountEmail').textContent = 'sam@example.com';
-    const form = document.getElementById('settingsProfileForm');
+    required('settingsScreen').classList.add('active');
+    required('settingsAccountEmail').textContent = 'sam@example.com';
+    const form = required('settingsProfileForm');
     form.hidden = false;
-    form.querySelector('#settingsProfileName').value = 'Sam Rivers';
-    form.querySelector('#settingsProfileCountry').value = 'New Zealand';
-    const billing = document.getElementById('settingsBillingPanel');
+    required('settingsProfileName').value = 'Sam Rivers';
+    required('settingsProfileCountry').value = 'New Zealand';
+    const billing = required('settingsBillingPanel');
     billing.parentElement.hidden = false;
     window.KLABS_BILLING.render(billing, {
       access: { access_state: 'paid', can_write: true },
