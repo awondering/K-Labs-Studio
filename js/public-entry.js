@@ -21,7 +21,7 @@
   // js/demo-director.js) carries this build. If any of them is an older cached copy, nothing is shown: the page asks
   // the service worker for the new version and reloads once (?demo&fresh=1); still mixed after that, the visitor goes
   // back to the public entry with the usual notice.
-  const DEMO_BUILD = "build148-v339";
+  const DEMO_BUILD = "build148-v340";
   const DEMO_FRESH_PARAM = "fresh";
   // An unreachable server (weak signal, Wi-Fi without internet) must not hold the launch screen for the platform's
   // own long network timeout; after this the cached entitlement is used, exactly as when offline. 3 s is more than ten
@@ -111,7 +111,6 @@
     } catch (error) {
       console.warn("[K-Labs Studio] Could not restore the blocked-account notice:", error);
     }
-    window.KLABS_ANALYTICS?.landing?.();
   }
 
   function showAuth(destination) {
@@ -766,6 +765,10 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    if (!window.KLABS_DEMO?.active) {
+      // Discard the preference and identifier left by v339 on this device.
+      try { window.localStorage.removeItem("klabs-studio-analytics-v1"); } catch { /* Storage may be disabled. */ }
+    }
     window.addEventListener("online", () => {
       if (window.KLABS_ACCESS_STATE?.offline) window.location.reload();
       else verifyCurrentAccountBlock();

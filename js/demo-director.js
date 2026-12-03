@@ -40,7 +40,7 @@
  * through the same way inside their frames (ftap, fshow, funtil). Replay and chapters reload ?demo&tour=workshop&chapter=N. */
 (function () {
   "use strict";
-  const DEMO_BUILD = "build148-v339";
+  const DEMO_BUILD = "build148-v340";
   // Milliseconds. key: every typed character; beat: before and after every action, and between chapters; a caption is
   // read for captionBase + captionPerChar per character; scroll: reading down a document; view: the longest wait for a
   // control to come fully into view.
@@ -1261,7 +1261,6 @@
       if (started) return;
       started = true;
       setTour(name);
-      window.KLABS_ANALYTICS?.demoStart?.(tour);
       showChapterRow();
       start.disabled = true;
       if (startComponents) startComponents.disabled = true;
@@ -1277,7 +1276,6 @@
         await play(director, chapter - 1);
         showChapter(journey.length);
         setCaption(FINISHED_FOR[tour]);
-        if (chapter === 1) window.KLABS_ANALYTICS?.demoComplete?.(tour);
       } catch (error) {
         halted = true;
         console.warn("[K-Labs Studio] The demonstration stopped:", error);

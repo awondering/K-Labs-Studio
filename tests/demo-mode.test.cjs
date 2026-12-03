@@ -291,7 +291,7 @@ test('Q18: fails safe if a sync or administration module appears while opening',
 
 test('Q18: demo page wiring - no Supabase client, no sign-in restore, no service worker; the guard script runs first', () => {
   const scripts = [...html.matchAll(/<script src="([^"]+)"(?: defer)?><\/script>/g)].map((m) => m[1]);
-  assert.deepEqual(scripts.slice(0, 3), ['js/appearance.js', 'js/studio-analytics.js', 'js/demo-mode.js'], 'only appearance and consent snapshot precede the demo guard');
+  assert.deepEqual(scripts.slice(0, 2), ['js/appearance.js', 'js/demo-mode.js'], 'only appearance precedes the demo guard');
   assert.match(clientSource, /window\.KLABS_SUPABASE_CLIENT = window\.KLABS_DEMO\?\.active \? null : window\.supabase\.createClient\(/);
   const ready = clientSource.slice(clientSource.indexOf('document.addEventListener("DOMContentLoaded"'));
   // Demo Mode returns before any sign-in restore or emailed-link handling (Q43 moved the restore into klabsRestoreSession).

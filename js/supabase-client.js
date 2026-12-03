@@ -625,11 +625,6 @@ async function klabsSignUp() {
       return;
     }
 
-    // A duplicate with an obfuscated user has no identities. Keep the same message in either case.
-    if (Array.isArray(data?.user?.identities) && data.user.identities.length > 0) {
-      window.KLABS_ANALYTICS?.signup?.();
-    }
-
     document.getElementById("signUpPassword").value = "";
     document.getElementById("signUpConfirm").value = "";
 
