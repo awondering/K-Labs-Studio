@@ -83,6 +83,30 @@ async function main() {
         assert.equal(await page.locator('#studioAppearance').isVisible(), false);
         assert.deepEqual(await metrics(appearance), await metrics(business));
         await page.screenshot({ path: path.join(out, `${size}-${theme}-settings.png`), animations: 'disabled' });
+        const account = page.locator('#settingsAccountCard');
+        await account.evaluate((card) => {
+          const form = card.querySelector('#settingsProfileForm');
+          form.hidden = false;
+          form.querySelector('#settingsProfileName').value = 'Sam Rivers';
+          form.querySelector('#settingsProfileCountry').value = 'New Zealand';
+          const billing = card.querySelector('#settingsBillingPanel');
+          billing.parentElement.hidden = false;
+          window.KLABS_BILLING.render(billing, {
+            access: { access_state: 'paid' },
+            sub: { status: 'active', stripe_customer_id: 'cus_synthetic', plan: 'monthly' },
+          });
+        });
+        await account.locator('summary').click();
+        assert.deepEqual(await account.locator('#settingsBillingPanel').evaluate((panel) => {
+          const style = getComputedStyle(panel);
+          return [style.display, style.paddingBlockStart, style.paddingBlockEnd];
+        }), ['grid', '0px', '0px']);
+        for (const control of await account.locator('button:visible, input:visible').all()) {
+          assert.ok((await control.boundingBox()).height >= 44, await control.getAttribute('id'));
+        }
+        const accountFits = await account.evaluate((card) => card.scrollWidth <= card.clientWidth + 1);
+        assert.ok(accountFits, `${size} ${theme} Account card fits the viewport`);
+        await page.screenshot({ path: path.join(out, `${size}-${theme}-account.png`), animations: 'disabled' });
         await page.goto(`${origin}/kr-guide-layout/index.html`);
         const rod = page.locator('.rr-rod [aria-pressed="true"]');
         await rod.waitFor();
@@ -104,7 +128,7 @@ async function main() {
       }
       await context.close();
     }
-    console.log(`Saved eight appearance screenshots in ${out}`);
+    console.log(`Saved Settings, Account and Workshop screenshots in ${out}`);
   } finally {
     await browser?.close();
     await new Promise((resolve) => server.close(resolve));

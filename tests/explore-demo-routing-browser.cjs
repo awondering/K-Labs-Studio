@@ -131,7 +131,7 @@ async function run() {
         await t.page.click('#publicExploreBtn');
         await demoIntro(t.page);
         const v = await t.page.evaluate(() => ({ url: location.search, choices: [...document.querySelectorAll('.demo-intro__start')].map((b) => b.textContent), explore: !!document.getElementById('exploreDemoScreen') }));
-        ck(`${size}: signed out - Explore Studio opens the scripted Demo Mode`, v.url === '?demo' && v.choices.length === 3 && !v.explore && !(await sideways(t.page)) && t.errors.length === 0, [v, t.errors]);
+        ck(`${size}: signed out - Explore Studio opens the scripted Demo Mode`, v.url === '?demo' && v.choices.join('|') === 'ROD STUDIO|WORKSHOP|BUSINESS SETTINGS' && !v.explore && !(await sideways(t.page)) && t.errors.length === 0, [v, t.errors]);
         await t.context.close();
       }
 
@@ -159,7 +159,7 @@ async function run() {
           sb: window.KLABS_SUPABASE_CLIENT == null ? 'none' : 'client', access: window.KLABS_ACCESS_STATE?.access_state, isolated: window.KLABS_DEMO?.isolated,
           choices: [...document.querySelectorAll('.demo-intro__start')].map((b) => b.textContent),
         }), Object.keys(PRIVATE));
-        ck(`${size}: ${label} - Explore Studio opens the same scripted Demo Mode`, demo.url === '?demo' && demo.choices.join('|') === 'BUILD A ROD|COMPONENTS LIBRARY|WORKSHOP TOOLS', demo);
+        ck(`${size}: ${label} - Explore Studio opens the same scripted Demo Mode`, demo.url === '?demo' && demo.choices.join('|') === 'ROD STUDIO|WORKSHOP|BUSINESS SETTINGS', demo);
         ck(`${size}: ${label} - the demonstration cannot read the account's session or records and has no Supabase client`,
           demo.reads.every((v) => v === null) && demo.sb === 'none' && demo.access === 'demo' && demo.isolated === true, demo);
         if (size === 'iPhone 13') {
