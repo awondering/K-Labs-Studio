@@ -16,13 +16,14 @@
   const accessCard = byId("settingsAdminEntry");
   const adminScreen = byId("adminAccessScreen");
   const inviteCountry = byId("adminInviteCountry");
-  if (inviteCountry) {
-    for (const { code, name } of window.KLABS_PROFILE?.COUNTRIES || []) {
-      const option = document.createElement("option");
-      option.value = code;
-      option.textContent = name;
-      inviteCountry.append(option);
-    }
+  const inviteCountryList = byId("adminInviteCountryList");
+  const inviteCountryPicker = inviteCountry && inviteCountryList
+    ? window.KLABS_PROFILE?.attachPicker(inviteCountry, inviteCountryList, "")
+    : null;
+
+  function clearInviteCountry() {
+    inviteCountryPicker?.set("");
+    inviteCountryPicker?.close();
   }
 
   function setText(id, value) {
@@ -91,11 +92,12 @@
     [
       "adminBuilderSearch", "adminComplimentaryExpiry", "adminComplimentaryReason",
       "adminTrialExpiry", "adminTrialReason", "adminRevokeReason",
-      "adminInviteName", "adminInviteEmail", "adminInviteCountry", "adminInviteReason", "adminBlockReason", "adminUnblockReason",
+      "adminInviteName", "adminInviteEmail", "adminInviteReason", "adminBlockReason", "adminUnblockReason",
       "adminDeleteEmailConfirm", "adminDeleteReason"
     ].forEach((id) => {
       if (byId(id)) byId(id).value = "";
     });
+    clearInviteCountry();
     if (byId("adminStatusPicker")) byId("adminStatusPicker").open = false;
     ["adminAccessError", "adminBuilderListStatus", "adminAuditStatus", "adminChangeStatus", "adminNotificationStatus"].forEach((id) => setStatus(id, ""));
     if (document.querySelector(".screen.active")?.id === "adminAccessScreen") {
@@ -523,19 +525,28 @@
     event.preventDefault();
     const form = event.currentTarget;
     if (!form.reportValidity()) return;
+    const countryCode = inviteCountryPicker?.value || "";
+    if (inviteCountry.value.trim() && !countryCode) {
+      setStatus("adminInviteStatus", "Choose a country from the list or leave it blank.");
+      inviteCountry.focus();
+      return;
+    }
     const button = byId("adminInviteBtn");
     setStatus("adminInviteStatus", "");
     return performOwnerAction(button, {
       action: "invite",
       email: byId("adminInviteEmail").value,
       fullName: byId("adminInviteName").value,
-      countryCode: inviteCountry.value,
+      countryCode,
       reason: byId("adminInviteReason").value.trim()
     }, "", "Invitation sent. Trial access remains inactive until the builder explicitly starts it.")
       .then(() => {
         if (!state.owner) return;
         const message = byId("adminChangeStatus").textContent;
-        if (/^Invitation sent\./.test(message)) form.reset();
+        if (/^Invitation sent\./.test(message)) {
+          form.reset();
+          clearInviteCountry();
+        }
         setStatus("adminInviteStatus", message);
       });
   });

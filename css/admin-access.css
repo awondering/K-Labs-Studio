@@ -76,7 +76,7 @@
   border-radius:8px;
   background:linear-gradient(145deg,var(--appearance-panel,rgba(18,22,24,.92)),var(--appearance-panel,rgba(8,10,11,.96)));
 }
-.admin-invite-form>div{
+.admin-invite-form>div:first-child{
   grid-column:1/-1;
 }
 .admin-invite-form strong,
@@ -91,6 +91,7 @@
   font-size:11px;
   line-height:1.45;
 }
+.admin-invite-form>.country-picker,
 .admin-invite-form label{
   display:grid;
   gap:7px;
@@ -99,7 +100,7 @@
   font-size:11px;
   font-weight:700;
 }
-.admin-invite-form :is(input,select){
+.admin-invite-form input{
   box-sizing:border-box;
   width:100%;
   min-height:44px;
@@ -163,7 +164,7 @@
 }
 .admin-access-search input:focus,
 .admin-access-filter select:focus,
-.admin-invite-form :is(input,select):focus,
+.admin-invite-form input:focus,
 .admin-action-card input:focus,
 .admin-action-card select:focus,
 .admin-action-card textarea:focus{
@@ -475,7 +476,7 @@
 @media (max-width:520px){
   .admin-access-screen{padding-inline:2px}
   .admin-invite-form{grid-template-columns:minmax(0,1fr);gap:10px}
-  .admin-invite-form>div,.admin-invite-form .admin-access-status{grid-column:auto}
+  .admin-invite-form>div:first-child,.admin-invite-form .admin-access-status{grid-column:auto}
   .admin-access-toolbar{grid-template-columns:minmax(0,1fr)}
   .admin-access-search{grid-template-columns:minmax(0,1fr) 88px}
   .admin-builder-detail{padding:12px}
