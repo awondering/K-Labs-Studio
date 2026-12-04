@@ -16260,14 +16260,16 @@ function emailInvoicePreview(sheet, openDraft){
     return window.KLABS_INVOICE_PDF.share(context.source,{downloadOnly:context.downloadOnly,title:subject,text:body}).then((result)=>{
       if(sheet.hidden || sheet.invoiceEmail!==context)return;
       if(result==='downloaded'){
-        status.textContent='Save the PDF, then attach it to the email draft before sending.';
+        status.textContent='PDF download started. Open the email draft and attach the PDF before sending.';
         draftButton.hidden=false;
+      }else if(result==='cancelled'){
+        context.downloadOnly=true;
+        status.textContent='Sharing did not complete. Select Email Invoice again to download the PDF and prepare a draft.';
       }
     }).catch(()=>{
       if(sheet.hidden || sheet.invoiceEmail!==context)return;
       context.downloadOnly=true;
-      button.textContent='Download Invoice PDF';
-      status.textContent='File sharing failed. Download the PDF to attach it manually.';
+      status.textContent='File sharing failed. Select Email Invoice again to download the PDF and prepare a draft.';
     }).finally(()=>{
       if(sheet.invoiceEmail===context)button.disabled=false;
     });
@@ -16291,11 +16293,14 @@ function shareInvoicePreviewPdf(sheet, button){
     return window.KLABS_INVOICE_PDF.share(preview.source,{downloadOnly:preview.downloadOnly}).then((result)=>{
       if(sheet.hidden || sheet.invoicePdf!==preview)return;
       if(result==='downloaded')status.textContent='PDF download started.';
+      else if(result==='cancelled'){
+        preview.downloadOnly=true;
+        status.textContent='Sharing did not complete. Select Share PDF again to download it.';
+      }
     }).catch(()=>{
       if(sheet.hidden || sheet.invoicePdf!==preview)return;
       preview.downloadOnly=true;
-      button.textContent='Download PDF';
-      status.textContent='File sharing failed. Download the PDF instead.';
+      status.textContent='File sharing failed. Select Share PDF again to download it.';
     }).finally(()=>{
       if(sheet.invoicePdf===preview)button.disabled=false;
     });
@@ -20241,7 +20246,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('focus',()=>{refreshServerQuoteCounter();});
 // Q33 production fix: the release this code belongs to. index.html compares it with its own release the moment KLABS_UI is set.
-window.KLABS_UI_BUILD='build148-v354';
+window.KLABS_UI_BUILD='build148-v355';
 // An older page (before v279) has no such check; it names its release on the demo bar. Older page + this code: reload the whole release.
 (function checkShellRelease(){
   if(window.KLABS_SHELL_BUILD)return;
