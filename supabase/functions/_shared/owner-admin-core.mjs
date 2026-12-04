@@ -2,6 +2,7 @@ import { buildAccessEmail, sendWithResend } from "./access-email.mjs";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const COUNTRY_NAMES = new Intl.DisplayNames(["en"], { type: "region", fallback: "none" });
 const LONG_BAN_DURATION = "876000h";
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -189,7 +190,16 @@ export function createOwnerAdminHandler({
       switch (body.action) {
         case "invite": {
           const email = normalizeEmail(body.email);
-          const reason = requiredReason(body.reason);
+          const fullName = typeof body.fullName === "string" ? body.fullName.trim().replace(/\s+/g, " ") : "";
+          const country = typeof body.countryCode === "string" ? body.countryCode.trim().toUpperCase() : "";
+          const reason = typeof body.reason === "string" ? body.reason.trim() : "";
+          if (fullName.length > 120 || (fullName && !/\p{L}/u.test(fullName))) {
+            return response(400, { error: "Enter a name of up to 120 characters or leave it blank." });
+          }
+          if (country && (!/^[A-Z]{2}$/.test(country) || country === "ZZ" || !COUNTRY_NAMES.of(country))) {
+            return response(400, { error: "Choose a valid country or leave it blank." });
+          }
+          if (reason.length > 500) return response(400, { error: "Enter an invitation reason of up to 500 characters." });
           if (!EMAIL_PATTERN.test(email) || email.length > 254) {
             return response(400, { error: "Enter a valid email address." });
           }
@@ -205,7 +215,11 @@ export function createOwnerAdminHandler({
           if (permitError || !permit) return response(503, { error: "Could not prepare the invitation. Try again shortly." });
           const { data, error } = await serviceClient.auth.admin.inviteUserByEmail(email, {
             redirectTo: publicAppUrl,
-            data: { klabs_invitation_permit: permit }
+            data: {
+              klabs_invitation_permit: permit,
+              ...(fullName ? { full_name: fullName, invitation_first_name: fullName.split(" ")[0] } : {}),
+              ...(country ? { country_code: country } : {})
+            }
           });
           if (error || !data?.user?.id) {
             console.error("[owner-admin] Invitation could not be sent.");
@@ -241,7 +255,7 @@ export function createOwnerAdminHandler({
             console.error("[owner-admin] Invitation sent but eligibility could not be verified:", error);
           }
           try {
-            await record(data.user.id, "invite_builder", {}, inviteState, reason);
+            await record(data.user.id, "invite_builder", {}, inviteState, reason || "Owner invitation (no reason provided).");
           } catch (error) {
             console.error("[owner-admin] Invitation sent but audit recording failed:", error);
             return response(502, { error: "The invitation was sent, but its audit record could not be saved. Review the audit before retrying." });

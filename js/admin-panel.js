@@ -15,6 +15,15 @@
   const byId = (id) => document.getElementById(id);
   const accessCard = byId("settingsAdminEntry");
   const adminScreen = byId("adminAccessScreen");
+  const inviteCountry = byId("adminInviteCountry");
+  if (inviteCountry) {
+    for (const { code, name } of window.KLABS_PROFILE?.COUNTRIES || []) {
+      const option = document.createElement("option");
+      option.value = code;
+      option.textContent = name;
+      inviteCountry.append(option);
+    }
+  }
 
   function setText(id, value) {
     const element = byId(id);
@@ -82,7 +91,7 @@
     [
       "adminBuilderSearch", "adminComplimentaryExpiry", "adminComplimentaryReason",
       "adminTrialExpiry", "adminTrialReason", "adminRevokeReason",
-      "adminInviteEmail", "adminInviteReason", "adminBlockReason", "adminUnblockReason",
+      "adminInviteName", "adminInviteEmail", "adminInviteCountry", "adminInviteReason", "adminBlockReason", "adminUnblockReason",
       "adminDeleteEmailConfirm", "adminDeleteReason"
     ].forEach((id) => {
       if (byId(id)) byId(id).value = "";
@@ -519,17 +528,15 @@
     return performOwnerAction(button, {
       action: "invite",
       email: byId("adminInviteEmail").value,
+      fullName: byId("adminInviteName").value,
+      countryCode: inviteCountry.value,
       reason: byId("adminInviteReason").value.trim()
     }, "", "Invitation sent. Trial access remains inactive until the builder explicitly starts it.")
       .then(() => {
         if (!state.owner) return;
-        if (/^Invitation sent\./.test(byId("adminChangeStatus").textContent)) {
-          byId("adminInviteEmail").value = "";
-          byId("adminInviteReason").value = "";
-          setStatus("adminInviteStatus", byId("adminChangeStatus").textContent);
-        } else {
-          setStatus("adminInviteStatus", byId("adminChangeStatus").textContent);
-        }
+        const message = byId("adminChangeStatus").textContent;
+        if (/^Invitation sent\./.test(message)) form.reset();
+        setStatus("adminInviteStatus", message);
       });
   });
 

@@ -35,6 +35,7 @@
           <tr>
             <td class="kl-card" bgcolor="#0d1012" style="background-color:#0d1012;border:1px solid #242a2d;border-radius:16px;padding:36px 34px;">
               <h1 style="margin:0 0 18px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:24px;line-height:1.3;font-weight:600;color:#f1eee7;">You’re invited</h1>
+              <p style="margin:0 0 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:16px;line-height:1.6;color:#ddd6c9;">{{ if .Data.invitation_first_name }}Hi {{ .Data.invitation_first_name }},{{ else }}Hello,{{ end }}</p>
               <p style="margin:0 0 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:16px;line-height:1.6;color:#ddd6c9;">You’ve been invited to join K-Labs Studio, the custom rod building suite, as <span style="color:#f1eee7;word-break:break-word;overflow-wrap:anywhere;">{{ .Email }}</span>.</p>
               <table role="presentation" class="kl-button" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 12px;border-collapse:separate;">
                 <tr>

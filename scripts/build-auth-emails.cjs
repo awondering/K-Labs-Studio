@@ -63,11 +63,12 @@ const TEMPLATES = [
     subject: 'You’re invited to K-Labs Studio',
     preheader: 'Accept your invitation and create your password.',
     heading: 'You’re invited',
-    paragraphs: [`You’ve been invited to join K-Labs Studio, the custom rod building suite, as ${addr('.Email')}.`],
+    paragraphs: ['{{ if .Data.invitation_first_name }}Hi {{ .Data.invitation_first_name }},{{ else }}Hello,{{ end }}',
+      `You’ve been invited to join K-Labs Studio, the custom rod building suite, as ${addr('.Email')}.`],
     action: { label: 'Accept invitation', note: 'The button opens Studio, where you create your password to finish setting up your account.', recovery: 'If this invitation has expired, ask the person who invited you to send a new invitation.' },
     security: 'If you weren’t expecting this invitation, you can ignore this email.',
     reason: 'You received this email because an invitation to K-Labs Studio was sent to this address.',
-    variables: ['.TokenHash', '.Email'],
+    variables: ['.TokenHash', '.Email', '.Data.invitation_first_name'],
   },
   {
     file: 'change-email.html', actionType: 'email_change', dashboard: 'Change email address', subjectField: 'mailer_subjects_email_change', contentField: 'mailer_templates_email_change_content',
@@ -215,6 +216,9 @@ ${rows}
   Reset, invite, change email and magic link point to Studio with a Supabase token hash in the URL fragment.
   Studio clears the fragment and waits for Continue before sending it to Supabase for verification.
   Legacy emails remain supported during rollout. Reauthentication still uses a code.
+- For the v358 invitation refinement, deploy only the updated \`owner-admin\` function first and preserve its JWT setting.
+  Update only the **Invite user** message body with **invite-user.html** and keep its subject. Then release the web build.
+  Verify one email-only invitation and one with a name and country using owner-controlled addresses.
 - Supabase shares Email OTP expiry across these flows. Verify the dashboard value and stay within the provider limit.
   The templates describe expiry without promising a duration that could differ from the dashboard.
 - One image: the canonical K-Labs Studio mark, hosted at ${LOGO_URL} (from \`assets/logo.svg\`). Deploy Studio
