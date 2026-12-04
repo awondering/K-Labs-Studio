@@ -129,14 +129,22 @@ async function main() {
     const emailPdf = await sharedPdf('email');
     assert.equal(emailPdf.name, result.name);
     assert.equal(emailPdf.text, result.text, 'Email shares the same customer PDF as the PDF action');
-    await page.evaluate(() => { navigator.canShare = () => false; });
+    await page.evaluate(() => {
+      window.originalPdfShare = navigator.share;
+      navigator.share = () => Promise.reject(new DOMException('No share target', 'AbortError'));
+    });
+    await page.locator('[data-invoice-preview-action="email"]').click();
+    await page.waitForFunction(() => document.querySelector('.invoice-preview__email-status')
+      .textContent.includes('Select Email Invoice again'));
+    assert.ok(await page.locator('[data-invoice-preview-action="email-draft"]').isHidden());
     const downloadEvent = page.waitForEvent('download');
     await page.locator('[data-invoice-preview-action="email"]').click();
     const downloaded = await downloadEvent;
     assert.equal(downloaded.suggestedFilename(), emailPdf.name);
-    assert.match(await page.locator('.invoice-preview__email-status').textContent(), /attach it to the email draft/);
+    assert.match(await page.locator('.invoice-preview__email-status').textContent(), /attach the PDF before sending/);
     assert.ok(await page.locator('[data-invoice-preview-action="email-draft"]').isVisible());
     await page.evaluate(() => {
+      navigator.share = window.originalPdfShare;
       navigator.canShare = ({ files }) => files[0].type === 'application/pdf';
       Object.defineProperty(navigator, 'standalone', { configurable: true, value: true });
     });

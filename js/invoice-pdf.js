@@ -234,7 +234,12 @@
       const statement = requireText(copy, '.invoice-document__heading h3') === 'Payment Statement';
       const file = copy.getAttribute('data-invoice-file') || '';
       const name = !draft && /^[A-Za-z0-9-]+$/.test(file) ? `${file}.pdf` : statement ? 'Payment-Statement.pdf' : draft ? 'Draft-Invoice.pdf' : 'Invoice.pdf';
-      prepared = { markup, blob, name, file: typeof File === 'function' ? new File([blob], name, { type: 'application/pdf' }) : null };
+      let shareFile = null;
+      if (typeof File === 'function') {
+        try { shareFile = new File([blob], name, { type: 'application/pdf' }); }
+        catch { /* The prepared Blob is still available for download. */ }
+      }
+      prepared = { markup, blob, name, file: shareFile };
       buttons.forEach((button) => { button.disabled = false; });
     }).catch((error) => {
       if (serial !== generation) return;
@@ -257,8 +262,13 @@
       catch { /* File sharing is unavailable. Offer the download instead. */ }
     }
     if (shareable) {
-      return navigator.share(shareData).then(() => 'shared', (error) => {
-        if (error.name === 'AbortError') return 'cancelled';
+      // Invoke native sharing in the click gesture. Normalize synchronous browser errors
+      // into the same recovery path as a rejected share promise.
+      let handingOff;
+      try { handingOff = navigator.share(shareData); }
+      catch (error) { handingOff = Promise.reject(error); }
+      return Promise.resolve(handingOff).then(() => 'shared', (error) => {
+        if (error?.name === 'AbortError') return 'cancelled';
         throw error;
       });
     }
