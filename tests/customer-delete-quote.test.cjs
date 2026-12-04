@@ -103,3 +103,25 @@ test('Confirmation stacks above the customer sheet with 44px targets and focus r
   assert.match(functionSource('openConfirmDialog'),/document\.body\.appendChild\(confirmSheetEl\)/);
   assert.match(functionSource('closeConfirmDialog'),/opener\.focus/);
 });
+
+test('customer document preview keeps one close target outside its scrolling body',()=>{
+  const listeners={};
+  const sheet={addEventListener:(type,handler)=>{listeners[type]=handler;}};
+  const calls=[];
+  const context=vm.createContext({
+    $:()=>null,
+    document:{createElement:()=>sheet,body:{appendChild:()=>{}}},
+    closeViewQuote:()=>calls.push('close'),
+    emailCurrentQuote:({fromPreview})=>calls.push(fromPreview?'email':'unexpected')
+  });
+  vm.runInContext(functionSource('ensureViewQuoteSheet')+'\nensureViewQuoteSheet();',context);
+  assert.match(sheet.innerHTML,/<header[^>]*>[\s\S]*id="viewQuoteCloseBtn"[\s\S]*<\/header>\s*<div class="component-sheet__body">\s*<div id="viewQuoteBody"><\/div>\s*<\/div>/);
+  assert.equal((sheet.innerHTML.match(/<button[^>]+data-view-quote-action="close"/g)||[]).length,1);
+  assert.match(sheet.innerHTML,/id="viewQuoteEmailBtn"[^>]*class="primary-action"/);
+  assert.match(css,/#viewQuoteSheet \.component-sheet__header,\s*#viewQuoteSheet \.quote-document-actions\{\s*flex:none;/);
+  assert.match(css,/\.component-sheet__close\{\s*width:44px;\s*height:44px;/);
+  listeners.click({target:{closest:selector=>selector==='[data-view-quote-action]'?{}:null}});
+  listeners.keydown({key:'Escape',preventDefault(){},stopPropagation(){}});
+  listeners.click({target:{closest:selector=>selector==='#viewQuoteEmailBtn'?{}:null}});
+  assert.deepEqual(calls,['close','close','email']);
+});

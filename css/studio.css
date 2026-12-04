@@ -2884,8 +2884,9 @@ textarea::placeholder{
 }
 
 .component-sheet__close{
-  width:28px;
-  height:28px;
+  width:44px;
+  height:44px;
+  flex:none;
   border-radius:999px;
   border:1px solid var(--appearance-edge,rgba(214,210,200,.12));
   background:linear-gradient(180deg,var(--appearance-raised,rgba(25,30,33,.94)),var(--appearance-panel,rgba(15,19,22,.96)));
@@ -2899,7 +2900,11 @@ textarea::placeholder{
   border-color:rgba(206,44,58,.4);
   background:rgba(155,31,42,.2);
   color:var(--appearance-ink,#f2ece1);
-  outline:none;
+}
+
+.component-sheet__close:focus-visible{
+  outline:2px solid var(--appearance-ink,#f2ece1);
+  outline-offset:2px;
 }
 
 .component-sheet__body{
@@ -3488,6 +3493,35 @@ textarea::placeholder{
 
 #viewQuoteSheet .component-sheet__panel{
   max-height:var(--component-sheet-panel-max-height,min(100%,calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 10px)));
+}
+
+#viewQuoteSheet .component-sheet__header,
+#viewQuoteSheet .quote-document-actions{
+  flex:none;
+}
+
+#viewQuoteSheet .quote-document-actions{
+  display:flex;
+  justify-content:center;
+  align-self:center;
+  width:100%;
+  max-width:440px;
+  padding:4px 8px;
+}
+
+#viewQuoteSheet .quote-document-actions:not(:has(button:not([hidden]))){
+  display:none;
+}
+
+#viewQuoteEmailBtn{
+  flex:1 1 auto;
+  height:44px;
+  min-height:44px;
+  padding:4px;
+  font-size:10px;
+  line-height:1.2;
+  letter-spacing:0;
+  text-transform:uppercase;
 }
 
 #viewQuoteSheet .component-sheet__body{
@@ -11103,9 +11137,9 @@ body.klabs-read-only #app [data-write-action] { opacity:.5;pointer-events:none; 
 #authScreen #authTogglePassword{
   position:absolute;
   top:50%;
-  right:8px;
-  width:40px;
-  height:40px;
+  right:6px;
+  width:44px;
+  height:44px;
   transform:translateY(-50%);
   display:grid;
   place-items:center;

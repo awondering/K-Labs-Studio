@@ -16369,14 +16369,13 @@ function ensureViewQuoteSheet(){
     <section class="component-sheet__panel" role="dialog" aria-modal="true" aria-label="Customer quote">
       <header class="component-sheet__header">
         <h2>Customer Quote</h2>
-        <button class="component-sheet__close" type="button" data-view-quote-action="close" aria-label="Close customer quote">&#215;</button>
+        <button id="viewQuoteCloseBtn" class="component-sheet__close" type="button" data-view-quote-action="close" aria-label="Close customer quote">&#215;</button>
       </header>
       <div class="component-sheet__body">
         <div id="viewQuoteBody"></div>
-        <div class="quote-preview-actions">
-          <button id="viewQuoteEmailBtn" type="button" class="ghost-action" aria-label="Open an email draft">Email</button>
-          <button id="viewQuoteCloseBtn" type="button" class="primary-action">Close</button>
-        </div>
+      </div>
+      <div class="quote-document-actions">
+        <button id="viewQuoteEmailBtn" type="button" class="primary-action" aria-label="Open an email draft">Email</button>
       </div>
     </section>
   `;
@@ -16384,8 +16383,13 @@ function ensureViewQuoteSheet(){
   sheet.addEventListener('click',(event)=>{
     const action=event.target.closest('[data-view-quote-action]');
     if(action){closeViewQuote();return;}
-    if(event.target.closest('#viewQuoteCloseBtn')){closeViewQuote();return;}
     if(event.target.closest('#viewQuoteEmailBtn')){emailCurrentQuote({fromPreview:true});}
+  });
+  sheet.addEventListener('keydown',(event)=>{
+    if(event.key!=='Escape')return;
+    event.preventDefault();
+    event.stopPropagation();
+    closeViewQuote();
   });
 }
 // Same visualViewport-driven sizing pattern as choicePickerSheet/customerFinderSheet, so the sheet's
@@ -16486,6 +16490,7 @@ function showViewQuote(){
   lockModalLayer(document.activeElement);
   bindViewQuoteViewportHandlers();
   scheduleViewQuoteViewportSync(40);
+  sheetClose?.focus({preventScroll:true});
 }
 function closeViewQuote(){
   const sheet=$('viewQuoteSheet');
@@ -20242,7 +20247,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('focus',()=>{refreshServerQuoteCounter();});
 // Q33 production fix: the release this code belongs to. index.html compares it with its own release the moment KLABS_UI is set.
-window.KLABS_UI_BUILD='build148-v356';
+window.KLABS_UI_BUILD='build148-v357';
 // An older page (before v279) has no such check; it names its release on the demo bar. Older page + this code: reload the whole release.
 (function checkShellRelease(){
   if(window.KLABS_SHELL_BUILD)return;
