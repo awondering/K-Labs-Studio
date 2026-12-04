@@ -21,7 +21,7 @@
      a blank Total Price, old payment buttons). If Studio's code is not this release, clear the cached files and reload
      once; if that does not help, say so plainly instead of showing a half-working screen. */
   (function () {
-    var BUILD = 'build148-v358';
+    var BUILD = 'build148-v359';
     window.KLABS_SHELL_BUILD = BUILD;
     function notice(text) {
       var show = function () {
@@ -1478,12 +1478,11 @@
           Email address
           <input id="adminInviteEmail" type="email" autocomplete="email" maxlength="254" required />
         </label>
-        <label>
-          Country (optional)
-          <select id="adminInviteCountry" autocomplete="country">
-            <option value="">Select a country</option>
-          </select>
-        </label>
+        <div class="country-picker">
+          <label for="adminInviteCountry">Country (optional)</label>
+          <input id="adminInviteCountry" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" />
+          <ul id="adminInviteCountryList" class="country-picker__list" hidden></ul>
+        </div>
         <label>
           Invitation reason (optional)
           <input id="adminInviteReason" type="text" maxlength="500" />
@@ -1690,7 +1689,7 @@
       </div>
     </div>
   </section>
-  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v358" hidden>
+  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v359" hidden>
     <div class="demo-dock__bar" role="status">
       <strong class="demo-dock__tag">DEMO</strong>
       <span id="demoModeMessage" class="demo-dock__message">Fictional records stay in the demo.</span>
