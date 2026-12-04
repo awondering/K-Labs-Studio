@@ -1358,8 +1358,10 @@ function fallbackCopyText(text){
   document.body.appendChild(textarea);
   textarea.focus();
   textarea.select();
-  try{document.execCommand('copy');}catch(e){}
+  let copied=false;
+  try{copied=document.execCommand('copy');}catch(e){}
   document.body.removeChild(textarea);
+  return copied;
 }
 function resetSpiralGuideMapper(){
   const spiral=workshopToolsState.spiral;
@@ -15903,7 +15905,7 @@ function invoiceDocumentMarkup(invoice,payments,statement,preview=false){
   const components=Array.isArray(invoice.components)?invoice.components.filter((item)=>specificationValue(item)):[];
   // Invoices issued before Q41 carry no delivery figure and are shown exactly as issued.
   const delivery=roundMoney(numberOrZero(invoice.delivery));
-  const line=(label,value,extra='')=>`<div class="invoice-document__amount-row ${extra}"><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(money(value))}</dd></div>`;
+  const line=(label,value,extra='')=>`<div class="invoice-document__amount-row ${extra}"><dt>${escapeHtml(label)}</dt><dd>${value===null?'':escapeHtml(money(value))}</dd></div>`;
   const reference=invoice.buildReference||invoice.buildId;
   const brand=typeof invoiceBrand==='function'?invoiceBrand(invoice):{logo:'',legacy:false};
   const shownNumber=invoiceDisplayNumber(invoice);
@@ -15932,7 +15934,7 @@ function invoiceDocumentMarkup(invoice,payments,statement,preview=false){
       <h4 class="invoice-document__label">Summary</h4>
       <dl class="invoice-document__amounts">${delivery>0?line('Delivery (included in total)',delivery):''}${tax}${line(invoice.tax?`Total including ${invoice.tax.name}`:'Total',invoice.total,'invoice-document__total')}
         ${line(status.receivedLabel,amount)}
-        ${line(status.balanceLabel,balance,'invoice-document__balance')}
+        ${line(status.balanceLabel,status.paidInFull?null:balance,'invoice-document__balance')}
       </dl>
     </section>
     <section class="invoice-document__payments"><h4 class="invoice-document__label">Payments received</h4>
@@ -15986,8 +15988,9 @@ function refreshInvoicePreview({statement=false}={}){
   emailButton.hidden=!canEmail;
   emailButton.textContent='Email Invoice PDF';
   draftButton.hidden=true;
-  sheet.querySelector('.invoice-preview__email-status').textContent=canEmail&&isCustomerEmailAddress(sheet.invoiceEmail.recipient)
-    ?`If Mail asks for a recipient, use ${sheet.invoiceEmail.recipient}.`:'';
+  sheet.querySelector('[data-invoice-preview-action="copy-email"]').hidden=
+    !canEmail||!isCustomerEmailAddress(sheet.invoiceEmail.recipient);
+  sheet.querySelector('.invoice-preview__email-status').textContent='';
   const preparePrint=pdf?.isStandaloneIOS()?printButton:null;
   printButton.textContent=preparePrint?'Print via PDF':statement?'Print Statement':'Print Invoice';
   if(preparePrint||canSharePdf)pdf.prepare(source,preparePrint,canSharePdf?shareButton:null,canEmail?emailButton:null);
@@ -16037,7 +16040,7 @@ function openInvoicePreview({statement=false}={}){
         <div class="invoice-preview__viewport"><div class="invoice-preview__page"><div class="invoice-preview__paper"><article class="invoice-document invoice-preview__columns"></article></div></div></div>
         <div id="invoicePreviewBody" hidden></div>
         <p class="invoice-preview__email-status" role="status"></p>
-        <div class="invoice-preview__actions"><button class="ghost-action" type="button" data-invoice-preview-action="close">Close</button><button class="primary-action" type="button" data-invoice-preview-action="issue">Issue Invoice</button><button class="ghost-action" type="button" data-invoice-preview-action="remove" hidden>Remove Invoice</button><button class="ghost-action" type="button" data-invoice-preview-action="print">Print Invoice</button><button class="ghost-action" type="button" data-invoice-preview-action="share-pdf" hidden>Share / Save PDF</button><button class="primary-action" type="button" data-invoice-preview-action="email" hidden>Email Invoice PDF</button><button class="ghost-action" type="button" data-invoice-preview-action="email-draft" hidden>Open Email Draft</button></div>
+        <div class="invoice-preview__actions"><button class="ghost-action" type="button" data-invoice-preview-action="close">Close</button><button class="primary-action" type="button" data-invoice-preview-action="issue">Issue Invoice</button><button class="ghost-action" type="button" data-invoice-preview-action="remove" hidden>Remove Invoice</button><button class="ghost-action" type="button" data-invoice-preview-action="print">Print Invoice</button><button class="ghost-action" type="button" data-invoice-preview-action="share-pdf" hidden>Share / Save PDF</button><button class="primary-action" type="button" data-invoice-preview-action="email" hidden>Email Invoice PDF</button><button class="ghost-action" type="button" data-invoice-preview-action="copy-email" hidden>Copy Customer Email</button><button class="ghost-action" type="button" data-invoice-preview-action="email-draft" hidden>Open Email Draft</button></div>
       </section>`;
     document.body.appendChild(sheet);
     sheet.addEventListener('click',(event)=>{
@@ -16047,6 +16050,7 @@ function openInvoicePreview({statement=false}={}){
       if(selected==='print')printInvoicePreview();
       else if(selected==='share-pdf')shareInvoicePreviewPdf(sheet,action);
       else if(selected==='email'||selected==='email-draft')emailInvoicePreview(sheet,selected==='email-draft');
+      else if(selected==='copy-email')copyInvoiceCustomerEmail(sheet,action);
       else if(selected==='issue')issueCustomerInvoice();
       else if(selected==='remove')removeIssuedInvoice();
       else if(selected==='previous'||selected==='next'){
@@ -16161,28 +16165,52 @@ async function issueCustomerInvoice(){
 function isCustomerEmailAddress(email){
   return /^[^\s@,;<>:"\\]+@[^\s@,;<>:"\\]+$/.test(email);
 }
-function invoiceEmailMessage(context, customerName){
+function invoiceEmailMessage(context, customerName, withAttachment){
   const {source,issued}=context;
   const number=invoiceDisplayNumber(issued);
-  const business=source.querySelector('.invoice-document__brand span')?.textContent.trim();
+  const business=businessProfile.businessName||source.querySelector('.invoice-document__brand span')?.textContent.trim();
+  const builder=businessProfile.contactName;
   const firstName=customerName.trim().split(/\s+/)[0];
-  const subject=[business,number?`Invoice ${number}`:'Invoice'].filter(Boolean).join(' — ');
-  const summary=Array.from(source.querySelectorAll('.invoice-document__amount-row'),(row)=>{
-    const label=row.querySelector('dt')?.textContent.trim();
-    const amount=row.querySelector('dd')?.textContent.trim();
-    return label&&amount?`${label}: ${amount}`:'';
-  }).filter(Boolean);
+  const subject=[number?`Invoice ${number}`:'Invoice',business].filter(Boolean).join(' – ');
   const body=[
     firstName?`Hi ${firstName},`:'Hello,',
     '',
-    number?`Here are the details for invoice ${number}.`:'Here are the details for your invoice.',
+    ...(withAttachment?['Please find attached your invoice.','']:[]),
+    business?`Thank you for choosing ${business}. Your business is greatly appreciated.`:'Thank you for your business. It is greatly appreciated.',
     '',
-    ...summary,
+    'If you have any questions, please feel free to get in touch.',
     '',
     'Kind regards,',
-    ...(business?[business]:[])
+    ...[builder,business].filter(Boolean)
   ].join('\n');
   return {subject,body};
+}
+function invoiceEmailContextIsCurrent(context){
+  return !!context && context.build===quote && context.issued===quote.issuedInvoice &&
+    context.source===$('invoicePreviewBody')?.querySelector('.invoice-document') &&
+    context.recipient===String(quote.email||'').trim();
+}
+async function copyInvoiceCustomerEmail(sheet,button){
+  if(sheet.hidden || button.hidden || window.KLABS_ACCESS_STATE?.demo ||
+     document.body.classList.contains('klabs-offline-session'))return;
+  const context=sheet.invoiceEmail;
+  const status=sheet.querySelector('.invoice-preview__email-status');
+  if(!invoiceEmailContextIsCurrent(context)||!isCustomerEmailAddress(context.recipient)){
+    status.textContent='The invoice preview is out of date. Close it and open it again.';
+    return;
+  }
+  let copied=false;
+  try{
+    if(navigator.clipboard?.writeText){
+      await navigator.clipboard.writeText(context.recipient);
+      copied=true;
+    }else{
+      copied=fallbackCopyText(context.recipient);
+    }
+  }catch(error){}
+  if(!sheet.hidden && sheet.invoiceEmail===context && invoiceEmailContextIsCurrent(context)){
+    status.textContent=copied?'Customer email copied.':`Copy this address manually: ${context.recipient}`;
+  }
 }
 function emailInvoicePreview(sheet, openDraft){
   if(sheet.hidden || window.KLABS_ACCESS_STATE?.demo || document.body.classList.contains('klabs-offline-session'))return;
@@ -16190,9 +16218,7 @@ function emailInvoicePreview(sheet, openDraft){
   const status=sheet.querySelector('.invoice-preview__email-status');
   const draftButton=sheet.querySelector('[data-invoice-preview-action="email-draft"]');
   const button=sheet.querySelector('[data-invoice-preview-action="email"]');
-  if(!context || context.build!==quote || context.issued!==quote.issuedInvoice ||
-     context.source!==$('invoicePreviewBody')?.querySelector('.invoice-document') ||
-     context.recipient!==String(quote.email||'').trim()){
+  if(!invoiceEmailContextIsCurrent(context)){
     draftButton.hidden=true;
     status.textContent='The invoice preview is out of date. Close it and open it again.';
     return;
@@ -16202,7 +16228,7 @@ function emailInvoicePreview(sheet, openDraft){
     return;
   }
   if(openDraft ? draftButton.hidden : button.disabled)return;
-  const {subject,body}=invoiceEmailMessage(context,String(quote.customerName||''));
+  const {subject,body}=invoiceEmailMessage(context,String(quote.customerName||''),!openDraft);
   if(openDraft){
     // A mailto draft does not carry the PDF. The download status provides the attachment instruction.
     window.location.href=`mailto:${encodeURIComponent(context.recipient)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -20197,7 +20223,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('focus',()=>{refreshServerQuoteCounter();});
 // Q33 production fix: the release this code belongs to. index.html compares it with its own release the moment KLABS_UI is set.
-window.KLABS_UI_BUILD='build148-v352';
+window.KLABS_UI_BUILD='build148-v353';
 // An older page (before v279) has no such check; it names its release on the demo bar. Older page + this code: reload the whole release.
 (function checkShellRelease(){
   if(window.KLABS_SHELL_BUILD)return;

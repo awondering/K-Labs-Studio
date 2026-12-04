@@ -302,7 +302,13 @@ test('an issued invoice shows payments recorded after it was issued; its number,
   assert.equal(shown.total,2500);
   assert.deepEqual(JSON.parse(JSON.stringify(shown.payments)),[{id:'full',type:'balance',amount:2500,date:'2026-11-26'}]);
   const html=context.invoiceDocumentMarkup(shown,quote.payments,false);
-  assert.match(html,/Paid in full/);
+  for(const currency of ['NZD','USD','GBP']){
+    const document=context.invoiceDocumentMarkup({...shown,currency},quote.payments,false);
+    assert.match(document,/<dt>Paid in full<\/dt><dd><\/dd>/);
+    assert.ok(document.includes(`<dt>Total received</dt><dd>2500.00 ${currency}</dd>`));
+    const partial=context.invoiceDocumentMarkup({...shown,currency},[{amount:500,type:'deposit'}],false);
+    assert.ok(partial.includes(`<dt>Balance owing</dt><dd>2000.00 ${currency}</dd>`));
+  }
   assert.doesNotMatch(html,/Balance owing|No payments recorded/);
   assert.equal(JSON.stringify(quote.issuedInvoice),stored,'the stored invoice is unchanged');
   quote.payments=paid;
