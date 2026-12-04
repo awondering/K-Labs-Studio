@@ -46,6 +46,7 @@ function harness({ fileSupport = true, result = 'share', clipboardFails = false,
   const pdfButton = { disabled: false };
   const draft = { hidden: true };
   const status = { textContent: '' };
+  const copy = { hidden: false, dataset: {} };
   const sheet = {
     invoicePdf: { build: quote, issued: invoice, source: documentNode, downloadOnly: false },
     invoiceEmail: { build: quote, issued: invoice, source: documentNode, recipient: quote.email, downloadOnly: false },
@@ -106,8 +107,8 @@ function harness({ fileSupport = true, result = 'share', clipboardFails = false,
   vm.runInContext(pdfScript + '\n' + emailAction, context);
   return {
     sheet, quote, email, pdfButton, draft, status, window, downloads, shares, documentNode,
-    copiedAddresses,
-    copyEmail: () => context.copyInvoiceCustomerEmail(sheet, { hidden: false }),
+    copiedAddresses, copy,
+    copyEmail: () => context.copyInvoiceCustomerEmail(sheet, copy),
     prepare: () => window.KLABS_INVOICE_PDF.prepare(documentNode, null, email, pdfButton),
     action: (openDraft = false) => context.emailInvoicePreview(sheet, openDraft),
     savePdf: () => context.shareInvoicePreviewPdf(sheet, pdfButton),
@@ -255,6 +256,7 @@ test('copy uses the current customer address, rejects stale recipients and repor
   await view.copyEmail();
   assert.deepEqual(view.copiedAddresses, [view.quote.email]);
   assert.equal(view.status.textContent, 'Customer email copied.');
+  assert.equal(view.copy.dataset.copied, 'true');
   view.quote.email = 'changed@example.test';
   await view.copyEmail();
   assert.equal(view.copiedAddresses.length, 1);
@@ -262,6 +264,7 @@ test('copy uses the current customer address, rejects stale recipients and repor
   const denied = harness({ clipboardFails: true });
   await denied.copyEmail();
   assert.deepEqual(denied.copiedAddresses, []);
+  assert.equal(denied.copy.dataset.copied, 'false');
   assert.equal(denied.status.textContent, `Copy this address manually: ${denied.quote.email}`);
 });
 
@@ -274,4 +277,33 @@ test('paid status without an amount survives export to an actual PDF', async () 
   const contents = JSON.stringify(view.definition());
   assert.match(contents, /Paid in full/);
   assert.doesNotMatch(contents, /"text":"0\.00 NZD"/);
+});
+
+test('single page hides pagination, multiple pages restore it and zoom remains available', () => {
+  const elements = {
+    '.invoice-preview__viewport': { clientWidth: 400, clientHeight: 600 },
+    '.invoice-preview__page': { style: {} },
+    '.invoice-preview__paper': { style: {} },
+    '.invoice-preview__columns': { clientWidth: 660, scrollWidth: 660, style: {} },
+    '.invoice-preview__pagination': {},
+    '.invoice-preview__counter': {},
+    ...Object.fromEntries(['previous','next','zoom'].map(action =>
+      [`[data-invoice-preview-action="${action}"]`, {}]))
+  };
+  const sheet = { style: { setProperty() {} }, querySelector: selector => elements[selector] };
+  const update = vm.runInNewContext(
+    ui.slice(ui.indexOf('function updateInvoicePreview('), ui.indexOf('function openInvoicePreview(')) +
+      '\nupdateInvoicePreview',
+    { $: () => sheet, window: {}, getComputedStyle: () => ({ width: '800px', height: '1100px' }) }
+  );
+  update();
+  assert.equal(elements['.invoice-preview__pagination'].hidden, true);
+  assert.equal(elements['[data-invoice-preview-action="zoom"]'].textContent, 'Enlarge / Actual size');
+  elements['.invoice-preview__columns'].scrollWidth += 800;
+  sheet.invoicePreviewActual = true;
+  update();
+  assert.equal(elements['.invoice-preview__pagination'].hidden, false);
+  assert.equal(elements['.invoice-preview__counter'].textContent, 'Page 1 of 2');
+  assert.equal(elements['[data-invoice-preview-action="next"]'].disabled, false);
+  assert.equal(elements['[data-invoice-preview-action="zoom"]'].textContent, 'Fit page');
 });

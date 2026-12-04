@@ -15983,16 +15983,19 @@ function refreshInvoicePreview({statement=false}={}){
     && source.dataset.invoiceIssued==='true';
   sheet.invoicePdf=canSharePdf?{build:quote,issued,source,downloadOnly:false}:null;
   shareButton.hidden=!canSharePdf;
-  shareButton.textContent='Share / Save PDF';
   sheet.invoiceEmail=canEmail?{build:quote,issued,source,recipient:String(quote.email||'').trim(),downloadOnly:false}:null;
   emailButton.hidden=!canEmail;
-  emailButton.textContent='Email Invoice PDF';
+  emailButton.textContent='Email Invoice';
   draftButton.hidden=true;
-  sheet.querySelector('[data-invoice-preview-action="copy-email"]').hidden=
-    !canEmail||!isCustomerEmailAddress(sheet.invoiceEmail.recipient);
+  const copyButton=sheet.querySelector('[data-invoice-preview-action="copy-email"]');
+  const recipient=sheet.invoiceEmail?.recipient||'';
+  copyButton.hidden=!isCustomerEmailAddress(recipient);
+  copyButton.dataset.copied='false';
+  copyButton.setAttribute('aria-label',`Copy customer email: ${recipient}`);
+  copyButton.querySelector('.invoice-preview__recipient-address').textContent=copyButton.hidden?'':recipient;
   sheet.querySelector('.invoice-preview__email-status').textContent='';
   const preparePrint=pdf?.isStandaloneIOS()?printButton:null;
-  printButton.textContent=preparePrint?'Print via PDF':statement?'Print Statement':'Print Invoice';
+  printButton.title=preparePrint?'Print via PDF':statement?'Print Statement':'Print Invoice';
   if(preparePrint||canSharePdf)pdf.prepare(source,preparePrint,canSharePdf?shareButton:null,canEmail?emailButton:null);
 }
 function updateInvoicePreview(){
@@ -16019,6 +16022,7 @@ function updateInvoicePreview(){
   page.style.height=`${height*scale}px`;
   paper.style.transform=`scale(${scale})`;
   columns.style.transform=`translateX(${-sheet.invoicePreviewPage*stride}px)`;
+  sheet.querySelector('.invoice-preview__pagination').hidden=count===1;
   sheet.querySelector('.invoice-preview__counter').textContent=`Page ${sheet.invoicePreviewPage+1} of ${count}`;
   sheet.querySelector('[data-invoice-preview-action="previous"]').disabled=sheet.invoicePreviewPage===0;
   sheet.querySelector('[data-invoice-preview-action="next"]').disabled=sheet.invoicePreviewPage>=count-1;
@@ -16036,11 +16040,22 @@ function openInvoicePreview({statement=false}={}){
     sheet.innerHTML=`<div class="component-sheet__scrim" data-invoice-preview-action="close"></div>
       <section class="component-sheet__panel" role="dialog" aria-modal="true" aria-label="Customer invoice preview">
         <header class="component-sheet__header"><h2>Customer Invoice Preview</h2><button class="component-sheet__close" type="button" data-invoice-preview-action="close" aria-label="Close invoice preview">&#215;</button></header>
-        <div class="invoice-preview__toolbar"><div class="invoice-preview__pagination"><button class="ghost-action" type="button" data-invoice-preview-action="previous" aria-label="Previous page">Previous</button><span class="invoice-preview__counter" aria-live="polite"></span><button class="ghost-action" type="button" data-invoice-preview-action="next" aria-label="Next page">Next</button></div><button class="ghost-action" type="button" data-invoice-preview-action="zoom">Enlarge / Actual size</button></div>
+        <div class="invoice-preview__toolbar"><div class="invoice-preview__pagination" hidden><button class="ghost-action" type="button" data-invoice-preview-action="previous" aria-label="Previous page">Previous</button><span class="invoice-preview__counter" aria-live="polite"></span><button class="ghost-action" type="button" data-invoice-preview-action="next" aria-label="Next page">Next</button></div><button class="ghost-action" type="button" data-invoice-preview-action="zoom">Enlarge / Actual size</button></div>
         <div class="invoice-preview__viewport"><div class="invoice-preview__page"><div class="invoice-preview__paper"><article class="invoice-document invoice-preview__columns"></article></div></div></div>
         <div id="invoicePreviewBody" hidden></div>
+        <button class="ghost-action invoice-preview__recipient" type="button" data-invoice-preview-action="copy-email" hidden>
+          <span class="invoice-preview__recipient-address"></span>
+          <span class="invoice-preview__copy-icon" aria-hidden="true">⧉</span><span class="invoice-preview__copied-icon" aria-hidden="true">✓</span>
+        </button>
         <p class="invoice-preview__email-status" role="status"></p>
-        <div class="invoice-preview__actions"><button class="ghost-action" type="button" data-invoice-preview-action="close">Close</button><button class="primary-action" type="button" data-invoice-preview-action="issue">Issue Invoice</button><button class="ghost-action" type="button" data-invoice-preview-action="remove" hidden>Remove Invoice</button><button class="ghost-action" type="button" data-invoice-preview-action="print">Print Invoice</button><button class="ghost-action" type="button" data-invoice-preview-action="share-pdf" hidden>Share / Save PDF</button><button class="primary-action" type="button" data-invoice-preview-action="email" hidden>Email Invoice PDF</button><button class="ghost-action" type="button" data-invoice-preview-action="copy-email" hidden>Copy Customer Email</button><button class="ghost-action" type="button" data-invoice-preview-action="email-draft" hidden>Open Email Draft</button></div>
+        <div class="invoice-preview__actions">
+          <button class="primary-action" type="button" data-invoice-preview-action="issue">Issue Invoice</button>
+          <button class="primary-action" type="button" data-invoice-preview-action="email" hidden>Email Invoice</button>
+          <button class="ghost-action" type="button" data-invoice-preview-action="print">Print</button>
+          <button class="ghost-action" type="button" data-invoice-preview-action="share-pdf" hidden>Share PDF</button>
+          <button class="ghost-action" type="button" data-invoice-preview-action="email-draft" hidden>Open Email Draft</button>
+        </div>
+        <button class="ghost-action invoice-preview__remove" type="button" data-invoice-preview-action="remove" hidden>Remove Invoice</button>
       </section>`;
     document.body.appendChild(sheet);
     sheet.addEventListener('click',(event)=>{
@@ -16156,6 +16171,8 @@ async function issueCustomerInvoice(){
         refreshInvoicePreview();
         const issue=$('invoicePreviewSheet').querySelector('[data-invoice-preview-action="issue"]');
         if(issue)issue.hidden=true;
+        const remove=$('invoicePreviewSheet').querySelector('[data-invoice-preview-action="remove"]');
+        if(remove)remove.hidden=false;
         const print=$('invoicePreviewSheet').querySelector('[data-invoice-preview-action="print"]');
         if(print)print.hidden=false;
       }
@@ -16209,6 +16226,7 @@ async function copyInvoiceCustomerEmail(sheet,button){
     }
   }catch(error){}
   if(!sheet.hidden && sheet.invoiceEmail===context && invoiceEmailContextIsCurrent(context)){
+    button.dataset.copied=String(copied);
     status.textContent=copied?'Customer email copied.':`Copy this address manually: ${context.recipient}`;
   }
 }
@@ -20223,7 +20241,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('focus',()=>{refreshServerQuoteCounter();});
 // Q33 production fix: the release this code belongs to. index.html compares it with its own release the moment KLABS_UI is set.
-window.KLABS_UI_BUILD='build148-v353';
+window.KLABS_UI_BUILD='build148-v354';
 // An older page (before v279) has no such check; it names its release on the demo bar. Older page + this code: reload the whole release.
 (function checkShellRelease(){
   if(window.KLABS_SHELL_BUILD)return;
