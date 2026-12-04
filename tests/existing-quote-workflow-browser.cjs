@@ -158,6 +158,27 @@ const dbRow = async (db) => (await db.query(`select payload, to_json(updated_at)
     // Q41: delivery reads "included in total" and the total names the configured tax, on every document and email.
     ck(7, 'the Quote preview opens (no "choose delivery" block) and shows delivery $34.50, Total Price $948.75 NZD, Deposit Received $300.00 NZD',
       preview.open && /DELIVERY \(INCLUDED IN TOTAL\)\n\$34\.50 NZD/.test(preview.text) && /TOTAL PRICE INCLUDING GST\n\$948\.75 NZD/.test(preview.text) && /\$300\.00 NZD/.test(preview.text), preview);
+    const closeReachability = await p.evaluate(() => {
+      const sheet = document.getElementById('viewQuoteSheet');
+      const body = sheet.querySelector('.component-sheet__body');
+      const close = document.getElementById('viewQuoteCloseBtn');
+      const before = close.getBoundingClientRect();
+      const spacer = document.createElement('div');
+      spacer.style.flex = '0 0 150vh';
+      body.append(spacer);
+      body.scrollTop = body.scrollHeight;
+      const after = close.getBoundingClientRect();
+      const hit = document.elementFromPoint(after.x + after.width / 2, after.y + after.height / 2);
+      const result = { scrolled: body.scrollTop > 0, before: before.y, after: after.y,
+        hit: close.contains(hit), width: after.width, height: after.height,
+        closeCount: sheet.querySelectorAll('button[data-view-quote-action="close"]').length };
+      spacer.remove();
+      body.scrollTop = 0;
+      return result;
+    });
+    ck(7, 'one 44 px header X stays tappable when the document scrolls',
+      closeReachability.scrolled && closeReachability.before === closeReachability.after && closeReachability.hit &&
+      closeReachability.width >= 44 && closeReachability.height >= 44 && closeReachability.closeCount === 1, closeReachability);
     if (shots && preview.open) await p.locator('#viewQuoteSheet .component-sheet__panel').screenshot({ path: path.join(shots, `${label}-7-quote-preview.png`) });
     // 8. The existing email draft. WebKit reports no event for a mailto: navigation, so record what Studio hands the mail
     // app: wrap Studio's own emailCurrentQuote and capture the draft it builds at that moment (the navigation still runs).
@@ -168,7 +189,7 @@ const dbRow = async (db) => (await db.query(`select payload, to_json(updated_at)
     const mail = (await p.evaluate(() => window.__mail[0] || '')) || '';
     ck(8, 'Email opens the mail draft (mailto: to jordan@example.test) with Total including GST: $948.75 NZD; nothing is "sent"',
       mail.startsWith('mailto:jordan@example.test?subject=') && /Total including GST: \$948\.75 NZD/.test(mail), mail.slice(0, 400) || 'no mail draft');
-    if (!(await p.evaluate(() => document.getElementById('viewQuoteSheet').hidden))) await p.evaluate(() => closeViewQuote());
+    if (await p.locator('#viewQuoteCloseBtn').isVisible()) await p.locator('#viewQuoteCloseBtn').click();
     await p.waitForTimeout(300);
 
     // 9-10. A second payment

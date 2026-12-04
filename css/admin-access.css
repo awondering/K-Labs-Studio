@@ -215,7 +215,7 @@
   box-shadow:0 12px 30px var(--appearance-shadow,rgba(0,0,0,.52));
 }
 .admin-status-picker__options button{
-  min-height:40px;
+  min-height:44px;
   padding:8px 10px;
   border:0;
   border-radius:5px;
