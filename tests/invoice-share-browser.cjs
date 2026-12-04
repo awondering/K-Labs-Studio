@@ -114,7 +114,15 @@ async function main() {
 
     await page.evaluate(() => Object.defineProperty(navigator, 'standalone', { configurable: true, value: false }));
     await page.evaluate(() => openInvoicePreview());
-    assert.equal(await page.locator('[data-invoice-preview-action="print"]').innerText(), 'Print Invoice');
+    assert.equal(await page.locator('[data-invoice-preview-action="print"]').textContent(), 'Print');
+    await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', {
+      configurable: true, value: { writeText: async value => { window.copiedRecipient = value; } }
+    }));
+    const recipient = page.locator('[data-invoice-preview-action="copy-email"]');
+    assert.match(await recipient.innerText(), /buyer\+invoice@example.test/);
+    await recipient.click();
+    assert.equal(await recipient.getAttribute('data-copied'), 'true');
+    assert.equal(await page.evaluate(() => window.copiedRecipient), 'buyer+invoice@example.test');
     const directPdf = await sharedPdf('share-pdf');
     assert.equal(directPdf.name, result.name);
     assert.equal(directPdf.text, result.text);

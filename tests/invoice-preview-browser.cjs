@@ -56,14 +56,14 @@ async function main() {
       const stage = sheet.locator('.invoice-preview__viewport');
       await assertFits(page, paper, stage);
       assert.equal(await page.evaluate(() => window.devicePixelRatio > 0 && window.visualViewport.scale === 1), true);
-      assert.equal(await sheet.locator('.invoice-preview__counter').innerText(), 'Page 1 of 1');
+      assert.ok(await sheet.locator('.invoice-preview__pagination').isHidden());
       // Q41: the only payment is the deposit, so the invoice says "Deposit received" - as the Build Confirmation and email do.
       for (const label of ['Total including GST', 'Deposit received', 'Balance owing', 'Payments received']) {
         assert.ok((await sheet.locator('.invoice-preview__columns').innerText()).toLowerCase().includes(label.toLowerCase()), label);
       }
       for (const action of ['close', 'print']) assert.equal(await sheet.locator(`[data-invoice-preview-action="${action}"]`).last().isVisible(), true);
       for (const selector of ['[data-invoice-preview-action="print"]', '[data-invoice-preview-action="zoom"]',
-        '.invoice-preview__counter', '.component-sheet__close']) {
+        '.component-sheet__close']) {
         const bounds = await sheet.locator(selector).boundingBox();
         assert.ok(bounds && bounds.x >= 0 && bounds.y >= 0 &&
           bounds.x + bounds.width <= viewport.width && bounds.y + bounds.height <= viewport.height, selector);
@@ -205,30 +205,27 @@ async function assertControls(sheet, draft) {
     return {
       panel: box(root.querySelector('.component-sheet__panel')),
       closeIcon: box(root.querySelector('.component-sheet__close')),
-      previous: box(action('previous')), counter: box(root.querySelector('.invoice-preview__counter')),
-      next: box(action('next')), zoom: box(action('zoom')),
-      close: box(root.querySelector('.invoice-preview__actions [data-invoice-preview-action="close"]')),
+      zoom: box(action('zoom')),
+      bottomClose: !!root.querySelector('.invoice-preview__actions [data-invoice-preview-action="close"]'),
+      remove: box(action('remove')),
       issue: box(action('issue')), print: box(action('print')),
       issuePrimary: action('issue').classList.contains('primary-action'),
       printSecondary: action('print').classList.contains('ghost-action')
     };
   });
-  for (const name of ['closeIcon', 'previous', 'next', 'zoom', 'close', ...(draft ? ['issue'] : []), 'print']) {
+  for (const name of ['closeIcon', 'zoom', ...(draft ? ['issue'] : ['remove']), 'print']) {
     assert.ok(controls[name].width >= 44 && controls[name].height >= 44 && controls[name].fits,
       `${name}: ${JSON.stringify(controls[name])}`);
     assert.ok(controls[name].x >= controls.panel.x &&
       controls[name].x + controls[name].width <= controls.panel.x + controls.panel.width, name);
   }
-  assert.equal(controls.previous.y, controls.counter.y + (controls.counter.height - controls.previous.height) / 2);
-  assert.equal(controls.previous.y, controls.next.y);
-  assert.ok(controls.zoom.y >= controls.previous.y + controls.previous.height);
-  assert.equal(controls.close.y, controls.print.y);
+  assert.equal(controls.bottomClose, false);
   if (draft) {
-    assert.equal(controls.close.y, controls.issue.y);
-    assert.ok(controls.close.x + controls.close.width <= controls.issue.x);
+    assert.equal(controls.issue.height, controls.print.height);
     assert.ok(controls.issue.x + controls.issue.width <= controls.print.x);
+    assert.equal(controls.remove.height, 0);
   } else {
-    assert.ok(controls.close.x + controls.close.width <= controls.print.x);
+    assert.ok(controls.remove.y >= controls.print.y + controls.print.height);
   }
   assert.ok(controls.issuePrimary && controls.printSecondary);
 }

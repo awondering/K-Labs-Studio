@@ -94,7 +94,7 @@ function stage({ search = '?demo', nearestFails = [], coveredOnce = [], localDay
     '#viewInvoicePreviewBtn': () => show('#invoicePreviewSheet', true),
     '#invoicePreviewSheet [data-invoice-preview-action="issue"]': () => show('#confirmSheet', true),
     '#confirmSheet [data-confirm-action="issue"]': () => { show('#confirmSheet', false); get('#invoicePreviewBody .invoice-document[data-invoice-issued="true"]').textContent = 'Invoice INV-1046'; },
-    '#invoicePreviewSheet .invoice-preview__actions [data-invoice-preview-action="close"]': () => show('#invoicePreviewSheet', false),
+    '#invoicePreviewSheet .component-sheet__close': () => show('#invoicePreviewSheet', false),
   };
   // Q24: the Components Library journey - its two sheets open and close, the new customer's name appears on the job,
   // and Studio's list sheet offers Fuji for the Brand; the library's heading carries each title the journey waits for.

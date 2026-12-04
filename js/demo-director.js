@@ -40,7 +40,7 @@
  * through the same way inside their frames (ftap, fshow, funtil). Replay and chapters reload ?demo&tour=workshop&chapter=N. */
 (function () {
   "use strict";
-  const DEMO_BUILD = "build148-v353";
+  const DEMO_BUILD = "build148-v354";
   // Milliseconds. key: every typed character; beat: before and after every action, and between chapters; a caption is
   // read for captionBase + captionPerChar per character; scroll: reading down a document; view: the longest wait for a
   // control to come fully into view.
@@ -238,7 +238,7 @@
       ["untilText", "#invoicePreviewBody .invoice-document[data-invoice-issued=\"true\"]", "Invoice"],
       ["caption", "Marked DEMO here. In Studio it's ready to print or send."],
       ["hold", 3000],
-      ["tap", "#invoicePreviewSheet .invoice-preview__actions [data-invoice-preview-action=\"close\"]"],
+      ["tap", "#invoicePreviewSheet .component-sheet__close"],
       ["untilHidden", "#invoicePreviewSheet"],
       ["caption", "And the completed build summary, for your records."],
       ["tap", "#viewQuoteBtn"],
