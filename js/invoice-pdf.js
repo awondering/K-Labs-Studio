@@ -249,7 +249,7 @@
     });
   }
 
-  function share(node, { downloadOnly = false, title, text } = {}) {
+  function share(node, { downloadOnly = false, nativeOnly = false, title, text } = {}) {
     if (!prepared || prepared.markup !== node.outerHTML) {
       throw new Error('The PDF is not ready. Close and reopen the preview.');
     }
@@ -272,6 +272,7 @@
         throw error;
       });
     }
+    if (nativeOnly) return Promise.resolve('unavailable');
     const link = document.createElement('a');
     if (!('download' in link) || typeof URL.createObjectURL !== 'function') {
       throw new Error('This browser cannot download the PDF directly. Try printing or use a browser with PDF downloads.');

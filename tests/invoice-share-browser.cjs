@@ -131,18 +131,26 @@ async function main() {
     assert.equal(emailPdf.text, result.text, 'Email shares the same customer PDF as the PDF action');
     await page.evaluate(() => {
       window.originalPdfShare = navigator.share;
-      navigator.share = () => Promise.reject(new DOMException('No share target', 'AbortError'));
+      window.openInvoiceEmailDraft = (recipient, subject, body) => { window.draft = { recipient, subject, body }; };
+      navigator.share = () => Promise.reject(new Error('No share target'));
     });
+    const unexpectedDownloads = [];
+    const onDownload = item => unexpectedDownloads.push(item);
+    page.on('download', onDownload);
     await page.locator('[data-invoice-preview-action="email"]').click();
-    await page.waitForFunction(() => document.querySelector('.invoice-preview__email-status')
-      .textContent.includes('Select Email Invoice again'));
-    assert.ok(await page.locator('[data-invoice-preview-action="email-draft"]').isHidden());
+    await page.waitForFunction(() => !!window.draft);
+    const draft = await page.evaluate(() => window.draft);
+    assert.equal(draft.recipient, 'buyer+invoice@example.test');
+    assert.match(draft.subject, /^Invoice .* – K-Labs$/);
+    assert.doesNotMatch(draft.body, /attached/i);
+    assert.equal(unexpectedDownloads.length, 0);
+    page.off('download', onDownload);
+    assert.match(await page.locator('.invoice-preview__email-status').textContent(), /Use Share PDF.*attach it/);
+    assert.equal(await page.locator('[data-invoice-preview-action="email-draft"]').count(), 0);
+    await page.evaluate(() => { navigator.canShare = () => false; });
     const downloadEvent = page.waitForEvent('download');
-    await page.locator('[data-invoice-preview-action="email"]').click();
-    const downloaded = await downloadEvent;
-    assert.equal(downloaded.suggestedFilename(), emailPdf.name);
-    assert.match(await page.locator('.invoice-preview__email-status').textContent(), /attach the PDF before sending/);
-    assert.ok(await page.locator('[data-invoice-preview-action="email-draft"]').isVisible());
+    await page.locator('[data-invoice-preview-action="share-pdf"]').click();
+    assert.equal((await downloadEvent).suggestedFilename(), emailPdf.name);
     await page.evaluate(() => {
       navigator.share = window.originalPdfShare;
       navigator.canShare = ({ files }) => files[0].type === 'application/pdf';
