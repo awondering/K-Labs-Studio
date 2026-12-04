@@ -17,7 +17,8 @@ const SYNTHETIC = {
   '.Token': '123456',
 };
 const actionUrl = (t) => `https://studio.klabs.co.nz/#studio-email=${t.actionType}&amp;token_hash={{ .TokenHash }}`;
-const renderWith = (html) => html.replace(/\{\{ (\.[A-Za-z]+) \}\}/g, (m, v) => SYNTHETIC[v]);
+const INVITE_GREETING = '{{ if .Data.invitation_first_name }}Hi {{ .Data.invitation_first_name }},{{ else }}Hello,{{ end }}';
+const renderWith = (html, firstName = '') => html.replace(INVITE_GREETING, firstName ? `Hi ${firstName},` : 'Hello,').replace(/\{\{ (\.[A-Za-z]+) \}\}/g, (m, v) => SYNTHETIC[v]);
 
 test('the committed templates are exactly what the generator makes (six emails and the install guide)', () => {
   const files = emails.generate();
@@ -27,11 +28,13 @@ test('the committed templates are exactly what the generator makes (six emails a
 });
 
 test('each email uses exactly the Supabase variables for its type, in Go-template form, and nothing else in {{ }}', () => {
-  const allowed = { '.TokenHash': 1, '.Email': 1, '.NewEmail': 1, '.Token': 1 };
+  const allowed = { '.TokenHash': 1, '.Email': 1, '.NewEmail': 1, '.Token': 1, '.Data.invitation_first_name': 1 };
   for (const t of emails.TEMPLATES) {
     const html = read(t.file);
-    const all = [...html.matchAll(/\{\{([\s\S]*?)\}\}/g)].map((m) => m[1]);
-    assert.ok(all.every((v) => /^ \.[A-Za-z]+ $/.test(v)), `${t.file}: only simple {{ .Variable }} expressions`);
+    const template = t.file === 'invite-user.html'
+      ? html.replace(INVITE_GREETING, '{{ .Data.invitation_first_name }}') : html;
+    const all = [...template.matchAll(/\{\{([\s\S]*?)\}\}/g)].map((m) => m[1]);
+    assert.ok(all.every((v) => /^ \.(?:[A-Za-z]+|Data\.invitation_first_name) $/.test(v)), `${t.file}: only simple {{ .Variable }} expressions`);
     const used = [...new Set(all.map((v) => v.trim()))].sort();
     assert.deepEqual(used, [...t.variables].sort(), t.file);
     assert.ok(used.every((v) => allowed[v]), t.file);
@@ -164,4 +167,15 @@ test('Q53: the signup email says who is writing and why, in restrained wording, 
   assert.match(read('confirm-signup.html'), />Open K-Labs Studio<\/a>/);
   assert.doesNotMatch(text, /urgent|immediately|act now|suspend|verify your account now|click here|\bwin\b|free/i, 'no pressure or spam-trigger wording');
   assert.match(text, /If you didn’t create a K-Labs Studio account, you can ignore this email\./);
+});
+
+
+test('only the invitation uses optional first-name metadata and has a generic greeting', () => {
+  const invite = read('invite-user.html');
+  assert.ok(invite.includes(INVITE_GREETING));
+  assert.match(visible(renderWith(invite, 'Aroha')), /Hi Aroha,/);
+  assert.match(visible(renderWith(invite)), /Hello,/);
+  for (const template of emails.TEMPLATES.filter(t => t.file !== 'invite-user.html')) {
+    assert.doesNotMatch(read(template.file), /invitation_first_name/);
+  }
 });

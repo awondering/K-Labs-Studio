@@ -21,7 +21,7 @@
      a blank Total Price, old payment buttons). If Studio's code is not this release, clear the cached files and reload
      once; if that does not help, say so plainly instead of showing a half-working screen. */
   (function () {
-    var BUILD = 'build148-v357';
+    var BUILD = 'build148-v358';
     window.KLABS_SHELL_BUILD = BUILD;
     function notice(text) {
       var show = function () {
@@ -1471,12 +1471,22 @@
           <p>Invitations create accounts without access. The builder subscribes, or you grant complimentary access below.</p>
         </div>
         <label>
-          Builder email
+          Full name (optional)
+          <input id="adminInviteName" type="text" autocomplete="name" maxlength="120" />
+        </label>
+        <label>
+          Email address
           <input id="adminInviteEmail" type="email" autocomplete="email" maxlength="254" required />
         </label>
         <label>
-          Invitation reason
-          <input id="adminInviteReason" type="text" maxlength="500" required placeholder="Required audit reason" />
+          Country (optional)
+          <select id="adminInviteCountry" autocomplete="country">
+            <option value="">Select a country</option>
+          </select>
+        </label>
+        <label>
+          Invitation reason (optional)
+          <input id="adminInviteReason" type="text" maxlength="500" />
         </label>
         <button id="adminInviteBtn" class="ghost-action" type="submit">INVITE BUILDER</button>
         <p id="adminInviteStatus" class="admin-access-status" role="status" aria-live="polite"></p>
@@ -1680,7 +1690,7 @@
       </div>
     </div>
   </section>
-  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v357" hidden>
+  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v358" hidden>
     <div class="demo-dock__bar" role="status">
       <strong class="demo-dock__tag">DEMO</strong>
       <span id="demoModeMessage" class="demo-dock__message">Fictional records stay in the demo.</span>

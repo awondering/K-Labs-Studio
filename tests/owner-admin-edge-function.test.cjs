@@ -107,6 +107,8 @@ test("invite uses Supabase Auth invite and records an eligible, unstarted accoun
   const result = await responseBody(await h.send({
     action: "invite",
     email: " New.Builder@example.com ",
+    fullName: "  Aroha   Ngata ",
+    countryCode: "nz",
     reason: "Approved invitation"
   }));
   assert.equal(result.status, 200);
@@ -115,10 +117,14 @@ test("invite uses Supabase Auth invite and records an eligible, unstarted accoun
   assert.equal(invite.options.redirectTo, "https://studio.klabs.co.nz/");
   const permit = h.calls.find((call) => call.name === "klabs_issue_invitation_permit");
   assert.deepEqual(permit.args, { p_email: invite.email });
+  assert.equal(invite.options.data.full_name, "Aroha Ngata");
+  assert.equal(invite.options.data.invitation_first_name, "Aroha");
+  assert.equal(invite.options.data.country_code, "NZ");
   assert.equal(invite.options.data.klabs_invitation_permit, "91d500de-89e5-40ea-8810-222222222222");
   assert.ok(h.calls.indexOf(permit) < h.calls.indexOf(invite));
   const audit = h.calls.find((call) => call.name === "admin_record_account_action");
   assert.equal(audit.args.p_action, "invite_builder");
+  assert.equal(audit.args.p_reason, "Approved invitation");
   assert.equal(audit.args.p_new_state.trial_state, "trial_eligible");
   assert.equal(h.calls.some((call) => call.name === "start_account_trial"), false);
 });
@@ -243,4 +249,24 @@ test("invite stops before sending when an invitation permit cannot be issued", a
   const result = await responseBody(await h.send({ action: "invite", email: "builder@example.test", reason: "Approved invitation" }));
   assert.equal(result.status, 503);
   assert.equal(h.calls.some((call) => call.name === "inviteUserByEmail"), false);
+});
+
+
+test("owner can invite with only an email and still get an audit entry", async () => {
+  const h = await createHarness();
+  const result = await responseBody(await h.send({ action: "invite", email: "builder@example.test" }));
+  assert.equal(result.status, 200);
+  const invite = h.calls.find(call => call.name === "inviteUserByEmail");
+  assert.deepEqual(Object.keys(invite.options.data), ["klabs_invitation_permit"]);
+  const audit = h.calls.find(call => call.name === "admin_record_account_action");
+  assert.equal(audit.args.p_reason, "Owner invitation (no reason provided).");
+});
+
+test("invalid optional invitation data cannot issue a permit or send mail", async () => {
+  for (const optional of [{ countryCode: "invalid" }, { fullName: "x".repeat(121) }, { reason: "x".repeat(501) }]) {
+    const h = await createHarness();
+    const result = await responseBody(await h.send({ action: "invite", email: "builder@example.test", ...optional }));
+    assert.equal(result.status, 400);
+    assert.equal(h.calls.some(call => ["klabs_issue_invitation_permit", "inviteUserByEmail"].includes(call.name)), false);
+  }
 });

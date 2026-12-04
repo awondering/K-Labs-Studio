@@ -191,7 +191,7 @@ test('the Access Manager exposes entitlement dates and billing limitations witho
   assert.match(css,/@media \(max-width:520px\)[\s\S]*?\.admin-access-toolbar/);
   assert.match(css,/min-height:44px/);
   assert.match(css,/#adminAccessScreen\.active~#offlineReadyStatus\s*\{\s*display:none;\s*\}/);
-  assert.match(worker,/const APP_SHELL_VERSION='build148-v357';/);
+  assert.match(worker,/const APP_SHELL_VERSION='build148-v358';/);
 });
 
 test('browser code never uses an email or client-supplied role as administrator authority',()=>{
@@ -590,4 +590,14 @@ test('block and delete panels explain that Stripe billing must be resolved separ
     assert.match(panel[1],/For a paying customer, resolve the subscription in Stripe first and issue a refund where appropriate\./);
   }
   assert.doesNotMatch(html,/Future billing records are not configured/);
+});
+
+test('Invite Builder requires only email in the browser and keeps its separate audit reason optional', () => {
+  const form = html.match(/<form id="adminInviteForm"[\s\S]*?<\/form>/)?.[0];
+  assert.ok(form);
+  assert.deepEqual([...form.matchAll(/<(?:input|select) id="([^"]+)"[^>]*\brequired\b[^>]*>/g)]
+    .map(match => match[1]), ['adminInviteEmail']);
+  for (const id of ['adminInviteName', 'adminInviteCountry', 'adminInviteReason', 'adminInviteBtn']) {
+    assert.ok(form.includes(`id="${id}"`));
+  }
 });

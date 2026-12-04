@@ -10,7 +10,7 @@ Install in Supabase → Authentication → Emails → Templates. For each email,
 |---|---|---|---|
 | Confirm sign up | `Confirm your K-Labs Studio account` | `confirm-signup.html` | `{{ .Token }}`, `{{ .Email }}` |
 | Reset password | `Reset your K-Labs Studio password` | `reset-password.html` | `{{ .TokenHash }}`, `{{ .Email }}` |
-| Invite user | `You’re invited to K-Labs Studio` | `invite-user.html` | `{{ .TokenHash }}`, `{{ .Email }}` |
+| Invite user | `You’re invited to K-Labs Studio` | `invite-user.html` | `{{ .TokenHash }}`, `{{ .Email }}`, `{{ .Data.invitation_first_name }}` |
 | Change email address | `Confirm your K-Labs Studio email change` | `change-email.html` | `{{ .TokenHash }}`, `{{ .Email }}`, `{{ .NewEmail }}` |
 | Magic link or OTP | `Your K-Labs Studio sign-in link` | `magic-link.html` | `{{ .TokenHash }}`, `{{ .Email }}` |
 | Reauthentication | `Your K-Labs Studio verification code` | `reauthentication.html` | `{{ .Token }}` |
@@ -22,6 +22,9 @@ Install in Supabase → Authentication → Emails → Templates. For each email,
   Reset, invite, change email and magic link point to Studio with a Supabase token hash in the URL fragment.
   Studio clears the fragment and waits for Continue before sending it to Supabase for verification.
   Legacy emails remain supported during rollout. Reauthentication still uses a code.
+- For the v358 invitation refinement, deploy only the updated `owner-admin` function first and preserve its JWT setting.
+  Update only the **Invite user** message body with **invite-user.html** and keep its subject. Then release the web build.
+  Verify one email-only invitation and one with a name and country using owner-controlled addresses.
 - Supabase shares Email OTP expiry across these flows. Verify the dashboard value and stay within the provider limit.
   The templates describe expiry without promising a duration that could differ from the dashboard.
 - One image: the canonical K-Labs Studio mark, hosted at https://studio.klabs.co.nz/assets/email/k-labs-studio-mark-144.png (from `assets/logo.svg`). Deploy Studio

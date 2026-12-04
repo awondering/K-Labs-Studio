@@ -67,7 +67,7 @@
 }
 .admin-invite-form{
   display:grid;
-  grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr) auto;
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:10px;
   align-items:end;
   margin:0 0 14px;
@@ -99,7 +99,7 @@
   font-size:11px;
   font-weight:700;
 }
-.admin-invite-form input{
+.admin-invite-form :is(input,select){
   box-sizing:border-box;
   width:100%;
   min-height:44px;
@@ -112,6 +112,7 @@
   font-size:14px;
 }
 .admin-invite-form button{
+  justify-self:start;
   min-height:44px;
   padding:0 14px;
   font-size:10px;
@@ -162,7 +163,7 @@
 }
 .admin-access-search input:focus,
 .admin-access-filter select:focus,
-.admin-invite-form input:focus,
+.admin-invite-form :is(input,select):focus,
 .admin-action-card input:focus,
 .admin-action-card select:focus,
 .admin-action-card textarea:focus{
