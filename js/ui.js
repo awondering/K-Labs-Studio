@@ -15975,7 +15975,6 @@ function refreshInvoicePreview({statement=false}={}){
   const printButton=sheet.querySelector('[data-invoice-preview-action="print"]');
   const shareButton=sheet.querySelector('[data-invoice-preview-action="share-pdf"]');
   const emailButton=sheet.querySelector('[data-invoice-preview-action="email"]');
-  const draftButton=sheet.querySelector('[data-invoice-preview-action="email-draft"]');
   const issued=quote.issuedInvoice;
   const canSharePdf=!!pdf && !window.KLABS_ACCESS_STATE?.demo
     && !document.body.classList.contains('klabs-offline-session');
@@ -15983,10 +15982,9 @@ function refreshInvoicePreview({statement=false}={}){
     && source.dataset.invoiceIssued==='true';
   sheet.invoicePdf=canSharePdf?{build:quote,issued,source,downloadOnly:false}:null;
   shareButton.hidden=!canSharePdf;
-  sheet.invoiceEmail=canEmail?{build:quote,issued,source,recipient:String(quote.email||'').trim(),downloadOnly:false}:null;
+  sheet.invoiceEmail=canEmail?{build:quote,issued,source,recipient:String(quote.email||'').trim(),draftOnly:false}:null;
   emailButton.hidden=!canEmail;
   emailButton.textContent='Email Invoice';
-  draftButton.hidden=true;
   const copyButton=sheet.querySelector('[data-invoice-preview-action="copy-email"]');
   const recipient=sheet.invoiceEmail?.recipient||'';
   copyButton.hidden=!isCustomerEmailAddress(recipient);
@@ -16053,7 +16051,6 @@ function openInvoicePreview({statement=false}={}){
           <button class="primary-action" type="button" data-invoice-preview-action="email" hidden>Email Invoice</button>
           <button class="ghost-action" type="button" data-invoice-preview-action="print">Print</button>
           <button class="ghost-action" type="button" data-invoice-preview-action="share-pdf" hidden>Share PDF</button>
-          <button class="ghost-action" type="button" data-invoice-preview-action="email-draft" hidden>Open Email Draft</button>
         </div>
         <button class="ghost-action invoice-preview__remove" type="button" data-invoice-preview-action="remove" hidden>Remove Invoice</button>
       </section>`;
@@ -16064,7 +16061,7 @@ function openInvoicePreview({statement=false}={}){
       const selected=action.getAttribute('data-invoice-preview-action');
       if(selected==='print')printInvoicePreview();
       else if(selected==='share-pdf')shareInvoicePreviewPdf(sheet,action);
-      else if(selected==='email'||selected==='email-draft')emailInvoicePreview(sheet,selected==='email-draft');
+      else if(selected==='email')emailInvoicePreview(sheet);
       else if(selected==='copy-email')copyInvoiceCustomerEmail(sheet,action);
       else if(selected==='issue')issueCustomerInvoice();
       else if(selected==='remove')removeIssuedInvoice();
@@ -16230,14 +16227,15 @@ async function copyInvoiceCustomerEmail(sheet,button){
     status.textContent=copied?'Customer email copied.':`Copy this address manually: ${context.recipient}`;
   }
 }
-function emailInvoicePreview(sheet, openDraft){
+function openInvoiceEmailDraft(recipient,subject,body){
+  window.location.href=`mailto:${encodeURIComponent(recipient)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+function emailInvoicePreview(sheet){
   if(sheet.hidden || window.KLABS_ACCESS_STATE?.demo || document.body.classList.contains('klabs-offline-session'))return;
   const context=sheet.invoiceEmail;
   const status=sheet.querySelector('.invoice-preview__email-status');
-  const draftButton=sheet.querySelector('[data-invoice-preview-action="email-draft"]');
   const button=sheet.querySelector('[data-invoice-preview-action="email"]');
   if(!invoiceEmailContextIsCurrent(context)){
-    draftButton.hidden=true;
     status.textContent='The invoice preview is out of date. Close it and open it again.';
     return;
   }
@@ -16245,37 +16243,35 @@ function emailInvoicePreview(sheet, openDraft){
     status.textContent='Add a customer email address to the build, then reopen the invoice.';
     return;
   }
-  if(openDraft ? draftButton.hidden : button.disabled)return;
-  const {subject,body}=invoiceEmailMessage(context,String(quote.customerName||''),!openDraft);
-  if(openDraft){
-    // A mailto draft does not carry the PDF. The download status provides the attachment instruction.
-    window.location.href=`mailto:${encodeURIComponent(context.recipient)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    return;
-  }
+  if(button.disabled)return;
+  const customerName=String(quote.customerName||'');
+  const openDraft=()=>{
+    if(sheet.hidden || sheet.invoiceEmail!==context || !invoiceEmailContextIsCurrent(context))return;
+    context.draftOnly=true;
+    const {subject,body}=invoiceEmailMessage(context,customerName,false);
+    status.textContent='Use Share PDF to save the invoice, then attach it to the draft before sending.';
+    openInvoiceEmailDraft(context.recipient,subject,body);
+  };
+  if(context.draftOnly){openDraft();return;}
+  const {subject,body}=invoiceEmailMessage(context,customerName,true);
   status.textContent=`If Mail asks for a recipient, use ${context.recipient}.`;
-  draftButton.hidden=true;
   button.disabled=true;
   // Preparation has already finished, so the native share starts in the tap gesture.
   try{
-    return window.KLABS_INVOICE_PDF.share(context.source,{downloadOnly:context.downloadOnly,title:subject,text:body}).then((result)=>{
-      if(sheet.hidden || sheet.invoiceEmail!==context)return;
-      if(result==='downloaded'){
-        status.textContent='PDF download started. Open the email draft and attach the PDF before sending.';
-        draftButton.hidden=false;
-      }else if(result==='cancelled'){
-        context.downloadOnly=true;
-        status.textContent='Sharing did not complete. Select Email Invoice again to download the PDF and prepare a draft.';
+    return window.KLABS_INVOICE_PDF.share(context.source,{nativeOnly:true,title:subject,text:body}).then((result)=>{
+      if(result==='unavailable')openDraft();
+      if(result==='cancelled'){
+        // A mobile share sheet dismissal should let the builder retry the native attachment.
+        const mobile=/iPhone|iPad|iPod/.test(navigator.userAgent)||
+          (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+        if(!mobile)openDraft();
       }
-    }).catch(()=>{
-      if(sheet.hidden || sheet.invoiceEmail!==context)return;
-      context.downloadOnly=true;
-      status.textContent='File sharing failed. Select Email Invoice again to download the PDF and prepare a draft.';
-    }).finally(()=>{
+    },openDraft).finally(()=>{
       if(sheet.invoiceEmail===context)button.disabled=false;
     });
   }catch(error){
     button.disabled=false;
-    status.textContent=error.message||'Could not create the PDF. Please try again.';
+    openDraft();
   }
 }
 function shareInvoicePreviewPdf(sheet, button){
@@ -20246,7 +20242,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('focus',()=>{refreshServerQuoteCounter();});
 // Q33 production fix: the release this code belongs to. index.html compares it with its own release the moment KLABS_UI is set.
-window.KLABS_UI_BUILD='build148-v355';
+window.KLABS_UI_BUILD='build148-v356';
 // An older page (before v279) has no such check; it names its release on the demo bar. Older page + this code: reload the whole release.
 (function checkShellRelease(){
   if(window.KLABS_SHELL_BUILD)return;

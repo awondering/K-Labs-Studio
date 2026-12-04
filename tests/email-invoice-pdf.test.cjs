@@ -11,7 +11,7 @@ const ui = source('js/ui.js');
 const emailAction = ui.slice(ui.indexOf('function isCustomerEmailAddress('), ui.indexOf('function printInvoicePreview('));
 const pdfScript = source('js/invoice-pdf.js');
 
-function harness({ fileSupport = true, result = 'share', clipboardFails = false, paid = false } = {}) {
+function harness({ fileSupport = true, result = 'share', clipboardFails = false, paid = false, userAgent = 'Macintosh' } = {}) {
   const invoice = { number: 'invoice-original', displayNumber: 'INV-1042', total: 115 };
   const quote = { issuedInvoice: invoice, email: 'buyer+rods@example.test', customerName: 'Synthetic Buyer', payments: [{ amount: 25 }] };
   const block = (textContent) => ({ textContent });
@@ -44,16 +44,14 @@ function harness({ fileSupport = true, result = 'share', clipboardFails = false,
   };
   const email = { disabled: false };
   const pdfButton = { disabled: false };
-  const draft = { hidden: true };
   const status = { textContent: '' };
   const copy = { hidden: false, dataset: {} };
   const sheet = {
     invoicePdf: { build: quote, issued: invoice, source: documentNode, downloadOnly: false },
-    invoiceEmail: { build: quote, issued: invoice, source: documentNode, recipient: quote.email, downloadOnly: false },
+    invoiceEmail: { build: quote, issued: invoice, source: documentNode, recipient: quote.email, draftOnly: false },
     querySelector: (selector) => ({
       '.invoice-preview__email-status': status,
-      '[data-invoice-preview-action="email"]': email,
-      '[data-invoice-preview-action="email-draft"]': draft
+      '[data-invoice-preview-action="email"]': email
     })[selector]
   };
   const downloads = [];
@@ -84,6 +82,7 @@ function harness({ fileSupport = true, result = 'share', clipboardFails = false,
   const context = vm.createContext({
     window, document, quote, businessProfile: { businessName: 'Example Rods', contactName: 'Alex Builder' }, Blob, File: fileSupport === 'throws' ? function () { throw new TypeError('File unavailable'); } : fileSupport ? File : undefined, console,
     navigator: {
+      userAgent,
       clipboard: { async writeText(address) {
         if (clipboardFails) throw new Error('Clipboard denied');
         copiedAddresses.push(address);
@@ -108,11 +107,11 @@ function harness({ fileSupport = true, result = 'share', clipboardFails = false,
   });
   vm.runInContext(pdfScript + '\n' + emailAction, context);
   return {
-    sheet, quote, email, pdfButton, draft, status, window, downloads, shares, documentNode,
+    sheet, quote, email, pdfButton, status, window, downloads, shares, documentNode,
     copiedAddresses, copy,
     copyEmail: () => context.copyInvoiceCustomerEmail(sheet, copy),
     prepare: () => window.KLABS_INVOICE_PDF.prepare(documentNode, null, email, pdfButton),
-    action: (openDraft = false) => context.emailInvoicePreview(sheet, openDraft),
+    action: () => context.emailInvoicePreview(sheet),
     savePdf: () => context.shareInvoicePreviewPdf(sheet, pdfButton),
     definition: () => definition
   };
@@ -149,54 +148,58 @@ test('email shares the actual issued PDF with the original invoice figures and l
   assert.equal(view.window.location.href, undefined);
 });
 
-for (const options of [{ result: 'unsupported' }, { result: 'no Web Share API' }, { result: 'canShare throws' }, { fileSupport: false }, { fileSupport: 'throws' }]) {
-  test(`download and customer-addressed draft with ${options.result || (options.fileSupport === 'throws' ? 'throwing File constructor' : 'no File constructor')}`, async () => {
+function assertDraft(view) {
+  const [recipient, query] = view.window.location.href.slice('mailto:'.length).split('?');
+  const draft = new URLSearchParams(query);
+  assert.equal(decodeURIComponent(recipient), view.quote.email);
+  assert.equal(draft.get('subject'), 'Invoice INV-1042 – Example Rods');
+  assert.equal(draft.get('body'), [
+    'Hi Synthetic,', '',
+    'Thank you for choosing Example Rods. Your business is greatly appreciated.', '',
+    'If you have any questions, please feel free to get in touch.', '',
+    'Kind regards,', 'Alex Builder', 'Example Rods'
+  ].join('\n'));
+  assert.match(view.status.textContent, /Use Share PDF.*attach it to the draft/);
+  assert.equal(view.downloads.length, 0);
+}
+
+for (const options of [
+  { result: 'unsupported' }, { result: 'no Web Share API' }, { result: 'canShare throws' },
+  { fileSupport: false }, { fileSupport: 'throws' }
+]) {
+  test(`email opens an addressed draft without downloading with ${options.result || options.fileSupport}`, async () => {
     const view = harness(options);
     await view.prepare();
     await view.action();
-    assert.equal(view.downloads.length, 1);
-    assert.equal(view.downloads[0].filename, 'Invoice-INV-1042.pdf');
-    assert.equal(view.downloads[0].blob.type, 'application/pdf');
+    assertDraft(view);
     assert.equal(view.shares.length, 0);
-    assert.match(view.status.textContent, /attach the PDF before sending/i);
-    assert.equal(view.window.location.href, undefined);
-    view.action(true);
-    const [recipient, params] = view.window.location.href.slice('mailto:'.length).split('?');
-    assert.equal(decodeURIComponent(recipient), view.quote.email);
-    assert.equal(new URLSearchParams(params).get('subject'), 'Invoice INV-1042 – Example Rods');
-    const body = new URLSearchParams(params).get('body');
-    assert.doesNotMatch(body, /attached|please find/i);
-    assert.match(body, /^Hi Synthetic,/);
-    assert.match(body, /Kind regards,\nAlex Builder\nExample Rods$/);
-    assert.equal(view.downloads.length, 1);
+    await view.savePdf();
+    assert.equal(view.downloads[0].filename, 'Invoice-INV-1042.pdf');
+    assert.match(Buffer.from(await view.downloads[0].blob.arrayBuffer()).subarray(0, 8).toString(), /^%PDF-/);
   });
 }
 
 for (const result of ['cancel', 'fail', 'sync fail']) {
-  test(`email offers a fresh-click download and editable draft after ${result}`, async () => {
+  test(`desktop email opens a draft without downloading after ${result}`, async () => {
     const view = harness({ result });
     await view.prepare();
     await view.action();
-    assert.match(view.status.textContent, /Select Email Invoice again/);
-    assert.equal(view.downloads.length, 0);
-    assert.equal(view.draft.hidden, true);
-    assert.equal(view.window.location.href, undefined);
-
+    assertDraft(view);
     await view.action();
-    assert.equal(view.downloads.length, 1);
+    assertDraft(view);
     assert.equal(view.shares.length, 1);
-    assert.equal(view.draft.hidden, false);
-    assert.match(Buffer.from(await view.downloads[0].blob.arrayBuffer()).subarray(0, 8).toString(), /^%PDF-/);
-    view.action(true);
-    const [recipient, query] = view.window.location.href.slice('mailto:'.length).split('?');
-    const draft = new URLSearchParams(query);
-    assert.equal(decodeURIComponent(recipient), view.quote.email);
-    assert.equal(draft.get('subject'), 'Invoice INV-1042 – Example Rods');
-    assert.match(draft.get('body'), /^Hi Synthetic,/);
-    assert.match(draft.get('body'), /Kind regards,\nAlex Builder\nExample Rods$/);
-    assert.doesNotMatch(draft.get('body'), /attached/i);
   });
 }
+
+test('dismissing the iPhone share sheet leaves native attachment available on the next tap', async () => {
+  const view = harness({ result: 'cancel', userAgent: 'iPhone' });
+  await view.prepare();
+  await view.action();
+  assert.equal(view.window.location.href, undefined);
+  assert.equal(view.downloads.length, 0);
+  await view.action();
+  assert.equal(view.shares.length, 2);
+});
 
 test('recipient changes, missing addresses and removed invoices prevent email or download', async () => {
   for (const scenario of ['changed', 'missing', 'removed']) {
@@ -208,7 +211,7 @@ test('recipient changes, missing addresses and removed invoices prevent email or
     await view.action();
     assert.match(view.status.textContent, /out of date|Add a customer email address/);
     assert.equal(view.downloads.length, 0);
-    view.action(true);
+    view.action();
     assert.equal(view.window.location.href, undefined);
   }
 });
@@ -240,7 +243,6 @@ test('direct PDF save downloads without Web Share and does not open an email dra
   assert.equal(view.downloads[0].filename, 'Invoice-INV-1042.pdf');
   assert.equal(view.downloads[0].blob.type, 'application/pdf');
   assert.equal(view.window.location.href, undefined);
-  assert.equal(view.draft.hidden, true);
 });
 
 test('direct PDF save handles a cancelled or failed share and refuses a removed invoice', async () => {
