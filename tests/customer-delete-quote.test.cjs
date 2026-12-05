@@ -118,7 +118,7 @@ test('customer document preview keeps one close target outside its scrolling bod
   assert.match(sheet.innerHTML,/<header[^>]*>[\s\S]*id="viewQuoteCloseBtn"[\s\S]*<\/header>\s*<div class="component-sheet__body">\s*<div id="viewQuoteBody"><\/div>\s*<\/div>/);
   assert.equal((sheet.innerHTML.match(/<button[^>]+data-view-quote-action="close"/g)||[]).length,1);
   assert.match(sheet.innerHTML,/id="viewQuoteEmailBtn"[^>]*class="primary-action"/);
-  assert.match(css,/#viewQuoteSheet \.component-sheet__header,\s*#viewQuoteSheet \.quote-document-actions\{\s*flex:none;/);
+  assert.match(css,/\.document-preview-sheet \.component-sheet__header,\s*#viewQuoteSheet \.quote-document-actions\{\s*flex:none;/);
   assert.match(css,/\.component-sheet__close\{\s*width:44px;\s*height:44px;/);
   listeners.click({target:{closest:selector=>selector==='[data-view-quote-action]'?{}:null}});
   listeners.keydown({key:'Escape',preventDefault(){},stopPropagation(){}});

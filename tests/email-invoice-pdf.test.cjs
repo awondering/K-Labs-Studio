@@ -308,7 +308,7 @@ test('single page hides pagination, multiple pages restore it and zoom remains a
   };
   const sheet = { style: { setProperty() {} }, querySelector: selector => elements[selector] };
   const update = vm.runInNewContext(
-    ui.slice(ui.indexOf('function updateInvoicePreview('), ui.indexOf('function openInvoicePreview(')) +
+    ui.slice(ui.indexOf('function syncDocumentPreviewViewport('), ui.indexOf('function openInvoicePreview(')) +
       '\nupdateInvoicePreview',
     { $: () => sheet, window: {}, getComputedStyle: () => ({ width: '800px', height: '1100px' }) }
   );
