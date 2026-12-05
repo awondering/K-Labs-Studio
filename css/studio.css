@@ -3491,13 +3491,24 @@ textarea::placeholder{
   text-transform:uppercase;
 }
 
-#viewQuoteSheet .component-sheet__panel{
-  max-height:var(--component-sheet-panel-max-height,min(100%,calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 10px)));
+.document-preview-sheet{
+  overflow:hidden;
+  overflow:clip;
 }
 
-#viewQuoteSheet .component-sheet__header,
+/* Bound the panel to the sheet's safe-area-padded content box. Only the document scrolls. */
+.document-preview-sheet > .component-sheet__panel{
+  min-height:0;
+  max-height:100%;
+}
+
+.document-preview-sheet .component-sheet__header,
 #viewQuoteSheet .quote-document-actions{
   flex:none;
+}
+
+#viewQuoteSheet{
+  --component-sheet-panel-max-width:920px;
 }
 
 #viewQuoteSheet .quote-document-actions{
@@ -3530,7 +3541,7 @@ textarea::placeholder{
   overflow-x:hidden;
   overscroll-behavior:contain;
   -webkit-overflow-scrolling:touch;
-  padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));
+  padding-bottom:8px;
 }
 
 .quote-preview-panel{

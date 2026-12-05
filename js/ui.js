@@ -15996,14 +15996,17 @@ function refreshInvoicePreview({statement=false}={}){
   printButton.title=preparePrint?'Print via PDF':statement?'Print Statement':'Print Invoice';
   if(preparePrint||canSharePdf)pdf.prepare(source,preparePrint,canSharePdf?shareButton:null,canEmail?emailButton:null);
 }
-function updateInvoicePreview(){
-  const sheet=$('invoicePreviewSheet');
-  if(!sheet||sheet.hidden)return;
+function syncDocumentPreviewViewport(sheet){
   const vv=window.visualViewport;
   sheet.style.setProperty('--component-sheet-vv-left',`${vv?vv.offsetLeft:0}px`);
   sheet.style.setProperty('--component-sheet-vv-top',`${vv?vv.offsetTop:0}px`);
   sheet.style.setProperty('--component-sheet-vv-width',`${vv?vv.width:window.innerWidth}px`);
   sheet.style.setProperty('--component-sheet-vv-height',`${vv?vv.height:window.innerHeight}px`);
+}
+function updateInvoicePreview(){
+  const sheet=$('invoicePreviewSheet');
+  if(!sheet||sheet.hidden)return;
+  syncDocumentPreviewViewport(sheet);
   const viewport=sheet.querySelector('.invoice-preview__viewport');
   const page=sheet.querySelector('.invoice-preview__page');
   const columns=sheet.querySelector('.invoice-preview__columns');
@@ -16034,7 +16037,7 @@ function openInvoicePreview({statement=false}={}){
   if(!sheet){
     sheet=document.createElement('div');
     sheet.id='invoicePreviewSheet';
-    sheet.className='component-sheet';
+    sheet.className='component-sheet document-preview-sheet';
     sheet.innerHTML=`<div class="component-sheet__scrim" data-invoice-preview-action="close"></div>
       <section class="component-sheet__panel" role="dialog" aria-modal="true" aria-label="Customer invoice preview">
         <header class="component-sheet__header"><h2>Customer Invoice Preview</h2><button class="component-sheet__close" type="button" data-invoice-preview-action="close" aria-label="Close invoice preview">&#215;</button></header>
@@ -16095,7 +16098,7 @@ function openInvoicePreview({statement=false}={}){
   sheet.hidden=false;
   if(!alreadyOpen)lockModalLayer(document.activeElement);
   refreshInvoicePreview({statement});
-  sheet.querySelector('.component-sheet__close').focus();
+  sheet.querySelector('.component-sheet__close').focus({preventScroll:true});
 }
 function openPaymentStatement(){
   if(!quote.issuedInvoice){openInfoDialog('Payment Statement','Issue an invoice before opening its payment statement.');return;}
@@ -16362,7 +16365,7 @@ function ensureViewQuoteSheet(){
   if($('viewQuoteSheet'))return;
   const sheet=document.createElement('div');
   sheet.id='viewQuoteSheet';
-  sheet.className='component-sheet';
+  sheet.className='component-sheet document-preview-sheet';
   sheet.hidden=true;
   sheet.innerHTML=`
     <div class="component-sheet__scrim" data-view-quote-action="close"></div>
@@ -16392,52 +16395,13 @@ function ensureViewQuoteSheet(){
     closeViewQuote();
   });
 }
-// Same visualViewport-driven sizing pattern as choicePickerSheet/customerFinderSheet, so the sheet's
-// available height always matches Safari's real (chrome-adjusted) viewport rather than a stale 100dvh.
-function clearViewQuoteViewportStyles(){
-  const sheet=$('viewQuoteSheet');
-  if(!sheet)return;
-  sheet.style.removeProperty('--component-sheet-vv-left');
-  sheet.style.removeProperty('--component-sheet-vv-width');
-  sheet.style.removeProperty('--component-sheet-vv-top');
-  sheet.style.removeProperty('--component-sheet-vv-height');
-  sheet.style.removeProperty('--component-sheet-panel-max-width');
-  sheet.style.removeProperty('--component-sheet-panel-max-height');
-}
-function scheduleViewQuoteViewportSync(delayMs){
-  if(viewQuoteViewportRaf){
-    cancelAnimationFrame(viewQuoteViewportRaf);
+function scheduleViewQuoteViewportSync(){
+  if(viewQuoteViewportRaf)return;
+  viewQuoteViewportRaf=requestAnimationFrame(()=>{
     viewQuoteViewportRaf=0;
-  }
-  const runSync=()=>{syncViewQuoteViewport();};
-  if(numberOrZero(delayMs)>0){
-    window.setTimeout(()=>{
-      viewQuoteViewportRaf=requestAnimationFrame(runSync);
-    },delayMs);
-    return;
-  }
-  viewQuoteViewportRaf=requestAnimationFrame(runSync);
-}
-function syncViewQuoteViewport(){
-  const sheet=$('viewQuoteSheet');
-  if(!sheet || sheet.hidden){
-    clearViewQuoteViewportStyles();
-    return;
-  }
-  const vv=window.visualViewport||null;
-  const viewportWidth=Math.max(0,Math.round(vv?vv.width:window.innerWidth));
-  const viewportLeft=Math.max(0,Math.round(vv?vv.offsetLeft:0));
-  const viewportHeight=Math.max(0,Math.round(vv?vv.height:window.innerHeight));
-  const viewportTop=Math.max(0,Math.round(vv?vv.offsetTop:0));
-  const sideGap=12;
-  const panelMaxWidth=Math.min(920,Math.max(260,viewportWidth-(sideGap*2)));
-  const panelMaxHeight=Math.max(220,viewportHeight-24);
-  sheet.style.setProperty('--component-sheet-vv-left',`${viewportLeft}px`);
-  sheet.style.setProperty('--component-sheet-vv-width',`${viewportWidth}px`);
-  sheet.style.setProperty('--component-sheet-vv-top',`${viewportTop}px`);
-  sheet.style.setProperty('--component-sheet-vv-height',`${viewportHeight}px`);
-  sheet.style.setProperty('--component-sheet-panel-max-width',`${panelMaxWidth}px`);
-  sheet.style.setProperty('--component-sheet-panel-max-height',`${panelMaxHeight}px`);
+    const sheet=$('viewQuoteSheet');
+    if(sheet&&!sheet.hidden)syncDocumentPreviewViewport(sheet);
+  });
 }
 function bindViewQuoteViewportHandlers(){
   if(viewQuoteViewportBound)return;
@@ -16465,7 +16429,6 @@ function unbindViewQuoteViewportHandlers(){
     cancelAnimationFrame(viewQuoteViewportRaf);
     viewQuoteViewportRaf=0;
   }
-  clearViewQuoteViewportStyles();
 }
 function openViewQuote(){
   runWithFulfilmentCheck(showViewQuote);
@@ -16476,6 +16439,7 @@ function showViewQuote(){
   if(body)body.innerHTML=customerQuoteSummaryMarkup();
   const sheet=$('viewQuoteSheet');
   if(!sheet)return;
+  const alreadyOpen=!sheet.hidden;
   const labels=customerDocumentLabels();
   const sheetTitle=sheet.querySelector('.component-sheet__header h2');
   if(sheetTitle)sheetTitle.textContent=labels.title;
@@ -16487,14 +16451,15 @@ function showViewQuote(){
   // Reset scroll so a previous close-mid-scroll can't leave the reopened sheet stuck part-way down.
   const sheetBody=sheet.querySelector('.component-sheet__body');
   if(sheetBody)sheetBody.scrollTop=0;
-  lockModalLayer(document.activeElement);
+  if(!alreadyOpen)lockModalLayer(document.activeElement);
   bindViewQuoteViewportHandlers();
-  scheduleViewQuoteViewportSync(40);
+  syncDocumentPreviewViewport(sheet);
   sheetClose?.focus({preventScroll:true});
 }
 function closeViewQuote(){
   const sheet=$('viewQuoteSheet');
-  if(sheet)sheet.hidden=true;
+  if(!sheet||sheet.hidden)return;
+  sheet.hidden=true;
   unbindViewQuoteViewportHandlers();
   unlockModalLayer({restoreFocus:true});
 }
@@ -20247,7 +20212,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('focus',()=>{refreshServerQuoteCounter();});
 // Q33 production fix: the release this code belongs to. index.html compares it with its own release the moment KLABS_UI is set.
-window.KLABS_UI_BUILD='build148-v359';
+window.KLABS_UI_BUILD='build148-v360';
 // An older page (before v279) has no such check; it names its release on the demo bar. Older page + this code: reload the whole release.
 (function checkShellRelease(){
   if(window.KLABS_SHELL_BUILD)return;

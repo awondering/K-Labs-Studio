@@ -12,8 +12,9 @@ function extract(name) {
   assert.ok(start >= 0 && end > start, name);
   return source.slice(start, end);
 }
-const functions = ['customerPaymentLabels', 'invoiceDocumentMarkup', 'invoiceDisplayNumber', 'readableInvoiceNumberForJob', 'issuedInvoiceRecordsForReadableNumber', 'isCustomerEmailAddress', 'invoiceEmailMessage', 'refreshInvoicePreview', 'updateInvoicePreview', 'openInvoicePreview',
-  'openPaymentStatement', 'printInvoicePreview'].map(extract).join('\n');
+const functions = ['customerPaymentLabels', 'invoiceDocumentMarkup', 'invoiceDisplayNumber', 'readableInvoiceNumberForJob', 'issuedInvoiceRecordsForReadableNumber', 'isCustomerEmailAddress', 'invoiceEmailMessage', 'refreshInvoicePreview', 'syncDocumentPreviewViewport', 'updateInvoicePreview', 'openInvoicePreview',
+  'openPaymentStatement', 'printInvoicePreview', 'ensureViewQuoteSheet', 'showViewQuote', 'closeViewQuote',
+  'scheduleViewQuoteViewportSync', 'bindViewQuoteViewportHandlers', 'unbindViewQuoteViewportHandlers', 'lockModalLayer', 'unlockModalLayer'].map(extract).join('\n');
 const invoice = { number: `INV-${'a'.repeat(32)}-${Buffer.from('12345678-1234-1234-1234-123456789012').toString('hex')}`, issuedDate: '2026-11-11', businessName: 'K-Labs',
   businessLines: ['Synthetic address'], customerLines: ['Synthetic customer'], buildReference: 'TEST-001',
   rod: 'Custom Fishing Rod', rodDetails: ['Blank: Northstar NS702'], currency: 'NZD', total: 115,
@@ -24,12 +25,12 @@ async function main() {
   const engine = process.env.INVOICE_BROWSER || 'chromium';
   const browser = await playwright[engine].launch({ headless: true });
   try {
-    for (const viewport of [{ width: 1440, height: 900 }, { width: 1280, height: 720 }, { width: 390, height: 844 }, { width: 320, height: 568 }]) {
+    for (const viewport of [{ width: 1440, height: 900 }, { width: 1280, height: 720 }, { width: 768, height: 1024 }, { width: 390, height: 844 }, { width: 320, height: 568 }]) {
       const page = await browser.newPage({ viewport });
       await page.route('http://invoice.test/**', route => {
         const pathname = new URL(route.request().url()).pathname;
         if (pathname === '/') return route.fulfill({ contentType: 'text/html', body:
-          '<!doctype html><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="/css/theme.css"><link rel="stylesheet" href="/css/layout.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/animations.css"><link rel="stylesheet" href="/css/studio.css"><link rel="stylesheet" href="/css/invoice-document.css"><body></body>' });
+          '<!doctype html><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="/css/theme.css"><link rel="stylesheet" href="/css/layout.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/animations.css"><link rel="stylesheet" href="/css/studio.css"><link rel="stylesheet" href="/css/appearance.css"><link rel="stylesheet" href="/css/invoice-document.css"><body></body>' });
         if (pathname.startsWith('/css/') || pathname === '/assets/logo.svg') {
           return route.fulfill({ body: fs.readFileSync(path.join(root, pathname)),
             contentType: pathname.endsWith('.css') ? 'text/css' : 'image/svg+xml' });
@@ -46,10 +47,56 @@ async function main() {
         window.localDateInputValue = () => '2026-11-15';
         window.escapeHtml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
           .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-        window.lockModalLayer = () => {};
-        window.unlockModalLayer = () => {};
+        window.viewQuoteViewportBound = false;
+        window.viewQuoteViewportRaf = 0;
+        window.modalLockDepth = 0;
+        window.modalLockedScrollY = 0;
+        window.modalReturnFocusEl = null;
+        window.updateWorkshopBackToTopVisibility = () => {};
+        window.customerQuoteSummaryMarkup = () => '<p>Synthetic build</p>'.repeat(100);
+        window.customerDocumentLabels = () => ({ title: window.previewName, ariaLabel: window.previewName, closeLabel: 'Close ' + window.previewName });
+        const opener = document.createElement('button');
+        opener.id = 'buildOpener';
+        opener.textContent = 'Originating build';
+        document.body.append(opener);
       }, invoice);
       await page.addScriptTag({ content: functions });
+      for (const theme of ['dark', 'light']) {
+        for (const title of ['Customer Quote', 'Build Confirmation', 'Completed Build Summary', 'Invoice']) {
+          await page.evaluate(({ theme, title }) => {
+            document.documentElement.dataset.appearance = theme;
+            document.querySelector('#buildOpener').focus();
+            window.previewName = title;
+            if (title === 'Invoice') openInvoicePreview();
+            else showViewQuote();
+          }, { theme, title });
+          const preview = page.locator('.document-preview-sheet:not([hidden])');
+          const close = preview.locator('.component-sheet__close');
+          const geometry = await preview.evaluate(panel => {
+            panel.style.paddingTop = '60px'; // Simulate the safe-area padding on a notched phone.
+            const scroll = panel.querySelector('.component-sheet__body, .invoice-preview__viewport');
+            const spacer = document.createElement('div');
+            spacer.style.flex = '0 0 150vh';
+            spacer.style.height = '150vh';
+            scroll.append(spacer);
+            const button = panel.querySelector('.component-sheet__close');
+            const before = button.getBoundingClientRect();
+            scroll.scrollTop = scroll.scrollHeight;
+            const after = button.getBoundingClientRect();
+            const target = document.elementFromPoint(after.x + after.width / 2, after.y + after.height / 2);
+            const result = { scrolled: scroll.scrollTop > 0, stable: before.top === after.top,
+              accessible: after.top >= panel.getBoundingClientRect().top + 60 && after.height >= 44 && button.contains(target) };
+            spacer.remove();
+            panel.style.removeProperty('padding-top');
+            return result;
+          });
+          assert.deepEqual(geometry, { scrolled: true, stable: true, accessible: true }, `${theme} ${viewport.width}px ${title}`);
+          await close.click();
+          assert.equal(await preview.count(), 0);
+          assert.equal(await page.evaluate(() => document.activeElement.id), 'buildOpener');
+        }
+      }
+      await page.evaluate(() => { document.documentElement.dataset.appearance = 'dark'; });
       await page.evaluate(() => openInvoicePreview());
       const sheet = page.locator('#invoicePreviewSheet');
       const paper = sheet.locator('.invoice-preview__paper');
