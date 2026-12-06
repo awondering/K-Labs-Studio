@@ -24,11 +24,11 @@ const extras = [
 const figures = {
   'blank-and-components': [['winding-check', 'Two dimensions matter. Match the check bore to the blank and its outer edge to the grip shoulder.']],
   'preparation-and-dry-fit': [['component-layout', 'Lay out the physical order first, then check which end each part must enter from.']],
-  'grip-reamers': [['tapered-reamer', 'Wrap an even spiral on sound tapered stock, keeping the abrasive ends flat.']],
-  'reel-seat-arbors': [['arbor-seals', 'Epoxy joins the seat to the blank between the tape bands. Both ends close completely around the blank.']],
+  'grip-reamers': [['tapered-reamer', 'Use an even spiral on sound tapered stock. The drill-driven cutaway shows the plain shank bonded on the centreline.']],
+  'reel-seat-arbors': [['arbor-seals', 'Illustrative 110 mm seat with four 15 mm bands, 10 mm clear gaps and both ends sealed completely around the blank.']],
   'guide-thread-wrapping': [
     ['starting-a-wrap', 'Trap the start tag under adjacent turns, trim it and climb the prepared foot.'],
-    ['pull-through-loop', 'Cover the loop legs, feed the finishing tag through the loop, then pull it back under the wraps.']
+    ['pull-through-loop', 'Both legs pass under the wraps. Feed the cut tag through the opening, pull both tails towards the start, then trim the tag clear of the blank.']
   ]
 };
 

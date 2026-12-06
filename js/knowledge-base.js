@@ -95,7 +95,7 @@
             },
             {
               "type": "p",
-              "text": "For a seat, spread epoxy inside the bore and across bare blank between individual tape bands. A tape mask can catch cleanup drips if placed outside the bond and removed before epoxy sets. Inspect both seat-end rings with a light before covering them. Pull excess outwards with a clean stick so cleaning preserves the joint. A trim ring should cover a finished junction, with no job to do as a substitute for the epoxy seal."
+              "text": "For a seat, dry-fit each band and try 15–20 mm widths with 10–15 mm clear gaps as a starting point. Support both ends and the middle, with the outer bands set back so you can inspect both seals. Change the count and spacing to fit the actual seat. Spread epoxy inside the bore and across the exposed blank between the bands. A tape mask can catch cleanup drips if placed outside the bond and removed before epoxy sets. Inspect both seat-end rings with a light before covering them. Pull excess outwards with a clean stick so cleaning preserves the joint. A trim ring should cover a finished junction, with no job to do as a substitute for the epoxy seal."
             },
             {
               "type": "p",
@@ -124,7 +124,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Tape a sound spare guide to scrap blank. Pull the thread through your tensioner before starting and check the drag feels even. Trap the start under several tight turns and trim it. Climb the foot with neighbouring turns touching, pause to remove tape once the foot is held, and pack any gaps with a smooth tool. Fold a short fine line into a loop and face the loop towards the end of your wrap. Trap its legs under your final turns, thread the cut tag through and pull it back. Trim while protecting the scrap surface. Turn the scrap and gently try to shift the guide. Redo the wrap if the tag lifts, the thread unwinds or the foot flops. Repeat until you can stop and start the blank without letting the thread loosen."
+              "text": "Tape a sound spare guide to scrap blank. Pull the thread through your tensioner before starting and check the drag feels even. Trap the start under several tight turns and trim it. Climb the foot with neighbouring turns touching, pause to remove tape once the foot is held, and pack any gaps with a smooth tool. Fold fine line in half, lay both legs flat on the blank and wrap over both. Leave the loop opening at the finishing end and the two free tails at the starting end. Put the cut tag through the opening and pull both tails together towards the start. Trim the tag close without cutting the blank or adjacent wraps. Turn the scrap and gently try to shift the guide. Redo the wrap if the tag lifts, the thread unwinds or the foot flops. Repeat until you can stop and start the blank without letting the thread loosen."
             },
             {
               "type": "p",
