@@ -21,7 +21,7 @@
      a blank Total Price, old payment buttons). If Studio's code is not this release, clear the cached files and reload
      once; if that does not help, say so plainly instead of showing a half-working screen. */
   (function () {
-    var BUILD = 'build148-v369';
+    var BUILD = 'build148-v370';
     window.KLABS_SHELL_BUILD = BUILD;
     function notice(text) {
       var show = function () {
@@ -1459,18 +1459,14 @@
 
     <section class="screen admin-access-screen" id="adminAccessScreen" hidden aria-labelledby="adminAccessTitle">
       <div class="screen-head">
-        <p class="admin-access-eyebrow">OWNER ACCESS</p>
         <h1 id="adminAccessTitle">Administration</h1>
-        <p class="subtle">Manage access entitlements. Builder records remain private and are not displayed.</p>
+        <p class="subtle">Manage registered builders and their access.</p>
       </div>
-      <button id="adminBackToSettingsBtn" class="admin-access-back" type="button">BACK TO SETTINGS</button>
+      <button id="adminBackToSettingsBtn" class="ghost-action admin-access-back" type="button">BACK TO SETTINGS</button>
 
       <details id="adminInviteDisclosure" class="admin-invite-disclosure">
-        <summary id="adminInviteToggle" class="primary-action">Invite Builder<span class="admin-invite-chevron" aria-hidden="true"></span></summary>
-        <form id="adminInviteForm" class="admin-invite-form">
-          <div>
-            <p>Invitations create accounts without access. The builder subscribes, or you grant complimentary access below.</p>
-          </div>
+        <summary id="adminInviteToggle" class="ghost-action">Invite Builder<span class="admin-invite-chevron" aria-hidden="true">▾</span></summary>
+        <form id="adminInviteForm" class="admin-invite-form saved-build-card">
           <label>
             Full name (optional)
             <input id="adminInviteName" type="text" autocomplete="name" maxlength="120" />
@@ -1488,7 +1484,8 @@
             Invitation reason (optional)
             <input id="adminInviteReason" type="text" maxlength="500" />
           </label>
-          <button id="adminInviteBtn" class="ghost-action" type="submit">INVITE BUILDER</button>
+          <p class="admin-action-note">Invitations do not grant Studio access.</p>
+          <button id="adminInviteBtn" class="primary-action" type="submit">INVITE BUILDER</button>
         </form>
       </details>
       <p id="adminInviteStatus" class="admin-access-status admin-result-status" role="status" aria-live="polite"></p>
@@ -1542,11 +1539,10 @@
     </section>
 
     <section class="screen admin-access-screen" id="adminBuilderScreen" hidden aria-labelledby="adminBuilderEmail">
-      <button id="adminBackToBuildersBtn" class="admin-access-back" type="button">Back to Builders</button>
-      <section id="adminBuilderDetail" class="admin-builder-detail" aria-labelledby="adminBuilderEmail" hidden>
+      <button id="adminBackToBuildersBtn" class="ghost-action admin-access-back" type="button">Back to Builders</button>
+      <section id="adminBuilderDetail" class="admin-builder-detail saved-build-card" aria-labelledby="adminBuilderEmail" hidden>
         <div class="admin-builder-detail__heading">
           <div>
-            <p class="admin-access-eyebrow">BUILDER ACCOUNT</p>
             <h2 id="adminBuilderEmail" tabindex="-1"></h2>
           </div>
           <span id="adminBuilderStatus" class="admin-access-badge"></span>
@@ -1574,7 +1570,7 @@
         </section>
 
         <section id="adminEmailHistory" class="admin-audit-section admin-notice-section" aria-labelledby="adminEmailHistoryBtn" hidden>
-          <p class="admin-action-note">“Accepted” means the email service accepted the message. Delivery is not confirmed.</p>
+          <p class="admin-action-note">Accepted by the email service. Delivery is not confirmed.</p>
           <p id="adminNotificationStatus" class="admin-access-status" role="status" aria-live="polite"></p>
           <ol id="adminNotificationList" class="admin-audit-list admin-notice-list"></ol>
         </section>
@@ -1661,7 +1657,7 @@
       </div>
     </div>
   </section>
-  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v369" hidden>
+  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v370" hidden>
     <div class="demo-dock__bar" role="status">
       <strong class="demo-dock__tag">DEMO</strong>
       <span id="demoModeMessage" class="demo-dock__message">Fictional records stay in the demo.</span>
