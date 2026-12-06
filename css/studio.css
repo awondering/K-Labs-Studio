@@ -10938,6 +10938,7 @@ html.klabs-demo #settingsAccountCard,
 html.klabs-demo #settingsRecoveryCard,
 html.klabs-demo #settingsAdminEntry,
 html.klabs-demo #adminAccessScreen,
+html.klabs-demo #adminBuilderScreen,
 html.klabs-demo #buildSyncNotice,
 html.klabs-demo #componentSyncStatusLine,
 html.klabs-demo #readOnlyAccessNotice { display:none !important; }

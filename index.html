@@ -21,7 +21,7 @@
      a blank Total Price, old payment buttons). If Studio's code is not this release, clear the cached files and reload
      once; if that does not help, say so plainly instead of showing a half-working screen. */
   (function () {
-    var BUILD = 'build148-v362';
+    var BUILD = 'build148-v363';
     window.KLABS_SHELL_BUILD = BUILD;
     function notice(text) {
       var show = function () {
@@ -1537,11 +1537,15 @@
       <button id="adminLoadMoreBtn" class="ghost-action admin-load-more" type="button" hidden>LOAD MORE BUILDERS</button>
       <p id="adminAccessError" class="admin-access-error" role="alert" aria-live="assertive"></p>
 
+    </section>
+
+    <section class="screen admin-access-screen" id="adminBuilderScreen" hidden aria-labelledby="adminBuilderEmail">
+      <button id="adminBackToBuildersBtn" class="admin-access-back" type="button">Back to Builders</button>
       <section id="adminBuilderDetail" class="admin-builder-detail" aria-labelledby="adminBuilderEmail" hidden>
         <div class="admin-builder-detail__heading">
           <div>
             <p class="admin-access-eyebrow">BUILDER ACCOUNT</p>
-            <h2 id="adminBuilderEmail"></h2>
+            <h2 id="adminBuilderEmail" tabindex="-1"></h2>
           </div>
           <span id="adminBuilderStatus" class="admin-access-badge"></span>
         </div>
@@ -1689,7 +1693,7 @@
       </div>
     </div>
   </section>
-  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v362" hidden>
+  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v363" hidden>
     <div class="demo-dock__bar" role="status">
       <strong class="demo-dock__tag">DEMO</strong>
       <span id="demoModeMessage" class="demo-dock__message">Fictional records stay in the demo.</span>

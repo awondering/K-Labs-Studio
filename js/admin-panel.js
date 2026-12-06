@@ -15,6 +15,7 @@
   const byId = (id) => document.getElementById(id);
   const accessCard = byId("settingsAdminEntry");
   const adminScreen = byId("adminAccessScreen");
+  const builderScreen = byId("adminBuilderScreen");
   const inviteCountry = byId("adminInviteCountry");
   const inviteCountryList = byId("adminInviteCountryList");
   const inviteCountryPicker = inviteCountry && inviteCountryList
@@ -82,6 +83,7 @@
     state.hasMore = false;
     if (accessCard) accessCard.hidden = true;
     if (adminScreen) adminScreen.hidden = true;
+    if (builderScreen) builderScreen.hidden = true;
     byId("adminBuilderList")?.replaceChildren();
     byId("adminBuilderDetail")?.setAttribute("hidden", "");
     setText("adminBuilderEmail", "");
@@ -100,7 +102,7 @@
     clearInviteCountry();
     if (byId("adminStatusPicker")) byId("adminStatusPicker").open = false;
     ["adminAccessError", "adminBuilderListStatus", "adminAuditStatus", "adminChangeStatus", "adminNotificationStatus"].forEach((id) => setStatus(id, ""));
-    if (document.querySelector(".screen.active")?.id === "adminAccessScreen") {
+    if (["adminAccessScreen", "adminBuilderScreen"].includes(document.querySelector(".screen.active")?.id)) {
       window.KLABS_NAV?.goScreen("settingsScreen");
     }
   }
@@ -151,7 +153,6 @@
       const item = document.createElement("button");
       item.type = "button";
       item.className = "admin-builder-row";
-      item.setAttribute("aria-pressed", String(state.selected?.builder_user_id === builder.builder_user_id));
       item.dataset.builderId = builder.builder_user_id;
 
       const email = document.createElement("strong");
@@ -169,7 +170,7 @@
       const emailState = builder.email_confirmed ? "" : " · Email unverified";
       created.textContent = `Registered ${formatDate(builder.account_created_at, false)}${emailState}`;
       item.append(email, summary, profile, created);
-      item.addEventListener("click", () => selectBuilder(builder));
+      item.addEventListener("click", () => openBuilder(builder));
       wrapper.append(item);
       list.append(wrapper);
     }
@@ -178,10 +179,12 @@
     setStatus("adminBuilderListStatus", `${state.builders.length} builder${state.builders.length === 1 ? "" : "s"} loaded.`);
   }
 
-  async function loadBuilders(reset) {
+  async function loadBuilders(reset, retainWindow = false) {
     if (!state.owner || (!reset && (state.loading || !state.hasMore))) return;
     const request = ++state.listRequest;
-    if (reset) {
+    const requestUserId = state.userId;
+    const targetCount = retainWindow ? Math.max(PAGE_SIZE, state.builders.length) : PAGE_SIZE;
+    if (reset && !retainWindow) {
       state.offset = 0;
       state.builders = [];
       state.hasMore = false;
@@ -191,34 +194,34 @@
       };
     }
     state.loading = true;
-    const requestUserId = state.userId;
     setStatus("adminAccessError", "");
     setStatus("adminBuilderListStatus", "Loading registered builders...");
-    const offset = state.offset;
+    const offset = reset ? 0 : state.offset;
+    const results = [];
+    const current = () => state.owner && state.userId === requestUserId && request === state.listRequest;
     try {
-      const { data, error } = await supabase().rpc("admin_list_builders", {
-        ...state.listFilters,
-        p_limit: PAGE_SIZE,
-        p_offset: offset
-      });
-      if (error) throw error;
-      if (!state.owner || state.userId !== requestUserId || request !== state.listRequest) return;
-      const batch = Array.isArray(data) ? data : [];
-      state.builders = reset ? batch : state.builders.concat(batch);
-      state.offset += batch.length;
-      state.hasMore = batch.length === PAGE_SIZE;
+      let hasMore;
+      do {
+        const { data, error } = await supabase().rpc("admin_list_builders", {
+          ...state.listFilters,
+          p_limit: PAGE_SIZE,
+          p_offset: offset + results.length
+        });
+        if (!current()) return;
+        if (error) throw error;
+        const batch = Array.isArray(data) ? data : [];
+        results.push(...batch);
+        hasMore = batch.length === PAGE_SIZE;
+      } while (hasMore && results.length < targetCount);
+      state.builders = reset ? results : state.builders.concat(results);
+      state.offset = offset + results.length;
+      state.hasMore = hasMore;
       renderBuilders(offset);
-      if (state.selected) {
-        const refreshed = state.builders.find((item) => item.builder_user_id === state.selected.builder_user_id);
-        if (refreshed) await selectBuilder(refreshed);
-        else clearSelectedBuilder();
-      }
+      return true;
     } catch (error) {
-      if (!state.owner || state.userId !== requestUserId || request !== state.listRequest) return;
-      if (reset) {
-        renderBuilders(0);
-        clearSelectedBuilder();
-      }
+      if (!current()) return;
+      if (reset && !retainWindow) renderBuilders(0);
+      if (retainWindow) setStatus("adminBuilderListStatus", "");
       setStatus("adminAccessError", error?.message || "Could not load registered builders.");
       console.error("[K-Labs Studio] Builder access list failed:", error);
     } finally {
@@ -257,9 +260,6 @@
     if (state.selected?.builder_user_id !== builder.builder_user_id ||
         state.selected.entitlement_revision !== builder.entitlement_revision) resetComplimentaryForm();
     state.selected = builder;
-    byId("adminBuilderList")?.querySelectorAll(".admin-builder-row").forEach((item) => {
-      item.setAttribute("aria-pressed", String(item.dataset.builderId === builder.builder_user_id));
-    });
     byId("adminBuilderDetail").hidden = false;
     setText("adminBuilderEmail", builder.email || "Email unavailable");
     const badge = byId("adminBuilderStatus");
@@ -403,9 +403,54 @@
     }
   }
 
-  async function selectBuilder(builder, loadHistory) {
+  function openBuilder(builder) {
+    if (!state.owner || !builderScreen) return;
     renderBuilderDetail(builder);
-    if (loadHistory !== false) await Promise.all([loadAudit(builder.builder_user_id), loadNotifications(builder.builder_user_id)]);
+    builderScreen.hidden = false;
+    window.KLABS_NAV?.goScreen("adminBuilderScreen", { resetScroll: true });
+    byId("adminBuilderEmail")?.focus?.({ preventScroll: true });
+    return Promise.all([loadAudit(builder.builder_user_id), loadNotifications(builder.builder_user_id)]);
+  }
+
+  function backToBuilders() {
+    if (!state.owner) return;
+    const id = state.selected?.builder_user_id;
+    clearSelectedBuilder();
+    const wasOpen = document.querySelector(".screen.active")?.id === "adminBuilderScreen";
+    if (wasOpen) window.KLABS_NAV?.goScreen("adminAccessScreen");
+    builderScreen.hidden = true;
+    if (!wasOpen) return;
+    const row = [...byId("adminBuilderList").querySelectorAll(".admin-builder-row")]
+      .find((item) => item.dataset.builderId === id);
+    (row || byId("adminBuilderSearch"))?.focus?.({ preventScroll: true });
+  }
+
+  async function refreshBuilderAfterChange(builder, requestUserId) {
+    const current = () => state.owner && state.userId === requestUserId
+      && state.selected?.builder_user_id === builder.builder_user_id;
+    const loaded = await loadBuilders(true, true);
+    if (!current()) return false;
+    let fresh = loaded && state.builders.find((item) => item.builder_user_id === builder.builder_user_id);
+    // A status change may move the builder out of the applied filter or loaded pages.
+    if (!fresh) {
+      for (let offset = 0; ; offset += PAGE_SIZE) {
+        const { data, error } = await supabase().rpc("admin_list_builders", {
+          p_search: builder.email || "", p_status: "all", p_limit: PAGE_SIZE, p_offset: offset
+        });
+        if (!current()) return false;
+        if (error) throw new Error("The action may already be saved. Reopen the builder to verify their current status.");
+        const rows = Array.isArray(data) ? data : [];
+        fresh = rows.find((item) => item.builder_user_id === builder.builder_user_id);
+        if (fresh || rows.length < PAGE_SIZE) break;
+      }
+    }
+    if (!fresh) {
+      backToBuilders();
+      return false;
+    }
+    renderBuilderDetail(fresh);
+    await Promise.all([loadAudit(fresh.builder_user_id), loadNotifications(fresh.builder_user_id)]);
+    return current();
   }
 
   async function performChange(button, rpcName, args, confirmation) {
@@ -423,8 +468,7 @@
       const { error } = await supabase().rpc(rpcName, args(builder));
       if (error) throw error;
       if (!state.owner || state.userId !== requestUserId) return;
-      await loadBuilders(true);
-      if (state.owner && state.userId === requestUserId) {
+      if (await refreshBuilderAfterChange(builder, requestUserId)) {
         setStatus("adminChangeStatus", "Access updated and recorded in the audit log.");
       }
     } catch (error) {
@@ -469,17 +513,32 @@
       if (error) throw new Error(await edgeErrorMessage(error));
       if (data?.error) throw new Error(data.error);
       if (!state.owner || state.userId !== requestUserId) return;
-      await loadBuilders(true);
-      if (!state.owner || state.userId !== requestUserId) return;
-      setStatus("adminChangeStatus", data?.message || successMessage);
+      if (body.action === "invite") {
+        await loadBuilders(true);
+      } else {
+        const showingBuilder = await refreshBuilderAfterChange(builder, requestUserId);
+        if (!showingBuilder) {
+          if (body.action === "delete" && state.owner && state.userId === requestUserId) {
+            setStatus("adminBuilderListStatus", data?.message || successMessage);
+          }
+          return;
+        }
+      }
+      if (state.owner && state.userId === requestUserId) setStatus("adminChangeStatus", data?.message || successMessage);
     } catch (error) {
       if (!state.owner || state.userId !== requestUserId) return;
       const message = error?.message || "Owner administration request failed.";
       setStatus("adminChangeStatus", message);
       console.error("[K-Labs Studio] Owner administration action failed:", error);
       if (body.action === "block" || body.action === "unblock" || body.action === "delete") {
-        await loadBuilders(true);
-        if (state.owner && state.userId === requestUserId) setStatus("adminChangeStatus", message);
+        try {
+          await refreshBuilderAfterChange(builder, requestUserId);
+        } catch (refreshError) {
+          console.error("[K-Labs Studio] Could not refresh builder status:", refreshError);
+        }
+        if (state.owner && state.userId === requestUserId) {
+          setStatus(state.selected?.builder_user_id === builder.builder_user_id ? "adminChangeStatus" : "adminAccessError", message);
+        }
       }
     } finally {
       button.disabled = false;
@@ -489,11 +548,14 @@
   function open() {
     if (!state.owner || !adminScreen) return;
     adminScreen.hidden = false;
+    if (builderScreen) builderScreen.hidden = true;
+    clearSelectedBuilder();
     window.KLABS_NAV?.goScreen("adminAccessScreen");
     return loadBuilders(true);
   }
 
   byId("settingsOpenAdminBtn")?.addEventListener("click", open);
+  byId("adminBackToBuildersBtn")?.addEventListener("click", backToBuilders);
   byId("adminBackToSettingsBtn")?.addEventListener("click", () => window.KLABS_NAV?.goScreen("settingsScreen"));
   byId("adminBuilderSearchForm")?.addEventListener("submit", (event) => {
     event.preventDefault();
