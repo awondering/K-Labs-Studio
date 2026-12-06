@@ -243,11 +243,11 @@ test('unauthorised requests change nothing and send nothing', async () => {
   }
 });
 
-test('invalid requests are refused before any change: bad builder ID, bad date, missing reason, bad email ID', async () => {
+test('invalid requests are refused before any change: bad builder ID, bad date, oversized reason, bad email ID', async () => {
   const h = await harness();
   assert.equal((await h.send(grant({ targetUserId: 'not-a-uuid' }))).status, 400);
   assert.match((await h.send(grant({ expiresAt: 'soon' }))).body.error, /valid expiry date/);
-  assert.match((await h.send(grant({ reason: ' ' }))).body.error, /reason/);
+  assert.match((await h.send(grant({ reason: 'x'.repeat(501) }))).body.error, /reason/);
   assert.match((await h.send({ action: 'retry_access_email', notificationId: 'x' })).body.error, /valid access email/);
   assert.ok(!h.calls.some((c) => /admin_set|admin_revoke/.test(c.name)));
   assert.equal(h.sent.length, 0);
@@ -346,4 +346,13 @@ test('duration and precise entitlement revision reach the database; old or incom
   assert.equal(args.p_duration_days, 7);
   assert.equal(args.p_starts_at, startsAt);
   assert.equal(args.p_expires_at, expiresAt);
+});
+
+
+test('blank complimentary grant and revocation reasons are replaced before the audit RPC', async () => {
+  const h = await harness();
+  assert.equal((await h.send(grant({reason: ' '}))).status, 200);
+  assert.equal(h.calls.find(call=>call.name==='admin_set_complimentary_access').args.p_reason, 'Owner granted or updated complimentary access.');
+  assert.equal((await h.send({...revoke, reason: undefined})).status, 200);
+  assert.equal(h.calls.find(call=>call.name==='admin_revoke_builder_access').args.p_reason, 'Owner revoked complimentary access.');
 });

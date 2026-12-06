@@ -19,6 +19,8 @@
   const actionDialog = byId("adminActionDialog");
   let pendingAction = null;
   let expiryRequest = 0;
+  let ownerActionBusy = false;
+  const inviteDisclosure = byId("adminInviteDisclosure");
   const inviteCountry = byId("adminInviteCountry");
   const inviteCountryList = byId("adminInviteCountryList");
   const inviteCountryPicker = inviteCountry && inviteCountryList
@@ -105,8 +107,9 @@
       if (byId(id)) byId(id).value = "";
     });
     clearInviteCountry();
+    if (inviteDisclosure) inviteDisclosure.open = false;
     if (byId("adminStatusPicker")) byId("adminStatusPicker").open = false;
-    ["adminAccessError", "adminBuilderListStatus", "adminAuditStatus", "adminChangeStatus", "adminNotificationStatus"].forEach((id) => setStatus(id, ""));
+    ["adminAccessError", "adminBuilderListStatus", "adminAuditStatus", "adminChangeStatus", "adminInviteStatus", "adminNotificationStatus"].forEach((id) => setStatus(id, ""));
     if (["adminAccessScreen", "adminBuilderScreen"].includes(document.querySelector(".screen.active")?.id)) {
       window.KLABS_NAV?.goScreen("settingsScreen");
     }
@@ -303,6 +306,17 @@
     setStatus("adminNotificationStatus", "");
   }
 
+  function auditStateLabels(row) {
+    if (row.action === "block_builder") return ["Not blocked", "Blocked"];
+    if (row.action === "unblock_builder") return ["Blocked", "Not blocked"];
+    if (row.action === "invite_builder") return ["No account", "Invitation sent"];
+    if (row.action === "delete_builder_started") return ["Account exists", "Deletion started"];
+    if (row.action === "delete_builder_completed") return ["Deletion started", "Deleted"];
+    const before = row.previous_state?.access_state;
+    const after = row.new_state?.access_state;
+    return before && after ? [statusLabel(before), statusLabel(after)] : null;
+  }
+
   async function loadAudit(builderId) {
     const list = byId("adminAuditList");
     const requestUserId = state.userId;
@@ -323,7 +337,14 @@
         reason.textContent = row.reason || "No reason recorded";
         const actor = document.createElement("small");
         actor.textContent = row.admin_email ? `By ${row.admin_email}` : "Administrator account unavailable";
-        item.append(title, reason, actor);
+        const states = auditStateLabels(row);
+        if (states) {
+          const transition = document.createElement("small");
+          transition.textContent = states.join(" → ");
+          item.append(title, transition, reason, actor);
+        } else {
+          item.append(title, reason, actor);
+        }
         list.append(item);
       }
       setStatus("adminAuditStatus", rows.length ? `${rows.length} most recent change${rows.length === 1 ? "" : "s"}.` : "No access changes recorded.");
@@ -400,6 +421,7 @@
   function openBuilder(builder) {
     if (!state.owner || !builderScreen) return;
     renderBuilderDetail(builder);
+    setStatus("adminInviteStatus", "");
     byId("adminAccessHistory").open = false;
     byId("adminEmailHistory").open = false;
     setStatus("adminChangeStatus", "");
@@ -465,57 +487,58 @@
     const builder = state.selected;
     if (!state.owner || !requestUserId) {
       setStatus(statusId, "Owner authorization is required.");
-      return;
+      return false;
     }
+    if (ownerActionBusy) return false;
     if (body.targetUserId && (!builder || builder.builder_user_id !== body.targetUserId)) {
       setStatus(statusId, "Select the builder account again and retry.");
-      return;
+      return false;
     }
+    ownerActionBusy = true;
     button.disabled = true;
-    setStatus(statusId, "Processing owner action...");
+    setStatus(statusId, "Processing owner action…");
     setStatus("adminAccessError", "");
     try {
       const { data, error } = await supabase().functions.invoke("owner-admin", { body });
       if (error) throw new Error(await edgeErrorMessage(error));
-      if (data?.error) throw new Error(data.error);
-      if (!state.owner || state.userId !== requestUserId) return;
+      if (data?.ok !== true) throw new Error(data?.error || data?.message || "The server did not confirm the action.");
+      if (!state.owner || state.userId !== requestUserId) return false;
+      // Keep the server's delivery outcome and any limitations alongside the confirmed action.
+      const detail = data.message?.replace(/^Access saved(?:\.\s*| and recorded in the audit log\.\s*)/i, "") || "";
+      let message = body.action === "retry_access_email" && data.message
+        ? data.message : successMessage === data.message || !detail ? successMessage : `${successMessage} ${detail}`;
+      setStatus(statusId, message);
       if (body.action === "invite") {
-        await loadBuilders(true);
+        await loadBuilders(true, true);
       } else {
-        let showingBuilder;
         try {
-          showingBuilder = await refreshBuilderAfterChange(builder, requestUserId);
-        } catch (error) {
-          if (state.owner && state.userId === requestUserId) {
-            setStatus(statusId, `${data?.message || successMessage} ${error.message}`);
-          }
-          return true;
-        }
-        if (!showingBuilder) {
-          if (body.action === "delete" && state.owner && state.userId === requestUserId) {
-            setStatus("adminBuilderListStatus", data?.message || successMessage);
-          }
-          return true;
+          await refreshBuilderAfterChange(builder, requestUserId);
+        } catch (refreshError) {
+          message += ` ${refreshError.message}`;
         }
       }
-      if (state.owner && state.userId === requestUserId) setStatus(statusId, data?.message || successMessage);
+      if (!state.owner || state.userId !== requestUserId) return false;
+      if (body.action === "delete" && !state.selected) setStatus("adminInviteStatus", message);
+      setStatus(statusId, message);
       return true;
     } catch (error) {
-      if (!state.owner || state.userId !== requestUserId) return;
+      if (!state.owner || state.userId !== requestUserId) return false;
       const message = error?.message || "Owner administration request failed.";
       setStatus(statusId, message);
       console.error("[K-Labs Studio] Owner administration action failed:", error);
-      if (body.action === "block" || body.action === "unblock" || body.action === "delete") {
+      if (["block", "unblock", "delete"].includes(body.action)) {
         try {
           await refreshBuilderAfterChange(builder, requestUserId);
         } catch (refreshError) {
           console.error("[K-Labs Studio] Could not refresh builder status:", refreshError);
         }
-        if (state.owner && state.userId === requestUserId) {
-          setStatus(state.selected?.builder_user_id === builder.builder_user_id ? statusId : "adminAccessError", message);
+        if (state.owner && state.userId === requestUserId && !state.selected) {
+          setStatus("adminInviteStatus", message);
         }
       }
+      return false;
     } finally {
+      ownerActionBusy = false;
       button.disabled = false;
     }
   }
@@ -561,7 +584,10 @@
   byId("adminInviteForm")?.addEventListener("submit", (event) => {
     event.preventDefault();
     const form = event.currentTarget;
-    if (!form.reportValidity()) return;
+    if (!form.reportValidity()) {
+      setStatus("adminInviteStatus", "Enter a valid email address to send the invitation.");
+      return;
+    }
     const countryCode = inviteCountryPicker?.value || "";
     if (inviteCountry.value.trim() && !countryCode) {
       setStatus("adminInviteStatus", "Choose a country from the list or leave it blank.");
@@ -575,13 +601,17 @@
       fullName: byId("adminInviteName").value,
       countryCode,
       reason: byId("adminInviteReason").value.trim()
-    }, "Invitation sent. Trial access remains inactive until the builder explicitly starts it.", "adminInviteStatus")
-      .then(() => {
+    }, "Invitation sent successfully.", "adminInviteStatus")
+      .then((sent) => {
         if (!state.owner) return;
         const message = byId("adminInviteStatus").textContent;
-        if (/^Invitation sent\./.test(message)) {
+        if (sent) {
           form.reset();
           clearInviteCountry();
+          if (inviteDisclosure) inviteDisclosure.open = false;
+          if (document.querySelector(".screen.active")?.id === "adminAccessScreen") {
+            byId("adminInviteToggle")?.focus?.({ preventScroll: true });
+          }
         }
         setStatus("adminInviteStatus", message);
       });
@@ -606,6 +636,8 @@
       byId(id).value = "";
     }
     byId("adminActionBlockFirst").checked = false;
+    byId("adminActionReason").required = kind === "delete";
+    setText("adminActionReasonLabel", kind === "delete" ? "Reason (required)" : "Reason (optional)");
     byId("adminActionDurationField").hidden = kind !== "complimentary";
     byId("adminComplimentaryDateField").hidden = kind !== "trial";
     byId("adminActionEmailField").hidden = kind !== "delete";
@@ -677,8 +709,8 @@
       return;
     }
     const reason = byId("adminActionReason").value.trim();
-    if (!reason || reason.length > 500) {
-      setStatus("adminActionFeedback", "Enter a reason of 1 to 500 characters.");
+    if ((kind === "delete" && !reason) || reason.length > 500) {
+      setStatus("adminActionFeedback", reason ? "Keep the reason to 500 characters or fewer." : "Enter a reason for permanently deleting the account.");
       return;
     }
     const body = { targetUserId: builder.builder_user_id, reason };
@@ -690,13 +722,15 @@
         return;
       }
       Object.assign(body, action.expiry.payload, { action: "set_complimentary", expectedRevision: builder.entitlement_revision });
-      successMessage = "Access saved.";
+      if (kind === "trial") body.action = "extend_trial";
+      successMessage = kind === "trial" || builder.access_state === "complimentary"
+        ? "Access expiry updated successfully." : "Complimentary access granted successfully.";
     } else if (kind === "revoke") {
       Object.assign(body, { action: "revoke_access", expectedRevision: builder.entitlement_revision });
-      successMessage = "Access revoked.";
+      successMessage = "Complimentary access revoked successfully.";
     } else {
       body.action = kind;
-      successMessage = kind === "block" ? "Builder blocked." : "Builder unblocked.";
+      successMessage = kind === "block" ? "Builder blocked successfully." : "Builder unblocked successfully.";
       if (kind === "delete") {
         body.typedEmail = byId("adminDeleteEmailConfirm").value.trim();
         if (!body.typedEmail || body.typedEmail.toLowerCase() !== String(builder.email || "").toLowerCase()) {
@@ -704,7 +738,7 @@
           return;
         }
         body.blockFirst = byId("adminActionBlockFirst").checked;
-        successMessage = "Builder account and linked cloud records deleted.";
+        successMessage = "Builder deleted successfully.";
       }
     }
     action.busy = true;
@@ -713,24 +747,7 @@
     setStatus("adminActionFeedback", "Saving…");
     let saved;
     try {
-      if (kind === "trial") {
-        const { error } = await supabase().rpc("admin_extend_builder_trial", {
-          p_target_user_id: body.targetUserId, p_trial_expires_at: body.expiresAt, p_reason: reason
-        });
-        if (error) throw error;
-        let message = "Access updated and recorded in the audit log.";
-        try {
-          await refreshBuilderAfterChange(builder, requestUserId);
-        } catch (error) {
-          message += ` ${error.message}`;
-        }
-        if (pendingAction === action) setStatus("adminActionFeedback", message);
-        saved = true;
-      } else {
-        saved = await performOwnerAction(button, body, successMessage, "adminActionFeedback");
-      }
-    } catch (error) {
-      setStatus("adminActionFeedback", error?.message || "Could not update access.");
+      saved = await performOwnerAction(button, body, successMessage, "adminActionFeedback");
     } finally {
       if (pendingAction === action) {
         action.busy = false;
@@ -738,7 +755,7 @@
         byId("adminActionCancel").disabled = false;
         if (saved && state.owner && state.userId === requestUserId) {
           setStatus("adminChangeStatus", byId("adminActionFeedback").textContent);
-          actionDialog.close();
+          if (actionDialog.open) actionDialog.close();
         }
       }
     }

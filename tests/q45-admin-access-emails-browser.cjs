@@ -133,7 +133,7 @@ async function run() {
         await page.fill('#adminActionReason', 'Synthetic layout check');
         const shownExpiry = await page.textContent('#adminActionExpiryPreview');
         await page.click('#adminActionSubmit');
-        await page.waitForFunction(() => /^Access saved\./.test(document.getElementById('adminChangeStatus').textContent), null, { timeout: 15000 });
+        await page.waitForFunction(() => /^Complimentary access granted successfully\./.test(document.getElementById('adminChangeStatus').textContent), null, { timeout: 15000 });
         await page.click('#adminEmailHistory > summary');
         await page.waitForSelector('#adminNotificationList li');
         const calls = await page.evaluate(() => window.__q45calls);
@@ -156,7 +156,7 @@ async function run() {
         });
         if (shots) await page.locator('.admin-notice-section').screenshot({ path: path.join(shots, `${size.replace(/ /g, '')}-${providerFails ? 'failed' : 'accepted'}.png`) });
         if (providerFails) {
-          ck(`${label}: the admin is told access was saved and the email was NOT sent, with the reason`, /^Access saved\. The email to the builder was NOT sent: .*HTTP 422.*Use Retry email under Access emails\.$/.test(v.status), v.status);
+          ck(`${label}: the admin is told access was saved and the email was NOT sent, with the reason`, /^Complimentary access granted successfully\. The email to the builder was NOT sent: .*HTTP 422.*Use Retry email under Access emails\.$/.test(v.status), v.status);
           ck(`${label}: Access emails shows the failure and a 44 px Retry inside the row`, /^Access granted · /.test(v.title) && /^Not sent: /.test(v.detail) && v.retry && v.retry.h >= 44 && v.retry.inside, v);
           await page.click('#adminNotificationList .admin-notice__retry');
           await page.waitForFunction(() => /^The email was accepted/.test(document.getElementById('adminChangeStatus').textContent), null, { timeout: 15000 });
@@ -164,7 +164,7 @@ async function run() {
           const after = await page.evaluate(() => ({ retry: !!document.querySelector('#adminNotificationList .admin-notice__retry'), calls: window.__q45calls.filter((c) => c.action === 'retry_access_email').length }));
           ck(`${label}: Retry sends once; the email then shows as accepted and Retry disappears`, after.calls === 1 && !after.retry, after);
         } else {
-          ck(`${label}: the admin is told access was saved and the email was accepted, without claiming delivery`, v.status === 'Access saved. The email to the builder was accepted by the email service (this does not confirm delivery).', v.status);
+          ck(`${label}: the admin is told access was saved and the email was accepted, without claiming delivery`, v.status === 'Complimentary access granted successfully. The email to the builder was accepted by the email service (this does not confirm delivery).', v.status);
           ck(`${label}: Access emails shows it as accepted with no Retry`, /^Access granted · /.test(v.title) && /^Accepted by the email service .*Delivery is not confirmed\.$/.test(v.detail) && !v.retry, v);
         }
         ck(`${label}: fits the width, nothing clipped, no outside request, no page error`, !v.sideways && !v.clipped && outside.length === 0 && errors.length === 0, [v, outside, errors]);
