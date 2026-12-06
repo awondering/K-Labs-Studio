@@ -232,7 +232,7 @@ test('the Access Manager exposes entitlement dates and billing limitations witho
   assert.match(css,/@media \(max-width:520px\)[\s\S]*?\.admin-access-toolbar/);
   assert.match(css,/min-height:44px/);
   assert.match(css,/#adminAccessScreen\.active~#offlineReadyStatus\s*\{\s*display:none;\s*\}/);
-  assert.match(worker,/const APP_SHELL_VERSION='build148-v366';/);
+  assert.match(worker,/const APP_SHELL_VERSION='build148-v367';/);
 });
 
 test('browser code never uses an email or client-supplied role as administrator authority',()=>{
@@ -720,7 +720,7 @@ test('Invite Builder is a closed inline disclosure with feedback outside the col
   const disclosure = html.match(/<details id="adminInviteDisclosure"([^>]*)>([\s\S]*?)<\/details>/);
   assert.ok(disclosure);
   assert.doesNotMatch(disclosure[1], /\bopen\b/);
-  assert.match(disclosure[2], /<summary id="adminInviteToggle">Invite Builder<\/summary>[\s\S]*<form id="adminInviteForm"/);
+  assert.match(disclosure[2], /<summary id="adminInviteToggle" class="primary-action">Invite Builder<span class="admin-invite-chevron" aria-hidden="true"><\/span><\/summary>[\s\S]*<form id="adminInviteForm"/);
   assert.doesNotMatch(disclosure[2], /id="adminInviteStatus"/);
   assert.match(html, /<\/details>\s*<p id="adminInviteStatus"[^>]*role="status"/);
 });
