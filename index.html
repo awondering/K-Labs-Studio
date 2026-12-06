@@ -1206,6 +1206,20 @@
 
     <section class="screen" id="settingsScreen">
       <div class="screen-head"><h1>Studio Settings</h1><p class="subtle">Configure pricing, units, and date format.</p></div>
+      <details class="settings-card settings-preference-card settings-disclosure settings-admin-entry" id="settingsAdminEntry" hidden>
+        <summary class="settings-disclosure__summary">
+          <span class="settings-disclosure__copy">
+            <span class="settings-disclosure__title">Administration</span>
+            <span class="settings-disclosure__hint">Manage builder access.</span>
+          </span>
+          <b class="settings-disclosure__chevron" aria-hidden="true">▾</b>
+        </summary>
+        <div class="settings-admin-entry__body">
+          <p>Access administration only. Customer builds, quotes and business records are not shown here.</p>
+          <button id="settingsOpenAdminBtn" class="ghost-action" type="button">OPEN ACCESS MANAGER</button>
+        </div>
+      </details>
+
       <details class="settings-card settings-preference-card settings-disclosure" id="settingsBusinessProfileCard">
         <summary class="settings-disclosure__summary">
           <span class="settings-disclosure__copy">
@@ -1439,20 +1453,6 @@
             <button id="settingsSignOut" class="ghost-action settings-signout-button" type="button">Log Out</button>
           </div>
           <p class="studio-policy-links settings-field-note"><a href="policies/">Studio Policies</a></p>
-        </div>
-      </details>
-
-      <details class="settings-card settings-preference-card settings-disclosure settings-admin-entry" id="settingsAdminEntry" hidden>
-        <summary class="settings-disclosure__summary">
-          <span class="settings-disclosure__copy">
-            <span class="settings-disclosure__title">Administration</span>
-            <span class="settings-disclosure__hint">Manage builder access.</span>
-          </span>
-          <b class="settings-disclosure__chevron" aria-hidden="true">▾</b>
-        </summary>
-        <div class="settings-admin-entry__body">
-          <p>Access administration only. Customer builds, quotes and business records are not shown here.</p>
-          <button id="settingsOpenAdminBtn" class="ghost-action" type="button">OPEN ACCESS MANAGER</button>
         </div>
       </details>
     </section>

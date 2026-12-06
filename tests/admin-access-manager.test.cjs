@@ -207,7 +207,7 @@ test('all-account migration keeps trial extension history and permits ordinary a
 });
 
 test('the owner entry is hidden until server authorization and admin code loads only after auth',()=>{
-  assert.match(html,/id="settingsAdminEntry" hidden/);
+  assert.match(html, /id="settingsScreen">\s*<div class="screen-head">[^\n]*<\/div>\s*<details[^>]*id="settingsAdminEntry" hidden>/);
   assert.match(html,/id="adminAccessScreen" hidden/);
   assert.match(entry,/js\/admin-panel\.js/);
   assert.doesNotMatch(html,/<script src="js\/admin-panel\.js"><\/script>/);
