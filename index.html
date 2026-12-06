@@ -21,7 +21,7 @@
      a blank Total Price, old payment buttons). If Studio's code is not this release, clear the cached files and reload
      once; if that does not help, say so plainly instead of showing a half-working screen. */
   (function () {
-    var BUILD = 'build148-v366';
+    var BUILD = 'build148-v367';
     window.KLABS_SHELL_BUILD = BUILD;
     function notice(text) {
       var show = function () {
@@ -1466,7 +1466,7 @@
       <button id="adminBackToSettingsBtn" class="admin-access-back" type="button">BACK TO SETTINGS</button>
 
       <details id="adminInviteDisclosure" class="admin-invite-disclosure">
-        <summary id="adminInviteToggle">Invite Builder</summary>
+        <summary id="adminInviteToggle" class="primary-action">Invite Builder<span class="admin-invite-chevron" aria-hidden="true"></span></summary>
         <form id="adminInviteForm" class="admin-invite-form">
           <div>
             <p>Invitations create accounts without access. The builder subscribes, or you grant complimentary access below.</p>
@@ -1661,7 +1661,7 @@
       </div>
     </div>
   </section>
-  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v366" hidden>
+  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v367" hidden>
     <div class="demo-dock__bar" role="status">
       <strong class="demo-dock__tag">DEMO</strong>
       <span id="demoModeMessage" class="demo-dock__message">Fictional records stay in the demo.</span>

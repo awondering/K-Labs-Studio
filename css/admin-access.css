@@ -70,6 +70,33 @@
 .admin-invite-disclosure {
   margin-block-end:var(--ds-space-6);
 }
+#adminInviteToggle {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:var(--ds-space-3);
+  min-height:48px;
+  padding-inline:var(--ds-space-5);
+  border-radius:var(--ds-radius-md);
+  color:var(--ds-text-strong);
+  list-style:none;
+  cursor:pointer;
+}
+#adminInviteToggle:focus-visible {
+  outline:2px solid var(--ds-text-strong);
+  outline-offset:2px;
+}
+.admin-invite-chevron {
+  flex:none;
+  width:.65em;
+  height:.65em;
+  border-right:2px solid currentColor;
+  border-bottom:2px solid currentColor;
+  transform:translateY(-.15em) rotate(45deg);
+}
+.admin-invite-disclosure[open] .admin-invite-chevron {
+  transform:translateY(.15em) rotate(225deg);
+}
 .admin-invite-disclosure:not([open]) > form { display:none; }
 .admin-invite-form{
   display:grid;
@@ -521,7 +548,7 @@
   font-size:10px;
 }
 .admin-action-buttons button[hidden] { display:none; }
-:is(.admin-audit-section,.admin-invite-disclosure) > summary {
+.admin-audit-section > summary {
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -532,8 +559,8 @@
   list-style:none;
 }
 :is(.admin-audit-section,.admin-invite-disclosure) > summary::-webkit-details-marker { display:none; }
-:is(.admin-audit-section,.admin-invite-disclosure) > summary::after { content:"▾"; }
-:is(.admin-audit-section,.admin-invite-disclosure)[open] > summary::after { content:"▴"; }
+.admin-audit-section > summary::after { content:"▾"; }
+.admin-audit-section[open] > summary::after { content:"▴"; }
 .admin-audit-section:not([open]) > :not(summary) { display:none; }
 .admin-action-dialog {
   box-sizing:border-box;
