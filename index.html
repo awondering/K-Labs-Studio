@@ -21,7 +21,7 @@
      a blank Total Price, old payment buttons). If Studio's code is not this release, clear the cached files and reload
      once; if that does not help, say so plainly instead of showing a half-working screen. */
   (function () {
-    var BUILD = 'build148-v363';
+    var BUILD = 'build148-v364';
     window.KLABS_SHELL_BUILD = BUILD;
     function notice(text) {
       var show = function () {
@@ -1552,12 +1552,38 @@
         <dl id="adminBuilderDates" class="admin-builder-dates"></dl>
 
         <div id="adminManageAccess" class="admin-manage-access">
-          <h3>Access changes</h3>
-          <p>Every change requires a reason and is recorded in the access audit log. Customer records are retained.</p>
+          <h3>Access actions</h3>
+          <p id="adminChangeStatus" class="admin-access-status" role="status" aria-live="polite"></p>
+          <div class="admin-action-buttons">
+            <button id="adminGrantComplimentaryBtn" data-admin-action="complimentary" class="admin-action-primary" type="button" hidden>Grant Access</button>
+            <button id="adminExtendTrialBtn" data-admin-action="trial" class="ghost-action" type="button" hidden>Change Expiry</button>
+            <button id="adminRevokeComplimentaryBtn" data-admin-action="revoke" class="admin-action-danger" type="button" hidden>Revoke Access</button>
+            <button id="adminBlockBtn" data-admin-action="block" class="admin-action-danger" type="button" hidden>Block Builder</button>
+            <button id="adminUnblockBtn" data-admin-action="unblock" class="ghost-action" type="button" hidden>Unblock Builder</button>
+            <button id="adminDeleteBtn" data-admin-action="delete" class="admin-action-danger" type="button" hidden>Delete Builder</button>
+          </div>
+        </div>
 
-          <div id="adminComplimentaryControls" class="admin-action-card" hidden>
-            <label>
-              Complimentary access duration
+        <details id="adminAccessHistory" class="admin-audit-section">
+          <summary>Access History</summary>
+          <p id="adminAuditStatus" class="admin-access-status" role="status" aria-live="polite"></p>
+          <ol id="adminAuditList" class="admin-audit-list"></ol>
+        </details>
+
+        <details id="adminEmailHistory" class="admin-audit-section admin-notice-section">
+          <summary>Email History</summary>
+          <p class="admin-action-note">“Accepted” means the email service accepted the message. Delivery is not confirmed.</p>
+          <p id="adminNotificationStatus" class="admin-access-status" role="status" aria-live="polite"></p>
+          <ol id="adminNotificationList" class="admin-audit-list admin-notice-list"></ol>
+        </details>
+
+        <dialog id="adminActionDialog" class="admin-action-dialog" aria-labelledby="adminActionTitle">
+          <form id="adminActionForm" class="admin-action-card" novalidate>
+            <h3 id="adminActionTitle"></h3>
+            <p id="adminActionTarget" class="admin-action-note"></p>
+            <p id="adminActionWarning" class="admin-action-note"></p>
+            <label id="adminActionDurationField" hidden>
+              Access duration
               <select id="adminComplimentaryDuration">
                 <option value="">Choose duration</option>
                 <option value="7">7 days</option>
@@ -1572,85 +1598,25 @@
               <input id="adminComplimentaryExpiry" type="date" />
               <small>Access ends at the end of this date in your device’s time zone.</small>
             </label>
-            <label>
-              Reason
-              <textarea id="adminComplimentaryReason" rows="2" maxlength="500" placeholder="Required audit reason"></textarea>
-            </label>
-            <button id="adminGrantComplimentaryBtn" class="admin-action-primary" type="button">REVIEW COMPLIMENTARY GRANT</button>
-          </div>
-
-          <div id="adminTrialControls" class="admin-action-card" hidden>
-            <label>
-              New trial expiry
-              <input id="adminTrialExpiry" type="date" />
-            </label>
-            <label>
-              Reason
-              <textarea id="adminTrialReason" rows="2" maxlength="500" placeholder="Required audit reason"></textarea>
-            </label>
-            <button id="adminExtendTrialBtn" class="ghost-action" type="button">EXTEND ACTIVE TRIAL</button>
-          </div>
-
-          <div id="adminRevokeControls" class="admin-action-card admin-action-card--revoke" hidden>
-            <label>
-              Reason
-              <textarea id="adminRevokeReason" rows="2" maxlength="500" placeholder="Required audit reason"></textarea>
-            </label>
-            <button id="adminRevokeComplimentaryBtn" class="admin-action-danger" type="button">REVOKE COMPLIMENTARY ACCESS</button>
-          </div>
-
-          <div id="adminBlockControls" class="admin-action-card" hidden>
-            <strong>Block builder</strong>
-            <p class="admin-action-note">Blocks sign-in and all server access to this account's Studio records. Existing offline copies cannot be remotely revoked until the device reconnects.</p>
-            <p class="admin-action-note">Blocking or deleting a builder does not cancel their Stripe subscription. For a paying customer, resolve the subscription in Stripe first and issue a refund where appropriate.</p>
-            <label>
-              Reason
-              <textarea id="adminBlockReason" rows="2" maxlength="500" placeholder="Required audit reason"></textarea>
-            </label>
-            <button id="adminBlockBtn" class="admin-action-danger" type="button">BLOCK BUILDER</button>
-          </div>
-
-          <div id="adminUnblockControls" class="admin-action-card" hidden>
-            <strong>Unblock builder</strong>
-            <p class="admin-action-note">Unblocking removes only the block. The existing entitlement and its original expiry remain unchanged.</p>
-            <label>
-              Reason
-              <textarea id="adminUnblockReason" rows="2" maxlength="500" placeholder="Required audit reason"></textarea>
-            </label>
-            <button id="adminUnblockBtn" class="ghost-action" type="button">UNBLOCK BUILDER</button>
-          </div>
-
-          <div id="adminDeleteControls" class="admin-action-card admin-action-card--delete" hidden>
-            <strong>Permanently delete builder</strong>
-            <p class="admin-action-note">Irreversible. This removes the Auth account and its linked builds, customers, quotes, components, settings, taxonomy, quote counter and entitlement. A minimal administration audit entry remains.</p>
-            <p class="admin-action-note">Blocking or deleting a builder does not cancel their Stripe subscription. For a paying customer, resolve the subscription in Stripe first and issue a refund where appropriate.</p>
-            <label>
+            <label id="adminActionEmailField" hidden>
               Type the current email to confirm
               <input id="adminDeleteEmailConfirm" type="email" autocomplete="off" />
             </label>
-            <label>
-              Reason
-              <textarea id="adminDeleteReason" rows="2" maxlength="500" placeholder="Required audit reason"></textarea>
+            <label id="adminActionBlockFirstField" class="admin-action-check" hidden>
+              <input id="adminActionBlockFirst" type="checkbox" /> Block access before deletion
             </label>
-            <button id="adminDeleteBtn" class="admin-action-danger" type="button">DELETE BUILDER</button>
-            <button id="adminBlockDeleteBtn" class="admin-action-danger admin-action-danger--strong" type="button">BLOCK &amp; DELETE</button>
-          </div>
-          <p id="adminChangeStatus" class="admin-access-status" role="status" aria-live="polite"></p>
-        </div>
-
-        <div class="admin-audit-section">
-          <h3>Administration history</h3>
-          <p id="adminAuditStatus" class="admin-access-status" role="status" aria-live="polite"></p>
-          <ol id="adminAuditList" class="admin-audit-list"></ol>
-        </div>
-
-        <!-- Q45: emails sent to the builder when their complimentary access changes (recorded on the server). -->
-        <div class="admin-audit-section admin-notice-section">
-          <h3>Access emails</h3>
-          <p class="admin-action-note">Sent automatically when complimentary access is granted, extended, changed or ended. “Accepted” means the email service accepted the message; it does not confirm delivery.</p>
-          <p id="adminNotificationStatus" class="admin-access-status" role="status" aria-live="polite"></p>
-          <ol id="adminNotificationList" class="admin-audit-list admin-notice-list"></ol>
-        </div>
+            <label>
+              Reason (required)
+              <textarea id="adminActionReason" rows="2" maxlength="500"></textarea>
+            </label>
+            <p id="adminActionExpiryPreview" class="admin-access-status" aria-live="polite"></p>
+            <p id="adminActionFeedback" class="admin-access-status" role="status" aria-live="polite"></p>
+            <div class="admin-action-buttons">
+              <button id="adminActionCancel" class="ghost-action" type="button">Cancel</button>
+              <button id="adminActionSubmit" class="admin-action-primary" type="submit">Confirm</button>
+            </div>
+          </form>
+        </dialog>
       </section>
     </section>
 
@@ -1693,7 +1659,7 @@
       </div>
     </div>
   </section>
-  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v363" hidden>
+  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v364" hidden>
     <div class="demo-dock__bar" role="status">
       <strong class="demo-dock__tag">DEMO</strong>
       <span id="demoModeMessage" class="demo-dock__message">Fictional records stay in the demo.</span>

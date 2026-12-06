@@ -6155,7 +6155,7 @@ function syncStudioCustomSelectTrigger(control){
 function installStudioCustomSelect(control){
   if(!control || !(control.tagName==='SELECT'||control.matches('input[list]')) || control.dataset.studioCustomPicker==='true')return;
   // The demo shield only permits interaction inside the player. Keep its speed selector in the dock.
-  if(control.id==='demoSpeed')return;
+  if(control.id==='demoSpeed'||control.closest('#adminActionDialog'))return;
   let host=control.parentElement;
   if(!host.classList.contains('studio-component-details__select-wrap') && !host.classList.contains('studio-custom-select-host')){
     const wrapper=document.createElement('span');
@@ -20212,7 +20212,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('focus',()=>{refreshServerQuoteCounter();});
 // Q33 production fix: the release this code belongs to. index.html compares it with its own release the moment KLABS_UI is set.
-window.KLABS_UI_BUILD='build148-v363';
+window.KLABS_UI_BUILD='build148-v364';
 // An older page (before v279) has no such check; it names its release on the demo bar. Older page + this code: reload the whole release.
 (function checkShellRelease(){
   if(window.KLABS_SHELL_BUILD)return;

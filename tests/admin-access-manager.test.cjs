@@ -22,6 +22,7 @@ function adminHarness(isOwner, initialBuilder, extraBuilders=[]){
   const calls=[];
   const confirmations=[];
   let owner=isOwner;
+  let nextAction;
   let builder=initialBuilder||{
     builder_user_id:'fictional-builder',
     email:'builder@example.invalid',
@@ -42,6 +43,8 @@ function adminHarness(isOwner, initialBuilder, extraBuilders=[]){
       value:'',textContent:'',disabled:false,className:'',
       setAttribute(name,value){this.attributes[name]=value;},
       focus(){document.activeElement=this;},
+      showModal(){this.open=true;},
+      close(){this.open=false;this.listeners.close?.();},
       classList:{toggle(name,value){this[name]=value;}},
       addEventListener(name,fn){this.listeners[name]=fn;},
       append(...items){this.children.push(...items);},
@@ -82,6 +85,7 @@ function adminHarness(isOwner, initialBuilder, extraBuilders=[]){
       // Q45: the owner-admin Edge Function, as tests/q45-access-email.test.cjs exercises it: saves, then emails.
       functions:{async invoke(name,{body}){
         calls.push({name:`${name}:${body.action}`,body});
+        if (nextAction) return nextAction;
         if(body.action==='set_complimentary'){
           builder={...builder,access_state:'complimentary',can_write:true,trial_available:false,access_expires_at:body.expiresAt};
           audit.unshift({action:'grant_complimentary',created_at:'2026-11-10T00:00:00Z',reason:body.reason});
@@ -137,7 +141,23 @@ function adminHarness(isOwner, initialBuilder, extraBuilders=[]){
   };
   vm.runInNewContext(navigation+'\n'+panel,{window,document,Intl,Date,Promise,Error,String,Number,Event,console,
     scrollTo:(_x,y)=>{window.scrollY=y;},requestAnimationFrame:fn=>fn()});
-  return {window,document,elements,calls,confirmations,setOwner(value){owner=value;},setBuilder(value){builder=value;}};
+  return {window,document,elements,calls,confirmations,setOwner(value){owner=value;},setBuilder(value){builder=value;},setNextAction(value){nextAction=value;}};
+}
+
+async function submitAdminAction(h, id, { reason, duration, date, email } = {}) {
+  const get = (key) => h.document.getElementById(key);
+  get(id).listeners.click({ currentTarget: get(id) });
+  if (reason !== undefined) get("adminActionReason").value = reason;
+  if (duration !== undefined) {
+    get("adminComplimentaryDuration").value = duration;
+    await get("adminComplimentaryDuration").listeners.change();
+  }
+  if (date !== undefined) {
+    get("adminComplimentaryExpiry").value = date;
+    await get("adminComplimentaryExpiry").listeners.change();
+  }
+  if (email !== undefined) get("adminDeleteEmailConfirm").value = email;
+  return get("adminActionForm").listeners.submit({ preventDefault() {} });
 }
 
 test('owner authorization is a trusted single-owner allowlist with no client table grants',()=>{
@@ -195,19 +215,19 @@ test('the owner entry is hidden until server authorization and admin code loads 
 });
 
 test('the Access Manager exposes entitlement dates and billing limitations without customer data',()=>{
-  for(const id of ['adminBuilderSearch','adminBuilderStatusFilter','adminBuilderList','adminBuilderDates','adminComplimentaryControls','adminTrialControls','adminRevokeControls','adminAuditList']){
+  for(const id of ['adminBuilderSearch','adminBuilderStatusFilter','adminBuilderList','adminBuilderDates','adminGrantComplimentaryBtn','adminExtendTrialBtn','adminRevokeComplimentaryBtn','adminAuditList']){
     assert.match(html,new RegExp(`id="${id}"`));
   }
   assert.match(panel,/Stripe paid through/);
   assert.match(panel,/Entitlement record missing/);
   assert.match(panel,/admin_list_builders/);
   assert.match(panel,/admin_list_access_audit/);
-  assert.match(panel,/window\.confirm\(confirmation\)/);
+  assert.match(panel,/actionDialog\.showModal\(\)/);
   assert.match(panel,/textContent = builder\.email/);
   assert.match(css,/@media \(max-width:520px\)[\s\S]*?\.admin-access-toolbar/);
   assert.match(css,/min-height:44px/);
   assert.match(css,/#adminAccessScreen\.active~#offlineReadyStatus\s*\{\s*display:none;\s*\}/);
-  assert.match(worker,/const APP_SHELL_VERSION='build148-v363';/);
+  assert.match(worker,/const APP_SHELL_VERSION='build148-v364';/);
 });
 
 test('browser code never uses an email or client-supplied role as administrator authority',()=>{
@@ -237,13 +257,9 @@ test('ordinary accounts stay gated while an owner can grant, revoke, and audit c
   await h.window.KLABS_ADMIN_ACCESS.open();
   const row=h.document.getElementById('adminBuilderList').children[0].children[0];
   await row.listeners.click();
-  assert.equal(h.document.getElementById('adminComplimentaryControls').hidden,false);
+  assert.equal(h.document.getElementById('adminGrantComplimentaryBtn').hidden,false);
 
-  h.document.getElementById('adminComplimentaryDuration').value='none';
-  h.document.getElementById('adminComplimentaryReason').value='Approved workshop grant';
-  await h.document.getElementById('adminGrantComplimentaryBtn').listeners.click({
-    currentTarget:h.document.getElementById('adminGrantComplimentaryBtn')
-  });
+  await submitAdminAction(h, 'adminGrantComplimentaryBtn', { duration:'none', reason:'Approved workshop grant' });
   const grant=h.calls.find((call)=>call.name==='owner-admin:set_complimentary');
   assert.deepEqual(JSON.parse(JSON.stringify(grant.body)),{action:'set_complimentary',targetUserId:'fictional-builder',expectedRevision:'2026-11-10T00:00:00Z',expiresAt:null,durationDays:null,startsAt:null,reason:'Approved workshop grant'});
   assert.ok(!h.calls.some((call)=>call.name==='admin_set_complimentary_access'),'never directly from the browser');
@@ -252,13 +268,10 @@ test('ordinary accounts stay gated while an owner can grant, revoke, and audit c
   assert.match(sentNotice.children[0].textContent,/^Access granted · /);
   assert.match(sentNotice.children[1].textContent,/^Accepted by the email service .*Delivery is not confirmed\.$/);
   assert.equal(sentNotice.children.length,2,'no Retry for an accepted email');
-  assert.equal(h.document.getElementById('adminRevokeControls').hidden,false);
+  assert.equal(h.document.getElementById('adminRevokeComplimentaryBtn').hidden,false);
   assert.match(h.document.getElementById('adminAuditList').children[0].children[0].textContent,/grant complimentary/i);
 
-  h.document.getElementById('adminRevokeReason').value='Grant period complete';
-  await h.document.getElementById('adminRevokeComplimentaryBtn').listeners.click({
-    currentTarget:h.document.getElementById('adminRevokeComplimentaryBtn')
-  });
+  await submitAdminAction(h, 'adminRevokeComplimentaryBtn', { reason:'Grant period complete' });
   assert.ok(h.calls.some((call)=>call.name==='owner-admin:revoke_access'&&call.body.targetUserId==='fictional-builder'&&call.body.reason==='Grant period complete'));
   assert.equal(h.document.getElementById('adminBuilderStatus').textContent,'Expired');
   assert.match(h.document.getElementById('adminAuditList').children[0].children[0].textContent,/revoke access/i);
@@ -280,19 +293,14 @@ test('complimentary duration review uses the database preview and confirms the e
   await h.window.KLABS_ADMIN_ACCESS.onAuthStateChanged({user:{id:'owner-user'}});
   await h.window.KLABS_ADMIN_ACCESS.open();
   await h.document.getElementById('adminBuilderList').children[0].children[0].listeners.click();
-  const duration=h.document.getElementById('adminComplimentaryDuration');
-  const reason=h.document.getElementById('adminComplimentaryReason');
-  const button=h.document.getElementById('adminGrantComplimentaryBtn');
-  reason.value='Approved workshop access';
   for(const days of [7,14,30]){
-    duration.value=String(days);
-    await button.listeners.click({currentTarget:button});
+    await submitAdminAction(h, 'adminGrantComplimentaryBtn', { duration:String(days), reason:'Approved workshop access' });
     const preview=h.calls.filter((call)=>call.name==='admin_preview_complimentary_duration').at(-1);
     const grant=h.calls.filter((call)=>call.name==='owner-admin:set_complimentary').at(-1);
     assert.equal(preview.args.p_days,days);
     assert.equal(grant.body.durationDays,days);
     assert.equal(Date.parse(grant.body.expiresAt)-Date.parse(grant.body.startsAt),days*86400000);
-    assert.ok(h.confirmations.at(-1).includes(grant.body.expiresAt));
+    assert.ok(h.document.getElementById('adminActionExpiryPreview').textContent.includes(grant.body.expiresAt));
   }
 });
 
@@ -307,8 +315,8 @@ test('missing entitlement is visible and flagged for review without presenting c
   assert.match(row.children[1].textContent,/Unknown · Missing entitlement · Review/);
   await row.listeners.click();
   assert.equal(h.document.getElementById('adminBuilderStatus').textContent,'Unknown');
-  assert.equal(h.document.getElementById('adminComplimentaryControls').hidden,true);
-  assert.equal(h.document.getElementById('adminRevokeControls').hidden,true);
+  assert.equal(h.document.getElementById('adminGrantComplimentaryBtn').hidden,true);
+  assert.equal(h.document.getElementById('adminRevokeComplimentaryBtn').hidden,true);
 });
 
 test('paid, grandfathered and owner accounts hide complimentary changes while block controls remain separate',async()=>{
@@ -328,17 +336,17 @@ test('paid, grandfathered and owner accounts hide complimentary changes while bl
     await h.window.KLABS_ADMIN_ACCESS.onAuthStateChanged({user:{id:'owner-user'}});
     await h.window.KLABS_ADMIN_ACCESS.open();
     await h.document.getElementById('adminBuilderList').children[0].children[0].listeners.click();
-    for(const id of ['adminComplimentaryControls','adminRevokeControls']){
+    for(const id of ['adminGrantComplimentaryBtn','adminRevokeComplimentaryBtn']){
       assert.equal(h.document.getElementById(id).hidden,true,`${accessState} ${id} is hidden`);
     }
-    assert.equal(h.document.getElementById('adminBlockControls').hidden,false);
-    assert.equal(h.document.getElementById('adminDeleteControls').hidden,false);
-    h.document.getElementById('adminComplimentaryReason').value='Approved access change';
+    assert.equal(h.document.getElementById('adminBlockBtn').hidden,false);
+    assert.equal(h.document.getElementById('adminDeleteBtn').hidden,false);
+    h.document.getElementById('adminActionReason').value='Approved access change';
     await h.document.getElementById('adminGrantComplimentaryBtn').listeners.click({
       currentTarget:h.document.getElementById('adminGrantComplimentaryBtn')
     });
     assert.ok(!h.calls.some((call)=>call.name==='owner-admin:set_complimentary'));
-    h.document.getElementById('adminRevokeReason').value='Approved access revocation';
+    h.document.getElementById('adminActionReason').value='Approved access revocation';
     await h.document.getElementById('adminRevokeComplimentaryBtn').listeners.click({
       currentTarget:h.document.getElementById('adminRevokeComplimentaryBtn')
     });
@@ -360,10 +368,10 @@ test('paid, grandfathered and owner accounts hide complimentary changes while bl
   await blockedPaid.window.KLABS_ADMIN_ACCESS.onAuthStateChanged({user:{id:'owner-user'}});
   await blockedPaid.window.KLABS_ADMIN_ACCESS.open();
   await blockedPaid.document.getElementById('adminBuilderList').children[0].children[0].listeners.click();
-  assert.equal(blockedPaid.document.getElementById('adminBlockControls').hidden,true);
-  assert.equal(blockedPaid.document.getElementById('adminUnblockControls').hidden,false);
-  assert.equal(blockedPaid.document.getElementById('adminDeleteControls').hidden,false);
-  assert.equal(blockedPaid.document.getElementById('adminComplimentaryControls').hidden,true);
+  assert.equal(blockedPaid.document.getElementById('adminBlockBtn').hidden,true);
+  assert.equal(blockedPaid.document.getElementById('adminUnblockBtn').hidden,false);
+  assert.equal(blockedPaid.document.getElementById('adminDeleteBtn').hidden,false);
+  assert.equal(blockedPaid.document.getElementById('adminGrantComplimentaryBtn').hidden,true);
 
   const owner=adminHarness(true,{
     builder_user_id:'owner-user',
@@ -380,11 +388,11 @@ test('paid, grandfathered and owner accounts hide complimentary changes while bl
   await owner.window.KLABS_ADMIN_ACCESS.onAuthStateChanged({user:{id:'owner-user'}});
   await owner.window.KLABS_ADMIN_ACCESS.open();
   await owner.document.getElementById('adminBuilderList').children[0].children[0].listeners.click();
-  assert.equal(owner.document.getElementById('adminComplimentaryControls').hidden,true);
-  assert.equal(owner.document.getElementById('adminRevokeControls').hidden,true);
-  assert.equal(owner.document.getElementById('adminBlockControls').hidden,true);
-  assert.equal(owner.document.getElementById('adminUnblockControls').hidden,true);
-  assert.equal(owner.document.getElementById('adminDeleteControls').hidden,true);
+  assert.equal(owner.document.getElementById('adminGrantComplimentaryBtn').hidden,true);
+  assert.equal(owner.document.getElementById('adminRevokeComplimentaryBtn').hidden,true);
+  assert.equal(owner.document.getElementById('adminBlockBtn').hidden,true);
+  assert.equal(owner.document.getElementById('adminUnblockBtn').hidden,true);
+  assert.equal(owner.document.getElementById('adminDeleteBtn').hidden,true);
 });
 
 test('all-account migration authorizes owner RPCs and permits entitlement changes across paid and grandfathered states',()=>{
@@ -435,12 +443,8 @@ test('active trial extension changes only the expiry and keeps existing trial hi
   await h.window.KLABS_ADMIN_ACCESS.onAuthStateChanged({user:{id:'owner-user'}});
   await h.window.KLABS_ADMIN_ACCESS.open();
   await h.document.getElementById('adminBuilderList').children[0].children[0].listeners.click();
-  assert.equal(h.document.getElementById('adminTrialControls').hidden,false);
-  h.document.getElementById('adminTrialExpiry').value='2026-11-20';
-  h.document.getElementById('adminTrialReason').value='Approved trial extension';
-  await h.document.getElementById('adminExtendTrialBtn').listeners.click({
-    currentTarget:h.document.getElementById('adminExtendTrialBtn')
-  });
+  assert.equal(h.document.getElementById('adminExtendTrialBtn').hidden,false);
+  await submitAdminAction(h, 'adminExtendTrialBtn', { date:'2026-11-20', reason:'Approved trial extension' });
   const extension=h.calls.find((call)=>call.name==='admin_extend_builder_trial');
   assert.equal(extension.args.p_target_user_id,'fictional-trial-builder');
   assert.match(extension.args.p_trial_expires_at,/^2026-11-20T/);
@@ -558,7 +562,7 @@ test('owner administration keeps privileged Auth API and service-role use server
   assert.doesNotMatch(html,/adminEmailControls|adminBuilderEmailInput|adminEmailReason|adminUpdateEmailBtn|Edit registered email/);
   assert.doesNotMatch(panel,/SERVICE_ROLE_KEY|service_role/i);
   assert.match(html,/Type the current email to confirm/);
-  assert.match(html,/offline copies cannot be remotely revoked/i);
+  assert.match(panel,/offline copies cannot be remotely revoked/i);
 });
 
 test('Q58: the register shows Full Name and Country in each row and in the account detail',async()=>{
@@ -598,14 +602,21 @@ test('Q58: accounts without details still list normally and say the details were
   assert.match(html,/id="adminBuilderSearch"[^>]*placeholder="Email or name"/);
 });
 
-test('block and delete panels explain that Stripe billing must be resolved separately',()=>{
-  for(const id of ['adminBlockControls','adminDeleteControls']){
-    const panel=html.match(new RegExp('<div id="'+id+'"[^>]*>([\\s\\S]*?)</div>'));
-    assert.ok(panel,id);
-    assert.match(panel[1],/Blocking or deleting a builder does not cancel their Stripe subscription\./);
-    assert.match(panel[1],/For a paying customer, resolve the subscription in Stripe first and issue a refund where appropriate\./);
+test('block and delete confirm the Stripe warning and delete requires the matching email',async()=>{
+  const h=adminHarness(true);
+  const get=id=>h.document.getElementById(id);
+  await h.window.KLABS_ADMIN_ACCESS.onAuthStateChanged({user:{id:'owner-user'}});
+  await h.window.KLABS_ADMIN_ACCESS.open();
+  await get('adminBuilderList').children[0].children[0].listeners.click();
+  for (const id of ['adminBlockBtn','adminDeleteBtn']) {
+    get(id).listeners.click({currentTarget:get(id)});
+    assert.match(get('adminActionWarning').textContent,/does not cancel their Stripe subscription/);
+    get('adminActionCancel').listeners.click();
   }
-  assert.doesNotMatch(html,/Future billing records are not configured/);
+  await submitAdminAction(h,'adminDeleteBtn',{ email:'wrong@example.invalid',reason:'Approved deletion' });
+  assert.match(get('adminActionFeedback').textContent,/exact current email/);
+  assert.ok(!h.calls.some(call=>call.name==='owner-admin:delete'));
+  assert.equal(get('adminActionDialog').open,true);
 });
 
 test('Invite Builder requires only email in the browser and keeps its separate audit reason optional', () => {
@@ -659,13 +670,40 @@ test('an access change refreshes detail when the builder leaves the register fil
   get('adminBuilderStatusFilter').value='trial_eligible';
   await h.window.KLABS_ADMIN_ACCESS.open();
   await get('adminBuilderList').children[0].children[0].listeners.click();
-  get('adminComplimentaryDuration').value='none';
-  get('adminComplimentaryReason').value='Approved workshop grant';
-  await get('adminGrantComplimentaryBtn').listeners.click({currentTarget:get('adminGrantComplimentaryBtn')});
+  await submitAdminAction(h,'adminGrantComplimentaryBtn',{ duration:'none',reason:'Approved workshop grant' });
   assert.equal(h.document.querySelector('.screen.active').id,'adminBuilderScreen');
   assert.equal(get('adminBuilderStatus').textContent,'Complimentary');
   assert.equal(get('adminBuilderList').children.length,0);
   get('adminBackToBuildersBtn').listeners.click();
   assert.equal(get('adminBuilderStatusFilter').value,'trial_eligible');
   assert.equal(h.document.activeElement.id,'adminBuilderSearch');
+});
+
+
+test('confirmation displays validation, in-progress and failure feedback without duplicate calls', async()=>{
+  const h=adminHarness(true);
+  const get=id=>h.document.getElementById(id);
+  await h.window.KLABS_ADMIN_ACCESS.onAuthStateChanged({user:{id:'owner-user'}});
+  await h.window.KLABS_ADMIN_ACCESS.open();
+  await get('adminBuilderList').children[0].children[0].listeners.click();
+  assert.equal(get('adminAccessHistory').open,false);
+  assert.equal(get('adminEmailHistory').open,false);
+  await submitAdminAction(h,'adminBlockBtn');
+  assert.match(get('adminActionFeedback').textContent,/Enter a reason/);
+  assert.ok(!h.calls.some(call=>call.name==='owner-admin:block'));
+  get('adminActionReason').value='Confirmed test block';
+  let finish;
+  h.setNextAction(new Promise(resolve=>{finish=resolve;}));
+  const submit=()=>get('adminActionForm').listeners.submit({preventDefault(){}});
+  const saving=submit();
+  await submit();
+  assert.equal(get('adminActionDialog').open,true);
+  assert.equal(get('adminActionSubmit').disabled,true);
+  assert.match(get('adminActionFeedback').textContent,/Processing owner action/);
+  assert.equal(h.calls.filter(call=>call.name==='owner-admin:block').length,1);
+  finish({data:null,error:{message:'Could not block this builder. Try again.'}});
+  await saving;
+  assert.equal(get('adminActionDialog').open,true);
+  assert.equal(get('adminActionSubmit').disabled,false);
+  assert.match(get('adminActionFeedback').textContent,/Could not block this builder/);
 });
