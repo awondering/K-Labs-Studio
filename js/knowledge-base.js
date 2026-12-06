@@ -36,6 +36,105 @@
   // An article is added here only after technical review, with status 'verified'.
   const ARTICLES=Object.freeze([
     {
+      "id": "how-to-remove-dents-from-eva-fishing-rod-grips",
+    "source": "Mud Hole grip-material guidance; documented independent steam trial, with heat and material limitations.",
+      "category": "repairs",
+      "status": "verified",
+      "updated": "2026-12-06",
+      "title": "How to Remove Dents from EVA Fishing Rod Grips",
+      "summary": "Assess a shallow EVA pressure mark and use gentle steam only where the grip and bond can tolerate it.",
+      "aliases": [
+        "EVA grip compression marks",
+        "steam a fishing rod grip"
+      ],
+      "related": [],
+      "sections": [
+        {
+          "heading": "At the workbench",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A rod holder or tight strap can leave a smooth, shallow dent in otherwise intact EVA. Remove the pressure, clean the surface gently and let it rest before using heat. If the dent remains and the grip and its bonding system can tolerate warmth and moisture, a cautious trial with steam may help it lift. Check a scrap of the same material first. Workshop reports describe recovery with gentle heat, and some rod builders use steam. Foam grades and adhesives vary, so there is no dependable duration or guarantee of recovery. Do not use heat on a valuable or unfamiliar assembly with unknown limits."
+            },
+            {
+              "type": "p",
+              "text": "Support the rod securely and use a stable, purpose-made steam source with an unobstructed outlet. Keep your hands and face out of the plume. Use heat-resistant protection and keep hot condensate away from your skin. Keep the mark at the edge of the steam and move it through a brief pass, then take it away. Allow it to cool and dry before judging the result. Keep steam off adjoining epoxy joints, the blank finish, reel seat, decals and ferrules. Avoid soaking, enclosing the grip in steam or holding it close above boiling water. Stop if the surface changes sheen, softens, shrinks or the grip moves. If no useful improvement appears after a cautious trial, leave it rather than increasing heat."
+            },
+            {
+              "type": "p",
+              "text": "Look for intact surface skin around the mark. Cuts, missing foam, tears, hard or scorched patches, permanent compression and foam that has separated from the blank need a different assessment. Steam cannot replace missing material or restore the grip bond. A grip that shifts is a repair job. For prevention, loosen tight storage straps, use broad padded supports and avoid leaving a rod bearing on one narrow point."
+            },
+            {
+              "type": "p",
+              "text": "Read the supplier guidance on grip compression and the documented builder steam trial. Follow the complete rod-building guide for grip care."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "keeping-glue-where-it-belongs-on-a-rod-handle",
+    "source": "K-Labs Complete Guide to Custom Rod Building, handle assembly and reel seat arbors.",
+      "category": "techniques",
+      "status": "verified",
+      "updated": "2026-12-06",
+      "title": "Keeping Glue Where It Belongs on a Rod Handle",
+      "summary": "Keep adhesive on the grip and blank as parts slide into place, and preserve both reel seat end seals.",
+      "aliases": [
+        "grip epoxy coverage",
+        "reel seat glue gaps"
+      ],
+      "related": [],
+      "sections": [
+        {
+          "heading": "At the workbench",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Mark both the final grip location and the point where a dry-fitted grip first starts to grip the blank. When you mix epoxy, wet the bore where you can reach it, the approach where the grip starts gripping and the full contact length at its final position. Turn the grip slightly as it goes down. If it reaches the mark with a dry edge and you know the glue was swept ahead of it, back it off while the epoxy is still workable and recoat. Have a clean rest ready before the adhesive is mixed."
+            },
+            {
+              "type": "p",
+              "text": "For a seat, spread epoxy inside the bore and across bare blank between individual tape bands. A tape mask can catch cleanup drips if placed outside the bond and removed before epoxy sets. Inspect both seat-end rings with a light before covering them. Pull excess outwards with a clean stick so cleaning preserves the joint. A trim ring should cover a finished junction, with no job to do as a substitute for the epoxy seal."
+            },
+            {
+              "type": "p",
+              "text": "Follow the complete rod-building guide for the full procedure."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-to-practise-wrapping-a-rod-guide",
+    "source": "K-Labs Complete Guide to Custom Rod Building, guide thread wrapping.",
+      "category": "techniques",
+      "status": "verified",
+      "updated": "2026-12-06",
+      "title": "How to Practise Wrapping a Rod Guide",
+      "summary": "Use a spare guide and scrap blank to practise starting, packing and tying off a guide wrap.",
+      "aliases": [
+        "guide wrap practice",
+        "pull-through loop guide wrapping"
+      ],
+      "related": [],
+      "sections": [
+        {
+          "heading": "At the workbench",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Tape a sound spare guide to scrap blank. Pull the thread through your tensioner before starting and check the drag feels even. Trap the start under several tight turns and trim it. Climb the foot with neighbouring turns touching, pause to remove tape once the foot is held, and pack any gaps with a smooth tool. Fold a short fine line into a loop and face the loop towards the end of your wrap. Trap its legs under your final turns, thread the cut tag through and pull it back. Trim while protecting the scrap surface. Turn the scrap and gently try to shift the guide. Redo the wrap if the tag lifts, the thread unwinds or the foot flops. Repeat until you can stop and start the blank without letting the thread loosen."
+            },
+            {
+              "type": "p",
+              "text": "Follow the complete rod-building guide for the full procedure."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "comparing-solid-and-tubular-carbon-blanks",
       "category": "components",
       "status": "verified",
@@ -6376,6 +6475,10 @@
   // Link the named primary guidance where readers need it to apply the article.
   // Inline links: each label is linked where it first appears in a paragraph of that article.
   const ARTICLE_LINKS=Object.freeze({
+    'how-to-remove-dents-from-eva-fishing-rod-grips': [['complete rod-building guide','/knowledge/complete-rod-building-guide/final-inspection-and-testing/'], ['supplier guidance on grip compression','https://help.mudhole.com/en-US/choosing-the-right-grip-material-5014503'], ['documented builder steam trial','https://tomozoufreedom.com/post-1610/']],
+    'keeping-glue-where-it-belongs-on-a-rod-handle': [['complete rod-building guide','/knowledge/complete-rod-building-guide/handle-assembly/']],
+    'how-to-practise-wrapping-a-rod-guide': [['complete rod-building guide','/knowledge/complete-rod-building-guide/guide-thread-wrapping/']],
+
     'how-should-i-choose-a-blank-length':[
       ['K-Labs softbait rod length guide','https://klabs.co.nz/softbait-rod-length-nz/'],
     ],

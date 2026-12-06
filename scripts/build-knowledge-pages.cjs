@@ -11,13 +11,14 @@
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
+const rodGuide = require('./rod-building-guide.cjs');
 
 const SITE = 'https://studio.klabs.co.nz';
 const SECTION = '/knowledge/';
 const MANIFEST = 'knowledge/.generated-files';
 const LATEST = 6;
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const RESERVED = new Set(['category']);
+const RESERVED = new Set(['category', rodGuide.GUIDE.split('/')[2]]);
 // Q48: the hand-written public introduction to Studio (not generated); listed in the sitemap and linked from every page.
 const INTRO_PAGE = '/rod-building-software/';
 const INTRO_UPDATED = '2026-11-29';
@@ -196,7 +197,7 @@ ${footer}
 `;
 }
 
-function indexPage(articles, { CATEGORIES, readMinutes }) {
+function indexPage(articles, { CATEGORIES, readMinutes }, guide) {
   const description = 'Rod building techniques, repairs and answers from K-Labs: practical, step-by-step articles for custom fishing rod builders.';
   const topics = CATEGORIES.map((c) => ({ c, n: articles.filter((a) => a.category === c.id).length })).filter((t) => t.n);
   const latest = [...articles].sort((a, b) => b.updated.localeCompare(a.updated) || a.title.localeCompare(b.title)).slice(0, LATEST);
@@ -213,6 +214,12 @@ ${topbar}
       <h1>Knowledge Base</h1>
       <p>${escapeHtml(description)}</p>
     </div>
+    ${guide ? `<section class="knowledge-section rod-guide-feature">
+      <a class="workshop-tool-launch workshop-tool-launch--landing knowledge-row" href="${rodGuide.GUIDE}">
+        <h2 class="workshop-tool-launch__title">${escapeHtml(rodGuide.TITLE)}</h2>
+        <span class="workshop-tool-launch__meta">Build your first fishing rod in ten chapters, with a worked example and worksheet.</span>
+      </a>
+    </section>` : ''}
     <form class="knowledge-public-search" role="search" action="${SECTION}" method="get" data-knowledge-public-search hidden>
       <input class="studio-components-shell__search" type="search" name="q" placeholder="Search articles" aria-label="Search the Knowledge Base" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" />
       <p class="knowledge-count" role="status" aria-live="polite" data-knowledge-public-status hidden></p>
@@ -237,7 +244,7 @@ ${footer}
 `;
 }
 
-function sitemap(articles, categories) {
+function sitemap(articles, categories, guide) {
   const urls = [{ loc: `${SITE}/` }, { loc: `${SITE}${INTRO_PAGE}`, lastmod: INTRO_UPDATED }];
   if (articles.length) {
     const newest = (list) => list.map((a) => a.updated).sort().pop();
@@ -248,6 +255,11 @@ function sitemap(articles, categories) {
     }
     for (const a of articles) urls.push({ loc: `${SITE}${articleUrl(a)}`, lastmod: a.updated });
   }
+  if (guide) {
+    for (const url of [rodGuide.GUIDE, ...guide.chapters.map((page) => page.url), ...guide.extras.map((page) => page.url)]) {
+      urls.push({ loc: SITE + url, lastmod: rodGuide.UPDATED });
+    }
+  }
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url>\n    <loc>${escapeHtml(u.loc)}</loc>${u.lastmod ? `\n    <lastmod>${escapeHtml(u.lastmod)}</lastmod>` : ''}\n  </url>`).join('\n')}
@@ -256,8 +268,9 @@ ${urls.map((u) => `  <url>\n    <loc>${escapeHtml(u.loc)}</loc>${u.lastmod ? `\n
 }
 
 // Everything the site should contain for these articles: { 'relative/path': content }.
-function generate(kb) {
+function generate(kb, { includeGuide = true } = {}) {
   const articles = published(kb.ARTICLES);
+  const guide = includeGuide && articles.length ? rodGuide.readGuide() : null;
   const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
   for (const c of kb.CATEGORIES) if (!slug.test(c.id) || !c.intro) throw new Error(`Category ${c.id}: needs a URL-safe id and an intro`);
   const ids = new Set();
@@ -269,9 +282,10 @@ function generate(kb) {
   }
   // Related links point only at published articles; a draft is never linked from a public page.
   const visible = articles.map((a) => ({ ...a, related: (a.related || []).filter((id) => ids.has(id)) }));
-  const files = { 'sitemap.xml': sitemap(visible, kb.CATEGORIES) };
+  const files = { 'sitemap.xml': sitemap(visible, kb.CATEGORIES, guide) };
   if (visible.length) {
-    files['knowledge/index.html'] = indexPage(visible, kb);
+    files['knowledge/index.html'] = indexPage(visible, kb, guide);
+    if (guide) Object.assign(files, rodGuide.renderGuide(guide, { head, topbar, escapeHtml, jsonLd, breadcrumbLd }));
     for (const c of kb.CATEGORIES) {
       const list = visible.filter((a) => a.category === c.id);
       if (list.length) files[`knowledge/category/${c.id}/index.html`] = categoryPage(c, list, kb);
