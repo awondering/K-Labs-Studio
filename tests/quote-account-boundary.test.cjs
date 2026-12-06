@@ -70,6 +70,26 @@ test('same-account quote allocation keeps the existing counter and number behavi
   assert.equal(h.saves(),1);
 });
 
+test('an existing customer reference is returned unchanged without allocating or consuming another number',async()=>{
+  const h=harness();
+  h.context.quote.quoteNumber='KLABS10009';
+  assert.equal(await h.context.ensureCurrentQuoteNumber(),'KLABS10009');
+  assert.equal(await h.context.ensureCurrentQuoteNumber(),'KLABS10009');
+  assert.equal(h.requests.length,0);
+  assert.equal(h.context.businessProfile.quoteNextNumber,1000);
+});
+
+test('a new customer-linked job allocates its reference before the first persisted draft',()=>{
+  const start=ui.indexOf('async function startFreshQuoteForCustomer(');
+  const end=ui.indexOf('\nfunction runNewBuildStartAction(',start);
+  assert.ok(start>=0&&end>start);
+  const create=ui.slice(start,end);
+  const allocation=create.indexOf('await ensureCurrentQuoteNumber()');
+  const persistence=create.indexOf('saveQuoteCurrent()',allocation);
+  assert.ok(allocation>=0&&persistence>allocation,'allocate once before persisting the original job');
+  assert.match(create,/ensureCurrentQuoteNumber\(\)[\s\S]*?saveQuoteCurrent\(\)/);
+});
+
 test('an old allocation cannot clear a newer in-flight allocation',async()=>{
   const h=harness();
   const first=h.context.ensureCurrentQuoteNumber();

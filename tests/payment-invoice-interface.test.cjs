@@ -22,7 +22,7 @@ function harness(){
     elements[id]={hidden:false,value:'',textContent:'',innerHTML:'',setAttribute(name,value){this[name]=value;},
       getAttribute(name){return this[name];},contains(){return false;},querySelector(){return null;}};
   }
-  const quote={id:'unique-123',buildNumber:'BUILD-902',customerName:'<script>Customer</script>',buildName:'Rod & reel',
+  const quote={id:'unique-123',buildNumber:'BUILD-902',quoteNumber:'KLABS10009',customerName:'<script>Customer</script>',buildName:'Rod & reel',
     includeGst:true,payments:[{id:'p1',type:'deposit',amount:1180.75,date:'2026-11-10'},{id:'p2',type:'balance',amount:100,date:'2026-11-12'}]};
   const context=vm.createContext({
     customerIncludedParts:()=>[],customerSafeText:(v)=>String(v==null?'':v),
@@ -101,7 +101,8 @@ test('invoice preview is escaped, clearly unissued, and includes only customer t
   assert.match(result,/DRAFT — NOT ISSUED/);
   assert.match(result,/&lt;script&gt;Customer&lt;\/script&gt;/);
   assert.match(result,/Rod &amp; reel/);
-  assert.match(result,/BUILD-902/);
+  assert.match(result,/K-Labs Reference<\/dt><dd>KLABS10009<\/dd>/);
+  assert.doesNotMatch(result,/BUILD-902|unique-123/);
   assert.match(result,/GST \(15%\)<\/dt><dd>326\.09 NZD/);
   assert.match(result,/Total including GST<\/dt><dd>2500\.00 NZD/);
   assert.doesNotMatch(result,/Invoice number|Issue date/);
@@ -136,8 +137,9 @@ test('invoice preview takes focus, closes with Escape and avoids duplicate modal
   const body={scrollTop:42,innerHTML:''};
   let focused=false;
   const close={focus(){focused=true;}};
+  const columns={classList:{add(){},remove(){}}};
   const sheet={hidden:true,addEventListener(name,fn){listeners[name]=fn;},
-    querySelector(selector){return selector==='.component-sheet__body'?body:close;}};
+    querySelector(selector){return selector==='.component-sheet__body'?body:selector==='.invoice-preview__columns'?columns:close;}};
   let inserted=false,locks=0,unlocks=0;
   context.$=id=>id==='invoicePreviewSheet'?(inserted?sheet:null):id==='invoicePreviewBody'?body:null;
   context.document={activeElement:{},createElement:()=>sheet,body:{appendChild(){inserted=true;}}};

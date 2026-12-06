@@ -24,7 +24,7 @@ const labelsStart = source.indexOf('function customerPaymentLabels(');
 vm.runInNewContext(source.slice(brandStart, source.indexOf('\n}', brandStart) + 2) + source.slice(labelsStart, source.indexOf('\nfunction ', labelsStart + 1)) + source.slice(start, end), context);
 const invoice = { number: 'INV-synthetic-only', issuedDate: '2026-11-11', businessName: 'K-Labs',
   businessLines: ['Synthetic address', 'hello@example.test'], customerLines: ['Synthetic customer', 'Example Street'],
-  buildReference: 'TEST-001', rod: 'Custom graphite rod',
+  jobReference: 'KLABS10009', rod: 'Custom graphite rod',
   rodDetails: ['Blank: Northstar NS702', 'Finished length 2134 mm · Line 10–20 lb · Lure 10–30 g',
     'Guides: Fuji K series · Reel seat: Fuji DPS · Grip: Rear 280 mm'],
   currency: 'NZD', total: 115,
@@ -54,7 +54,8 @@ async function main() {
     };
     await show(invoice, invoice.payments, false);
     let text = await page.locator('article').innerText();
-    for (const value of ['Invoice', '100.00 NZD', '15.00 NZD', '115.00 NZD', '25.00 NZD', '90.00 NZD', 'GST Number: SYNTHETIC']) assert.ok(text.includes(value), value);
+    for (const value of ['Invoice', 'K-Labs Reference', 'KLABS10009', '100.00 NZD', '15.00 NZD', '115.00 NZD', '25.00 NZD', '90.00 NZD', 'GST Number: SYNTHETIC']) assert.ok(text.includes(value), value);
+    assert.doesNotMatch(text, /build-synthetic|BUILD-/);
     for (const value of invoice.rodDetails) assert.ok(text.includes(value), value);
     assert.doesNotMatch(text, /draft — not issued|profit|margin|labour|purchase cost/i);
     await page.evaluate(number => {

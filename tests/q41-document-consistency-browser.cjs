@@ -40,10 +40,10 @@ async function setJob(p, s) {
   return p.evaluate((s) => {
     studioSettings.taxEnabled = s.tax; studioSettings.currency = 'NZD'; saveStudioSettings();
     businessProfile = normalizeBusinessProfile({ ...businessProfile, businessName: 'K-Labs', paymentAccountName: 'K-Labs Ltd', paymentAccountNumber: '12-3456-7890123-00' });
-    quote = normalizeQuote({ id: crypto.randomUUID(), customerName: 'Jordan Ellis', email: 'jordan@example.test', phone: '021 555 0199',
+    quote = normalizeQuote({ id: crypto.randomUUID(), buildNumber:'BUILD-909', customerName: 'Jordan Ellis', email: 'jordan@example.test', phone: '021 555 0199',
       addressLine1: '5 River Rd', cityTown: 'Taupo', postcode: '3330', country: 'New Zealand',
       buildName: s.jobType === 'repair' ? 'Old trout rod' : s.kind === 'components' ? '' : '9 ft 5 wt trout rod', notes: s.notes || '',
-      jobType: s.jobType, jobKind: s.kind || '', status: s.status, quoteStatus: s.status, quoteNumber: 'Q-4101', gstRate: 15, includeGst: true,
+      jobType: s.jobType, jobKind: s.kind || '', status: s.status, quoteStatus: s.status, quoteNumber: 'KLABS10009', gstRate: 15, includeGst: true,
       fulfilmentMethod: s.delivery ? 'shipping' : 'collection', deliveryEntryMode: 'total', deliveryTotal: s.delivery,
       depositEnabled: s.deposit > 0, depositType: 'fixed', depositValue: s.deposit, estimatedCompletionDate: '2026-12-18',
       completedAt: s.status === 'complete' ? '2026-12-10T10:00:00Z' : '', components: s.components });
@@ -117,6 +117,12 @@ async function run(browser, { width, mobile }) {
       const mail = await emailDraft(p);
       if (shots) fs.writeFileSync(path.join(shots, `${tag}-${s.id}-3-email.txt`), `Subject: ${mail.subject}\n\n${mail.body}\n`);
       const S = summary, I = invoice, E = mail.body;
+      ck(t, 'the same permanent K-Labs reference appears in the summary, invoice and email',
+        [S,I,E,mail.subject].every((text)=>text.includes('KLABS10009')),
+        {summary:S.includes('KLABS10009'),invoice:I.includes('KLABS10009'),email:E.includes('KLABS10009'),subject:mail.subject});
+      ck(t, 'the internal BUILD identifier is absent from all customer-facing outputs',
+        ![S,I,E,mail.subject].some((text)=>text.includes('BUILD-909')),
+        {summary:S.includes('BUILD-909'),invoice:I.includes('BUILD-909'),email:E.includes('BUILD-909'),subject:mail.subject});
       const paidInFull = m.total > 0 && m.received > 0 && m.owing <= 0;
 
       // 1. The same total, received and balance figures in all three, equal to depositMaths().
