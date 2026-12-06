@@ -134,7 +134,7 @@ async function run() {
         const shownExpiry = await page.textContent('#adminActionExpiryPreview');
         await page.click('#adminActionSubmit');
         await page.waitForFunction(() => /^Complimentary access granted successfully\./.test(document.getElementById('adminChangeStatus').textContent), null, { timeout: 15000 });
-        await page.click('#adminEmailHistory > summary');
+        await page.click('#adminEmailHistoryBtn');
         await page.waitForSelector('#adminNotificationList li');
         const calls = await page.evaluate(() => window.__q45calls);
         const grant = calls.find((c) => c.action === 'set_complimentary');

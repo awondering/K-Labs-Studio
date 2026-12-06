@@ -21,7 +21,7 @@
      a blank Total Price, old payment buttons). If Studio's code is not this release, clear the cached files and reload
      once; if that does not help, say so plainly instead of showing a half-working screen. */
   (function () {
-    var BUILD = 'build148-v367';
+    var BUILD = 'build148-v368';
     window.KLABS_SHELL_BUILD = BUILD;
     function notice(text) {
       var show = function () {
@@ -1563,21 +1563,21 @@
             <button id="adminBlockBtn" data-admin-action="block" class="admin-action-danger" type="button" hidden>Block Builder</button>
             <button id="adminUnblockBtn" data-admin-action="unblock" class="ghost-action" type="button" hidden>Unblock Builder</button>
             <button id="adminDeleteBtn" data-admin-action="delete" class="admin-action-danger" type="button" hidden>Delete Builder</button>
+            <button id="adminAccessHistoryBtn" class="ghost-action" type="button" aria-expanded="false" aria-controls="adminAccessHistory">Access History</button>
+            <button id="adminEmailHistoryBtn" class="ghost-action" type="button" aria-expanded="false" aria-controls="adminEmailHistory">Email History</button>
           </div>
         </div>
 
-        <details id="adminAccessHistory" class="admin-audit-section">
-          <summary>Access History</summary>
+        <section id="adminAccessHistory" class="admin-audit-section" aria-labelledby="adminAccessHistoryBtn" hidden>
           <p id="adminAuditStatus" class="admin-access-status" role="status" aria-live="polite"></p>
           <ol id="adminAuditList" class="admin-audit-list"></ol>
-        </details>
+        </section>
 
-        <details id="adminEmailHistory" class="admin-audit-section admin-notice-section">
-          <summary>Email History</summary>
+        <section id="adminEmailHistory" class="admin-audit-section admin-notice-section" aria-labelledby="adminEmailHistoryBtn" hidden>
           <p class="admin-action-note">“Accepted” means the email service accepted the message. Delivery is not confirmed.</p>
           <p id="adminNotificationStatus" class="admin-access-status" role="status" aria-live="polite"></p>
           <ol id="adminNotificationList" class="admin-audit-list admin-notice-list"></ol>
-        </details>
+        </section>
 
         <dialog id="adminActionDialog" class="admin-action-dialog" aria-labelledby="adminActionTitle">
           <form id="adminActionForm" class="admin-action-card" novalidate>
@@ -1661,7 +1661,7 @@
       </div>
     </div>
   </section>
-  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v367" hidden>
+  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v368" hidden>
     <div class="demo-dock__bar" role="status">
       <strong class="demo-dock__tag">DEMO</strong>
       <span id="demoModeMessage" class="demo-dock__message">Fictional records stay in the demo.</span>

@@ -418,12 +418,22 @@
     }
   }
 
+  const historyPanels = ["adminAccessHistory", "adminEmailHistory"];
+
+  function setHistoryExpanded(id, expanded) {
+    byId(id).hidden = !expanded;
+    byId(`${id}Btn`).setAttribute("aria-expanded", String(expanded));
+  }
+
+  for (const id of historyPanels) {
+    byId(`${id}Btn`)?.addEventListener("click", () => setHistoryExpanded(id, byId(id).hidden));
+  }
+
   function openBuilder(builder) {
     if (!state.owner || !builderScreen) return;
     renderBuilderDetail(builder);
     setStatus("adminInviteStatus", "");
-    byId("adminAccessHistory").open = false;
-    byId("adminEmailHistory").open = false;
+    for (const id of historyPanels) setHistoryExpanded(id, false);
     setStatus("adminChangeStatus", "");
     builderScreen.hidden = false;
     window.KLABS_NAV?.goScreen("adminBuilderScreen", { resetScroll: true });
