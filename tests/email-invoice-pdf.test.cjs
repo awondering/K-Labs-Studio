@@ -12,8 +12,8 @@ const emailAction = ui.slice(ui.indexOf('function isCustomerEmailAddress('), ui.
 const pdfScript = source('js/invoice-pdf.js');
 
 function harness({ fileSupport = true, result = 'share', clipboardFails = false, paid = false, signature = false, jobTitle = '', componentCount = 0, userAgent = 'Macintosh' } = {}) {
-  const invoice = { number: 'invoice-original', displayNumber: 'INV-1042', total: 115 };
-  const quote = { issuedInvoice: invoice, email: 'buyer+rods@example.test', customerName: 'Synthetic Buyer', payments: [{ amount: 25 }] };
+  const invoice = { number: 'invoice-original', displayNumber: 'INV-1042', jobReference:'KLABS10009', total: 115 };
+  const quote = { issuedInvoice: invoice, quoteNumber:'KLABS10009', buildNumber:'BUILD-909', email: 'buyer+rods@example.test', customerName: 'Synthetic Buyer', payments: [{ amount: 25 }] };
   const block = (textContent) => ({ textContent, classList: { contains: () => false } });
   const row = (label, value) => ({
     querySelector: (key) => block(key === 'dt' ? label : value),
@@ -54,7 +54,7 @@ function harness({ fileSupport = true, result = 'share', clipboardFails = false,
     })[selector],
     querySelectorAll: (selector) => ({
       '.invoice-document__address p': [block('Synthetic Buyer'), block(quote.email)],
-      '.invoice-document__metadata div': [row('Invoice number', invoice.displayNumber)],
+      '.invoice-document__metadata div': [row('Invoice number', invoice.displayNumber),row('K-Labs Reference',quote.quoteNumber)],
       '.invoice-document__amount-row': [
         row('Delivery (included in total)', '10.00 NZD'), row('GST (15%)', '15.00 NZD'),
         row('Total including GST', '115.00 NZD'), row('Deposit received', '25.00 NZD'), paid ? row('Paid in full', '') : row('Balance', '90.00 NZD')
@@ -70,7 +70,7 @@ function harness({ fileSupport = true, result = 'share', clipboardFails = false,
   const copy = { hidden: false, dataset: {} };
   const sheet = {
     invoicePdf: { build: quote, issued: invoice, source: documentNode, downloadOnly: false },
-    invoiceEmail: { build: quote, issued: invoice, source: documentNode, recipient: quote.email, draftOnly: false },
+    invoiceEmail: { build: quote, issued: invoice, source: documentNode, recipient: quote.email, jobReference:quote.quoteNumber, draftOnly: false },
     querySelector: (selector) => ({
       '.invoice-preview__email-status': status,
       '[data-invoice-preview-action="email"]': email
@@ -106,7 +106,8 @@ function harness({ fileSupport = true, result = 'share', clipboardFails = false,
       assert.equal(asset, 'assets/logo.svg');
       return { ok: true, text: async () => source(asset) };
     },
-    window, document, quote, businessProfile: { businessName: 'Example Rods', contactName: 'Alex Builder' }, Blob, File: fileSupport === 'throws' ? function () { throw new TypeError('File unavailable'); } : fileSupport ? File : undefined, console,
+    window, document, quote, businessProfile: { businessName: 'Example Rods', contactName: 'Alex Builder' },
+    specificationValue:(value)=>String(value==null?'':value).trim(), Blob, File: fileSupport === 'throws' ? function () { throw new TypeError('File unavailable'); } : fileSupport ? File : undefined, console,
     navigator: {
       userAgent,
       clipboard: { async writeText(address) {
@@ -156,7 +157,7 @@ test('email shares the actual issued PDF with the original invoice figures and l
   const {files:[file],title,text} = view.shares[0];
   assert.equal(title, 'Invoice INV-1042 – Example Rods');
   assert.equal(text, [
-    'Hi Synthetic,', '', 'Please find attached your invoice.', '',
+    'Hi Synthetic,', '', 'K-Labs Reference: KLABS10009', '', 'Please find attached your invoice.', '',
     'Thank you for choosing Example Rods. Your business is greatly appreciated.', '',
     'If you have any questions, please feel free to get in touch.', '',
     'Kind regards,', 'Alex Builder', 'Example Rods'
@@ -166,7 +167,7 @@ test('email shares the actual issued PDF with the original invoice figures and l
   assert.equal(file.type, 'application/pdf');
   assert.match(Buffer.from(await file.arrayBuffer()).subarray(0, 8).toString(), /^%PDF-/);
   const definition = JSON.stringify(view.definition());
-  for (const text of ['INV-1042', 'Synthetic Buyer', '10.00 NZD', '15.00 NZD', '115.00 NZD', '90.00 NZD', '25.00 NZD']) {
+  for (const text of ['INV-1042', 'KLABS10009', 'Synthetic Buyer', '10.00 NZD', '15.00 NZD', '115.00 NZD', '90.00 NZD', '25.00 NZD']) {
     assert.ok(definition.includes(text), text);
   }
   assert.deepEqual(view.quote, before);
@@ -180,7 +181,7 @@ function assertDraft(view) {
   assert.equal(decodeURIComponent(recipient), view.quote.email);
   assert.equal(draft.get('subject'), 'Invoice INV-1042 – Example Rods');
   assert.equal(draft.get('body'), [
-    'Hi Synthetic,', '',
+    'Hi Synthetic,', '', 'K-Labs Reference: KLABS10009', '',
     'Thank you for choosing Example Rods. Your business is greatly appreciated.', '',
     'If you have any questions, please feel free to get in touch.', '',
     'Kind regards,', 'Alex Builder', 'Example Rods'

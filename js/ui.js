@@ -659,7 +659,7 @@ function formatQuoteNumber(sequence){
   return `${businessProfile.quotePrefix}${Math.max(1,Math.round(numberOrZero(sequence))||1)}`;
 }
 // Consumes the next sequence number: only ever called for a quote that does not already carry one.
-function historicalQuoteSequenceFloor(){
+function historicalQuoteSequenceFloor(configuredNext){
   const records=[...savedBuildRecords(),...savedQuoteRecords(),quote];
   const highest=records.reduce((maximum,record)=>{
     const match=String(record&&record.quoteNumber||'').trim().match(/(\d+)\s*$/);
@@ -667,7 +667,8 @@ function historicalQuoteSequenceFloor(){
     const value=Number(match[1]);
     return Number.isSafeInteger(value)?Math.max(maximum,value):maximum;
   },0);
-  const localNext=Math.max(1,Math.round(numberOrZero(businessProfile.quoteNextNumber))||1000);
+  const rawNext=configuredNext===undefined?businessProfile.quoteNextNumber:configuredNext;
+  const localNext=Math.max(1,Math.round(numberOrZero(rawNext))||1000);
   return Math.max(localNext,highest+1);
 }
 // Anonymous operation keeps the existing local allocator. Signed-in accounts allocate only through the
@@ -688,8 +689,9 @@ async function assignNextQuoteNumber(){
     refreshServerQuoteCounter({force:true});
     return formatQuoteNumber(sequence);
   }
-  const assigned=formatQuoteNumber(businessProfile.quoteNextNumber);
-  businessProfile.quoteNextNumber=Math.max(1,Math.round(numberOrZero(businessProfile.quoteNextNumber))||1000)+1;
+  const next=historicalQuoteSequenceFloor();
+  const assigned=formatQuoteNumber(next);
+  businessProfile.quoteNextNumber=next+1;
   saveBusinessProfile();
   syncBusinessProfileControls();
   return assigned;
@@ -749,7 +751,7 @@ function quoteNumberingPreview(prefix,rawNext){
     const counter=currentServerQuoteCounter();
     return counter.next===null?'—':`${prefix}${counter.next}`;
   }
-  return `${prefix}${Math.max(1,Math.round(numberOrZero(rawNext))||1)}`;
+  return `${prefix}${historicalQuoteSequenceFloor(rawNext)}`;
 }
 function quoteNumberingDirty(prefix,rawNext){
   if(prefix!==(businessProfile.quotePrefix||''))return true;
@@ -15629,10 +15631,10 @@ function customerDocumentLabels(status,jobType){
   const key=status||currentBuildLifecycleStatus();
   const repair=normalizeJobType(jobType||(typeof quote!=='undefined'&&quote?quote.jobType:''))==='repair';
   const base=key==='complete'
-    ?{key,title:'Build Summary',viewLabel:'View Build Summary',numberLabel:'Quote Reference',emailName:'Build Summary',subjectName:'Build Summary',ariaLabel:'Build summary',closeLabel:'Close build summary'}
+    ?{key,title:'Build Summary',viewLabel:'View Build Summary',numberLabel:'K-Labs Reference',emailName:'Build Summary',subjectName:'Build Summary',ariaLabel:'Build summary',closeLabel:'Close build summary'}
     :key==='active'
-    ?{key,title:'Build Confirmation',viewLabel:'View Build Confirmation',numberLabel:'Quote Reference',emailName:'Build Confirmation',subjectName:'Build Confirmation',ariaLabel:'Build confirmation',closeLabel:'Close build confirmation'}
-    :{key:'quote',title:'Customer Quote',viewLabel:'View Quote',numberLabel:'Quote Number',emailName:'Quote',subjectName:'Custom Rod Build Quote',ariaLabel:'Customer quote',closeLabel:'Close customer quote'};
+    ?{key,title:'Build Confirmation',viewLabel:'View Build Confirmation',numberLabel:'K-Labs Reference',emailName:'Build Confirmation',subjectName:'Build Confirmation',ariaLabel:'Build confirmation',closeLabel:'Close build confirmation'}
+    :{key:'quote',title:'Customer Quote',viewLabel:'View Quote',numberLabel:'K-Labs Reference',emailName:'Quote',subjectName:'Custom Rod Build Quote',ariaLabel:'Customer quote',closeLabel:'Close customer quote'};
   const common={jobType:repair?'repair':'build',jobNoun:'Custom Rod Build',partsHeading:'Components',previewPartsHeading:'Components',defaultRodName:'Custom Rod Build'};
   if(!repair && !jobType && isComponentsJob(typeof quote!=='undefined'?quote:null)){
     const componentNames=base.key==='complete'
@@ -15727,7 +15729,6 @@ function customerQuoteSummaryMarkup(){
   const customerLines=[customerName,quote.company,quote.phone,quote.email].map(specificationValue).filter(Boolean);
   const metadata=[
     [labels.numberLabel,quoteNumber],
-    ['Build reference',specificationValue(quote.buildNumber)],
     ['Estimated Completion',dueText]
   ].filter(([,value])=>value).map(([label,value])=>`<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join('');
   const businessDetails=(typeof window!=='undefined' && window.KLABS_INVOICE_PDF?.businessLinesMarkup?.(businessLines,businessProfile,escapeHtml))
@@ -15888,7 +15889,7 @@ function buildInvoiceSnapshot(preview=false){
     brand:{logo:typeof currentBusinessLogo==='function'?currentBusinessLogo():''},
     businessLines,
     customerLines:[quote.customerName,quote.company,quote.phone,quote.email,...customerAddressLines()].map(specificationValue).filter(Boolean),
-    buildId:preview?specificationValue(quote.id):String(quote.id),buildReference:specificationValue(quote.buildNumber),
+    buildId:preview?specificationValue(quote.id):String(quote.id),jobReference:specificationValue(quote.quoteNumber),
     rod:description.title,
     rodDetails:description.details,
     components,
@@ -15906,7 +15907,8 @@ function issuedInvoiceForDisplay(issued=quote&&quote.issuedInvoice){
   const current=buildInvoiceSnapshot(true);
   return {...current,
     number:issued.number,...(issued.displayNumber?{displayNumber:issued.displayNumber}:{}),issuedDate:issued.issuedDate,
-    buildId:issued.buildId,businessName:issued.businessName,brand:issued.brand,
+    buildId:issued.buildId,jobReference:specificationValue(issued.jobReference)||current.jobReference,
+    businessName:issued.businessName,brand:issued.brand,
     currency:issued.currency||current.currency,total:issued.total,
     tax:issued.tax,
     delivery:issued.delivery,
@@ -15922,7 +15924,7 @@ function invoiceDocumentMarkup(invoice,payments,statement,preview=false){
   // Invoices issued before Q41 carry no delivery figure and are shown exactly as issued.
   const delivery=roundMoney(numberOrZero(invoice.delivery));
   const line=(label,value,extra='')=>`<div class="invoice-document__amount-row ${extra}"><dt>${escapeHtml(label)}</dt><dd>${value===null?'':escapeHtml(money(value))}</dd></div>`;
-  const reference=invoice.buildReference||invoice.buildId;
+  const reference=specificationValue(invoice.jobReference);
   const brand=typeof invoiceBrand==='function'?invoiceBrand(invoice):{logo:'',legacy:false};
   const shownNumber=invoiceDisplayNumber(invoice);
   // File name for the saved PDF / print: Invoice-INV-1042, Payment-Statement-INV-1042; unchanged when there is no readable number.
@@ -15945,7 +15947,7 @@ function invoiceDocumentMarkup(invoice,payments,statement,preview=false){
         ${shownNumber?`<div><dt>Invoice number</dt><dd>${escapeHtml(shownNumber)}</dd></div>`:''}
         ${invoice.issuedDate?`<div><dt>Issue date</dt><dd>${escapeHtml(invoice.issuedDate)}</dd></div>`:''}
         ${statement?`<div><dt>Statement date</dt><dd>${escapeHtml(localDateInputValue())}</dd></div>`:''}
-        ${reference?`<div><dt>Build reference</dt><dd>${escapeHtml(reference)}</dd></div>`:''}
+        ${reference?`<div><dt>K-Labs Reference</dt><dd>${escapeHtml(reference)}</dd></div>`:''}
       </dl>
     </section>
     ${invoice.rod||(Array.isArray(invoice.rodDetails)&&invoice.rodDetails.length)||components.length?`<section class="invoice-document__description"><h4 class="invoice-document__label">Description</h4>${invoice.rod?`<p>${escapeHtml(invoice.rod)}</p>`:''}${(Array.isArray(invoice.rodDetails)?invoice.rodDetails:[]).map((detail)=>`<p class="invoice-document__detail">${escapeHtml(detail)}</p>`).join('')}${components.length?`<h4 class="invoice-document__label invoice-document__components-heading">Components</h4><ul class="customer-document-components">${components.map((part)=>`<li>${escapeHtml(part)}</li>`).join('')}</ul>`:''}</section>`:''}
@@ -16001,7 +16003,7 @@ function refreshInvoicePreview({statement=false}={}){
     && source.dataset.invoiceIssued==='true';
   sheet.invoicePdf=canSharePdf?{build:quote,issued,source,downloadOnly:false}:null;
   shareButton.hidden=!canSharePdf;
-  sheet.invoiceEmail=canEmail?{build:quote,issued,source,recipient:String(quote.email||'').trim(),draftOnly:false}:null;
+  sheet.invoiceEmail=canEmail?{build:quote,issued,source,recipient:String(quote.email||'').trim(),jobReference:specificationValue(quote.quoteNumber),draftOnly:false}:null;
   emailButton.hidden=!canEmail;
   emailButton.textContent='Email Invoice';
   const copyButton=sheet.querySelector('[data-invoice-preview-action="copy-email"]');
@@ -16225,6 +16227,7 @@ function isCustomerEmailAddress(email){
 function invoiceEmailMessage(context, customerName, withAttachment){
   const {source,issued}=context;
   const number=invoiceDisplayNumber(issued);
+  const jobReference=specificationValue(context.jobReference);
   const business=businessProfile.businessName||source.querySelector('.invoice-document__brand span')?.textContent.trim();
   const builder=businessProfile.contactName;
   const firstName=customerName.trim().split(/\s+/)[0];
@@ -16232,6 +16235,7 @@ function invoiceEmailMessage(context, customerName, withAttachment){
   const body=[
     firstName?`Hi ${firstName},`:'Hello,',
     '',
+    ...(jobReference?[`K-Labs Reference: ${jobReference}`,'']:[]),
     ...(withAttachment?['Please find attached your invoice.','']:[]),
     business?`Thank you for choosing ${business}. Your business is greatly appreciated.`:'Thank you for your business. It is greatly appreciated.',
     '',
@@ -16244,6 +16248,7 @@ function invoiceEmailMessage(context, customerName, withAttachment){
 }
 function invoiceEmailContextIsCurrent(context){
   return !!context && context.build===quote && context.issued===quote.issuedInvoice &&
+    String(context.jobReference||'')===specificationValue(quote.quoteNumber) &&
     context.source===$('invoicePreviewBody')?.querySelector('.invoice-document') &&
     context.recipient===String(quote.email||'').trim();
 }
@@ -19707,7 +19712,7 @@ function syncBusinessProfileControls(force){
     nextNumberInput.placeholder='1000';
     if(force || document.activeElement!==nextNumberInput){nextNumberInput.value=String(businessProfile.quoteNextNumber);}
   }
-  if(preview)preview.textContent=formatQuoteNumber(businessProfile.quoteNextNumber);
+  if(preview)preview.textContent=quoteNumberingPreview(businessProfile.quotePrefix,businessProfile.quoteNextNumber);
   if(statusNote){statusNote.textContent='';statusNote.hidden=true;}
 }
 function setBusinessLogoStatus(message,state){
@@ -20317,7 +20322,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('focus',()=>{refreshServerQuoteCounter();});
 // Q33 production fix: the release this code belongs to. index.html compares it with its own release the moment KLABS_UI is set.
-window.KLABS_UI_BUILD='build148-v373';
+window.KLABS_UI_BUILD='build148-v374';
 // An older page (before v279) has no such check; it names its release on the demo bar. Older page + this code: reload the whole release.
 (function checkShellRelease(){
   if(window.KLABS_SHELL_BUILD)return;

@@ -16,7 +16,7 @@ const functions = ['customerPaymentLabels', 'invoiceDocumentMarkup', 'invoiceDis
   'openPaymentStatement', 'printInvoicePreview', 'printCustomerDocument', 'ensureViewQuoteSheet', 'showViewQuote', 'closeViewQuote',
   'scheduleViewQuoteViewportSync', 'bindViewQuoteViewportHandlers', 'unbindViewQuoteViewportHandlers', 'lockModalLayer', 'unlockModalLayer'].map(extract).join('\n');
 const invoice = { number: `INV-${'a'.repeat(32)}-${Buffer.from('12345678-1234-1234-1234-123456789012').toString('hex')}`, issuedDate: '2026-11-11', businessName: 'K-Labs',
-  businessLines: ['Synthetic address'], customerLines: ['Synthetic customer'], buildReference: 'TEST-001',
+  businessLines: ['Synthetic address'], customerLines: ['Synthetic customer'], jobReference: 'KLABS10009',
   rod: 'Custom Fishing Rod', rodDetails: ['Blank: Northstar NS702'], currency: 'NZD', total: 115,
   tax: { name: 'GST', rate: 15, amount: 15, registration: 'GST Number: SYNTHETIC' },
   payments: [{ type: 'deposit', amount: 25, date: '2026-11-10' }] };
@@ -40,7 +40,7 @@ async function main() {
       await page.goto('http://invoice.test/', { waitUntil: 'load' });
       await page.evaluate(data => {
         window.syntheticInvoice = data;
-        window.quote = { issuedInvoice: data, payments: data.payments };
+        window.quote = { issuedInvoice: data, quoteNumber:data.jobReference, payments: data.payments };
         window.$ = id => document.getElementById(id);
         window.roundMoney = n => Math.round(n * 100) / 100;
         window.numberOrZero = n => Number(n) || 0;

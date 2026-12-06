@@ -14,7 +14,7 @@ function extract(name) {
   return source.slice(start, ends.length ? Math.min(...ends) : source.length);
 }
 function harness(tax = true) {
-  const quote = { id: 'build-😀', buildNumber: 'BUILD-901', customerName: '<Customer>',
+  const quote = { id: 'BUILD-909', buildNumber: 'BUILD-901', quoteNumber:'KLABS10009', customerName: '<Customer>',
     buildName: 'Test & rod', includeGst: tax, gstRate: 15,
     payments: [{ id: 'deposit', type: 'deposit', amount: 25, date: '2026-11-10' }] };
   const context = vm.createContext({ customerIncludedParts:()=>[],customerSafeText:(v)=>String(v==null?'':v),TextEncoder, quote, window: { KLABS_ACCOUNT_ID: 'aaaaaaaa-0000-0000-0000-000000000001' },
@@ -33,7 +33,7 @@ function harness(tax = true) {
     escapeHtml: value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;'),
   });
-  for (const name of ['normalizeJobType', 'normalizeJobKind', 'isComponentsJob', 'invoiceNumberForBuild', 'invoiceRodDescription', 'buildInvoiceSnapshot', 'roundMoney','numberOrZero','customerPaymentLabels','customerPaymentStatus','customerTaxName','customerTotalLabel','paidInFullAcknowledgement','invoiceDocumentMarkup', 'readableInvoiceNumberForJob', 'invoiceDisplayNumber', 'issuedInvoiceRecordsForReadableNumber']) {
+  for (const name of ['normalizeJobType', 'normalizeJobKind', 'isComponentsJob', 'invoiceNumberForBuild', 'invoiceRodDescription', 'buildInvoiceSnapshot', 'issuedInvoiceForDisplay', 'roundMoney','numberOrZero','customerPaymentLabels','customerPaymentStatus','customerTaxName','customerTotalLabel','paidInFullAcknowledgement','invoiceDocumentMarkup', 'readableInvoiceNumberForJob', 'invoiceDisplayNumber', 'issuedInvoiceRecordsForReadableNumber']) {
     vm.runInContext(extract(name), context);
   }
   return { context, quote };
@@ -58,6 +58,8 @@ test('issued invoice snapshot remains unchanged while a statement reflects later
   assert.match(original, /GST \(15%\)<\/dt><dd>15\.00 NZD/);
   assert.match(original, /Total including GST<\/dt><dd>115\.00 NZD/);
   assert.match(original, /GST Number: REG-1/);
+  assert.match(original, /K-Labs Reference<\/dt><dd>KLABS10009/);
+  assert.doesNotMatch(original, /BUILD-901|BUILD-909|build-😀/);
   assert.match(original, /90\.00 NZD/);
   assert.match(statement, /Paid in full/);
   assert.doesNotMatch(statement, /profit|margin|labour|purchase cost/i);
@@ -78,8 +80,25 @@ test('payment statement uses the immutable invoice total and current payment his
   assert.match(statement, /Payment Statement/);
   assert.match(statement, /Total received<\/dt><dd>45\.25 NZD/);
   assert.match(statement, /Balance owing<\/dt><dd>69\.75 NZD/);
+  assert.match(statement, /K-Labs Reference<\/dt><dd>KLABS10009/);
+  assert.doesNotMatch(statement, /BUILD-901|BUILD-909|build-😀/);
   assert.match(statement, /Balance payment<\/td><td>2026-11-12<\/td><td>20\.25 NZD/);
   assert.equal(JSON.stringify(snapshot), saved);
+});
+test('issued invoice retains its saved K-Labs job reference and legacy invoices fall back to the job reference',()=>{
+  const {context,quote}=harness();
+  const original=context.buildInvoiceSnapshot();
+  quote.quoteNumber='KLABS10010';
+  quote.issuedInvoice={...original,jobReference:'KLABS10009'};
+  const displayed=context.issuedInvoiceForDisplay();
+  assert.equal(displayed.jobReference,'KLABS10009');
+  const markup=context.invoiceDocumentMarkup(displayed,displayed.payments,false);
+  assert.match(markup,/K-Labs Reference<\/dt><dd>KLABS10009/);
+  assert.doesNotMatch(markup,/BUILD-901|BUILD-909|build-😀/);
+  quote.issuedInvoice={...original};
+  delete quote.issuedInvoice.jobReference;
+  const legacy=context.issuedInvoiceForDisplay();
+  assert.equal(legacy.jobReference,'KLABS10010');
 });
 test('the preview uses the same layout without an invented invoice number or date', () => {
   const { context } = harness();

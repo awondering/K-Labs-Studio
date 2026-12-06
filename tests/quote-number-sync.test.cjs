@@ -75,9 +75,11 @@ function uiHarness({accountId=ACCOUNT,localNext=1000,peek}={}){
     $:(id)=>elements[id],
     BUSINESS_PROFILE_TEXT_FIELDS:[],
     businessProfile:{quotePrefix:'KLABS',quoteNextNumber:localNext},
+    quote:{quoteNumber:''},
+    savedBuildRecords:()=>[],savedQuoteRecords:()=>[],
   };
   vm.createContext(context);
-  const names=['signedInQuoteNumbering','currentServerQuoteCounter','resetServerQuoteCounter','quoteNumberingPreview','quoteNumberingDirty','syncBusinessProfileControls','formatQuoteNumber'];
+  const names=['signedInQuoteNumbering','currentServerQuoteCounter','resetServerQuoteCounter','quoteNumberingPreview','quoteNumberingDirty','syncBusinessProfileControls','formatQuoteNumber','historicalQuoteSequenceFloor'];
   vm.runInContext([
     "let serverQuoteCounter={accountId:'',status:'idle',next:null};let serverQuoteCounterSeq=0;let serverQuoteCounterInFlight=null;",
     ...names.map((name)=>functionSource(name)),
@@ -205,4 +207,46 @@ test('signed-in Settings cannot write the quote counter and allocation logic is 
   assert.ok(assign.includes('await allocator.allocate(historicalQuoteSequenceFloor())'));
   assert.ok(assign.includes('businessProfile.quoteNextNumber=Math.max(historicalQuoteSequenceFloor(),sequence+1)'));
   assert.ok(allocatorSource.includes('rpc("allocate_quote_number", { p_minimum_next: floor })'));
+});
+
+test('the next allocation floor follows every already-assigned job reference and cannot reuse the latest sequence',()=>{
+  const context={
+    savedBuildRecords:()=>[{quoteNumber:'KLABS10008'},{quoteNumber:'KLABS10009'}],
+    savedQuoteRecords:()=>[{quoteNumber:'KLABS10006'}],
+    quote:{quoteNumber:'KLABS10007'},
+    businessProfile:{quoteNextNumber:1001},
+    numberOrZero:(value)=>Number(value)||0,
+  };
+  vm.runInNewContext(functionSource('historicalQuoteSequenceFloor'),context);
+  assert.equal(context.historicalQuoteSequenceFloor(),10010);
+  assert.equal(context.historicalQuoteSequenceFloor('10012'),10012,'a configured higher starting point is retained');
+  assert.match(functionSource('assignNextQuoteNumber',true),/allocator\.allocate\(historicalQuoteSequenceFloor\(\)\)/);
+});
+
+test('anonymous allocation advances above saved references even if the editable counter is reset lower',async()=>{
+  const records=[{quoteNumber:'KLABS10009'}];
+  const context={
+    window:{KLABS_ACCOUNT_ID:'',KLABS_QUOTE_NUMBERS:{}},
+    businessProfile:{quotePrefix:'KLABS',quoteNextNumber:1000},
+    quote:{quoteNumber:''},quoteNumberAllocationPromise:null,
+    savedBuildRecords:()=>records,savedQuoteRecords:()=>[],
+    numberOrZero:(value)=>Number(value)||0,
+    specificationValue:(value)=>String(value==null?'':value).trim(),
+    saveBusinessProfile(){return true;},syncBusinessProfileControls(){},refreshServerQuoteCounter(){},
+  };
+  vm.createContext(context);
+  vm.runInContext([
+    functionSource('historicalQuoteSequenceFloor'),functionSource('formatQuoteNumber'),
+    functionSource('signedInQuoteNumbering'),functionSource('assignNextQuoteNumber',true),
+    functionSource('ensureCurrentQuoteNumber',true),functionSource('quoteNumberingPreview'),
+  ].join('\n'),context);
+  assert.equal(await context.ensureCurrentQuoteNumber(),'KLABS10010');
+  records.push({quoteNumber:context.quote.quoteNumber});
+  context.businessProfile.quoteNextNumber=1000;
+  context.quote={quoteNumber:''};
+  context.quoteNumberAllocationPromise=null;
+  assert.equal(await context.ensureCurrentQuoteNumber(),'KLABS10011');
+  records.push({quoteNumber:context.quote.quoteNumber});
+  context.businessProfile.quoteNextNumber=1000;
+  assert.equal(context.quoteNumberingPreview('KLABS','1000'),'KLABS10012');
 });

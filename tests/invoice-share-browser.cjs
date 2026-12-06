@@ -21,7 +21,7 @@ const invoice = {
   issuedDate: '2026-11-11', businessName: 'K-Labs',
   businessLines: ['Synthetic address', 'Example suburb', 'Example city', 'New Zealand', 'hello@example.test'],
   customerLines: ['Synthetic customer', 'Example company', 'Example Street', 'Example suburb', 'Example city', 'New Zealand'],
-  buildReference: 'TEST-001', rod: 'Custom graphite rod', rodDetails: ['Blank: Northstar NS702'],
+  jobReference: 'KLABS10009', rod: 'Custom graphite rod', rodDetails: ['Blank: Northstar NS702'],
   currency: 'NZD', total: 115, tax: { name: 'GST', rate: 15, amount: 15, registration: 'GST Number: SYNTHETIC' },
   payments: [{ type: 'deposit', amount: 25, date: '2026-11-10' }]
 };
@@ -44,7 +44,7 @@ async function main() {
     await page.goto('http://invoice.test/');
     await page.evaluate(data => {
       window.syntheticInvoice = data;
-      window.quote = { issuedInvoice: data, payments: data.payments, email: 'buyer+invoice@example.test' };
+      window.quote = { issuedInvoice: data, quoteNumber:data.jobReference, buildNumber:'BUILD-909', payments: data.payments, email: 'buyer+invoice@example.test' };
       window.businessProfile = { businessName: data.businessName, contactName: 'Synthetic Builder' };
       window.$ = id => document.getElementById(id);
       window.roundMoney = n => Math.round(n * 100) / 100;
@@ -142,6 +142,8 @@ async function main() {
     const draft = await page.evaluate(() => window.draft);
     assert.equal(draft.recipient, 'buyer+invoice@example.test');
     assert.match(draft.subject, /^Invoice .* – K-Labs$/);
+    assert.match(draft.body, /K-Labs Reference: KLABS10009/);
+    assert.doesNotMatch(draft.body, /BUILD-909/);
     assert.doesNotMatch(draft.body, /attached/i);
     assert.equal(unexpectedDownloads.length, 0);
     page.off('download', onDownload);

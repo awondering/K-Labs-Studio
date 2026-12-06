@@ -19,11 +19,11 @@ const golden=JSON.parse(fs.readFileSync(path.join(root,'tests','fixtures','q23-p
 // ---------- 1. Saved jobs are byte-identical ----------
 const current=snapshotFixtures(loadFixtures());
 // Q41 (Email and Document Consistency) intentionally changed the customer wording (one "Components" heading, delivery
-// shown on the invoice, "Paid in full", the tax named on the total). The FIGURES stay pinned to v271; the documents
-// are pinned to the v372 composition. Email remains pinned to the original Q41 output.
+// shown on the invoice, "Paid in full", the tax named on the total). The FIGURES stay pinned to v271; documents use the
+// v372 composition with v374's consistent customer reference. Email remains pinned to the original Q41 output.
 const documentsGolden=JSON.parse(fs.readFileSync(path.join(root,'tests','fixtures','q41-documents-golden.json'),'utf8')).jobs;
 for(const name of Object.keys(golden)){
-  test(`saved job "${name}": figures, deposit and saved record are identical to v271; documents match the v372 layout snapshot`,()=>{
+  test(`saved job "${name}": figures, deposit and saved record are identical to v271; documents match the current reference snapshot`,()=>{
     assert.ok(current[name],'job is still snapshotted');
     for(const key of ['maths','deposit','savedQuote']){
       assert.deepEqual(current[name][key],golden[name][key],`${name}.${key}`);
@@ -37,6 +37,21 @@ test('the golden snapshot covers labour with Required Profit, Margin %, tax off,
   assert.deepEqual(Object.keys(LEGACY_DRIVER_JOBS).sort(),['legacyMarginDriverTaxOff','legacyMarginDriverWithLabour','legacyProfitDriverWithLabourShipping']);
   assert.equal(Object.keys(golden).length,7);
   assert.ok(Object.values(golden).every((job)=>Object.values(job).every((value)=>!(typeof value==='string'&&value.startsWith('ERROR')))));
+});
+
+test('saved quote, invoice and email outputs carry one job reference and omit internal build identifiers',()=>{
+  const records={...loadFixtures().canonical,...LEGACY_DRIVER_JOBS};
+  for(const [name,record] of Object.entries(records)){
+    const outputs=current[name];
+    const reference=String(record.quoteNumber||'').trim();
+    assert.ok(reference,`${name} fixture needs its existing customer reference`);
+    for(const field of ['quoteDocument','invoicePreview','email']){
+      const output=String(outputs[field]);
+      assert.ok(output.includes(reference),`${name}.${field} retains ${reference}`);
+      assert.ok(!record.buildNumber||!output.includes(String(record.buildNumber)),`${name}.${field} omits internal build number`);
+      assert.ok(!output.includes(String(record.id)),`${name}.${field} omits internal record id`);
+    }
+  }
 });
 
 // ---------- 2. Pricing behaviour (real quoteMaths and the new helpers) ----------

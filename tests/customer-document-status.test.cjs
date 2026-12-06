@@ -23,13 +23,24 @@ test('document labels follow build status',()=>{
   const q=ctx('quote').customerDocumentLabels();
   assert.equal(q.title,'Customer Quote');
   assert.equal(q.viewLabel,'View Quote');
-  assert.equal(q.numberLabel,'Quote Number');
+  assert.equal(q.numberLabel,'K-Labs Reference');
   const a=ctx('active').customerDocumentLabels();
   assert.equal(a.title,'Build Confirmation');
   assert.equal(a.viewLabel,'View Build Confirmation');
   const c=ctx('complete').customerDocumentLabels();
   assert.equal(c.title,'Build Summary');
+  assert.equal(a.numberLabel,q.numberLabel);
+  assert.equal(c.numberLabel,q.numberLabel);
   assert.ok(!/invoice|receipt/i.test(JSON.stringify(c)));
+});
+
+test('the shared customer document uses only the permanent job reference, never its internal build number',()=>{
+  const summary=source.slice(source.indexOf('function customerQuoteSummaryMarkup('),source.indexOf('\nfunction ',source.indexOf('function customerQuoteSummaryMarkup(')+1));
+  assert.match(summary,/\[labels\.numberLabel,quoteNumber\]/);
+  assert.doesNotMatch(summary,/quote\.buildNumber|Build reference/);
+  const invoice=source.slice(source.indexOf('function invoiceDocumentMarkup('),source.indexOf('\nfunction ',source.indexOf('function invoiceDocumentMarkup(')+1));
+  assert.match(invoice,/specificationValue\(invoice\.jobReference\)/);
+  assert.doesNotMatch(invoice,/invoice\.buildReference|invoice\.buildId/);
 });
 
 test('quote wording keeps acceptance text; active/complete drop it',()=>{
