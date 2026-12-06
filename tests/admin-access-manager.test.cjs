@@ -232,7 +232,7 @@ test('the Access Manager exposes entitlement dates and billing limitations witho
   assert.match(css,/@media \(max-width:520px\)[\s\S]*?\.admin-access-toolbar/);
   assert.match(css,/min-height:44px/);
   assert.match(css,/#adminAccessScreen\.active~#offlineReadyStatus\s*\{\s*display:none;\s*\}/);
-  assert.match(worker,/const APP_SHELL_VERSION='build148-v367';/);
+  assert.match(worker,/const APP_SHELL_VERSION='build148-v368';/);
 });
 
 test('browser code never uses an email or client-supplied role as administrator authority',()=>{
@@ -691,8 +691,8 @@ test('confirmation displays validation, in-progress and failure feedback without
   await h.window.KLABS_ADMIN_ACCESS.onAuthStateChanged({user:{id:'owner-user'}});
   await h.window.KLABS_ADMIN_ACCESS.open();
   await get('adminBuilderList').children[0].children[0].listeners.click();
-  assert.equal(get('adminAccessHistory').open,false);
-  assert.equal(get('adminEmailHistory').open,false);
+  assert.equal(get('adminAccessHistory').hidden,true);
+  assert.equal(get('adminEmailHistory').hidden,true);
   await submitAdminAction(h,'adminDeleteBtn',{email:'builder@example.invalid'});
   assert.match(get('adminActionFeedback').textContent,/Enter a reason/);
   assert.ok(!h.calls.some(call=>call.name==='owner-admin:delete'));
@@ -755,4 +755,27 @@ test('a confirmed invitation clears and collapses the inline form after refreshi
   assert.ok(inputs.every((id) => get(id).value === ''));
   assert.equal(h.document.activeElement.id, 'adminInviteToggle');
   assert.match(get('adminInviteStatus').textContent, /Invitation sent successfully/);
+});
+
+
+test('history controls share the account action group and toggle their panels below it', async () => {
+  const group = html.match(/<div class="admin-action-buttons">([\s\S]*?)<\/div>/)[1];
+  const h = adminHarness(true);
+  const get = id => h.document.getElementById(id);
+  await h.window.KLABS_ADMIN_ACCESS.onAuthStateChanged({ user: { id: 'owner-user' } });
+  await h.window.KLABS_ADMIN_ACCESS.open();
+  await get('adminBuilderList').children[0].children[0].listeners.click();
+  for (const id of ['adminAccessHistory', 'adminEmailHistory']) {
+    assert.ok(group.includes(`id="${id}Btn" class="ghost-action"`));
+    const panel = get(id);
+    const toggle = get(`${id}Btn`);
+    assert.equal(panel.hidden, true);
+    assert.equal(toggle.attributes['aria-expanded'], 'false');
+    toggle.listeners.click();
+    assert.equal(panel.hidden, false);
+    assert.equal(toggle.attributes['aria-expanded'], 'true');
+    toggle.listeners.click();
+    assert.equal(panel.hidden, true);
+    assert.equal(toggle.attributes['aria-expanded'], 'false');
+  }
 });

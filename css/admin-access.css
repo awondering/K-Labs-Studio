@@ -548,20 +548,26 @@
   font-size:10px;
 }
 .admin-action-buttons button[hidden] { display:none; }
-.admin-audit-section > summary {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  min-height:44px;
-  cursor:pointer;
-  font-size:12px;
-  font-weight:800;
-  list-style:none;
+.admin-invite-disclosure > summary::-webkit-details-marker { display:none; }
+.admin-audit-section[hidden] { display:none; }
+
+#adminManageAccess > .admin-action-buttons {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(126px,1fr));
+  width:100%;
 }
-:is(.admin-audit-section,.admin-invite-disclosure) > summary::-webkit-details-marker { display:none; }
-.admin-audit-section > summary::after { content:"▾"; }
-.admin-audit-section[open] > summary::after { content:"▴"; }
-.admin-audit-section:not([open]) > :not(summary) { display:none; }
+#adminManageAccess > .admin-action-buttons > button {
+  box-sizing:border-box;
+  min-width:0;
+  height:48px;
+  padding-inline:var(--ds-space-3);
+  border-radius:var(--ds-radius-sm);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.08em;
+  line-height:1.35;
+  text-transform:uppercase;
+}
 .admin-action-dialog {
   box-sizing:border-box;
   width:min(480px, calc(100% - 24px - var(--safe-left) - var(--safe-right)));
@@ -585,17 +591,7 @@
 
 @media (max-width:520px) {
   #adminManageAccess > .admin-action-buttons {
-    display:grid;
     grid-template-columns:repeat(2,minmax(0,1fr));
-    width:100%;
-  }
-  #adminManageAccess > .admin-action-buttons > button {
-    box-sizing:border-box;
-    width:100%;
-    min-width:0;
-    height:48px;
-    padding-inline:var(--ds-space-3);
-    border-radius:var(--ds-radius-sm);
   }
   .admin-builder-detail > .admin-audit-section {
     margin-block-start:calc(-1 * var(--ds-space-2));
