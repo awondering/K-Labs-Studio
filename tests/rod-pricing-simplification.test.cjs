@@ -20,10 +20,10 @@ const golden=JSON.parse(fs.readFileSync(path.join(root,'tests','fixtures','q23-p
 const current=snapshotFixtures(loadFixtures());
 // Q41 (Email and Document Consistency) intentionally changed the customer wording (one "Components" heading, delivery
 // shown on the invoice, "Paid in full", the tax named on the total). The FIGURES stay pinned to v271; the documents
-// and emails are pinned to the reviewed Q41 snapshot.
+// are pinned to the v372 composition. Email remains pinned to the original Q41 output.
 const documentsGolden=JSON.parse(fs.readFileSync(path.join(root,'tests','fixtures','q41-documents-golden.json'),'utf8')).jobs;
 for(const name of Object.keys(golden)){
-  test(`saved job "${name}": figures, deposit and saved record are identical to v271; documents match the Q41 snapshot`,()=>{
+  test(`saved job "${name}": figures, deposit and saved record are identical to v271; documents match the v372 layout snapshot`,()=>{
     assert.ok(current[name],'job is still snapshotted');
     for(const key of ['maths','deposit','savedQuote']){
       assert.deepEqual(current[name][key],golden[name][key],`${name}.${key}`);

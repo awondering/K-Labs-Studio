@@ -134,7 +134,7 @@ test('Q7: only the invoice snapshot gains displayNumber; quote numbering, totals
 
 test('Q7: PDF file name and print title use the readable number; drafts and old invoices keep their names', () => {
   const pdf = fs.readFileSync(path.join(root, 'js/invoice-pdf.js'), 'utf8');
-  const line = /const name = .*;/.exec(pdf)[0];
+  const line = /const name = !draft .*;/.exec(pdf)[0];
   const name = (file, statement, draft) => new Function('file', 'statement', 'draft', `${line} return name;`)(file, statement, draft);
   assert.equal(name('Invoice-INV-1042', false, false), 'Invoice-INV-1042.pdf');
   assert.equal(name('Payment-Statement-INV-1042', true, false), 'Payment-Statement-INV-1042.pdf');

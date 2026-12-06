@@ -4473,9 +4473,11 @@ function customerAddressLines(){
 
   if(addressLine1)lines.push(addressLine1);
   if(addressLine2)lines.push(addressLine2);
-  if(suburbLocality)lines.push(suburbLocality);
-
-  const localityLine=[cityTown,regionState,postcode].filter(Boolean).join(', ');
+  const locality=[suburbLocality,cityTown,regionState];
+  const localityKey=(value)=>value.toLowerCase().replace(/\s+/g,' ');
+  const unique=locality.filter((value,index)=>value&&locality.findIndex((part)=>localityKey(part)===localityKey(value))===index);
+  if(suburbLocality&&unique.length>1&&localityKey(suburbLocality)!==localityKey(cityTown))lines.push(unique.shift());
+  const localityLine=[...unique,postcode].filter(Boolean).join(', ');
   if(localityLine)lines.push(localityLine);
   if(country)lines.push(country);
 
@@ -4862,7 +4864,7 @@ function customerIncludedPartsMarkup(parts){
   const listItems=safeParts.length
     ? safeParts.map((value)=>`<li>${escapeHtml(value)}</li>`).join('')
     : '<li>Your final component list will be confirmed before build start.</li>';
-  return `<div class="quote-preview-parts"><span>${escapeHtml(customerDocumentLabels().previewPartsHeading)}</span><ul>${listItems}</ul></div>`;
+  return `<div class="quote-preview-parts"><span>${escapeHtml(customerDocumentLabels().previewPartsHeading)}</span><ul class="customer-document-components">${listItems}</ul></div>`;
 }
 // Customer-facing Build Notes come only from the "Build Note · Shown on Quote" field (quote.notes);
 // the private Workshop Notes (buildSpecifications.builderNotes) are never read here.
@@ -15687,7 +15689,10 @@ function customerQuoteSummaryMarkup(){
   const deliveryBlock=customerQuoteDeliveryMarkup();
   const confirmationText=customerDocumentConfirmationText(math.depositOutstanding);
   const pricePending=quotePricePending();
-  const totalRow=`<div><span>${escapeHtml(pricePending?'Total Price':customerTotalLabel('Total Price'))}</span><strong>${pricePending?'To be confirmed':currencyWithCode(math.total)}</strong></div>`;
+  const taxName=pricePending?'':customerTaxName();
+  const taxAmount=quote.issuedInvoice?quote.issuedInvoice.tax?.amount:math.gst;
+  const taxRow=taxName&&Number.isFinite(taxAmount)?`<div><span>${escapeHtml(taxName)} (included in total)</span><strong>${currencyWithCode(taxAmount)}</strong></div>`:'';
+  const totalRow=`<div class="view-quote__total"><span>${escapeHtml(pricePending?'Total Price':customerTotalLabel('Total Price'))}</span><strong>${pricePending?'To be confirmed':currencyWithCode(math.total)}</strong></div>`;
   const shortfall=math.depositEnabled&&math.amountReceived>0&&math.depositOutstanding;
   const labels=customerDocumentLabels();
   // Q41: the same payment labels as the invoice and the emails (customerPaymentStatus). Q33: money beyond the deposit
@@ -15705,11 +15710,11 @@ function customerQuoteSummaryMarkup(){
   const pricingRows=pricePending
     ?`${totalRow}${math.amountReceived>0?`<div><span>${receivedLabel}</span><strong>${currencyWithCode(math.amountReceived)}</strong></div>`:''}`
     :math.amountReceived>0
-    ?`${totalRow}${showDepositRequired?`<div><span>Deposit Required</span><strong>${currencyWithCode(math.depositAmount)}</strong></div>`:''}<div><span>${receivedLabel}</span><strong>${currencyWithCode(math.amountReceived)}</strong></div>${showDepositStillRequired?`<div><span>Deposit Still Required</span><strong>${currencyWithCode(math.depositStillRequired)}</strong></div>`:''}<div><span>${balanceLabel}</span><strong>${currencyWithCode(math.balanceOwing)}</strong></div>`
+    ?`${totalRow}${showDepositRequired?`<div><span>Deposit Required</span><strong>${currencyWithCode(math.depositAmount)}</strong></div>`:''}<div><span>${receivedLabel}</span><strong>${currencyWithCode(math.amountReceived)}</strong></div>${showDepositStillRequired?`<div class="view-quote__balance-owing"><span>Deposit Still Required</span><strong>${currencyWithCode(math.depositStillRequired)}</strong></div>`:''}<div${math.balanceOwing>0?' class="view-quote__balance-owing"':''}><span>${balanceLabel}</span><strong>${payment.paidInFull?'':currencyWithCode(math.balanceOwing)}</strong></div>`
     :labels.key==='complete'
-    ?`${totalRow}<div><span>${balanceLabel}</span><strong>${currencyWithCode(math.balanceOwing)}</strong></div>`
+    ?`${totalRow}<div${math.balanceOwing>0?' class="view-quote__balance-owing"':''}><span>${balanceLabel}</span><strong>${payment.paidInFull?'':currencyWithCode(math.balanceOwing)}</strong></div>`
     :math.depositEnabled
-    ?`${totalRow}<div><span>Deposit Required</span><strong>${currencyWithCode(math.depositAmount)}</strong></div><div><span>Balance Remaining</span><strong>${currencyWithCode(math.remainingBalance)}</strong></div>`
+    ?`${totalRow}<div><span>Deposit Required</span><strong>${currencyWithCode(math.depositAmount)}</strong></div><div${math.remainingBalance>0?' class="view-quote__balance-owing"':''}><span>Balance Remaining</span><strong>${currencyWithCode(math.remainingBalance)}</strong></div>`
     :totalRow;
   const quoteNumber=specificationValue(quote.quoteNumber);
   const businessName=specificationValue(businessProfile.businessName);
@@ -15717,26 +15722,36 @@ function customerQuoteSummaryMarkup(){
   // Without the logo module (or in an isolated context) documents fall back to the text-only heading.
   const businessLogo=typeof currentBusinessLogo==='function'?currentBusinessLogo():'';
   const businessBlock=(businessName||businessLines.length||businessLogo)
-    ?`<div class="view-quote__business">${businessLogo?`<img class="klabs-brand-logo view-quote__logo" src="${businessLogo}" alt="${escapeHtml(businessName||'Business logo')}">`:''}${businessName?`<strong>${escapeHtml(businessName)}</strong>`:''}${businessLines.map((line)=>`<span>${escapeHtml(line)}</span>`).join('')}</div>`
-    :'';
+    ?`<div class="view-quote__business">${businessLogo?`<img class="klabs-brand-logo view-quote__logo" src="${escapeHtml(businessLogo)}" alt="">`:''}<div>${businessName?`<strong>${escapeHtml(businessName)}</strong>`:''}</div></div>`
+    :'<div></div>';
+  const customerLines=[customerName,quote.company,quote.phone,quote.email].map(specificationValue).filter(Boolean);
+  const metadata=[
+    [labels.numberLabel,quoteNumber],
+    ['Build reference',specificationValue(quote.buildNumber)],
+    ['Estimated Completion',dueText]
+  ].filter(([,value])=>value).map(([label,value])=>`<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join('');
+  const businessDetails=(typeof window!=='undefined' && window.KLABS_INVOICE_PDF?.businessLinesMarkup?.(businessLines,businessProfile,escapeHtml))
+    || `<div class="customer-document-business-lines">${businessLines.map((line)=>`<span>${escapeHtml(line)}</span>`).join('')}</div>`;
   // Bank details only while money is owed: a fully paid job never asks for payment.
   const paymentBlock=!pricePending&&payment.paymentDue&&businessProfileHasPaymentDetails()
     ?`<div class="view-quote__payment"><span>Payment Details</span><div><span>Account name</span><strong>${escapeHtml(businessProfile.paymentAccountName)}</strong></div><div><span>Bank account</span><strong>${escapeHtml(businessProfile.paymentAccountNumber)}</strong></div>${quoteNumber?`<div><span>Reference</span><strong>${escapeHtml(quoteNumber)}</strong></div>`:''}</div>`
     :'';
   return `
     <div class="view-quote" data-job-document-title="${escapeHtml(labels.title)}" data-job-document-file="${escapeHtml([labels.title,quoteNumber].filter(Boolean).join('-').replace(/[^A-Za-z0-9-]+/g,'-'))}">
-      ${businessBlock}
-      ${quoteNumber?`<div class="view-quote__row"><span>${customerDocumentLabels().numberLabel}</span><strong>${escapeHtml(quoteNumber)}</strong></div>`:''}
-      <div class="view-quote__row"><span>Customer</span><strong>${escapeHtml(customerName)}</strong></div>
+      <header class="invoice-document__header">${businessBlock}<div class="invoice-document__heading"><h3>${escapeHtml(labels.title)}</h3></div></header>
+      <section class="invoice-document__details">
+        <div><h4 class="invoice-document__label">Customer</h4><div class="invoice-document__address">${customerLines.map((line)=>`<p>${escapeHtml(line)}</p>`).join('')}</div></div>
+        <dl class="invoice-document__metadata">${metadata}</dl>
+      </section>
       ${labels.jobType==='components'?'':`<div class="view-quote__row"><span>Rod</span><strong>${escapeHtml(rodDescription)}</strong></div>`}
       ${specRows.length?`<div class="view-quote__specs">${specificationRowsMarkup(specRows)}</div>`:''}
       ${customerIncludedPartsMarkup(parts)}
       ${customerBuildNotesMarkup()}
       ${deliveryBlock}
-      <div class="view-quote__pricing">${pricingRows}</div>
-      <div class="view-quote__row"><span>Estimated Completion</span><strong>${escapeHtml(dueText)}</strong></div>
+      <div class="view-quote__pricing">${taxRow}${pricingRows}</div>
       <p class="view-quote__confirmation">${escapeHtml(confirmationText)}</p>
       ${paymentBlock}
+      ${businessName||businessLines.length?`<footer class="customer-document-business-footer">${businessName?`<strong>${escapeHtml(businessName)}</strong>`:''}${businessDetails}</footer>`:''}
       ${typeof window!=='undefined' ? window.KLABS_INVOICE_PDF?.signatureMarkup?.()||'' : ''}
     </div>
   `;
@@ -15915,6 +15930,9 @@ function invoiceDocumentMarkup(invoice,payments,statement,preview=false){
   const fileName=readable?`${statement?'Payment-Statement':'Invoice'}-${readable}`:'';
   const tax=invoice.tax?`${line(`Subtotal excluding ${invoice.tax.name}`,roundMoney(numberOrZero(invoice.total)-numberOrZero(invoice.tax.amount)))}
     ${line(`${invoice.tax.name} (${invoice.tax.rate}%)`,invoice.tax.amount)}`:'';
+  const businessLines=[...(invoice.businessLines||[]),...(invoice.tax?.registration?[invoice.tax.registration]:[])].filter(Boolean);
+  const businessDetails=(typeof window!=='undefined' && window.KLABS_INVOICE_PDF?.businessLinesMarkup?.(businessLines,typeof businessProfile!=='undefined'?businessProfile:null,escapeHtml))
+    || `<div class="customer-document-business-lines">${businessLines.map((line)=>`<span>${escapeHtml(line)}</span>`).join('')}</div>`;
   return `<article class="invoice-document" data-invoice-issued="${!preview}" data-invoice-number="${escapeHtml(invoice.number||'')}"${fileName?` data-invoice-file="${escapeHtml(fileName)}"`:''}>
     <header class="invoice-document__header">
       <div class="invoice-document__brand${brand.logo?'':' invoice-document__brand--text'}">${brand.logo?`<img src="${escapeHtml(brand.logo)}" alt="" class="klabs-brand-logo invoice-document__logo">`:''}<span>${escapeHtml(invoice.businessName||'')}</span></div>
@@ -15930,18 +15948,18 @@ function invoiceDocumentMarkup(invoice,payments,statement,preview=false){
         ${reference?`<div><dt>Build reference</dt><dd>${escapeHtml(reference)}</dd></div>`:''}
       </dl>
     </section>
-    ${invoice.rod||(Array.isArray(invoice.rodDetails)&&invoice.rodDetails.length)||components.length?`<section class="invoice-document__description"><h4 class="invoice-document__label">Description</h4>${invoice.rod?`<p>${escapeHtml(invoice.rod)}</p>`:''}${(Array.isArray(invoice.rodDetails)?invoice.rodDetails:[]).map((detail)=>`<p class="invoice-document__detail">${escapeHtml(detail)}</p>`).join('')}${components.length?`<p class="invoice-document__detail invoice-document__components">Components: ${escapeHtml(components.join('; '))}</p>`:''}</section>`:''}
+    ${invoice.rod||(Array.isArray(invoice.rodDetails)&&invoice.rodDetails.length)||components.length?`<section class="invoice-document__description"><h4 class="invoice-document__label">Description</h4>${invoice.rod?`<p>${escapeHtml(invoice.rod)}</p>`:''}${(Array.isArray(invoice.rodDetails)?invoice.rodDetails:[]).map((detail)=>`<p class="invoice-document__detail">${escapeHtml(detail)}</p>`).join('')}${components.length?`<h4 class="invoice-document__label invoice-document__components-heading">Components</h4><ul class="customer-document-components">${components.map((part)=>`<li>${escapeHtml(part)}</li>`).join('')}</ul>`:''}</section>`:''}
     <section class="invoice-document__financial">
       <h4 class="invoice-document__label">Summary</h4>
-      <dl class="invoice-document__amounts">${delivery>0?line('Delivery (included in total)',delivery):''}${tax}${line(invoice.tax?`Total including ${invoice.tax.name}`:'Total',invoice.total,'invoice-document__total')}
+      <dl class="invoice-document__amounts${status.paidInFull?' invoice-document__amounts--settled':''}">${delivery>0?line('Delivery (included in total)',delivery):''}${tax}${line(invoice.tax?`Total including ${invoice.tax.name}`:'Total',invoice.total,'invoice-document__total')}
         ${line(status.receivedLabel,amount)}
         ${line(status.balanceLabel,status.paidInFull?null:balance,'invoice-document__balance')}
       </dl>
     </section>
-    <section class="invoice-document__payments"><h4 class="invoice-document__label">Payments received</h4>
-      ${payments.length?`<table><thead><tr><th scope="col">Payment</th><th scope="col">Date</th><th scope="col">Amount</th></tr></thead><tbody>${payments.map((payment)=>`<tr><td>${payment.type==='deposit'?'Deposit':'Balance payment'}</td><td>${escapeHtml(payment.date||'')}</td><td>${escapeHtml(money(payment.amount))}</td></tr>`).join('')}</tbody></table>`:'<p class="invoice-document__empty">No payments recorded.</p>'}
-    </section>
-    <footer class="invoice-document__footer"><strong>${escapeHtml(invoice.businessName)}</strong><div>${(invoice.businessLines||[]).map((item)=>`<span>${escapeHtml(item)}</span>`).join('')}${invoice.tax?.registration?`<span>${escapeHtml(invoice.tax.registration)}</span>`:''}</div>${!statement && typeof window!=='undefined' ? window.KLABS_INVOICE_PDF?.signatureMarkup?.()||'' : ''}</footer>
+    ${payments.length?`<section class="invoice-document__payments"><h4 class="invoice-document__label">Payments received</h4>
+      <table><thead><tr><th scope="col">Payment</th><th scope="col">Date</th><th scope="col">Amount</th></tr></thead><tbody>${payments.map((payment)=>`<tr><td>${payment.type==='deposit'?'Deposit':'Balance payment'}</td><td>${escapeHtml(payment.date||'')}</td><td>${escapeHtml(money(payment.amount))}</td></tr>`).join('')}</tbody></table>
+    </section>`:''}
+    <footer class="invoice-document__footer customer-document-business-footer"><strong>${escapeHtml(invoice.businessName)}</strong>${businessDetails}${!statement && typeof window!=='undefined' ? window.KLABS_INVOICE_PDF?.signatureMarkup?.()||'' : ''}</footer>
   </article>`;
 }
 function refreshInvoicePreview({statement=false}={}){
@@ -16342,7 +16360,6 @@ function printInvoicePreview(){
     $('invoicePreviewSheet')?.querySelector('.component-sheet__close'));
 }
 function printCustomerDocument(documentNode,title,closeButton){
-  const jobTitle=documentNode.getAttribute('data-job-document-title');
   const frame=document.createElement('iframe');
   frame.className='invoice-preview__print-frame';
   frame.setAttribute('aria-hidden','true');
@@ -16364,7 +16381,7 @@ function printCustomerDocument(documentNode,title,closeButton){
     try{target.focus();target.print();}
     catch(error){frame.remove();openInfoDialog('Print Unavailable','Could not open the system print dialog.');}
   },{once:true});
-  frame.srcdoc=`<!doctype html><html><head><meta charset="utf-8"><base href="${escapeHtml(document.baseURI)}"><title>${escapeHtml(title)}</title><link rel="stylesheet" href="css/invoice-document.css"></head><body class="invoice-print">${jobTitle?`<h1 class="customer-document-print-title">${escapeHtml(jobTitle)}</h1>`:''}${documentNode.outerHTML}</body></html>`;
+  frame.srcdoc=`<!doctype html><html><head><meta charset="utf-8"><base href="${escapeHtml(document.baseURI)}"><title>${escapeHtml(title)}</title><link rel="stylesheet" href="css/invoice-document.css"></head><body class="invoice-print">${documentNode.outerHTML}</body></html>`;
   document.body.appendChild(frame);
 }
 function ensureViewQuoteSheet(){
@@ -20269,7 +20286,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('focus',()=>{refreshServerQuoteCounter();});
 // Q33 production fix: the release this code belongs to. index.html compares it with its own release the moment KLABS_UI is set.
-window.KLABS_UI_BUILD='build148-v371';
+window.KLABS_UI_BUILD='build148-v372';
 // An older page (before v279) has no such check; it names its release on the demo bar. Older page + this code: reload the whole release.
 (function checkShellRelease(){
   if(window.KLABS_SHELL_BUILD)return;

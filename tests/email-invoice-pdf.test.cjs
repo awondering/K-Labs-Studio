@@ -347,14 +347,16 @@ test('all four customer documents embed the canonical vector logo and clickable 
   for (const jobTitle of ['', 'Customer Quote', 'Build Confirmation', 'Build Summary']) {
     const view = harness({ signature: true, jobTitle });
     const api = view.window.KLABS_INVOICE_PDF;
-    assert.match(api.signatureMarkup(), /href="https:\/\/studio\.klabs\.co\.nz".*src="assets\/logo\.svg".*Powered by K-Labs Studio/);
+    assert.match(api.signatureMarkup(), /href="https:\/\/studio\.klabs\.co\.nz".*src="assets\/logo\.svg".*Powered by <strong>K-Labs Studio<\/strong>/);
     await view.prepare();
     await api.share(view.documentNode);
     const file = view.shares[0].files[0];
     const raw = Buffer.from(await file.arrayBuffer()).toString('latin1');
     const def = view.definition();
-    assert.equal(def.footer.columns[1].svg, source('assets/logo.svg'));
-    assert.equal(def.footer.columns[2].text, 'Powered by K-Labs Studio');
+    assert.equal(def.footer(1, 2), null);
+    const credit = def.footer(2, 2);
+    assert.equal(credit.columns[1].svg, source('assets/logo.svg'));
+    assert.equal(credit.columns[2].text.map(({ text }) => text).join(''), 'Powered by K-Labs Studio');
     assert.match(raw, /\/URI \(https:\/\/studio\.klabs\.co\.nz\)/);
     assert.equal([...raw.matchAll(/\/Type \/Page\b/g)].length, 1);
     assert.equal(file.name, jobTitle ? jobTitle.replaceAll(' ', '-') + '.pdf' : 'Invoice-INV-1042.pdf');
