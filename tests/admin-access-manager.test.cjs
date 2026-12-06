@@ -760,6 +760,9 @@ test('a confirmed invitation clears and collapses the inline form after refreshi
 
 test('history controls share the account action group and toggle their panels below it', async () => {
   const group = html.match(/<div class="admin-action-buttons">([\s\S]*?)<\/div>/)[1];
+  const buttons = [...group.matchAll(/<button[^>]*class="([^"]+)"/g)];
+  assert.equal(buttons.length, 8);
+  assert.ok(buttons.every(([, className]) => className === 'ghost-action'));
   const h = adminHarness(true);
   const get = id => h.document.getElementById(id);
   await h.window.KLABS_ADMIN_ACCESS.onAuthStateChanged({ user: { id: 'owner-user' } });
