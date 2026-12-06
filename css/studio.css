@@ -3517,6 +3517,7 @@ textarea::placeholder{
   align-self:center;
   width:100%;
   max-width:440px;
+  gap:var(--ds-space-3);
   padding:4px 8px;
 }
 
@@ -3524,8 +3525,8 @@ textarea::placeholder{
   display:none;
 }
 
-#viewQuoteEmailBtn{
-  flex:1 1 auto;
+#viewQuoteSheet .quote-document-actions button{
+  flex:1 1 0;
   height:44px;
   min-height:44px;
   padding:4px;

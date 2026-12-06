@@ -37,7 +37,7 @@
   const api = {
     active,
     // Phase 3 review: the build of the demonstration files (checked by js/public-entry.js before anything is shown).
-    build: "build148-v370",
+    build: "build148-v371",
     accountId: DEMO_ACCOUNT_ID,
     isolated: false,
     failure: "",
@@ -280,7 +280,7 @@
   // Studio shows again by itself (PDF once an invoice is issued).
   // Q44: Grip Wrap's Print Cut Template button only opens the on-screen template preview, which the Workshop
   // demonstration shows; the preview's own Print Template stays hidden and disabled.
-  const OUTPUT_CONTROLS = ['#viewQuoteEmailBtn', '[data-grip-template-action="print"]',
+  const OUTPUT_CONTROLS = ['#viewQuoteEmailBtn', '#viewQuotePrintBtn', '#viewQuoteShareBtn', '[data-grip-template-action="print"]',
     '[data-invoice-preview-action="print"]', '[data-invoice-preview-action="share-pdf"]', '[data-invoice-preview-action="email"]', '[data-invoice-preview-action="copy-email"]', '#studioRecoveryExportBtn', 'a[target="_blank"]', 'a[href^="mailto:"]', 'a[href^="tel:"]', 'a[download]',
     '#quoteMoreDocumentsWrap'];
   function lockOutputControls(doc) {

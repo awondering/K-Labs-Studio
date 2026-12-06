@@ -68,6 +68,31 @@
 .invoice-document__footer strong { color: #302d2c; }
 .invoice-document__footer div { display: flex; flex-wrap: wrap; column-gap: 16px; row-gap: 2px; margin-top: 4px; }
 
+/* The software credit stays separate from the issuing business's identity. */
+.customer-document-signature {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  justify-self: end;
+  gap: 4px;
+  margin-inline-start: auto;
+  color: var(--appearance-muted, #635e5b);
+  font-size: 8pt;
+  line-height: 1.25;
+  text-decoration: underline;
+}
+.customer-document-signature img { display: block; flex: none; }
+.invoice-document .customer-document-signature { color: #635e5b; }
+.invoice-document__footer:has(.customer-document-signature) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 8px;
+}
+.invoice-document__footer > div { grid-column: 1; }
+.invoice-document__footer .customer-document-signature { grid-column: 2; grid-row: 1 / span 2; align-self: end; }
+.quote-document-output-status { margin: 8px 0 0; font-size: 12px; }
+.quote-document-output-status:empty { display: none; }
+
 @media screen and (max-width: 600px) {
   .invoice-document { min-height: 0; padding: 25px 20px 30px; font-size: 10pt; }
   .invoice-document__header { gap: 12px; }
@@ -95,6 +120,27 @@
   .invoice-document__footer { margin-top: 8mm; }
   .invoice-document__header, .invoice-document__description, .invoice-document__amount-row { break-inside: avoid; }
   .invoice-document__payments thead { display: table-header-group; }
+  .invoice-print .customer-document-signature {
+    position: fixed;
+    bottom: -8mm;
+    right: 0;
+    color: #635e5b;
+  }
+  .invoice-print .invoice-document__footer:has(.customer-document-signature) { display: block; }
+  .customer-document-print-title { margin: 0 0 12pt; font: 500 22pt/1.15 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  .invoice-print .view-quote { color: #242323; font: 10pt/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  .invoice-print .view-quote > div { margin-bottom: 8pt; }
+  .invoice-print .view-quote__business { padding-bottom: 8pt; border-bottom: 1px solid #d6d3d0; }
+  .invoice-print .view-quote__business span { display: block; }
+  .invoice-print .view-quote__logo { display: block; width: auto; height: 29pt; max-width: 100pt; object-fit: contain; }
+  .invoice-print .view-quote div:has(> span + strong) {
+    display: flex;
+    justify-content: space-between;
+    gap: 12pt;
+    break-inside: avoid;
+  }
+  .invoice-print .view-quote__notes p { white-space: pre-wrap; }
+
 }
 
 @media screen {

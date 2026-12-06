@@ -15724,7 +15724,7 @@ function customerQuoteSummaryMarkup(){
     ?`<div class="view-quote__payment"><span>Payment Details</span><div><span>Account name</span><strong>${escapeHtml(businessProfile.paymentAccountName)}</strong></div><div><span>Bank account</span><strong>${escapeHtml(businessProfile.paymentAccountNumber)}</strong></div>${quoteNumber?`<div><span>Reference</span><strong>${escapeHtml(quoteNumber)}</strong></div>`:''}</div>`
     :'';
   return `
-    <div class="view-quote">
+    <div class="view-quote" data-job-document-title="${escapeHtml(labels.title)}" data-job-document-file="${escapeHtml([labels.title,quoteNumber].filter(Boolean).join('-').replace(/[^A-Za-z0-9-]+/g,'-'))}">
       ${businessBlock}
       ${quoteNumber?`<div class="view-quote__row"><span>${customerDocumentLabels().numberLabel}</span><strong>${escapeHtml(quoteNumber)}</strong></div>`:''}
       <div class="view-quote__row"><span>Customer</span><strong>${escapeHtml(customerName)}</strong></div>
@@ -15737,6 +15737,7 @@ function customerQuoteSummaryMarkup(){
       <div class="view-quote__row"><span>Estimated Completion</span><strong>${escapeHtml(dueText)}</strong></div>
       <p class="view-quote__confirmation">${escapeHtml(confirmationText)}</p>
       ${paymentBlock}
+      ${typeof window!=='undefined' ? window.KLABS_INVOICE_PDF?.signatureMarkup?.()||'' : ''}
     </div>
   `;
 }
@@ -15940,7 +15941,7 @@ function invoiceDocumentMarkup(invoice,payments,statement,preview=false){
     <section class="invoice-document__payments"><h4 class="invoice-document__label">Payments received</h4>
       ${payments.length?`<table><thead><tr><th scope="col">Payment</th><th scope="col">Date</th><th scope="col">Amount</th></tr></thead><tbody>${payments.map((payment)=>`<tr><td>${payment.type==='deposit'?'Deposit':'Balance payment'}</td><td>${escapeHtml(payment.date||'')}</td><td>${escapeHtml(money(payment.amount))}</td></tr>`).join('')}</tbody></table>`:'<p class="invoice-document__empty">No payments recorded.</p>'}
     </section>
-    <footer class="invoice-document__footer"><strong>${escapeHtml(invoice.businessName)}</strong><div>${(invoice.businessLines||[]).map((item)=>`<span>${escapeHtml(item)}</span>`).join('')}${invoice.tax?.registration?`<span>${escapeHtml(invoice.tax.registration)}</span>`:''}</div></footer>
+    <footer class="invoice-document__footer"><strong>${escapeHtml(invoice.businessName)}</strong><div>${(invoice.businessLines||[]).map((item)=>`<span>${escapeHtml(item)}</span>`).join('')}${invoice.tax?.registration?`<span>${escapeHtml(invoice.tax.registration)}</span>`:''}</div>${!statement && typeof window!=='undefined' ? window.KLABS_INVOICE_PDF?.signatureMarkup?.()||'' : ''}</footer>
   </article>`;
 }
 function refreshInvoicePreview({statement=false}={}){
@@ -16336,6 +16337,12 @@ function printInvoicePreview(){
     }
     return;
   }
+  const name=documentNode.getAttribute('data-invoice-file')||'';
+  printCustomerDocument(documentNode, /^[A-Za-z0-9-]+$/.test(name)?name:'Customer Invoice or Payment Statement',
+    $('invoicePreviewSheet')?.querySelector('.component-sheet__close'));
+}
+function printCustomerDocument(documentNode,title,closeButton){
+  const jobTitle=documentNode.getAttribute('data-job-document-title');
   const frame=document.createElement('iframe');
   frame.className='invoice-preview__print-frame';
   frame.setAttribute('aria-hidden','true');
@@ -16344,7 +16351,7 @@ function printInvoicePreview(){
     if(!target){frame.remove();openInfoDialog('Print Unavailable','Could not open the print preview.');return;}
     const printDocument=target.document;
     const stylesheet=printDocument?.querySelector('link[rel="stylesheet"]');
-    const logo=printDocument?.querySelector('.invoice-document__logo');
+    const logo=printDocument?.querySelector('.invoice-document__logo, .view-quote__logo');
     // A logo that cannot be shown never blocks printing: the business name heading stands alone.
     if(logo && (!logo.complete || !logo.naturalWidth))logo.remove();
     if(!stylesheet?.sheet){
@@ -16352,13 +16359,12 @@ function printInvoicePreview(){
     }
     target.addEventListener('afterprint',()=>window.setTimeout(()=>{
       frame.remove();
-      const sheet=$('invoicePreviewSheet');
-      if(sheet && !sheet.hidden)sheet.querySelector('.component-sheet__close').focus();
+      if(closeButton?.getClientRects().length)closeButton.focus();
     },0),{once:true});
     try{target.focus();target.print();}
     catch(error){frame.remove();openInfoDialog('Print Unavailable','Could not open the system print dialog.');}
   },{once:true});
-  frame.srcdoc=`<!doctype html><html><head><meta charset="utf-8"><base href="${escapeHtml(document.baseURI)}"><title>${escapeHtml(/^[A-Za-z0-9-]+$/.test(documentNode.getAttribute('data-invoice-file')||'')?documentNode.getAttribute('data-invoice-file'):'Customer Invoice or Payment Statement')}</title><link rel="stylesheet" href="css/invoice-document.css"></head><body class="invoice-print">${documentNode.outerHTML}</body></html>`;
+  frame.srcdoc=`<!doctype html><html><head><meta charset="utf-8"><base href="${escapeHtml(document.baseURI)}"><title>${escapeHtml(title)}</title><link rel="stylesheet" href="css/invoice-document.css"></head><body class="invoice-print">${jobTitle?`<h1 class="customer-document-print-title">${escapeHtml(jobTitle)}</h1>`:''}${documentNode.outerHTML}</body></html>`;
   document.body.appendChild(frame);
 }
 function ensureViewQuoteSheet(){
@@ -16376,9 +16382,12 @@ function ensureViewQuoteSheet(){
       </header>
       <div class="component-sheet__body">
         <div id="viewQuoteBody"></div>
+        <p class="quote-document-output-status" role="status"></p>
       </div>
       <div class="quote-document-actions">
         <button id="viewQuoteEmailBtn" type="button" class="primary-action" aria-label="Open an email draft">Email</button>
+        <button id="viewQuotePrintBtn" class="ghost-action" type="button" hidden>Print</button>
+        <button id="viewQuoteShareBtn" class="ghost-action" type="button" hidden>Share PDF</button>
       </div>
     </section>
   `;
@@ -16386,7 +16395,9 @@ function ensureViewQuoteSheet(){
   sheet.addEventListener('click',(event)=>{
     const action=event.target.closest('[data-view-quote-action]');
     if(action){closeViewQuote();return;}
-    if(event.target.closest('#viewQuoteEmailBtn')){emailCurrentQuote({fromPreview:true});}
+    if(event.target.closest('#viewQuoteEmailBtn')){emailCurrentQuote({fromPreview:true});return;}
+    const output=event.target.closest('#viewQuotePrintBtn, #viewQuoteShareBtn');
+    if(output)outputViewQuote(sheet,output);
   });
   sheet.addEventListener('keydown',(event)=>{
     if(event.key!=='Escape')return;
@@ -16394,6 +16405,33 @@ function ensureViewQuoteSheet(){
     event.stopPropagation();
     closeViewQuote();
   });
+}
+function outputViewQuote(sheet,button){
+  if(window.KLABS_ACCESS_STATE?.demo||sheet.hidden||button.hidden||button.disabled)return;
+  const source=sheet.querySelector('.view-quote');
+  if(!source)return;
+  const pdf=window.KLABS_INVOICE_PDF;
+  const print=button.id==='viewQuotePrintBtn';
+  const title=source.getAttribute('data-job-document-title');
+  if(print&&!pdf?.isStandaloneIOS()){
+    printCustomerDocument(source,source.getAttribute('data-job-document-file')||title,sheet.querySelector('.component-sheet__close'));
+    return;
+  }
+  const status=sheet.querySelector('.quote-document-output-status');
+  button.disabled=true;
+  status.textContent=print?'Choose Print in the share sheet.':'';
+  (async()=>{
+    try{
+      const result=await pdf.share(source,{title,downloadOnly:button.dataset.downloadOnly==='true'});
+      if(result==='downloaded')status.textContent=print?'Open the downloaded PDF to print it.':'PDF downloaded. Attach it to your email draft.';
+      else if(result==='cancelled')status.textContent='';
+    }catch(error){
+      status.textContent=button.dataset.downloadOnly==='true'?'Could not share or save the PDF. Close the preview and try again.':'Could not open sharing. Tap again to download the PDF instead.';
+      button.dataset.downloadOnly='true';
+    }finally{
+      button.disabled=false;
+    }
+  })();
 }
 function scheduleViewQuoteViewportSync(){
   if(viewQuoteViewportRaf)return;
@@ -16447,6 +16485,25 @@ function showViewQuote(){
   if(sheetPanel)sheetPanel.setAttribute('aria-label',labels.ariaLabel);
   const sheetClose=sheet.querySelector('.component-sheet__close');
   if(sheetClose)sheetClose.setAttribute('aria-label',labels.closeLabel);
+  const source=body?.querySelector?.('.view-quote');
+  const pdf=window.KLABS_INVOICE_PDF;
+  const printButton=sheet.querySelector('#viewQuotePrintBtn');
+  const shareButton=sheet.querySelector('#viewQuoteShareBtn');
+  const status=sheet.querySelector('.quote-document-output-status');
+  if(source&&printButton&&shareButton&&status){
+    const demo=window.KLABS_ACCESS_STATE?.demo;
+    const usesPdfForPrint=pdf?.isStandaloneIOS();
+    printButton.hidden=!!demo;
+    shareButton.hidden=!!demo||!pdf||document.body.classList.contains('klabs-offline-session');
+    printButton.disabled=false;
+    shareButton.disabled=false;
+    delete printButton.dataset.downloadOnly;
+    delete shareButton.dataset.downloadOnly;
+    status.textContent='';
+    if(!demo&&pdf&&(usesPdfForPrint||!shareButton.hidden)){
+      pdf.prepare(source,usesPdfForPrint?printButton:null,shareButton.hidden?null:shareButton);
+    }
+  }
   sheet.hidden=false;
   // Reset scroll so a previous close-mid-scroll can't leave the reopened sheet stuck part-way down.
   const sheetBody=sheet.querySelector('.component-sheet__body');
@@ -20212,7 +20269,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('focus',()=>{refreshServerQuoteCounter();});
 // Q33 production fix: the release this code belongs to. index.html compares it with its own release the moment KLABS_UI is set.
-window.KLABS_UI_BUILD='build148-v370';
+window.KLABS_UI_BUILD='build148-v371';
 // An older page (before v279) has no such check; it names its release on the demo bar. Older page + this code: reload the whole release.
 (function checkShellRelease(){
   if(window.KLABS_SHELL_BUILD)return;
