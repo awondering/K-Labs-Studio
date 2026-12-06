@@ -16048,8 +16048,8 @@ function updateInvoicePreview(){
   sheet.querySelector('[data-invoice-preview-action="next"]').disabled=sheet.invoicePreviewPage>=count-1;
   sheet.querySelector('[data-invoice-preview-action="zoom"]').textContent=sheet.invoicePreviewActual?'Fit page':'Enlarge / Actual size';
 }
-function openInvoicePreview({statement=false}={}){
-  if(!quote.issuedInvoice && blockedByPendingPricing('preparing a customer invoice'))return;
+function openInvoicePreview({statement=false,allowUnpriced=false}={}){
+  if(!allowUnpriced&&!quote.issuedInvoice && blockedByPendingPricing('preparing a customer invoice'))return;
   let sheet=$('invoicePreviewSheet');
   const alreadyOpen=!!sheet && !sheet.hidden;
   if(alreadyOpen && !statement)return;
@@ -16083,7 +16083,10 @@ function openInvoicePreview({statement=false}={}){
       const selected=action.getAttribute('data-invoice-preview-action');
       if(selected==='print')printInvoicePreview();
       else if(selected==='share-pdf')shareInvoicePreviewPdf(sheet,action);
-      else if(selected==='email')emailInvoicePreview(sheet);
+      else if(selected==='email'){
+        if(sheet.invoicePreviewSource==='customer-document')emailCurrentQuote({fromPreview:true});
+        else emailInvoicePreview(sheet);
+      }
       else if(selected==='copy-email')copyInvoiceCustomerEmail(sheet,action);
       else if(selected==='issue')issueCustomerInvoice();
       else if(selected==='remove')removeIssuedInvoice();
@@ -16093,12 +16096,25 @@ function openInvoicePreview({statement=false}={}){
       }else if(selected==='zoom'){
         sheet.invoicePreviewActual=!sheet.invoicePreviewActual;
         updateInvoicePreview();
-      }else if(selected==='close'){sheet.hidden=true;unlockModalLayer({restoreFocus:true});}
+      }else if(selected==='close'){
+        sheet.hidden=true;
+        if(sheet.invoicePreviewReturnSheet){
+          const previous=document.getElementById(sheet.invoicePreviewReturnSheet);
+          if(previous)previous.hidden=false;
+          sheet.invoicePreviewReturnSheet='';
+        }
+        unlockModalLayer({restoreFocus:true});
+      }
     });
     sheet.addEventListener('keydown',(event)=>{
       if(event.key!=='Escape')return;
       event.preventDefault();
       sheet.hidden=true;
+      if(sheet.invoicePreviewReturnSheet){
+        const previous=document.getElementById(sheet.invoicePreviewReturnSheet);
+        if(previous)previous.hidden=false;
+        sheet.invoicePreviewReturnSheet='';
+      }
       unlockModalLayer({restoreFocus:true});
     });
     window.addEventListener('resize',updateInvoicePreview);
@@ -16110,6 +16126,11 @@ function openInvoicePreview({statement=false}={}){
   }
   $('invoicePreviewBody').innerHTML=quote.issuedInvoice
     ?invoiceDocumentMarkup(issuedInvoiceForDisplay(),quote.payments||[],statement):customerInvoicePreviewMarkup();
+  sheet.invoicePreviewSource='invoice';
+  sheet.invoicePreviewStatement=statement;
+  const columns=sheet.querySelector('.invoice-preview__columns');
+  columns.classList.remove('view-quote');
+  columns.classList.add('invoice-document','invoice-preview__columns');
   const issue=sheet.querySelector('[data-invoice-preview-action="issue"]');
   if(issue)issue.hidden=!!quote.issuedInvoice;
   const remove=sheet.querySelector('[data-invoice-preview-action="remove"]');
@@ -16301,8 +16322,9 @@ function shareInvoicePreviewPdf(sheet, button){
      document.body.classList.contains('klabs-offline-session'))return;
   const preview=sheet.invoicePdf;
   const status=sheet.querySelector('.invoice-preview__email-status');
+  const documentSource=$('invoicePreviewBody')?.querySelector(sheet.invoicePreviewSource==='customer-document'?'.view-quote':'.invoice-document');
   if(!preview || preview.build!==quote || preview.issued!==quote.issuedInvoice ||
-     preview.source!==$('invoicePreviewBody')?.querySelector('.invoice-document')){
+     preview.source!==documentSource){
     status.textContent='The invoice preview is out of date. Close it and open it again.';
     return;
   }
@@ -16330,12 +16352,16 @@ function shareInvoicePreviewPdf(sheet, button){
 function printInvoicePreview(){
   const body=$('invoicePreviewBody');
   if(!body)return;
-  const documentNode=body.querySelector('.invoice-document');
+  const sheet=$('invoicePreviewSheet');
+  const isCustomerDocument=sheet?.invoicePreviewSource==='customer-document';
+  const documentNode=body.querySelector(isCustomerDocument?'.view-quote':'.invoice-document');
   const issued=documentNode?.getAttribute('data-invoice-issued');
   const draft=documentNode?.querySelector('.invoice-document__draft');
-  if(!documentNode || (quote.issuedInvoice
-    ? issued!=='true' || !!draft || documentNode.getAttribute('data-invoice-number')!==quote.issuedInvoice.number
-    : issued!=='false' || !draft || !!documentNode.getAttribute('data-invoice-number'))){
+  if(!documentNode || (isCustomerDocument
+    ? !documentNode.getAttribute('data-job-document-title')
+    : quote.issuedInvoice
+      ? issued!=='true' || !!draft || documentNode.getAttribute('data-invoice-number')!==quote.issuedInvoice.number
+      : issued!=='false' || !draft || !!documentNode.getAttribute('data-invoice-number'))){
     openInfoDialog('Print Unavailable','The invoice preview is out of date. Close it and open it again.');
     return;
   }
@@ -16355,9 +16381,10 @@ function printInvoicePreview(){
     }
     return;
   }
-  const name=documentNode.getAttribute('data-invoice-file')||'';
-  printCustomerDocument(documentNode, /^[A-Za-z0-9-]+$/.test(name)?name:'Customer Invoice or Payment Statement',
-    $('invoicePreviewSheet')?.querySelector('.component-sheet__close'));
+  const name=documentNode.getAttribute(isCustomerDocument?'data-job-document-file':'data-invoice-file')||'';
+  const fallback=isCustomerDocument?documentNode.getAttribute('data-job-document-title'):'Customer Invoice or Payment Statement';
+  printCustomerDocument(documentNode, /^[A-Za-z0-9-]+$/.test(name)?name:fallback,
+    sheet?.querySelector('.component-sheet__close'));
 }
 function printCustomerDocument(documentNode,title,closeButton){
   const frame=document.createElement('iframe');
@@ -16489,46 +16516,50 @@ function openViewQuote(){
   runWithFulfilmentCheck(showViewQuote);
 }
 function showViewQuote(){
-  ensureViewQuoteSheet();
-  const body=$('viewQuoteBody');
-  if(body)body.innerHTML=customerQuoteSummaryMarkup();
-  const sheet=$('viewQuoteSheet');
-  if(!sheet)return;
-  const alreadyOpen=!sheet.hidden;
   const labels=customerDocumentLabels();
-  const sheetTitle=sheet.querySelector('.component-sheet__header h2');
-  if(sheetTitle)sheetTitle.textContent=labels.title;
-  const sheetPanel=sheet.querySelector('.component-sheet__panel');
-  if(sheetPanel)sheetPanel.setAttribute('aria-label',labels.ariaLabel);
-  const sheetClose=sheet.querySelector('.component-sheet__close');
-  if(sheetClose)sheetClose.setAttribute('aria-label',labels.closeLabel);
-  const source=body?.querySelector?.('.view-quote');
-  const pdf=window.KLABS_INVOICE_PDF;
-  const printButton=sheet.querySelector('#viewQuotePrintBtn');
-  const shareButton=sheet.querySelector('#viewQuoteShareBtn');
-  const status=sheet.querySelector('.quote-document-output-status');
-  if(source&&printButton&&shareButton&&status){
-    const demo=window.KLABS_ACCESS_STATE?.demo;
-    const usesPdfForPrint=pdf?.isStandaloneIOS();
-    printButton.hidden=!!demo;
-    shareButton.hidden=!!demo||!pdf||document.body.classList.contains('klabs-offline-session');
-    printButton.disabled=false;
-    shareButton.disabled=false;
-    delete printButton.dataset.downloadOnly;
-    delete shareButton.dataset.downloadOnly;
-    status.textContent='';
-    if(!demo&&pdf&&(usesPdfForPrint||!shareButton.hidden)){
-      pdf.prepare(source,usesPdfForPrint?printButton:null,shareButton.hidden?null:shareButton);
-    }
+  let sheet=$('invoicePreviewSheet');
+  const wasVisible=!!sheet&&!sheet.hidden;
+  if(!sheet){
+    openInvoicePreview({allowUnpriced:true});
+    sheet=$('invoicePreviewSheet');
   }
+  if(!sheet)return;
+  sheet.invoicePreviewReturnSheet=wasVisible&&$('viewQuoteSheet')&&!$('viewQuoteSheet').hidden?'viewQuoteSheet':'';
+  sheet.invoicePreviewSource='customer-document';
+  sheet.invoicePreviewStatement=false;
+  sheet.invoicePreviewPage=0;
+  sheet.invoicePreviewActual=false;
+  sheet.invoicePdf=null;
+  sheet.invoiceEmail=null;
+  const markup=customerQuoteSummaryMarkup();
+  $('invoicePreviewBody').innerHTML=markup;
+  const source=$('invoicePreviewBody').querySelector('.view-quote');
+  if(!source)return;
+  const columns=sheet.querySelector('.invoice-preview__columns');
+  columns.classList.add('invoice-document','view-quote');
+  columns.classList.add('invoice-preview__columns');
+  columns.innerHTML=source?.innerHTML||'';
+  sheet.invoicePdf={build:quote,issued:quote.issuedInvoice,source,downloadOnly:false};
+  sheet.querySelector('.component-sheet__header h2').textContent=labels.title;
+  sheet.querySelector('.component-sheet__panel').setAttribute('aria-label',labels.ariaLabel);
+  sheet.querySelector('.component-sheet__close').setAttribute('aria-label',labels.closeLabel);
+  for(const action of ['issue','remove','copy-email'])sheet.querySelector(`[data-invoice-preview-action="${action}"]`).hidden=true;
+  const emailButton=sheet.querySelector('[data-invoice-preview-action="email"]');
+  emailButton.hidden=!!window.KLABS_ACCESS_STATE?.demo;
+  emailButton.disabled=false;
+  emailButton.textContent='Email';
+  const demo=!!window.KLABS_ACCESS_STATE?.demo;
+  const pdf=window.KLABS_INVOICE_PDF;
+  const shareButton=sheet.querySelector('[data-invoice-preview-action="share-pdf"]');
+  const printButton=sheet.querySelector('[data-invoice-preview-action="print"]');
+  shareButton.hidden=!pdf||demo||document.body.classList.contains('klabs-offline-session');
+  printButton.hidden=demo;
   sheet.hidden=false;
-  // Reset scroll so a previous close-mid-scroll can't leave the reopened sheet stuck part-way down.
-  const sheetBody=sheet.querySelector('.component-sheet__body');
-  if(sheetBody)sheetBody.scrollTop=0;
-  if(!alreadyOpen)lockModalLayer(document.activeElement);
-  bindViewQuoteViewportHandlers();
-  syncDocumentPreviewViewport(sheet);
-  sheetClose?.focus({preventScroll:true});
+  if(!wasVisible)lockModalLayer(document.activeElement);
+  const preparePrint=pdf?.isStandaloneIOS()?printButton:null;
+  if(!demo&&pdf&&(preparePrint||!shareButton.hidden))pdf.prepare(source,preparePrint,shareButton.hidden?null:shareButton);
+  updateInvoicePreview();
+  sheet.querySelector('.component-sheet__close').focus({preventScroll:true});
 }
 function closeViewQuote(){
   const sheet=$('viewQuoteSheet');
@@ -20286,7 +20317,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('focus',()=>{refreshServerQuoteCounter();});
 // Q33 production fix: the release this code belongs to. index.html compares it with its own release the moment KLABS_UI is set.
-window.KLABS_UI_BUILD='build148-v372';
+window.KLABS_UI_BUILD='build148-v373';
 // An older page (before v279) has no such check; it names its release on the demo bar. Older page + this code: reload the whole release.
 (function checkShellRelease(){
   if(window.KLABS_SHELL_BUILD)return;

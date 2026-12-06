@@ -37,10 +37,29 @@ test('the upload control is Safari-safe: a rendered file input over the button, 
 test('the Studio credit is separate from the issuing business identity',()=>{
   assert.doesNotMatch(ui,/businessProfile\.businessName\)\|\|'K-Labs'/,'no K-Labs name fallback');
   assert.match(pdf, /studioLogoPath = 'assets\/logo\.svg'/);
-  assert.match(pdf, /if \(footer\) definition\.footer = footer/);
+  assert.match(pdf, /signatureMarkupForPdf\(node\)/);
+  assert.match(pdf, /if \(signature\) \{[\s\S]*?content\.push\(\{ stack: \[signature\]/,
+    'the embedded Studio signature is flowed with document content rather than reserving footer space on every page');
   const markup=ui.slice(ui.indexOf('function invoiceDocumentMarkup('),ui.indexOf('function invoiceDocumentMarkup(')+3000);
   assert.doesNotMatch(markup,/<img src="assets\/logo\.svg"/,'the invoice header does not hard-code the K-Labs mark');
   assert.match(markup,/brand\.legacy\?/,'the eyebrow exists only for legacy K-Labs invoices');
+});
+
+test('quotes, build confirmations and summaries use the invoice document preview and its print/PDF actions',()=>{
+  const show=ui.slice(ui.indexOf('function showViewQuote(){'),ui.indexOf('\nfunction closeViewQuote(){'));
+  assert.match(show,/invoicePreviewSource='customer-document'/);
+  assert.match(show,/columns\.classList\.add\('invoice-document','view-quote'\)/);
+  assert.doesNotMatch(show,/classList\.remove\('invoice-preview__columns'\)/);
+  assert.match(show,/sheet\.invoicePdf=\{build:quote,issued:quote\.issuedInvoice,source,downloadOnly:false\}/);
+  assert.match(show,/pdf\.prepare\(source/);
+  assert.match(show,/emailButton\.textContent='Email'/);
+  assert.match(ui,/sheet\.invoicePreviewSource==='customer-document'\)emailCurrentQuote\(\{fromPreview:true\}\)/);
+  assert.match(ui,/sheet\.invoicePreviewSource==='customer-document'\?'\.view-quote':'\.invoice-document'/);
+  const openInvoice=ui.slice(ui.indexOf('function openInvoicePreview('),ui.indexOf('\nfunction openPaymentStatement('));
+  assert.match(openInvoice,/columns\.classList\.remove\('view-quote'\)/,'opening an invoice after a quote restores the original invoice preview class');
+  assert.match(ui,/isCustomerDocument\s*\? !documentNode\.getAttribute\('data-job-document-title'\)/);
+  assert.match(read('css','invoice-document.css'),/#invoicePreviewSheet \.invoice-preview__columns\.view-quote[\s\S]*?color: #242323/);
+  assert.match(read('css','invoice-document.css'),/#invoicePreviewSheet \.invoice-preview__columns\.view-quote \.customer-document-business-footer[\s\S]*?color: #635e5b/);
 });
 
 test('new invoice snapshots carry the issuing business logo; legacy snapshots are recognised by the missing brand',()=>{

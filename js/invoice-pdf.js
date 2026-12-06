@@ -32,7 +32,6 @@
     const name = footer.querySelector('strong')?.textContent.trim();
     if (!name && !groups.length) return [];
     return [{
-      unbreakable: true,
       stack: [
         ...(name ? [textNode(name, { bold: true, fontSize: 9, margin: [0, 0, 0, 3] }, 490)] : []),
         ...(groups.length ? [{ columns: groups, columnGap: 24 }] : [])
@@ -41,8 +40,8 @@
     }];
   }
 
-  async function signatureFooter(node) {
-    if (!node.querySelector('.customer-document-signature')) return undefined;
+  async function signatureMarkupForPdf(node) {
+    if (!node.querySelector('.customer-document-signature')) return null;
     if (!studioLogo) {
       studioLogo = fetch(studioLogoPath).then(async (response) => {
         if (!response.ok) throw new Error('Studio signature logo could not be loaded.');
@@ -54,7 +53,7 @@
       });
     }
     const svg = await studioLogo;
-    return (page, pageCount) => page === pageCount ? {
+    return {
       columns: [
         { width: '*', text: '' },
         ...(svg ? [{ svg, width: 13.5, margin: [0, 0, 5, 0] }] : []),
@@ -63,8 +62,8 @@
           { text: 'K-Labs Studio', bold: true, link: studioUrl }
         ], color: '#635e5b', fontSize: 8, margin: [0, 2, 0, 0] }
       ],
-      margin: [45, 12, 45, 0]
-    } : null;
+      margin: [0, 12, 0, 0]
+    };
   }
 
   function isStandaloneIOS() {
@@ -213,7 +212,7 @@
       content.push({ stack: [label('Description'), ...paragraphs], margin: [0, 12, 0, 0] });
     }
     content.push(
-      { unbreakable: true, columns: [{ width: '*', text: '' }, { width: 290, stack: [label('Summary'),
+      { columns: [{ width: '*', text: '' }, { width: 290, stack: [label('Summary'),
         { table: { widths: ['*', 100], body: financial }, layout: 'noBorders', margin: [0, 5, 0, 0] }] }],
       margin: [0, 18, 0, 0] },
       ...(paymentRows.length ? [{
@@ -321,7 +320,7 @@
       const firstRow = content.length;
       addSection(section);
       if (section.matches('.view-quote__pricing')) {
-        content.push({ stack: content.splice(firstRow), unbreakable: true, margin: [0, 4, 0, 6] });
+        content.push({ stack: content.splice(firstRow), margin: [0, 4, 0, 6] });
       }
     }
     if (footer) content.push(...businessFooterContent(footer));
@@ -330,10 +329,13 @@
 
   async function create(node) {
     await loadLibraries();
-    const [logo, footer] = await Promise.all([documentLogo(node), signatureFooter(node)]);
+    const [logo, signature] = await Promise.all([documentLogo(node), signatureMarkupForPdf(node)]);
     const jobTitle = node.getAttribute('data-job-document-title');
     const definition = jobTitle ? jobDocumentDefinition(node, logo, jobTitle) : documentDefinition(node, logo);
-    if (footer) definition.footer = footer;
+    if (signature) {
+      const content = definition.content;
+      content.push({ stack: [signature], margin: [0, 0, 0, 0] });
+    }
     return new Promise((resolve, reject) => {
       let timeout;
       try {

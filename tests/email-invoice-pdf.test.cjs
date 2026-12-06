@@ -11,15 +11,21 @@ const ui = source('js/ui.js');
 const emailAction = ui.slice(ui.indexOf('function isCustomerEmailAddress('), ui.indexOf('function printInvoicePreview('));
 const pdfScript = source('js/invoice-pdf.js');
 
-function harness({ fileSupport = true, result = 'share', clipboardFails = false, paid = false, signature = false, jobTitle = '', userAgent = 'Macintosh' } = {}) {
+function harness({ fileSupport = true, result = 'share', clipboardFails = false, paid = false, signature = false, jobTitle = '', componentCount = 0, userAgent = 'Macintosh' } = {}) {
   const invoice = { number: 'invoice-original', displayNumber: 'INV-1042', total: 115 };
   const quote = { issuedInvoice: invoice, email: 'buyer+rods@example.test', customerName: 'Synthetic Buyer', payments: [{ amount: 25 }] };
-  const block = (textContent) => ({ textContent });
+  const block = (textContent) => ({ textContent, classList: { contains: () => false } });
   const row = (label, value) => ({
     querySelector: (key) => block(key === 'dt' ? label : value),
     classList: { contains: () => false }
   });
   const footer = { querySelector: () => block('Example Rods'), querySelectorAll: () => [] };
+  const componentRows = Array.from({length: componentCount}, (_, index) => block(`${index + 1} × ${[
+    'Fuji K Series guide, size 16', 'SeaGuide running guide, size 5', 'ALPS reel seat, size 17',
+    'Cork rear grip, 250 mm', 'Hook keeper'
+  ][index % 5]}`));
+  const description = { querySelectorAll: (selector) => selector === '.customer-document-components li' ? componentRows :
+    selector === 'p' ? [block('7 ft 3 in Estuary Spin'), block('Finished length 2210 mm'), block('Spinning configuration')] : [] };
   const leaf = (tagName, textContent) => ({
     tagName, textContent, children: [], childNodes: [{ nodeName: '#text', textContent }], matches: () => false
   });
@@ -40,6 +46,8 @@ function harness({ fileSupport = true, result = 'share', clipboardFails = false,
       '.invoice-document__heading h3': block('Invoice'),
       '.invoice-document__brand span': block('Example Rods'),
       '.invoice-document__empty': block('No payments recorded'),
+      '.invoice-document__draft': null,
+      '.invoice-document__description': description,
       '.invoice-document__footer': footer,
       '.view-quote__business': business,
       '.customer-document-signature': signature ? credit : null
@@ -353,10 +361,12 @@ test('all four customer documents embed the canonical vector logo and clickable 
     const file = view.shares[0].files[0];
     const raw = Buffer.from(await file.arrayBuffer()).toString('latin1');
     const def = view.definition();
-    assert.equal(def.footer(1, 2), null);
-    const credit = def.footer(2, 2);
-    assert.equal(credit.columns[1].svg, source('assets/logo.svg'));
-    assert.equal(credit.columns[2].text.map(({ text }) => text).join(''), 'Powered by K-Labs Studio');
+    const signature = def.content.flatMap((item) => item.stack || []).find((item) => item.columns?.some((column) => column.svg));
+    assert.ok(signature, 'the signature is part of the document content and does not reserve space on every page');
+    assert.match(signature.columns[1].svg, /d="M28 28h20v29l29-29h25L67 64l37 36H78L48 70v30H28z"/);
+    assert.match(signature.columns[1].svg, /fill="#a8121f"/);
+    assert.equal(signature.columns[2].text.map(({ text }) => text).join(''), 'Powered by K-Labs Studio');
+    assert.equal(def.footer, undefined);
     assert.match(raw, /\/URI \(https:\/\/studio\.klabs\.co\.nz\)/);
     assert.equal([...raw.matchAll(/\/Type \/Page\b/g)].length, 1);
     assert.equal(file.name, jobTitle ? jobTitle.replaceAll(' ', '-') + '.pdf' : 'Invoice-INV-1042.pdf');
@@ -364,4 +374,19 @@ test('all four customer documents embed the canonical vector logo and clickable 
       assert.match(JSON.stringify(def.content), /Example Rods.*115.00 NZD.*Customer-safe notes/);
     }
   }
+});
+
+test('a normal invoice with eleven components, customer details, totals and business footer stays on one page', async () => {
+  const view = harness({componentCount:11,signature:true});
+  await view.prepare();
+  await view.savePdf();
+  const file = view.shares[0].files[0];
+  const raw = Buffer.from(await file.arrayBuffer()).toString('latin1');
+  const definition = view.definition();
+  const serialized = JSON.stringify(definition);
+  for (const value of ['1 × Fuji K Series guide, size 16','11 × Fuji K Series guide, size 16','Synthetic Buyer','Example Rods','115.00 NZD','90.00 NZD']) {
+    assert.ok(serialized.includes(value), value);
+  }
+  assert.equal(definition.footer, undefined, 'a repeating footer must not reserve page space');
+  assert.equal([...raw.matchAll(/\/Type \/Page\b/g)].length, 1);
 });

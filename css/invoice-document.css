@@ -191,6 +191,28 @@ ul.customer-document-components > li { padding-block: 1px; break-inside: avoid; 
 }
 
 @media screen {
+  #invoicePreviewSheet .invoice-preview__columns.view-quote {
+    display: block;
+    gap: 0;
+    padding-bottom: 0;
+    color: #242323;
+    font: 10pt/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  #invoicePreviewSheet .invoice-preview__columns.view-quote > * + * { margin-top: var(--ds-space-2, 8px); }
+  #invoicePreviewSheet .invoice-preview__columns.view-quote :is(.invoice-document__label,.invoice-document__metadata dt,.view-quote__row span,.view-quote__specs span,.view-quote__delivery > span,.view-quote__delivery div span,.view-quote__pricing div span,.view-quote__notes > span,.view-quote__payment > span,.view-quote__payment div span) {
+    color: #77716f;
+  }
+  #invoicePreviewSheet .invoice-preview__columns.view-quote :is(.invoice-document__address p,.invoice-document__metadata dd,.view-quote__row strong,.view-quote__specs strong,.view-quote__delivery p,.view-quote__delivery div strong,.view-quote__pricing div strong,.view-quote__notes p,.view-quote__payment div strong,.view-quote__confirmation) {
+    color: #242323;
+  }
+  #invoicePreviewSheet .invoice-preview__columns.view-quote .view-quote__balance-owing > :is(span,strong) { color: #861e2a; }
+  #invoicePreviewSheet .invoice-preview__columns.view-quote .customer-document-business-footer {
+    margin-top: 0;
+    border-color: #d6d3d0;
+    color: #635e5b;
+  }
+  #invoicePreviewSheet .invoice-preview__columns.view-quote .customer-document-business-footer > strong { color: #302d2c; }
+  #invoicePreviewSheet .invoice-preview__columns.view-quote .customer-document-signature { color: #635e5b; }
   #invoicePreviewSheet .component-sheet__panel {
     width: min(96vw, 1100px);
     max-width: 1100px;
