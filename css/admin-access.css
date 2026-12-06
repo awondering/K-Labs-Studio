@@ -555,3 +555,23 @@
 .admin-action-dialog .admin-action-check input { width:auto; min-height:0; }
 .admin-action-dialog .admin-access-status:empty,
 .admin-manage-access .admin-access-status:empty { display:none; }
+
+@media (max-width:520px) {
+  #adminManageAccess > .admin-action-buttons {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    width:100%;
+  }
+  #adminManageAccess > .admin-action-buttons > button {
+    box-sizing:border-box;
+    width:100%;
+    min-width:0;
+    height:48px;
+    padding-inline:var(--ds-space-3);
+    border-radius:var(--ds-radius-sm);
+  }
+  .admin-builder-detail > .admin-audit-section {
+    margin-block-start:calc(-1 * var(--ds-space-2));
+    gap:var(--ds-space-1);
+  }
+}
