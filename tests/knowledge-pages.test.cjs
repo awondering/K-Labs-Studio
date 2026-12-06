@@ -29,12 +29,16 @@ test('real content: exactly the verified articles are published — landing, the
   assert.ok(kb.ARTICLES.length >= 1 && kb.ARTICLES.every((a) => a.status === 'verified'));
   const files = gen.generate(kb);
   const topics = [...new Set(kb.ARTICLES.map((a) => a.category))];
+  const guide = require('../scripts/rod-building-guide.cjs');
+  const { chapters, extras } = guide.readGuide();
+  const guidePages = [guide.GUIDE, ...[...chapters, ...extras].map((page) => page.url)];
   assert.deepEqual(Object.keys(files).filter((f) => f.endsWith('.html')).sort(), ['knowledge/index.html',
-    ...topics.map((c) => `knowledge/category/${c}/index.html`), ...kb.ARTICLES.map((a) => `knowledge/${a.id}/index.html`)].sort());
+    ...guidePages.map((url) => `${url.slice(1)}index.html`), ...topics.map((c) => `knowledge/category/${c}/index.html`), ...kb.ARTICLES.map((a) => `knowledge/${a.id}/index.html`)].sort());
   const locs = [...files['sitemap.xml'].matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   for (const a of kb.ARTICLES) assert.ok(locs.includes(`https://studio.klabs.co.nz/knowledge/${a.id}/`), a.id);
   // Studio, the public introduction (Q48), the index, topics and articles.
-  assert.equal(locs.length, 3 + topics.length + kb.ARTICLES.length);
+  assert.equal(locs.length, 3 + topics.length + kb.ARTICLES.length + guidePages.length);
+  for (const url of guidePages) assert.ok(locs.includes(gen.SITE + url), url);
   // Nothing else under /knowledge/ but what the generator made.
   const onDisk = [];
   const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).forEach((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : onDisk.push(path.relative(root, path.join(dir, e.name)))));
@@ -55,7 +59,7 @@ test('every article has a stable, URL-safe id and a YYYY-MM-DD updated date', ()
 });
 
 test('proof: a verified article becomes a crawlable page with readable text, metadata and canonical URL', () => {
-  const files = gen.generate(verifiedCopy([PROOF]));
+  const files = gen.generate(verifiedCopy([PROOF]), { includeGuide: false });
   const page = files[`knowledge/${PROOF}/index.html`];
   const a = fixture.articles.find((x) => x.id === PROOF);
   assert.ok(page);
@@ -108,7 +112,7 @@ test('article presentation keeps related links and renders only a named inline c
 });
 
 test('titles, descriptions and canonical URLs are unique across the published pages', () => {
-  const files = gen.generate(verifiedCopy());
+  const files = gen.generate(verifiedCopy(), { includeGuide: false });
   const pages = Object.entries(files).filter(([f]) => f.endsWith('.html'));
   assert.equal(pages.length, 5); // landing, two topic pages, two articles
   for (const re of [/<title>([^<]+)</, /<meta name="description" content="([^"]+)"/, /<link rel="canonical" href="([^"]+)"/]) {
@@ -118,7 +122,7 @@ test('titles, descriptions and canonical URLs are unique across the published pa
 });
 
 test('internal links resolve: every href and src points at a generated page or an existing site file', () => {
-  const files = gen.generate(verifiedCopy());
+  const files = gen.generate(verifiedCopy(), { includeGuide: false });
   const exists = (url) => {
     const p = url.replace(/^https:\/\/studio\.klabs\.co\.nz/, '');
     if (p === '/') return fs.existsSync(path.join(root, 'index.html'));
@@ -138,7 +142,7 @@ test('internal links resolve: every href and src points at a generated page or a
 });
 
 test('drafts are never linked: related links and the index show verified articles only', () => {
-  const files = gen.generate(verifiedCopy([PROOF, SECOND]));
+  const files = gen.generate(verifiedCopy([PROOF, SECOND]), { includeGuide: false });
   const all = Object.values(files).join('\n');
   assert.doesNotMatch(all, /fixture-seat-removal|taking off a test reel seat/i); // still a draft
   const rebuild = files[`knowledge/${SECOND}/index.html`];
@@ -152,7 +156,7 @@ test('drafts are never linked: related links and the index show verified article
 });
 
 test('sitemap lists exactly Studio, the index and the verified articles, with lastmod', () => {
-  const sm = gen.generate(verifiedCopy())['sitemap.xml'];
+  const sm = gen.generate(verifiedCopy(), { includeGuide: false })['sitemap.xml'];
   const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   assert.deepEqual(locs, ['https://studio.klabs.co.nz/', 'https://studio.klabs.co.nz/rod-building-software/', 'https://studio.klabs.co.nz/knowledge/',
     'https://studio.klabs.co.nz/knowledge/category/techniques/', 'https://studio.klabs.co.nz/knowledge/category/repairs/',
@@ -176,7 +180,7 @@ test('write(): publishing then un-publishing removes only the pages the generato
   try {
     fs.mkdirSync(path.join(dir, 'knowledge'));
     fs.writeFileSync(path.join(dir, 'knowledge', 'keep.txt'), 'not generated');
-    gen.write(dir, gen.generate(verifiedCopy()));
+    gen.write(dir, gen.generate(verifiedCopy(), { includeGuide: false }));
     assert.ok(fs.existsSync(path.join(dir, `knowledge/${PROOF}/index.html`)));
     gen.write(dir, gen.generate({ ...kb, ARTICLES: [] })); // the articles go back to draft
     assert.equal(fs.existsSync(path.join(dir, `knowledge/${PROOF}`)), false);
@@ -192,14 +196,16 @@ test('write(): publishing then un-publishing removes only the pages the generato
 test('generator needs nothing installed (Node built-ins only)', () => {
   const src = read('scripts/build-knowledge-pages.cjs');
   const requires = [...src.matchAll(/require\(['"]([^'"]+)['"]\)/g)].map((m) => m[1]);
-  assert.deepEqual(requires, ['node:fs', 'node:path']);
+  assert.deepEqual(requires, ['node:fs', 'node:path', './rod-building-guide.cjs']);
+  const guide = read('scripts/rod-building-guide.cjs');
+  assert.deepEqual([...guide.matchAll(/require\(['"]([^'"]+)['"]\)/g)].map((match) => match[1]), ['node:fs', 'node:path']);
 });
 
 test('one shared stylesheet: Studio and the public pages both load css/knowledge.css; studio.css has no copy', () => {
   assert.match(read('index.html'), /href="css\/studio\.css" \/>\n\s*<link rel="stylesheet" href="css\/knowledge\.css" \/>/);
   assert.match(read('service-worker.js'), /'css\/knowledge\.css'/);
   assert.doesNotMatch(read('css/studio.css'), /\.knowledge-/);
-  const page = gen.generate(verifiedCopy([PROOF]))[`knowledge/${PROOF}/index.html`];
+  const page = gen.generate(verifiedCopy([PROOF]), { includeGuide: false })[`knowledge/${PROOF}/index.html`];
   assert.match(page, /href="\/css\/theme\.css" \/>\n\s*<link rel="stylesheet" href="\/css\/appearance\.css" \/>\n\s*<link rel="stylesheet" href="\/css\/layout\.css" \/>\n\s*<link rel="stylesheet" href="\/css\/studio\.css" \/>\n\s*<link rel="stylesheet" href="\/css\/knowledge\.css" \/>/);
   assert.doesNotMatch(page, /style=|<style/);
 });
@@ -227,7 +233,7 @@ test('offline: the service worker still serves Studio from its cache but leaves 
 });
 
 test('topic pages: every published article in the topic, its intro as heading text and description, canonical, breadcrumb', () => {
-  const files = gen.generate(verifiedCopy());
+  const files = gen.generate(verifiedCopy(), { includeGuide: false });
   const page = files['knowledge/category/techniques/index.html'];
   const c = kb.CATEGORIES.find((x) => x.id === 'techniques');
   assert.equal(meta(page, /<title>([^<]+)<\/title>/), 'Techniques | K-Labs Rod Building Knowledge Base');
@@ -241,7 +247,7 @@ test('topic pages: every published article in the topic, its intro as heading te
 });
 
 test('landing: search field hidden until JavaScript runs, topics and latest articles readable without it', () => {
-  const index = gen.generate(verifiedCopy())['knowledge/index.html'];
+  const index = gen.generate(verifiedCopy(), { includeGuide: false })['knowledge/index.html'];
   assert.match(index, /<form class="knowledge-public-search" role="search" action="\/knowledge\/" method="get" data-knowledge-public-search hidden>/);
   assert.match(index, /<input class="studio-components-shell__search" type="search" name="q"[^>]*aria-label="Search the Knowledge Base"/);
   assert.match(index, /<script src="\/js\/knowledge-base\.js" defer><\/script>\n\s*<script src="\/js\/knowledge-public\.js" defer><\/script>/);
@@ -306,4 +312,47 @@ test('K-Labs workshop source citations appear as links on the public pages', () 
     }
   }
   assert.ok(count >= 19);
+});
+
+
+test('flagship guide is public, sequential and links to its three searchable workshop articles', () => {
+  const { GUIDE, readGuide } = require('../scripts/rod-building-guide.cjs');
+  const { chapters, extras } = readGuide();
+  const files = gen.generate(kb);
+  const home = files['knowledge/index.html'];
+  assert.ok(home.indexOf(`href="${GUIDE}"`) < home.indexOf('role="search"'));
+  assert.equal(chapters.length, 10);
+  assert.equal(extras.length, 2);
+  for (const [index, chapter] of chapters.entries()) {
+    const html = files[`${chapter.url.slice(1)}index.html`];
+    assert.ok(html.includes(`rel="canonical" href="${gen.SITE}${chapter.url}"`));
+    assert.ok(html.includes(`href="${GUIDE}">Back to Guide`));
+    if (index > 0) assert.ok(html.includes(`href="${chapters[index - 1].url}">Previous chapter`));
+    if (index < 9) assert.ok(html.includes(`href="${chapters[index + 1].url}">Next chapter`));
+    assert.doesNotMatch(html, /owner review|standalone.*draft|Level [23] —|sign-in|registration required/i);
+  }
+  for (const [query, id] of [
+    ['EVA grip compression marks', 'how-to-remove-dents-from-eva-fishing-rod-grips'],
+    ['grip epoxy coverage', 'keeping-glue-where-it-belongs-on-a-rod-handle'],
+    ['guide wrap practice', 'how-to-practise-wrapping-a-rod-guide']
+  ]) {
+    const article = kb.ARTICLES.find((item) => item.id === id);
+    assert.ok(article.aliases.includes(query));
+    assert.ok(kb.search(query).some((match) => match.id === id || match.article?.id === id));
+    assert.ok(files[`knowledge/${id}/index.html`].includes(`href="${GUIDE}`));
+    assert.ok(chapters.some((chapter) => files[`${chapter.url.slice(1)}index.html`].includes(`href="/knowledge/${id}/"`)));
+  }
+  for (const [file, html] of Object.entries(files).filter(([file]) => file.startsWith(GUIDE.slice(1)))) {
+    for (const [, url] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+      const target = new URL(url, gen.SITE);
+      if (target.origin !== gen.SITE) continue;
+      const pathname = target.pathname.slice(1);
+      const relative = target.pathname.endsWith('/') ? pathname + 'index.html' : pathname;
+      assert.ok(files[relative] || fs.existsSync(path.join(root, relative)), `${file}: ${url}`);
+    }
+  }
+  const example = files[`${GUIDE.slice(1)}worked-example/index.html`];
+  assert.match(example, /illustrative/);
+  assert.match(example, /rear seat shoulder at 170 mm/);
+  assert.match(example, /both grips meet the seat squarely with no exposed gap/);
 });

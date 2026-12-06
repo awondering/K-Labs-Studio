@@ -37,7 +37,7 @@
   const api = {
     active,
     // Phase 3 review: the build of the demonstration files (checked by js/public-entry.js before anything is shown).
-    build: "build148-v360",
+    build: "build148-v361",
     accountId: DEMO_ACCOUNT_ID,
     isolated: false,
     failure: "",

@@ -93,3 +93,18 @@
 .knowledge-demo-link a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;color:var(--ds-text-strong);text-underline-offset:.2em}
 .knowledge-demo-link a::after{content:' ›' / '';color:var(--titanium);margin-left:var(--ds-space-1)}
 .knowledge-demo-link span{font-size:13px;line-height:1.5;color:var(--titanium)}
+
+.rod-guide-feature { margin-block: var(--ds-space-6); }
+.rod-guide a { color: inherit; text-decoration: underline; text-underline-offset: .18em; }
+.rod-guide-start, .rod-guide-nav { display: flex; flex-wrap: wrap; gap:var(--ds-space-3); }
+.rod-guide-start a, .rod-guide-nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--ds-space-5);
+  border: var(--ds-stroke); border-radius:var(--ds-radius-sm);
+}
+.rod-guide-nav { margin-block: var(--ds-space-6); }
+.rod-guide-figure { margin: var(--ds-space-6) 0; }
+.rod-guide-figure img { display: block; width: 100%; height: auto; border-radius:var(--ds-radius-sm); }
+.rod-guide-figure figcaption { margin-top: var(--ds-space-2); color: var(--titanium); }
+.rod-guide-table { width: 100%; table-layout: fixed; margin-block: var(--ds-space-6); font-size: inherit; }
+.rod-guide-table :is(th, td) { text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.rod-guide-table th:first-child { width: 32%; }
