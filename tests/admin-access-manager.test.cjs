@@ -54,7 +54,7 @@ function adminHarness(isOwner, initialBuilder, extraBuilders=[]){
       querySelectorAll(selector){
         if(selector==='[data-admin-status]')return this.children;
         if(selector!=='.admin-builder-row')return [];
-        return this.children.flatMap((item)=>item.children||[]).filter((item)=>item.className==='admin-builder-row');
+        return this.children.flatMap((item)=>item.children||[]).filter((item)=>item.className.split(/\s+/).includes('admin-builder-row'));
       }
     };
   }
@@ -228,11 +228,11 @@ test('the Access Manager exposes entitlement dates and billing limitations witho
   assert.match(panel,/admin_list_builders/);
   assert.match(panel,/admin_list_access_audit/);
   assert.match(panel,/actionDialog\.showModal\(\)/);
-  assert.match(panel,/textContent = builder\.email/);
+  assert.match(panel,/email\.textContent = emailAddress/);
   assert.match(css,/@media \(max-width:520px\)[\s\S]*?\.admin-access-toolbar/);
   assert.match(css,/min-height:44px/);
   assert.match(css,/#adminAccessScreen\.active~#offlineReadyStatus\s*\{\s*display:none;\s*\}/);
-  assert.match(worker,/const APP_SHELL_VERSION='build148-v369';/);
+  assert.match(worker,/const APP_SHELL_VERSION='build148-v370';/);
 });
 
 test('browser code never uses an email or client-supplied role as administrator authority',()=>{
@@ -317,7 +317,7 @@ test('missing entitlement is visible and flagged for review without presenting c
   await h.window.KLABS_ADMIN_ACCESS.onAuthStateChanged({user:{id:'owner-user'}});
   await h.window.KLABS_ADMIN_ACCESS.open();
   const row=h.document.getElementById('adminBuilderList').children[0].children[0];
-  assert.match(row.children[1].textContent,/Unknown · Missing entitlement · Review/);
+  assert.match(row.children[2].textContent,/Unknown · Missing entitlement · Review/);
   await row.listeners.click();
   assert.equal(h.document.getElementById('adminBuilderStatus').textContent,'Unknown');
   assert.equal(h.document.getElementById('adminGrantComplimentaryBtn').hidden,true);
@@ -580,10 +580,11 @@ test('Q58: the register shows Full Name and Country in each row and in the accou
   await h.window.KLABS_ADMIN_ACCESS.onAuthStateChanged({user:{id:'owner-user'}});
   await h.window.KLABS_ADMIN_ACCESS.open();
   const row=h.document.getElementById('adminBuilderList').children[0].children[0];
-  assert.equal(row.children[0].textContent,'aroha@example.invalid');
-  assert.equal(row.children[2].className,'admin-builder-row__profile');
-  assert.equal(row.children[2].textContent,'Aroha Te Rangi · New Zealand');
-  assert.equal(row.children[2].dataset.missing,'false');
+  assert.deepEqual(row.children.slice(0, 3).map((field) => field.textContent), [
+    'Aroha Te Rangi', 'aroha@example.invalid', 'New Zealand'
+  ]);
+  assert.match(row.children[3].textContent, /^Paid access/);
+  assert.match(row.children[4].textContent, /^Registered /);
   await row.listeners.click();
   const dates=h.document.getElementById('adminBuilderDates').children.map((item)=>item.children.map((c)=>c.textContent).join(': '));
   assert.ok(dates.includes('Full name: Aroha Te Rangi'),dates);
@@ -599,8 +600,8 @@ test('Q58: accounts without details still list normally and say the details were
   await h.window.KLABS_ADMIN_ACCESS.onAuthStateChanged({user:{id:'owner-user'}});
   await h.window.KLABS_ADMIN_ACCESS.open();
   const row=h.document.getElementById('adminBuilderList').children[0].children[0];
-  assert.equal(row.children[2].textContent,'Name and country not provided');
-  assert.equal(row.children[2].dataset.missing,'true');
+  assert.equal(row.children[0].textContent,'legacy@example.invalid');
+  assert.equal(row.children[1].textContent,'Country not provided');
   await row.listeners.click();
   const dates=h.document.getElementById('adminBuilderDates').children.map((item)=>item.children.map((c)=>c.textContent).join(': '));
   assert.ok(dates.includes('Full name: Not provided')&&dates.includes('Country: Not provided'),dates);
@@ -720,7 +721,7 @@ test('Invite Builder is a closed inline disclosure with feedback outside the col
   const disclosure = html.match(/<details id="adminInviteDisclosure"([^>]*)>([\s\S]*?)<\/details>/);
   assert.ok(disclosure);
   assert.doesNotMatch(disclosure[1], /\bopen\b/);
-  assert.match(disclosure[2], /<summary id="adminInviteToggle" class="primary-action">Invite Builder<span class="admin-invite-chevron" aria-hidden="true"><\/span><\/summary>[\s\S]*<form id="adminInviteForm"/);
+  assert.match(disclosure[2], /<summary id="adminInviteToggle" class="ghost-action">Invite Builder<span class="admin-invite-chevron" aria-hidden="true">▾<\/span><\/summary>[\s\S]*<form id="adminInviteForm"/);
   assert.doesNotMatch(disclosure[2], /id="adminInviteStatus"/);
   assert.match(html, /<\/details>\s*<p id="adminInviteStatus"[^>]*role="status"/);
 });

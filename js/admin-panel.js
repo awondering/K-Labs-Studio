@@ -158,26 +158,34 @@
     for (const builder of state.builders.slice(appendFrom)) {
       const wrapper = document.createElement("div");
       wrapper.setAttribute("role", "listitem");
+      wrapper.className = "saved-build-card";
       const item = document.createElement("button");
       item.type = "button";
-      item.className = "admin-builder-row";
+      item.className = "admin-builder-row saved-build-card__open saved-build-card__head";
       item.dataset.builderId = builder.builder_user_id;
 
-      const email = document.createElement("strong");
-      email.className = "admin-builder-row__email";
-      email.textContent = builder.email || "Email unavailable";
-      // Q58: Full Name and Country, as given at signup or later in Settings.
-      const profile = document.createElement("span");
-      profile.className = "admin-builder-row__profile";
-      profile.textContent = profileLine(builder);
-      profile.dataset.missing = String(!builder.full_name || !builder.country_code);
+      const name = builder.full_name?.trim();
+      const emailAddress = builder.email || "Email unavailable";
+      const title = document.createElement("strong");
+      title.textContent = name || emailAddress;
+      item.append(title);
+      if (name) {
+        const email = document.createElement("span");
+        email.className = "saved-build-card__title";
+        email.textContent = emailAddress;
+        item.append(email);
+      }
+      const country = document.createElement("span");
+      country.className = "saved-build-card__title";
+      country.textContent = countryLabel(builder.country_code) || "Country not provided";
       const summary = document.createElement("span");
-      summary.className = "admin-builder-row__summary";
+      summary.className = "saved-build-card__title";
       summary.textContent = builderSummary(builder);
       const created = document.createElement("small");
+      created.className = "saved-build-card__title";
       const emailState = builder.email_confirmed ? "" : " · Email unverified";
       created.textContent = `Registered ${formatDate(builder.account_created_at, false)}${emailState}`;
-      item.append(email, summary, profile, created);
+      item.append(country, summary, created);
       item.addEventListener("click", () => openBuilder(builder));
       wrapper.append(item);
       list.append(wrapper);
@@ -250,11 +258,6 @@
   function countryLabel(code) {
     if (!code) return "";
     return window.KLABS_PROFILE?.countryName(code) || String(code).toUpperCase();
-  }
-
-  function profileLine(builder) {
-    const parts = [builder.full_name, countryLabel(builder.country_code)].filter(Boolean);
-    return parts.length ? parts.join(" · ") : "Name and country not provided";
   }
 
   function renderBuilderDetail(builder) {
