@@ -207,7 +207,7 @@ test('all-account migration keeps trial extension history and permits ordinary a
 });
 
 test('the owner entry is hidden until server authorization and admin code loads only after auth',()=>{
-  assert.match(html,/id="settingsAdminEntry" hidden/);
+  assert.match(html, /id="settingsScreen">\s*<div class="screen-head">[^\n]*<\/div>\s*<details[^>]*id="settingsAdminEntry" hidden>/);
   assert.match(html,/id="adminAccessScreen" hidden/);
   assert.match(entry,/js\/admin-panel\.js/);
   assert.doesNotMatch(html,/<script src="js\/admin-panel\.js"><\/script>/);
@@ -232,7 +232,7 @@ test('the Access Manager exposes entitlement dates and billing limitations witho
   assert.match(css,/@media \(max-width:520px\)[\s\S]*?\.admin-access-toolbar/);
   assert.match(css,/min-height:44px/);
   assert.match(css,/#adminAccessScreen\.active~#offlineReadyStatus\s*\{\s*display:none;\s*\}/);
-  assert.match(worker,/const APP_SHELL_VERSION='build148-v368';/);
+  assert.match(worker,/const APP_SHELL_VERSION='build148-v369';/);
 });
 
 test('browser code never uses an email or client-supplied role as administrator authority',()=>{
@@ -760,6 +760,9 @@ test('a confirmed invitation clears and collapses the inline form after refreshi
 
 test('history controls share the account action group and toggle their panels below it', async () => {
   const group = html.match(/<div class="admin-action-buttons">([\s\S]*?)<\/div>/)[1];
+  const buttons = [...group.matchAll(/<button[^>]*class="([^"]+)"/g)];
+  assert.equal(buttons.length, 8);
+  assert.ok(buttons.every(([, className]) => className === 'ghost-action'));
   const h = adminHarness(true);
   const get = id => h.document.getElementById(id);
   await h.window.KLABS_ADMIN_ACCESS.onAuthStateChanged({ user: { id: 'owner-user' } });

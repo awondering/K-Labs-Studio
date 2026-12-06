@@ -652,8 +652,12 @@
     byId("adminComplimentaryDateField").hidden = kind !== "trial";
     byId("adminActionEmailField").hidden = kind !== "delete";
     byId("adminActionBlockFirstField").hidden = kind !== "delete";
-    byId("adminActionSubmit").classList.toggle("admin-action-danger", ["revoke", "block", "delete"].includes(kind));
-    byId("adminActionSubmit").disabled = false;
+    const submit = byId("adminActionSubmit");
+    const destructive = ["revoke", "block", "delete"].includes(kind);
+    submit.classList.toggle("primary-action", !destructive);
+    submit.classList.toggle("ghost-action", destructive);
+    submit.classList.toggle("component-sheet__danger", destructive);
+    submit.disabled = false;
     byId("adminActionCancel").disabled = false;
     setText("adminActionTitle", button.textContent);
     setText("adminActionSubmit", button.textContent);
