@@ -19,10 +19,11 @@ function normalizeEmail(value) {
   return typeof value === "string" ? value.trim().toLowerCase() : "";
 }
 
-function requiredReason(value) {
+function auditReason(value, fallback = "") {
   const reason = typeof value === "string" ? value.trim() : "";
-  if (!reason || reason.length > 500) throw new Error("Enter a reason of 1 to 500 characters.");
-  return reason;
+  if (reason.length > 500) throw new Error("Keep the reason to 500 characters or fewer.");
+  if (!reason && !fallback) throw new Error("Enter a reason of 1 to 500 characters.");
+  return reason || fallback;
 }
 
 function requiredUserId(value) {
@@ -268,7 +269,7 @@ export function createOwnerAdminHandler({
 
         case "block": {
           const id = requiredUserId(body.targetUserId);
-          const reason = requiredReason(body.reason);
+          const reason = auditReason(body.reason, "Owner blocked builder access.");
           const user = await targetUser(id);
           const existingBlock = await rpc("admin_get_builder_block", { p_target_user_id: id });
           let previousBannedUntil = existingBlock?.previous_auth_banned_until || null;
@@ -292,7 +293,7 @@ export function createOwnerAdminHandler({
 
         case "unblock": {
           const id = requiredUserId(body.targetUserId);
-          const reason = requiredReason(body.reason);
+          const reason = auditReason(body.reason, "Owner unblocked builder access.");
           await targetUser(id);
           const block = await rpc("admin_get_builder_block", { p_target_user_id: id });
           if (!block) return response(409, { error: "Builder account is not blocked." });
@@ -313,7 +314,7 @@ export function createOwnerAdminHandler({
         case "delete": {
           const id = requiredUserId(body.targetUserId);
           const typedEmail = normalizeEmail(body.typedEmail);
-          const reason = requiredReason(body.reason);
+          const reason = auditReason(body.reason);
           const user = await targetUser(id);
           if (!typedEmail || typedEmail !== normalizeEmail(user.email)) {
             return response(400, { error: "Type the builder's exact current email address to confirm deletion." });
@@ -357,11 +358,24 @@ export function createOwnerAdminHandler({
           return response(200, { ok: true, message: "Builder account and its Auth-linked Studio records were permanently deleted." });
         }
 
+        case "extend_trial": {
+          const id = requiredUserId(body.targetUserId);
+          const reason = auditReason(body.reason, "Owner extended the active trial expiry.");
+          const expiresAt = optionalExpiry(body.expiresAt);
+          if (!expiresAt) throw new Error("Choose a valid expiry date.");
+          await rpc("admin_extend_builder_trial", {
+            p_target_user_id: id, p_trial_expires_at: expiresAt, p_reason: reason
+          });
+          return response(200, { ok: true, message: "Access expiry updated successfully." });
+        }
+
         // Q45: complimentary access changes, then their email.
         case "set_complimentary":
         case "revoke_access": {
           const id = requiredUserId(body.targetUserId);
-          const reason = requiredReason(body.reason);
+          const reason = auditReason(body.reason, body.action === "revoke_access"
+            ? "Owner revoked complimentary access."
+            : "Owner granted or updated complimentary access.");
           // Keep the database timestamp as text so the revision retains PostgreSQL's microseconds.
           const revision = body.expectedRevision;
           if (typeof revision !== "string" || !Number.isFinite(Date.parse(revision))) {

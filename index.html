@@ -21,7 +21,7 @@
      a blank Total Price, old payment buttons). If Studio's code is not this release, clear the cached files and reload
      once; if that does not help, say so plainly instead of showing a half-working screen. */
   (function () {
-    var BUILD = 'build148-v365';
+    var BUILD = 'build148-v366';
     window.KLABS_SHELL_BUILD = BUILD;
     function notice(text) {
       var show = function () {
@@ -1488,7 +1488,7 @@
           <input id="adminInviteReason" type="text" maxlength="500" />
         </label>
         <button id="adminInviteBtn" class="ghost-action" type="submit">INVITE BUILDER</button>
-        <p id="adminInviteStatus" class="admin-access-status" role="status" aria-live="polite"></p>
+        <p id="adminInviteStatus" class="admin-access-status admin-result-status" role="status" aria-live="polite"></p>
       </form>
 
       <div class="admin-access-toolbar">
@@ -1553,7 +1553,7 @@
 
         <div id="adminManageAccess" class="admin-manage-access">
           <h3>Access actions</h3>
-          <p id="adminChangeStatus" class="admin-access-status" role="status" aria-live="polite"></p>
+          <p id="adminChangeStatus" class="admin-access-status admin-result-status" role="status" aria-live="polite"></p>
           <div class="admin-action-buttons">
             <button id="adminGrantComplimentaryBtn" data-admin-action="complimentary" class="admin-action-primary" type="button" hidden>Grant Access</button>
             <button id="adminExtendTrialBtn" data-admin-action="trial" class="ghost-action" type="button" hidden>Change Expiry</button>
@@ -1606,7 +1606,7 @@
               <input id="adminActionBlockFirst" type="checkbox" /> Block access before deletion
             </label>
             <label>
-              Reason (required)
+              <span id="adminActionReasonLabel">Reason (optional)</span>
               <textarea id="adminActionReason" rows="2" maxlength="500"></textarea>
             </label>
             <p id="adminActionExpiryPreview" class="admin-access-status" aria-live="polite"></p>
@@ -1659,7 +1659,7 @@
       </div>
     </div>
   </section>
-  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v365" hidden>
+  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v366" hidden>
     <div class="demo-dock__bar" role="status">
       <strong class="demo-dock__tag">DEMO</strong>
       <span id="demoModeMessage" class="demo-dock__message">Fictional records stay in the demo.</span>

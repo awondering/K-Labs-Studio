@@ -575,3 +575,21 @@
     gap:var(--ds-space-1);
   }
 }
+
+
+.admin-access-screen.active .admin-result-status:not(:empty) {
+  position:fixed;
+  z-index:121;
+  inset-inline:0;
+  bottom:var(--studio-bottom-clearance);
+  width:min(440px, calc(100% - var(--safe-left) - var(--safe-right) - 24px));
+  box-sizing:border-box;
+  margin:0 auto;
+  padding:var(--ds-space-4) var(--ds-space-5);
+  border:var(--ds-stroke);
+  border-radius:var(--ds-radius-sm);
+  background:var(--appearance-panel, #111516);
+  color:var(--appearance-ink, var(--text));
+  overflow-wrap:anywhere;
+  pointer-events:none;
+}

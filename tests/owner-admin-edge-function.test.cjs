@@ -35,7 +35,7 @@ async function createHarness(options = {}) {
       if (name === "admin_set_builder_block") {
         return { data: { user_id: args.p_target_user_id }, error: null };
       }
-      if (name === "admin_clear_builder_block") return { data: {}, error: null };
+      if (name === "admin_clear_builder_block" || name === "admin_extend_builder_trial") return { data: {}, error: null };
       if (name === "admin_record_account_action") return { data: calls.length, error: null };
       throw new Error(`unexpected RPC ${name}`);
     }
@@ -269,4 +269,27 @@ test("invalid optional invitation data cannot issue a permit or send mail", asyn
     assert.equal(result.status, 400);
     assert.equal(h.calls.some(call => ["klabs_issue_invitation_permit", "inviteUserByEmail"].includes(call.name)), false);
   }
+});
+
+
+test("routine block, unblock and trial expiry send system reasons to the existing audit RPCs", async () => {
+  const cases = [
+    ["block", "admin_set_builder_block", "Owner blocked builder access."],
+    ["unblock", "admin_clear_builder_block", "Owner unblocked builder access."],
+    ["extend_trial", "admin_extend_builder_trial", "Owner extended the active trial expiry."]
+  ];
+  for (const [action, rpc, reason] of cases) {
+    const h = await createHarness(action === "unblock" ? { block: {} } : {});
+    const result = await responseBody(await h.send({ action, targetUserId: targetId, expiresAt: "2026-12-31T00:00:00Z", reason: " " }));
+    assert.equal(result.status, 200, action);
+    assert.equal(h.calls.find(call => call.name === rpc).args.p_reason, reason);
+  }
+});
+
+test("blank deletion reason is rejected before any account mutation", async () => {
+  const h = await createHarness();
+  const result = await responseBody(await h.send({ action: "delete", targetUserId: targetId, typedEmail: "builder@example.com", reason: " " }));
+  assert.equal(result.status, 400);
+  assert.match(result.body.error, /reason/i);
+  assert.equal(h.calls.some(call => ["deleteUser", "updateUserById", "admin_record_account_action"].includes(call.name)), false);
 });

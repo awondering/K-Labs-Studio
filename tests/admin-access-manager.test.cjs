@@ -98,6 +98,11 @@ function adminHarness(isOwner, initialBuilder, extraBuilders=[]){
           notifications.unshift({id:`n${notifications.length+1}`,event:'revoked',status:'failed',last_error:'The email service could not be reached.',created_at:'2026-11-10T00:00:00Z'});
           return {data:{ok:true,accessSaved:true,message:'Access saved. The email to the builder was NOT sent: The email service could not be reached. Use Retry email under Access emails.'},error:null};
         }
+        if(body.action==='extend_trial'){
+          builder={...builder,trial_expires_at:body.expiresAt};
+          audit.unshift({action:'extend_trial',previous_state:{access_state:'trial'},new_state:{access_state:'trial'},created_at:'2026-11-10T00:00:00Z',reason:body.reason || 'Owner extended the active trial expiry.'});
+          return {data:{ok:true,message:'Access expiry updated successfully.'},error:null};
+        }
         if(body.action==='retry_access_email'){
           notifications=notifications.map((n)=>n.id===body.notificationId?{...n,status:'accepted',last_error:null,accepted_at:'2026-11-10T00:05:00Z'}:n);
           return {data:{ok:true,message:'The email was accepted by the email service (this does not confirm delivery).'},error:null};
@@ -227,7 +232,7 @@ test('the Access Manager exposes entitlement dates and billing limitations witho
   assert.match(css,/@media \(max-width:520px\)[\s\S]*?\.admin-access-toolbar/);
   assert.match(css,/min-height:44px/);
   assert.match(css,/#adminAccessScreen\.active~#offlineReadyStatus\s*\{\s*display:none;\s*\}/);
-  assert.match(worker,/const APP_SHELL_VERSION='build148-v365';/);
+  assert.match(worker,/const APP_SHELL_VERSION='build148-v366';/);
 });
 
 test('browser code never uses an email or client-supplied role as administrator authority',()=>{
@@ -238,7 +243,7 @@ test('browser code never uses an email or client-supplied role as administrator 
   assert.match(panel,/action: "revoke_access"/);
   assert.match(panel,/action: "retry_access_email"/);
   assert.doesNotMatch(panel,/rpc\("admin_set_complimentary_access"|rpc\("admin_revoke_builder_access"|"admin_set_complimentary_access"|"admin_revoke_builder_access"/);
-  assert.match(panel,/admin_extend_builder_trial/);
+  assert.match(panel,/body.action = "extend_trial"/);
   assert.match(panel,/functions\.invoke\("owner-admin"/);
 });
 
@@ -263,7 +268,7 @@ test('ordinary accounts stay gated while an owner can grant, revoke, and audit c
   const grant=h.calls.find((call)=>call.name==='owner-admin:set_complimentary');
   assert.deepEqual(JSON.parse(JSON.stringify(grant.body)),{action:'set_complimentary',targetUserId:'fictional-builder',expectedRevision:'2026-11-10T00:00:00Z',expiresAt:null,durationDays:null,startsAt:null,reason:'Approved workshop grant'});
   assert.ok(!h.calls.some((call)=>call.name==='admin_set_complimentary_access'),'never directly from the browser');
-  assert.match(h.document.getElementById('adminChangeStatus').textContent,/^Access saved\. The email to the builder was accepted by the email service \(this does not confirm delivery\)\.$/);
+  assert.match(h.document.getElementById('adminChangeStatus').textContent,/^Complimentary access granted successfully\. The email to the builder was accepted by the email service \(this does not confirm delivery\)\.$/);
   const sentNotice=h.document.getElementById('adminNotificationList').children[0];
   assert.match(sentNotice.children[0].textContent,/^Access granted · /);
   assert.match(sentNotice.children[1].textContent,/^Accepted by the email service .*Delivery is not confirmed\.$/);
@@ -276,7 +281,7 @@ test('ordinary accounts stay gated while an owner can grant, revoke, and audit c
   assert.equal(h.document.getElementById('adminBuilderStatus').textContent,'Expired');
   assert.match(h.document.getElementById('adminAuditList').children[0].children[0].textContent,/revoke access/i);
   // Q45: access saved, email failed - said plainly, with Retry on that email.
-  assert.match(h.document.getElementById('adminChangeStatus').textContent,/^Access saved\. The email to the builder was NOT sent: .*Use Retry email under Access emails\.$/);
+  assert.match(h.document.getElementById('adminChangeStatus').textContent,/^Complimentary access revoked successfully\. The email to the builder was NOT sent: .*Use Retry email under Access emails\.$/);
   const failed=h.document.getElementById('adminNotificationList').children[0];
   assert.match(failed.children[0].textContent,/^Access ended · /);
   assert.equal(failed.children[1].textContent,'Not sent: The email service could not be reached.');
@@ -444,11 +449,11 @@ test('active trial extension changes only the expiry and keeps existing trial hi
   await h.window.KLABS_ADMIN_ACCESS.open();
   await h.document.getElementById('adminBuilderList').children[0].children[0].listeners.click();
   assert.equal(h.document.getElementById('adminExtendTrialBtn').hidden,false);
-  await submitAdminAction(h, 'adminExtendTrialBtn', { date:'2026-11-20', reason:'Approved trial extension' });
-  const extension=h.calls.find((call)=>call.name==='admin_extend_builder_trial');
-  assert.equal(extension.args.p_target_user_id,'fictional-trial-builder');
-  assert.match(extension.args.p_trial_expires_at,/^2026-11-20T/);
-  assert.equal(extension.args.p_reason,'Approved trial extension');
+  await submitAdminAction(h, 'adminExtendTrialBtn', { date:'2026-11-20' });
+  const extension=h.calls.find((call)=>call.name==='owner-admin:extend_trial');
+  assert.equal(extension.body.targetUserId,'fictional-trial-builder');
+  assert.match(extension.body.expiresAt,/^2026-11-20T/);
+  assert.equal(extension.body.reason,'');
   assert.equal(h.calls.some((call)=>call.name==='start_account_trial'),false);
   assert.match(h.document.getElementById('adminBuilderDates').children[6].children[1].textContent,/2026/); // Q58: Full name and Country now lead the detail list.
   assert.match(h.document.getElementById('adminAuditList').children[0].children[0].textContent,/extend trial/i);
@@ -688,10 +693,12 @@ test('confirmation displays validation, in-progress and failure feedback without
   await get('adminBuilderList').children[0].children[0].listeners.click();
   assert.equal(get('adminAccessHistory').open,false);
   assert.equal(get('adminEmailHistory').open,false);
-  await submitAdminAction(h,'adminBlockBtn');
+  await submitAdminAction(h,'adminDeleteBtn',{email:'builder@example.invalid'});
   assert.match(get('adminActionFeedback').textContent,/Enter a reason/);
-  assert.ok(!h.calls.some(call=>call.name==='owner-admin:block'));
-  get('adminActionReason').value='Confirmed test block';
+  assert.ok(!h.calls.some(call=>call.name==='owner-admin:delete'));
+  get('adminActionCancel').listeners.click();
+  get('adminBlockBtn').listeners.click({currentTarget:get('adminBlockBtn')});
+  assert.equal(get('adminActionReason').required,false);
   let finish;
   h.setNextAction(new Promise(resolve=>{finish=resolve;}));
   const submit=()=>get('adminActionForm').listeners.submit({preventDefault(){}});
@@ -701,6 +708,7 @@ test('confirmation displays validation, in-progress and failure feedback without
   assert.equal(get('adminActionSubmit').disabled,true);
   assert.match(get('adminActionFeedback').textContent,/Processing owner action/);
   assert.equal(h.calls.filter(call=>call.name==='owner-admin:block').length,1);
+  assert.equal(h.calls.find(call=>call.name==='owner-admin:block').body.reason,'');
   finish({data:null,error:{message:'Could not block this builder. Try again.'}});
   await saving;
   assert.equal(get('adminActionDialog').open,true);
