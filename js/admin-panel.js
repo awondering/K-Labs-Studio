@@ -20,6 +20,7 @@
   let pendingAction = null;
   let expiryRequest = 0;
   let ownerActionBusy = false;
+  const inviteDisclosure = byId("adminInviteDisclosure");
   const inviteCountry = byId("adminInviteCountry");
   const inviteCountryList = byId("adminInviteCountryList");
   const inviteCountryPicker = inviteCountry && inviteCountryList
@@ -106,6 +107,7 @@
       if (byId(id)) byId(id).value = "";
     });
     clearInviteCountry();
+    if (inviteDisclosure) inviteDisclosure.open = false;
     if (byId("adminStatusPicker")) byId("adminStatusPicker").open = false;
     ["adminAccessError", "adminBuilderListStatus", "adminAuditStatus", "adminChangeStatus", "adminInviteStatus", "adminNotificationStatus"].forEach((id) => setStatus(id, ""));
     if (["adminAccessScreen", "adminBuilderScreen"].includes(document.querySelector(".screen.active")?.id)) {
@@ -507,7 +509,7 @@
         ? data.message : successMessage === data.message || !detail ? successMessage : `${successMessage} ${detail}`;
       setStatus(statusId, message);
       if (body.action === "invite") {
-        await loadBuilders(true);
+        await loadBuilders(true, true);
       } else {
         try {
           await refreshBuilderAfterChange(builder, requestUserId);
@@ -606,6 +608,10 @@
         if (sent) {
           form.reset();
           clearInviteCountry();
+          if (inviteDisclosure) inviteDisclosure.open = false;
+          if (document.querySelector(".screen.active")?.id === "adminAccessScreen") {
+            byId("adminInviteToggle")?.focus?.({ preventScroll: true });
+          }
         }
         setStatus("adminInviteStatus", message);
       });

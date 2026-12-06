@@ -715,3 +715,44 @@ test('confirmation displays validation, in-progress and failure feedback without
   assert.equal(get('adminActionSubmit').disabled,false);
   assert.match(get('adminActionFeedback').textContent,/Could not block this builder/);
 });
+
+test('Invite Builder is a closed inline disclosure with feedback outside the collapsed form', () => {
+  const disclosure = html.match(/<details id="adminInviteDisclosure"([^>]*)>([\s\S]*?)<\/details>/);
+  assert.ok(disclosure);
+  assert.doesNotMatch(disclosure[1], /\bopen\b/);
+  assert.match(disclosure[2], /<summary id="adminInviteToggle">Invite Builder<\/summary>[\s\S]*<form id="adminInviteForm"/);
+  assert.doesNotMatch(disclosure[2], /id="adminInviteStatus"/);
+  assert.match(html, /<\/details>\s*<p id="adminInviteStatus"[^>]*role="status"/);
+});
+
+test('a confirmed invitation clears and collapses the inline form after refreshing the register', async () => {
+  const h = adminHarness(true);
+  const get = (id) => h.document.getElementById(id);
+  await h.window.KLABS_ADMIN_ACCESS.onAuthStateChanged({ user: { id: 'owner-user' } });
+  await h.window.KLABS_ADMIN_ACCESS.open();
+  const disclosure = get('adminInviteDisclosure');
+  const form = get('adminInviteForm');
+  assert.equal(disclosure.open, false);
+  disclosure.open = true;
+  const inputs = ['adminInviteEmail', 'adminInviteName', 'adminInviteCountry', 'adminInviteReason'];
+  form.reportValidity = () => true;
+  form.reset = () => inputs.forEach((id) => { get(id).value = ''; });
+  get('adminInviteEmail').value = 'new@example.invalid';
+  get('adminInviteName').value = 'New Builder';
+  get('adminInviteReason').value = 'Synthetic invitation';
+  const sends = () => form.listeners.submit({ preventDefault() {}, currentTarget: form });
+  h.setNextAction({ data: null, error: { message: 'Invitation could not be sent.' } });
+  await sends();
+  assert.equal(disclosure.open, true);
+  assert.equal(get('adminInviteEmail').value, 'new@example.invalid');
+  assert.match(get('adminInviteStatus').textContent, /could not be sent/);
+
+  h.setNextAction({ data: { ok: true, message: 'Invitation sent. Trial access remains inactive.' }, error: null });
+  const before = h.calls.filter((call) => call.name === 'admin_list_builders').length;
+  await sends();
+  assert.equal(h.calls.filter((call) => call.name === 'admin_list_builders').length, before + 1);
+  assert.equal(disclosure.open, false);
+  assert.ok(inputs.every((id) => get(id).value === ''));
+  assert.equal(h.document.activeElement.id, 'adminInviteToggle');
+  assert.match(get('adminInviteStatus').textContent, /Invitation sent successfully/);
+});

@@ -1465,31 +1465,33 @@
       </div>
       <button id="adminBackToSettingsBtn" class="admin-access-back" type="button">BACK TO SETTINGS</button>
 
-      <form id="adminInviteForm" class="admin-invite-form">
-        <div>
-          <strong>Invite builder</strong>
-          <p>Invitations create accounts without access. The builder subscribes, or you grant complimentary access below.</p>
-        </div>
-        <label>
-          Full name (optional)
-          <input id="adminInviteName" type="text" autocomplete="name" maxlength="120" />
-        </label>
-        <label>
-          Email address
-          <input id="adminInviteEmail" type="email" autocomplete="email" maxlength="254" required />
-        </label>
-        <div class="country-picker">
-          <label for="adminInviteCountry">Country (optional)</label>
-          <input id="adminInviteCountry" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" />
-          <ul id="adminInviteCountryList" class="country-picker__list" hidden></ul>
-        </div>
-        <label>
-          Invitation reason (optional)
-          <input id="adminInviteReason" type="text" maxlength="500" />
-        </label>
-        <button id="adminInviteBtn" class="ghost-action" type="submit">INVITE BUILDER</button>
-        <p id="adminInviteStatus" class="admin-access-status admin-result-status" role="status" aria-live="polite"></p>
-      </form>
+      <details id="adminInviteDisclosure" class="admin-invite-disclosure">
+        <summary id="adminInviteToggle">Invite Builder</summary>
+        <form id="adminInviteForm" class="admin-invite-form">
+          <div>
+            <p>Invitations create accounts without access. The builder subscribes, or you grant complimentary access below.</p>
+          </div>
+          <label>
+            Full name (optional)
+            <input id="adminInviteName" type="text" autocomplete="name" maxlength="120" />
+          </label>
+          <label>
+            Email address
+            <input id="adminInviteEmail" type="email" autocomplete="email" maxlength="254" required />
+          </label>
+          <div class="country-picker">
+            <label for="adminInviteCountry">Country (optional)</label>
+            <input id="adminInviteCountry" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" />
+            <ul id="adminInviteCountryList" class="country-picker__list" hidden></ul>
+          </div>
+          <label>
+            Invitation reason (optional)
+            <input id="adminInviteReason" type="text" maxlength="500" />
+          </label>
+          <button id="adminInviteBtn" class="ghost-action" type="submit">INVITE BUILDER</button>
+        </form>
+      </details>
+      <p id="adminInviteStatus" class="admin-access-status admin-result-status" role="status" aria-live="polite"></p>
 
       <div class="admin-access-toolbar">
         <form id="adminBuilderSearchForm" class="admin-access-search">
