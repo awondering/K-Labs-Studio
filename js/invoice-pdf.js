@@ -6,6 +6,38 @@
   let prepared = null;
   let measureContext;
 
+  const studioLogoPath = 'assets/logo.svg';
+  const studioUrl = 'https://studio.klabs.co.nz';
+  const studioCredit = 'Powered by K-Labs Studio';
+  let studioLogo;
+
+  function signatureMarkup() {
+    return `<a class="customer-document-signature" href="${studioUrl}" target="_blank" rel="noopener noreferrer"><img src="${studioLogoPath}" width="12" height="12" alt="">${studioCredit}</a>`;
+  }
+
+  async function signatureFooter(node) {
+    if (!node.querySelector('.customer-document-signature')) return undefined;
+    if (!studioLogo) {
+      studioLogo = fetch(studioLogoPath).then(async (response) => {
+        if (!response.ok) throw new Error('Studio signature logo could not be loaded.');
+        return response.text();
+      }).catch((error) => {
+        studioLogo = null;
+        console.warn('[K-Labs Studio] PDF signature logo unavailable:', error);
+        return '';
+      });
+    }
+    const svg = await studioLogo;
+    return {
+      columns: [
+        { width: '*', text: '' },
+        ...(svg ? [{ svg, width: 9, margin: [0, 0, 4, 0] }] : []),
+        { width: 'auto', text: studioCredit, link: studioUrl, decoration: 'underline', color: '#635e5b', fontSize: 8, margin: [0, 1, 0, 0] }
+      ],
+      margin: [45, 12, 45, 0]
+    };
+  }
+
   function isStandaloneIOS() {
     return navigator.standalone === true ||
       (/iPhone|iPad|iPod/.test(navigator.userAgent) && window.matchMedia('(display-mode: standalone)').matches);
@@ -168,10 +200,9 @@
     });
   }
 
-  // The logo is whatever the document itself shows (the issuing business's own logo, embedded in the invoice), so no shared
-  // image is ever fetched. If it cannot be read, the PDF is produced with the business name heading instead of failing.
+  // The issuing business logo is independent of the Studio footer and may be absent.
   async function documentLogo(node) {
-    const element = node.querySelector('.invoice-document__logo');
+    const element = node.querySelector('.invoice-document__logo, .view-quote__logo');
     const src = element ? element.getAttribute('src') || '' : '';
     if (!src) return null;
     if (/^data:image\/(png|jpeg|webp);base64,/.test(src)) {
@@ -199,10 +230,44 @@
     return { image: canvas.toDataURL('image/png') };
   }
 
+  function jobDocumentDefinition(node, logo, title) {
+    const business = node.querySelector('.view-quote__business');
+    const businessLines = Array.from(business?.querySelectorAll('strong, span') || [], (line) =>
+      textNode(line.textContent.trim(), { bold: line.tagName === 'STRONG', fontSize: line.tagName === 'STRONG' ? 14 : 9 }, 300));
+    const heading = { text: title, fontSize: 20, alignment: 'right', width: 170 };
+    const brand = logo?.svg ? { svg: logo.svg, width: 29 } : logo?.image ? { image: logo.image, fit: [100, 35] } : null;
+    const content = [
+      { columns: [{ width: '*', stack: [...(brand ? [brand] : []), ...businessLines] }, heading], margin: [0, 0, 0, 12] },
+      { canvas: [{ type: 'line', x1: 0, y1: 0, x2: 493, y2: 0, lineWidth: 1.5, lineColor: '#861e2a' }], margin: [0, 0, 0, 8] }
+    ];
+    function addSection(element) {
+      if (element === business || element.matches('.customer-document-signature')) return;
+      const children = Array.from(element.children);
+      if (children.length === 2 && children[0].tagName === 'SPAN' && children[1].tagName === 'STRONG') {
+        content.push({ columns: [
+          { width: 145, ...textNode(children[0].textContent.trim(), { color: '#635e5b' }, 145) },
+          { width: '*', ...textNode(children[1].textContent.trim(), { bold: true }, 335) }
+        ], columnGap: 10, margin: [0, 0, 0, 5] });
+      } else if (children.length && element.tagName !== 'P') {
+        children.forEach(addSection);
+      } else {
+        // Delivery addresses have explicit line breaks in the preview.
+        const value = Array.from(element.childNodes, (child) => child.nodeName === 'BR' ? '\n' : child.textContent).join('').trim();
+        if (value) content.push(textNode(value, {
+          bold: element.tagName === 'SPAN', margin: [element.tagName === 'LI' ? 8 : 0, 0, 0, 5]
+        }, 490));
+      }
+    }
+    Array.from(node.children).forEach(addSection);
+    return { pageSize: 'A4', pageMargins: [51, 45, 51, 45], defaultStyle: { font: 'Roboto', fontSize: 10 }, content };
+  }
+
   async function create(node) {
     await loadLibraries();
-    const logo = await documentLogo(node);
-    const definition = documentDefinition(node, logo);
+    const [logo, footer] = await Promise.all([documentLogo(node), signatureFooter(node)]);
+    const jobTitle = node.getAttribute('data-job-document-title');
+    const definition = jobTitle ? jobDocumentDefinition(node, logo, jobTitle) : documentDefinition(node, logo);
+    if (footer) definition.footer = footer;
     return new Promise((resolve, reject) => {
       let timeout;
       try {
@@ -230,9 +295,10 @@
     return create(copy).then((blob) => {
       if (serial !== generation) return;
       if (!blob || blob.type !== 'application/pdf' || !blob.size) throw new Error('The PDF could not be created.');
+      const jobTitle = copy.getAttribute('data-job-document-title');
       const draft = !!copy.querySelector('.invoice-document__draft');
-      const statement = requireText(copy, '.invoice-document__heading h3') === 'Payment Statement';
-      const file = copy.getAttribute('data-invoice-file') || '';
+      const statement = !jobTitle && requireText(copy, '.invoice-document__heading h3') === 'Payment Statement';
+      const file = copy.getAttribute(jobTitle ? 'data-job-document-file' : 'data-invoice-file') || '';
       const name = !draft && /^[A-Za-z0-9-]+$/.test(file) ? `${file}.pdf` : statement ? 'Payment-Statement.pdf' : draft ? 'Draft-Invoice.pdf' : 'Invoice.pdf';
       let shareFile = null;
       if (typeof File === 'function') {
@@ -287,5 +353,5 @@
     return Promise.resolve('downloaded');
   }
 
-  window.KLABS_INVOICE_PDF = { isStandaloneIOS, prepare, share };
+  window.KLABS_INVOICE_PDF = { isStandaloneIOS, signatureMarkup, prepare, share };
 })();

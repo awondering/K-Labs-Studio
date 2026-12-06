@@ -13,7 +13,7 @@ function extract(name) {
   return source.slice(start, end);
 }
 const functions = ['customerPaymentLabels', 'invoiceDocumentMarkup', 'invoiceDisplayNumber', 'readableInvoiceNumberForJob', 'issuedInvoiceRecordsForReadableNumber', 'isCustomerEmailAddress', 'invoiceEmailMessage', 'refreshInvoicePreview', 'syncDocumentPreviewViewport', 'updateInvoicePreview', 'openInvoicePreview',
-  'openPaymentStatement', 'printInvoicePreview', 'ensureViewQuoteSheet', 'showViewQuote', 'closeViewQuote',
+  'openPaymentStatement', 'printInvoicePreview', 'printCustomerDocument', 'ensureViewQuoteSheet', 'showViewQuote', 'closeViewQuote',
   'scheduleViewQuoteViewportSync', 'bindViewQuoteViewportHandlers', 'unbindViewQuoteViewportHandlers', 'lockModalLayer', 'unlockModalLayer'].map(extract).join('\n');
 const invoice = { number: `INV-${'a'.repeat(32)}-${Buffer.from('12345678-1234-1234-1234-123456789012').toString('hex')}`, issuedDate: '2026-11-11', businessName: 'K-Labs',
   businessLines: ['Synthetic address'], customerLines: ['Synthetic customer'], buildReference: 'TEST-001',

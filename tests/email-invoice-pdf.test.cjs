@@ -11,7 +11,7 @@ const ui = source('js/ui.js');
 const emailAction = ui.slice(ui.indexOf('function isCustomerEmailAddress('), ui.indexOf('function printInvoicePreview('));
 const pdfScript = source('js/invoice-pdf.js');
 
-function harness({ fileSupport = true, result = 'share', clipboardFails = false, paid = false, userAgent = 'Macintosh' } = {}) {
+function harness({ fileSupport = true, result = 'share', clipboardFails = false, paid = false, signature = false, jobTitle = '', userAgent = 'Macintosh' } = {}) {
   const invoice = { number: 'invoice-original', displayNumber: 'INV-1042', total: 115 };
   const quote = { issuedInvoice: invoice, email: 'buyer+rods@example.test', customerName: 'Synthetic Buyer', payments: [{ amount: 25 }] };
   const block = (textContent) => ({ textContent });
@@ -20,15 +20,29 @@ function harness({ fileSupport = true, result = 'share', clipboardFails = false,
     classList: { contains: () => false }
   });
   const footer = { querySelector: () => block('Example Rods'), querySelectorAll: () => [] };
+  const leaf = (tagName, textContent) => ({
+    tagName, textContent, children: [], childNodes: [{ nodeName: '#text', textContent }], matches: () => false
+  });
+  const business = { ...leaf('DIV', ''), querySelectorAll: () => [leaf('STRONG', 'Example Rods')] };
+  const credit = { ...leaf('A', 'Powered by K-Labs Studio'), matches: () => true };
   const documentNode = {
+    children: [business, {
+      ...leaf('DIV', ''), children: [leaf('SPAN', 'Total Price'), leaf('STRONG', '115.00 NZD')]
+    }, leaf('P', 'Customer-safe notes.'), credit],
     outerHTML: '<article>issued invoice</article>',
     cloneNode() { return this; },
-    getAttribute: () => 'Invoice-INV-1042',
+    getAttribute: (name) => ({
+      'data-invoice-file': 'Invoice-INV-1042',
+      'data-job-document-title': jobTitle,
+      'data-job-document-file': jobTitle && jobTitle.replaceAll(' ', '-')
+    })[name] || null,
     querySelector: (selector) => ({
       '.invoice-document__heading h3': block('Invoice'),
       '.invoice-document__brand span': block('Example Rods'),
       '.invoice-document__empty': block('No payments recorded'),
-      '.invoice-document__footer': footer
+      '.invoice-document__footer': footer,
+      '.view-quote__business': business,
+      '.customer-document-signature': signature ? credit : null
     })[selector],
     querySelectorAll: (selector) => ({
       '.invoice-document__address p': [block('Synthetic Buyer'), block(quote.email)],
@@ -80,6 +94,10 @@ function harness({ fileSupport = true, result = 'share', clipboardFails = false,
     }
   };
   const context = vm.createContext({
+    fetch: async (asset) => {
+      assert.equal(asset, 'assets/logo.svg');
+      return { ok: true, text: async () => source(asset) };
+    },
     window, document, quote, businessProfile: { businessName: 'Example Rods', contactName: 'Alex Builder' }, Blob, File: fileSupport === 'throws' ? function () { throw new TypeError('File unavailable'); } : fileSupport ? File : undefined, console,
     navigator: {
       userAgent,
@@ -322,4 +340,26 @@ test('single page hides pagination, multiple pages restore it and zoom remains a
   assert.equal(elements['.invoice-preview__counter'].textContent, 'Page 1 of 2');
   assert.equal(elements['[data-invoice-preview-action="next"]'].disabled, false);
   assert.equal(elements['[data-invoice-preview-action="zoom"]'].textContent, 'Fit page');
+});
+
+
+test('all four customer documents embed the canonical vector logo and clickable credit without adding a page', async () => {
+  for (const jobTitle of ['', 'Customer Quote', 'Build Confirmation', 'Build Summary']) {
+    const view = harness({ signature: true, jobTitle });
+    const api = view.window.KLABS_INVOICE_PDF;
+    assert.match(api.signatureMarkup(), /href="https:\/\/studio\.klabs\.co\.nz".*src="assets\/logo\.svg".*Powered by K-Labs Studio/);
+    await view.prepare();
+    await api.share(view.documentNode);
+    const file = view.shares[0].files[0];
+    const raw = Buffer.from(await file.arrayBuffer()).toString('latin1');
+    const def = view.definition();
+    assert.equal(def.footer.columns[1].svg, source('assets/logo.svg'));
+    assert.equal(def.footer.columns[2].text, 'Powered by K-Labs Studio');
+    assert.match(raw, /\/URI \(https:\/\/studio\.klabs\.co\.nz\)/);
+    assert.equal([...raw.matchAll(/\/Type \/Page\b/g)].length, 1);
+    assert.equal(file.name, jobTitle ? jobTitle.replaceAll(' ', '-') + '.pdf' : 'Invoice-INV-1042.pdf');
+    if (jobTitle) {
+      assert.match(JSON.stringify(def.content), /Example Rods.*115.00 NZD.*Customer-safe notes/);
+    }
+  }
 });

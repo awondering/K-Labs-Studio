@@ -10,7 +10,7 @@ const source = fs.readFileSync(path.join(root, 'js/ui.js'), 'utf8');
 const start = source.indexOf('function invoiceDocumentMarkup(');
 const end = source.indexOf('\nfunction ', start + 1);
 const printStart = source.indexOf('function printInvoicePreview(');
-const printEnd = source.indexOf('\nfunction ', printStart + 1);
+const printEnd = source.indexOf('\nfunction ensureViewQuoteSheet(', printStart);
 const context = { roundMoney: n => Math.round(n * 100) / 100, numberOrZero: n => Number(n) || 0,
   localDateInputValue: () => '2026-11-15', escapeHtml: s => String(s).replace(/&/g, '&amp;')
     .replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;') };

@@ -34,10 +34,10 @@ test('the upload control is Safari-safe: a rendered file input over the button, 
   assert.doesNotMatch(read('css','studio.css'),/settings-business-logo__pick input\[type="file"\]\{[^}]*display:\s*none/);
 });
 
-test('no customer-document path falls back to K-Labs identity or fetches the shared logo',()=>{
+test('the Studio credit is separate from the issuing business identity',()=>{
   assert.doesNotMatch(ui,/businessProfile\.businessName\)\|\|'K-Labs'/,'no K-Labs name fallback');
-  assert.doesNotMatch(pdf,/fetch\('assets\/logo\.svg'\)/,'the PDF never fetches the shared logo');
-  assert.doesNotMatch(pdf,/'K-LABS STUDIO'/,'no hard-coded software attribution in the PDF');
+  assert.match(pdf, /studioLogoPath = 'assets\/logo\.svg'/);
+  assert.match(pdf, /if \(footer\) definition\.footer = footer/);
   const markup=ui.slice(ui.indexOf('function invoiceDocumentMarkup('),ui.indexOf('function invoiceDocumentMarkup(')+3000);
   assert.doesNotMatch(markup,/<img src="assets\/logo\.svg"/,'the invoice header does not hard-code the K-Labs mark');
   assert.match(markup,/brand\.legacy\?/,'the eyebrow exists only for legacy K-Labs invoices');

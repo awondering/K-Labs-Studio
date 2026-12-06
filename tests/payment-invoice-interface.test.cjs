@@ -59,7 +59,7 @@ function harness(){
   context.quoteMaths=()=>context.depositMaths();
   vm.runInContext("let paymentFormBuildKey='';let editingPaymentId='';let pricingSummaryOpen=false;",context);
   for(const name of ['paymentTypeLabel','paymentEntriesMarkup','paymentFormElement','paymentFormHome','placePaymentForm',
-    'newPaymentType','updatePaymentFormTitle','openRecordPaymentForm','invoiceNumberForBuild','invoiceRodDescription','buildInvoiceSnapshot','issuedInvoiceForDisplay','roundMoney','numberOrZero','customerPaymentLabels','customerPaymentStatus','customerTaxName','customerTotalLabel','paidInFullAcknowledgement','invoiceDocumentMarkup','readableInvoiceNumberForJob','invoiceDisplayNumber','issuedInvoiceRecordsForReadableNumber','customerInvoicePreviewMarkup',
+    'newPaymentType','updatePaymentFormTitle','openRecordPaymentForm','invoiceNumberForBuild','invoiceRodDescription','buildInvoiceSnapshot','issuedInvoiceForDisplay','roundMoney','numberOrZero','customerPaymentLabels','customerPaymentStatus','customerTaxName','customerTotalLabel','paidInFullAcknowledgement','invoiceDocumentMarkup','readableInvoiceNumberForJob','invoiceDisplayNumber','issuedInvoiceRecordsForReadableNumber','customerInvoicePreviewMarkup','printCustomerDocument',
     'closeBalanceReceivedForm','updatePaymentBlock','syncPricingLayoutState','normalizeJobType','normalizeJobKind','isComponentsJob','quotePricePending','blockedByPendingPricing'])vm.runInContext(extract(name),context);
   return {context,elements,quote};
 }
@@ -186,7 +186,7 @@ test('issued preview, print and standalone PDF source retain issued delivery, ta
   let printed=false,focusRestored=false,afterPrint;
   frame.contentWindow={document:{querySelector(selector){return selector.startsWith('link')?{sheet:{}}:{complete:true,naturalWidth:128};}},
     addEventListener(name,fn){afterPrint=fn;},focus(){},print(){printed=true;}};
-  const sheet={hidden:false,querySelector(){return {focus(){focusRestored=true;}};}};
+  const sheet={hidden:false,querySelector(){return {getClientRects(){return [{}];},focus(){focusRestored=true;}};}};
   context.$=id=>id==='invoicePreviewBody'?{querySelector(){return {outerHTML:markup,querySelector(){return null;},getAttribute(name){return name==='data-invoice-issued'?'true':quote.issuedInvoice.number;}};}}:id==='invoicePreviewSheet'?sheet:null;
   context.document={
     baseURI:'https://example.test/studio/',

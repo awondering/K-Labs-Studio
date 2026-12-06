@@ -142,7 +142,8 @@ test('Q7: PDF file name and print title use the readable number; drafts and old 
   assert.equal(name('', true, false), 'Payment-Statement.pdf');
   assert.equal(name('', false, true), 'Draft-Invoice.pdf');
   assert.equal(name('../x y', false, false), 'Invoice.pdf', 'unsafe file names ignored');
-  assert.match(extract('printInvoicePreview'), /<title>\$\{escapeHtml\(\/\^\[A-Za-z0-9-\]\+\$\/\.test\(documentNode\.getAttribute\('data-invoice-file'\)/);
+  assert.match(extract('printInvoicePreview'), /printCustomerDocument\(documentNode, \/\^\[A-Za-z0-9-\]\+\$\/\.test\(name\)\?name/);
+  assert.match(extract('printCustomerDocument'), /<title>\$\{escapeHtml\(title\)\}<\/title>/);
 });
 
 test('Q7: sync conflict summary shows the readable number, else the original', () => {
