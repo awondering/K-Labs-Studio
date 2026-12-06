@@ -751,7 +751,7 @@ document.addEventListener("DOMContentLoaded", () => {
       || control.closest("[data-current-build-action], [data-more-document], #currentBuildActionsMenu")
       || /\b(invoice|statement|documents?|pdf|share|download|issue|payment|deposit|generate|template)\b/i.test(label));
     const blockedDemo = demo && (
-      control.closest("#settingsAccountCard, #settingsRecoveryCard, #settingsAdminEntry, #adminAccessScreen, #buildSyncNotice, #retryFinancialBtn")
+      control.closest("#settingsAccountCard, #settingsRecoveryCard, #settingsAdminEntry, #adminAccessScreen, #adminBuilderScreen, #buildSyncNotice, #retryFinancialBtn")
       || control.matches(".layout-control-card__button, .component-quantity__step, [data-spiral-angle-action]")
       || /\b(log ?out|sign ?out|sync|admin|upload|logo|increase|decrease|e-?mail|print|export|send)\b/i.test(label));
     // Q18 2A/2B: the demonstration director (never a person: the visitor's own taps are not trusted to reach Studio at

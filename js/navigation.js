@@ -6,8 +6,8 @@ function hasScreen(id){
 	return !!document.getElementById(id);
 }
 
-function safeGoScreen(id){
-	goScreen(hasScreen(id)?id:'homeScreen');
+function safeGoScreen(id, options){
+	goScreen(hasScreen(id)?id:'homeScreen',options);
 }
 
 function activeNavTargetForScreen(screenId){

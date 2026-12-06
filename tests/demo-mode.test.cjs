@@ -307,10 +307,10 @@ test('Q18: demo page wiring - no Supabase client, no sign-in restore, no service
 });
 
 test('Q18: account, sign-out, sync, recovery export, administration and customer documents are not part of the demonstration', () => {
-  for (const id of ['settingsAccountCard', 'settingsRecoveryCard', 'settingsAdminEntry', 'adminAccessScreen', 'buildSyncNotice', 'componentSyncStatusLine', 'readOnlyAccessNotice']) {
+  for (const id of ['settingsAccountCard', 'settingsRecoveryCard', 'settingsAdminEntry', 'adminAccessScreen', 'adminBuilderScreen', 'buildSyncNotice', 'componentSyncStatusLine', 'readOnlyAccessNotice']) {
     assert.match(css, new RegExp(`html\\.klabs-demo #${id}[,\\s]`), id);
   }
-  assert.match(clientSource, /#settingsAccountCard, #settingsRecoveryCard, #settingsAdminEntry, #adminAccessScreen, #buildSyncNotice/);
+  assert.match(clientSource, /#settingsAccountCard, #settingsRecoveryCard, #settingsAdminEntry, #adminAccessScreen, #adminBuilderScreen, #buildSyncNotice/);
   assert.match(clientSource, /log \?out\|sign \?out\|sync\|admin\|upload\|logo\|increase\|decrease\|e-\?mail\|print\|export\|send/);
   assert.match(clientSource, /const blockedOffline = \(offlineSession \|\| demo\) && \(/, 'customer documents blocked as when offline');
   // The demonstration is editable (for the director), so these controls are blocked in Demo Mode whether or not the

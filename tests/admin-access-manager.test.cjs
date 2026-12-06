@@ -15,8 +15,9 @@ const administrationMigration=fs.readFileSync(path.join(root,'supabase/migration
 const allAccountsMigration=fs.readFileSync(path.join(root,'supabase/migrations/20261110000003_owner_admin_all_accounts.sql'),'utf8');
 const entitlementMigrationForTests=fs.readFileSync(path.join(root,'supabase/migrations/20261110000000_account_entitlements.sql'),'utf8');
 const panel=fs.readFileSync(path.join(root,'js','admin-panel.js'),'utf8');
+const navigation=fs.readFileSync(path.join(root,'js','navigation.js'),'utf8');
 
-function adminHarness(isOwner, initialBuilder){
+function adminHarness(isOwner, initialBuilder, extraBuilders=[]){
   const elements=new Map();
   const calls=[];
   const confirmations=[];
@@ -40,6 +41,8 @@ function adminHarness(isOwner, initialBuilder){
       tagName:tagName.toUpperCase(),children:[],dataset:{},listeners:{},attributes:{},hidden:false,
       value:'',textContent:'',disabled:false,className:'',
       setAttribute(name,value){this.attributes[name]=value;},
+      focus(){document.activeElement=this;},
+      classList:{toggle(name,value){this[name]=value;}},
       addEventListener(name,fn){this.listeners[name]=fn;},
       append(...items){this.children.push(...items);},
       appendChild(item){this.children.push(item);},
@@ -54,11 +57,18 @@ function adminHarness(isOwner, initialBuilder){
   }
   const document={
     getElementById(id){
-      if(!elements.has(id))elements.set(id,makeElement());
+      if(!elements.has(id))elements.set(id,{...makeElement(),id});
       return elements.get(id);
     },
     createElement:tag=>makeElement(tag),
-    querySelector:()=>null
+    querySelector(selector){
+      return selector==='.screen.active' ? this.querySelectorAll('.screen').find(item=>item.classList.active) : null;
+    },
+    querySelectorAll(selector){
+      return selector==='.screen' ? ['settingsScreen','adminAccessScreen','adminBuilderScreen'].map(id=>this.getElementById(id)) : [];
+    },
+    addEventListener(){},
+    body:{classList:{toggle(){}}}
   };
   const statusOption=document.createElement('button');
   statusOption.dataset.adminStatus='expired';
@@ -67,7 +77,7 @@ function adminHarness(isOwner, initialBuilder){
   let notifications=[];
   const window={
     confirm(message){confirmations.push(message);return true;},
-    KLABS_NAV:{goScreen(){}},
+    scrollY:0,
     KLABS_SUPABASE_CLIENT:{
       // Q45: the owner-admin Edge Function, as tests/q45-access-email.test.cjs exercises it: saves, then emails.
       functions:{async invoke(name,{body}){
@@ -93,7 +103,12 @@ function adminHarness(isOwner, initialBuilder){
       async rpc(name,args){
         calls.push({name,args});
         if(name==='klabs_is_owner')return {data:owner,error:null};
-        if(name==='admin_list_builders')return {data:[{...builder}],error:null};
+        if(name==='admin_list_builders'){
+          const data=[builder,...extraBuilders].filter(item=>
+            (!args?.p_search || item.email.includes(args.p_search)) &&
+            (!args?.p_status || args.p_status==='all' || item.access_state===args.p_status));
+          return {data:data.slice(args.p_offset,args.p_offset+args.p_limit).map(item=>({...item})),error:null};
+        }
         if(name==='admin_preview_complimentary_duration'){
           const starts_at='2026-11-30T00:00:00Z';
           const expires_at=new Date(Date.parse(starts_at)+args.p_days*86400000).toISOString();
@@ -120,7 +135,8 @@ function adminHarness(isOwner, initialBuilder){
       }
     }
   };
-  vm.runInNewContext(panel,{window,document,Intl,Date,Promise,Error,String,Number,Event,console});
+  vm.runInNewContext(navigation+'\n'+panel,{window,document,Intl,Date,Promise,Error,String,Number,Event,console,
+    scrollTo:(_x,y)=>{window.scrollY=y;},requestAnimationFrame:fn=>fn()});
   return {window,document,elements,calls,confirmations,setOwner(value){owner=value;},setBuilder(value){builder=value;}};
 }
 
@@ -191,7 +207,7 @@ test('the Access Manager exposes entitlement dates and billing limitations witho
   assert.match(css,/@media \(max-width:520px\)[\s\S]*?\.admin-access-toolbar/);
   assert.match(css,/min-height:44px/);
   assert.match(css,/#adminAccessScreen\.active~#offlineReadyStatus\s*\{\s*display:none;\s*\}/);
-  assert.match(worker,/const APP_SHELL_VERSION='build148-v362';/);
+  assert.match(worker,/const APP_SHELL_VERSION='build148-v363';/);
 });
 
 test('browser code never uses an email or client-supplied role as administrator authority',()=>{
@@ -600,4 +616,56 @@ test('Invite Builder requires only email in the browser and keeps its separate a
   for (const id of ['adminInviteName', 'adminInviteCountry', 'adminInviteReason', 'adminInviteBtn']) {
     assert.ok(form.includes(`id="${id}"`));
   }
+});
+
+
+test('builder detail opens at the top and Back restores a small or paginated filtered register', async () => {
+  for (const count of [1, 137]) {
+    const builder={builder_user_id:'target',email:'target@example.invalid',access_state:'trial_eligible',can_manage_complimentary:true};
+    const others=Array.from({length:count-1},(_,i)=>({...builder,builder_user_id:`builder-${i}`,email:`builder-${i}@example.invalid`}));
+    const h=adminHarness(true,builder,others);
+    const get=id=>h.document.getElementById(id);
+    await h.window.KLABS_ADMIN_ACCESS.onAuthStateChanged({user:{id:'owner-user'}});
+    get('adminBuilderSearch').value='example.invalid';
+    get('adminBuilderStatusFilter').value='trial_eligible';
+    await h.window.KLABS_ADMIN_ACCESS.open();
+    while (!get('adminLoadMoreBtn').hidden) await get('adminLoadMoreBtn').listeners.click();
+    const list=get('adminBuilderList');
+    assert.equal(list.children.length,count);
+    const row=list.children.at(-1).children[0];
+    const listCalls=h.calls.length;
+    h.window.scrollY=count===1?155:5300;
+    await row.listeners.click();
+    assert.equal(h.document.querySelector('.screen.active').id,'adminBuilderScreen');
+    assert.equal(h.window.scrollY,0);
+    assert.equal(h.document.activeElement.id,'adminBuilderEmail');
+    get('adminBackToBuildersBtn').listeners.click();
+    assert.equal(h.document.querySelector('.screen.active').id,'adminAccessScreen');
+    assert.equal(h.window.scrollY,count===1?155:5300);
+    assert.equal(h.document.activeElement,row);
+    assert.equal(list.children.length,count);
+    assert.equal(get('adminBuilderSearch').value,'example.invalid');
+    assert.equal(get('adminBuilderStatusFilter').value,'trial_eligible');
+    assert.ok(h.calls.slice(listCalls).every(call=>call.name!=='admin_list_builders'));
+    await row.listeners.click();
+    assert.equal(h.window.scrollY,0);
+  }
+});
+
+test('an access change refreshes detail when the builder leaves the register filter', async () => {
+  const h=adminHarness(true);
+  const get=id=>h.document.getElementById(id);
+  await h.window.KLABS_ADMIN_ACCESS.onAuthStateChanged({user:{id:'owner-user'}});
+  get('adminBuilderStatusFilter').value='trial_eligible';
+  await h.window.KLABS_ADMIN_ACCESS.open();
+  await get('adminBuilderList').children[0].children[0].listeners.click();
+  get('adminComplimentaryDuration').value='none';
+  get('adminComplimentaryReason').value='Approved workshop grant';
+  await get('adminGrantComplimentaryBtn').listeners.click({currentTarget:get('adminGrantComplimentaryBtn')});
+  assert.equal(h.document.querySelector('.screen.active').id,'adminBuilderScreen');
+  assert.equal(get('adminBuilderStatus').textContent,'Complimentary');
+  assert.equal(get('adminBuilderList').children.length,0);
+  get('adminBackToBuildersBtn').listeners.click();
+  assert.equal(get('adminBuilderStatusFilter').value,'trial_eligible');
+  assert.equal(h.document.activeElement.id,'adminBuilderSearch');
 });

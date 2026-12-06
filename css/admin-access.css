@@ -1,6 +1,7 @@
 /* Owner-only access administration. */
 .settings-admin-entry[hidden],
 #adminAccessScreen[hidden],
+#adminBuilderScreen[hidden],
 #adminBuilderDetail[hidden],
 .admin-action-card[hidden],
 .admin-action-card label[hidden],
@@ -28,6 +29,7 @@
   margin:0 auto;
   padding-bottom:calc(120px + var(--safe-bottom));
 }
+#adminBuilderScreen.active~#offlineReadyStatus,
 #adminAccessScreen.active~#offlineReadyStatus{
   display:none;
 }
@@ -466,7 +468,7 @@
   overflow-wrap:anywhere;
 }
 @media (min-width:761px){
-  .app-shell:has(#adminAccessScreen.active){
+  .app-shell:has(:is(#adminAccessScreen,#adminBuilderScreen).active){
     width:min(100%,1080px);
   }
   .admin-builder-list{
