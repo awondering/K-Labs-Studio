@@ -21,7 +21,7 @@
      a blank Total Price, old payment buttons). If Studio's code is not this release, clear the cached files and reload
      once; if that does not help, say so plainly instead of showing a half-working screen. */
   (function () {
-    var BUILD = 'build148-v368';
+    var BUILD = 'build148-v369';
     window.KLABS_SHELL_BUILD = BUILD;
     function notice(text) {
       var show = function () {
@@ -1557,12 +1557,12 @@
           <h3>Access actions</h3>
           <p id="adminChangeStatus" class="admin-access-status admin-result-status" role="status" aria-live="polite"></p>
           <div class="admin-action-buttons">
-            <button id="adminGrantComplimentaryBtn" data-admin-action="complimentary" class="admin-action-primary" type="button" hidden>Grant Access</button>
+            <button id="adminGrantComplimentaryBtn" data-admin-action="complimentary" class="ghost-action" type="button" hidden>Grant Access</button>
             <button id="adminExtendTrialBtn" data-admin-action="trial" class="ghost-action" type="button" hidden>Change Expiry</button>
-            <button id="adminRevokeComplimentaryBtn" data-admin-action="revoke" class="admin-action-danger" type="button" hidden>Revoke Access</button>
-            <button id="adminBlockBtn" data-admin-action="block" class="admin-action-danger" type="button" hidden>Block Builder</button>
+            <button id="adminRevokeComplimentaryBtn" data-admin-action="revoke" class="ghost-action component-sheet__danger" type="button" hidden>Revoke Access</button>
+            <button id="adminBlockBtn" data-admin-action="block" class="ghost-action component-sheet__danger" type="button" hidden>Block Builder</button>
             <button id="adminUnblockBtn" data-admin-action="unblock" class="ghost-action" type="button" hidden>Unblock Builder</button>
-            <button id="adminDeleteBtn" data-admin-action="delete" class="admin-action-danger" type="button" hidden>Delete Builder</button>
+            <button id="adminDeleteBtn" data-admin-action="delete" class="ghost-action component-sheet__danger" type="button" hidden>Delete Builder</button>
             <button id="adminAccessHistoryBtn" class="ghost-action" type="button" aria-expanded="false" aria-controls="adminAccessHistory">Access History</button>
             <button id="adminEmailHistoryBtn" class="ghost-action" type="button" aria-expanded="false" aria-controls="adminEmailHistory">Email History</button>
           </div>
@@ -1615,7 +1615,7 @@
             <p id="adminActionFeedback" class="admin-access-status" role="status" aria-live="polite"></p>
             <div class="admin-action-buttons">
               <button id="adminActionCancel" class="ghost-action" type="button">Cancel</button>
-              <button id="adminActionSubmit" class="admin-action-primary" type="submit">Confirm</button>
+              <button id="adminActionSubmit" class="primary-action" type="submit">Confirm</button>
             </div>
           </form>
         </dialog>
@@ -1661,7 +1661,7 @@
       </div>
     </div>
   </section>
-  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v368" hidden>
+  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v369" hidden>
     <div class="demo-dock__bar" role="status">
       <strong class="demo-dock__tag">DEMO</strong>
       <span id="demoModeMessage" class="demo-dock__message">Fictional records stay in the demo.</span>

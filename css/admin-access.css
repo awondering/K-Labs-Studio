@@ -429,41 +429,7 @@
   min-height:64px;
   resize:vertical;
 }
-.admin-action-primary,
-.admin-action-danger{
-  min-height:48px;
-  padding:9px 12px;
-  border:1px solid rgba(172,88,96,.34);
-  border-radius:7px;
-  background:linear-gradient(180deg,#573238,var(--appearance-raised,#342328));
-  color:#f0e5e0;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:.08em;
-  line-height:1.35;
-  cursor:pointer;
-}
-.admin-action-card--delete{
-  border-color:rgba(183,75,81,.24);
-  background:linear-gradient(150deg,var(--appearance-panel,rgba(36,16,19,.58)),var(--appearance-panel,rgba(4,6,7,.55)));
-}
-.admin-action-danger--strong{
-  border-color:rgba(183,75,81,.58);
-  background:linear-gradient(180deg,#491d22,var(--appearance-panel,#2c1417));
-  color:#f1d0d0;
-}
-.admin-action-danger{
-  border-color:rgba(183,75,81,.32);
-  background:linear-gradient(180deg,var(--appearance-raised,#321b1e),var(--appearance-panel,#211315));
-  color:var(--appearance-accent,#dfb2b3);
-}
-.admin-action-card .ghost-action{
-  min-height:48px;
-  font-size:10px;
-}
-.admin-action-primary:disabled,
-.admin-action-danger:disabled,
-.admin-action-card button:disabled{
+.admin-action-dialog button:disabled{
   opacity:.55;
   cursor:wait;
 }
@@ -541,32 +507,21 @@
   flex-wrap:wrap;
   gap:var(--ds-space-3);
 }
-.admin-action-buttons button {
-  min-height:48px;
-  padding:9px 12px;
-  border-radius:7px;
-  font-size:10px;
-}
 .admin-action-buttons button[hidden] { display:none; }
 .admin-invite-disclosure > summary::-webkit-details-marker { display:none; }
 .admin-audit-section[hidden] { display:none; }
 
 #adminManageAccess > .admin-action-buttons {
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(126px,1fr));
-  width:100%;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-auto-rows:minmax(44px,1fr);
 }
-#adminManageAccess > .admin-action-buttons > button {
-  box-sizing:border-box;
-  min-width:0;
-  height:48px;
-  padding-inline:var(--ds-space-3);
-  border-radius:var(--ds-radius-sm);
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:.08em;
-  line-height:1.35;
-  text-transform:uppercase;
+@media (min-width:761px) {
+  #adminManageAccess > .admin-action-buttons {
+    grid-template-columns:none;
+    grid-auto-flow:column;
+    grid-auto-columns:minmax(0,1fr);
+  }
 }
 .admin-action-dialog {
   box-sizing:border-box;
@@ -590,9 +545,6 @@
 .admin-manage-access .admin-access-status:empty { display:none; }
 
 @media (max-width:520px) {
-  #adminManageAccess > .admin-action-buttons {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
   .admin-builder-detail > .admin-audit-section {
     margin-block-start:calc(-1 * var(--ds-space-2));
     gap:var(--ds-space-1);
