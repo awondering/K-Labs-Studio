@@ -8,11 +8,37 @@
 
   const studioLogoPath = 'assets/logo.svg';
   const studioUrl = 'https://studio.klabs.co.nz';
-  const studioCredit = 'Powered by K-Labs Studio';
   let studioLogo;
 
   function signatureMarkup() {
-    return `<a class="customer-document-signature" href="${studioUrl}" target="_blank" rel="noopener noreferrer"><img src="${studioLogoPath}" width="12" height="12" alt="">${studioCredit}</a>`;
+    return `<a class="customer-document-signature" href="${studioUrl}" target="_blank" rel="noopener noreferrer"><img src="${studioLogoPath}" width="18" height="18" alt=""><span>Powered by <strong>K-Labs Studio</strong></span></a>`;
+  }
+
+  function businessLinesMarkup(lines, profile, escape) {
+    const postalFields = ['addressLine1', 'addressLine2', 'cityTown', 'postcode', 'country'];
+    const postal = new Set(postalFields.map((key) => String(profile?.[key] || '').trim()).filter(Boolean));
+    const address = lines.filter((line) => postal.has(line));
+    const contact = lines.filter((line) => !postal.has(line));
+    return [contact, address].filter((group) => group.length).map((group) =>
+      `<div class="customer-document-business-lines">${group.map((line) => `<span>${escape(line)}</span>`).join('')}</div>`).join('');
+  }
+
+  function businessFooterContent(footer) {
+    const groups = Array.from(footer.querySelectorAll('.customer-document-business-lines'), (group) => ({
+      width: 215,
+      stack: Array.from(group.querySelectorAll('span'), (line) =>
+        textNode(line.textContent.trim(), { fontSize: 9, color: '#635e5b' }, 215))
+    }));
+    const name = footer.querySelector('strong')?.textContent.trim();
+    if (!name && !groups.length) return [];
+    return [{
+      unbreakable: true,
+      stack: [
+        ...(name ? [textNode(name, { bold: true, fontSize: 9, margin: [0, 0, 0, 3] }, 490)] : []),
+        ...(groups.length ? [{ columns: groups, columnGap: 24 }] : [])
+      ],
+      margin: [0, 9, 0, 0]
+    }];
   }
 
   async function signatureFooter(node) {
@@ -28,14 +54,17 @@
       });
     }
     const svg = await studioLogo;
-    return {
+    return (page, pageCount) => page === pageCount ? {
       columns: [
         { width: '*', text: '' },
-        ...(svg ? [{ svg, width: 9, margin: [0, 0, 4, 0] }] : []),
-        { width: 'auto', text: studioCredit, link: studioUrl, decoration: 'underline', color: '#635e5b', fontSize: 8, margin: [0, 1, 0, 0] }
+        ...(svg ? [{ svg, width: 13.5, margin: [0, 0, 5, 0] }] : []),
+        { width: 'auto', text: [
+          { text: 'Powered by ', link: studioUrl },
+          { text: 'K-Labs Studio', bold: true, link: studioUrl }
+        ], color: '#635e5b', fontSize: 8, margin: [0, 2, 0, 0] }
       ],
       margin: [45, 12, 45, 0]
-    };
+    } : null;
   }
 
   function isStandaloneIOS() {
@@ -144,10 +173,14 @@
       ], columnGap: 6, margin: [0, 0, 0, 5]
     }));
     const description = node.querySelector('.invoice-document__description');
-    const financial = Array.from(node.querySelectorAll('.invoice-document__amount-row'), (row) => [
-      text(requireText(row, 'dt'), { bold: row.classList.contains('invoice-document__balance') }, 185),
-      text(requireText(row, 'dd'), { alignment: 'right', bold: row.classList.contains('invoice-document__balance') }, 100)
-    ]);
+    const financial = Array.from(node.querySelectorAll('.invoice-document__amount-row'), (row) => {
+      const balance = row.classList.contains('invoice-document__balance');
+      const bold = balance || row.classList.contains('invoice-document__total');
+      const amount = requireText(row, 'dd');
+      const color = balance && amount ? '#861e2a' : '#242323';
+      return [text(requireText(row, 'dt'), { bold, color }, 185),
+        text(amount, { alignment: 'right', bold, color }, 100)];
+    });
     if (!financial.length) throw new Error('The invoice totals are missing.');
     const paymentRows = Array.from(node.querySelectorAll('.invoice-document__payments tr'), (row) =>
       Array.from(row.querySelectorAll('th,td'), (cell, index) =>
@@ -170,23 +203,24 @@
     content.push({ columns: [
       { width: 225, stack: [label('Bill to'), ...address] },
       { width: '*', stack: metadata }
-    ], columnGap: 30, margin: [0, 20, 0, 0] });
+    ], columnGap: 24, margin: [0, 14, 0, 0] });
     if (description) {
       const paragraphs = Array.from(description.querySelectorAll('p'), (p) =>
         text(p.textContent.trim(), { fontSize: p.classList.contains('invoice-document__detail') ? 9.5 : 12, margin: [0, 5, 0, 0] }));
-      content.push({ stack: [label('Description'), ...paragraphs], margin: [0, 20, 0, 0] });
+      const parts = Array.from(description.querySelectorAll('.customer-document-components li'));
+      if (parts.length) paragraphs.push(label('Components'), ...parts.map((part) =>
+        text(part.textContent.trim(), { fontSize: 9, margin: [0, 2, 0, 0] })));
+      content.push({ stack: [label('Description'), ...paragraphs], margin: [0, 12, 0, 0] });
     }
     content.push(
-      { columns: [{ width: '*', text: '' }, { width: 290, stack: [label('Summary'),
+      { unbreakable: true, columns: [{ width: '*', text: '' }, { width: 290, stack: [label('Summary'),
         { table: { widths: ['*', 100], body: financial }, layout: 'noBorders', margin: [0, 5, 0, 0] }] }],
       margin: [0, 18, 0, 0] },
-      { stack: [label('Payments received'), paymentRows.length
-        ? { table: { headerRows: 1, widths: ['*', '*', 110], body: paymentRows }, layout: 'lightHorizontalLines', margin: [0, 6, 0, 0] }
-        : text(requireText(node, '.invoice-document__empty'), { color: '#77716f', margin: [0, 6, 0, 0] })],
-      margin: [0, 18, 0, 0] },
-      { stack: [text(requireText(footer, 'strong'), { bold: true }, 490),
-        ...Array.from(footer.querySelectorAll('span'), (span) => text(span.textContent.trim(), { fontSize: 9, color: '#635e5b' }))],
-      margin: [0, 20, 0, 0] }
+      ...(paymentRows.length ? [{
+        stack: [label('Payments received'), { table: { headerRows: 1, keepWithHeaderRows: 1, widths: ['*', '*', 110], body: paymentRows }, layout: 'lightHorizontalLines', margin: [0, 5, 0, 0] }],
+        margin: [0, 12, 0, 0]
+      }] : []),
+      ...businessFooterContent(footer)
     );
     return { pageSize: 'A4', pageMargins: [51, 45, 51, 45], defaultStyle: { font: 'Roboto', fontSize: 10 }, content };
   }
@@ -231,22 +265,46 @@
   }
 
   function jobDocumentDefinition(node, logo, title) {
+    const header = node.querySelector('.invoice-document__header');
+    const details = node.querySelector('.invoice-document__details');
     const business = node.querySelector('.view-quote__business');
+    const footer = node.querySelector('.customer-document-business-footer');
     const businessLines = Array.from(business?.querySelectorAll('strong, span') || [], (line) =>
       textNode(line.textContent.trim(), { bold: line.tagName === 'STRONG', fontSize: line.tagName === 'STRONG' ? 14 : 9 }, 300));
     const heading = { text: title, fontSize: 20, alignment: 'right', width: 170 };
     const brand = logo?.svg ? { svg: logo.svg, width: 29 } : logo?.image ? { image: logo.image, fit: [100, 35] } : null;
+    const businessIdentity = brand
+      ? { columns: [brand, { width: '*', stack: businessLines, margin: [9, 4, 0, 0] }] }
+      : { stack: businessLines };
     const content = [
-      { columns: [{ width: '*', stack: [...(brand ? [brand] : []), ...businessLines] }, heading], margin: [0, 0, 0, 12] },
+      { columns: [{ width: '*', ...businessIdentity }, heading], margin: [0, 0, 0, 12] },
       { canvas: [{ type: 'line', x1: 0, y1: 0, x2: 493, y2: 0, lineWidth: 1.5, lineColor: '#861e2a' }], margin: [0, 0, 0, 8] }
     ];
+    if (details) {
+      const address = Array.from(details.querySelectorAll('.invoice-document__address p'), (line, index) =>
+        textNode(line.textContent.trim(), { bold: index === 0 }, 215));
+      const metadata = Array.from(details.querySelectorAll('.invoice-document__metadata div'), (row) => ({
+        columns: [
+          { width: 107, ...textNode(requireText(row, 'dt'), { color: '#635e5b' }, 107) },
+          { width: '*', ...textNode(requireText(row, 'dd'), { alignment: 'right' }, 150) }
+        ], columnGap: 6, margin: [0, 0, 0, 4]
+      }));
+      content.push({ columns: [
+        { width: 225, stack: [{ text: 'CUSTOMER', fontSize: 8, bold: true, color: '#635e5b' }, ...address] },
+        { width: '*', stack: metadata }
+      ], columnGap: 24, margin: [0, 3, 0, 10] });
+    }
     function addSection(element) {
-      if (element === business || element.matches('.customer-document-signature')) return;
+      if (element === header || element === details || element === business || element === footer || element.matches('.customer-document-signature')) return;
       const children = Array.from(element.children);
       if (children.length === 2 && children[0].tagName === 'SPAN' && children[1].tagName === 'STRONG') {
         content.push({ columns: [
-          { width: 145, ...textNode(children[0].textContent.trim(), { color: '#635e5b' }, 145) },
-          { width: '*', ...textNode(children[1].textContent.trim(), { bold: true }, 335) }
+          { width: 145, ...textNode(children[0].textContent.trim(), {
+            color: element.classList?.contains('view-quote__balance-owing') ? '#861e2a' : '#635e5b'
+          }, 145) },
+          { width: '*', ...textNode(children[1].textContent.trim(), {
+            bold: true, alignment: 'right', color: element.classList?.contains('view-quote__balance-owing') ? '#861e2a' : '#242323'
+          }, 335) }
         ], columnGap: 10, margin: [0, 0, 0, 5] });
       } else if (children.length && element.tagName !== 'P') {
         children.forEach(addSection);
@@ -254,11 +312,19 @@
         // Delivery addresses have explicit line breaks in the preview.
         const value = Array.from(element.childNodes, (child) => child.nodeName === 'BR' ? '\n' : child.textContent).join('').trim();
         if (value) content.push(textNode(value, {
-          bold: element.tagName === 'SPAN', margin: [element.tagName === 'LI' ? 8 : 0, 0, 0, 5]
+          bold: element.tagName === 'SPAN', fontSize: element.tagName === 'LI' ? 9 : 10,
+          margin: [0, 0, 0, element.tagName === 'LI' ? 2 : 5]
         }, 490));
       }
     }
-    Array.from(node.children).forEach(addSection);
+    for (const section of node.children) {
+      const firstRow = content.length;
+      addSection(section);
+      if (section.matches('.view-quote__pricing')) {
+        content.push({ stack: content.splice(firstRow), unbreakable: true, margin: [0, 4, 0, 6] });
+      }
+    }
+    if (footer) content.push(...businessFooterContent(footer));
     return { pageSize: 'A4', pageMargins: [51, 45, 51, 45], defaultStyle: { font: 'Roboto', fontSize: 10 }, content };
   }
 
@@ -353,5 +419,5 @@
     return Promise.resolve('downloaded');
   }
 
-  window.KLABS_INVOICE_PDF = { isStandaloneIOS, signatureMarkup, prepare, share };
+  window.KLABS_INVOICE_PDF = { isStandaloneIOS, signatureMarkup, businessLinesMarkup, prepare, share };
 })();
