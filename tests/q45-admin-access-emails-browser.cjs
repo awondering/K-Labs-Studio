@@ -124,20 +124,23 @@ async function run() {
         await page.click('#settingsOpenAdminBtn');
         await page.waitForSelector('#adminBuilderList .admin-builder-row', { timeout: 15000 });
         await page.click('#adminBuilderList .admin-builder-row');
-        await page.waitForSelector('#adminComplimentaryControls:not([hidden])');
+        await page.waitForSelector('#adminGrantComplimentaryBtn:not([hidden])');
         const empty = await page.textContent('#adminNotificationStatus');
         ck(`${label}: Access emails starts empty`, empty === 'No access emails yet.', empty);
+        await page.click('#adminGrantComplimentaryBtn');
         await page.selectOption('#adminComplimentaryDuration', 'date');
         await page.fill('#adminComplimentaryExpiry', '2026-12-31');
-        await page.fill('#adminComplimentaryReason', 'Synthetic layout check');
-        await page.click('#adminGrantComplimentaryBtn');
+        await page.fill('#adminActionReason', 'Synthetic layout check');
+        const shownExpiry = await page.textContent('#adminActionExpiryPreview');
+        await page.click('#adminActionSubmit');
         await page.waitForFunction(() => /^Access saved\./.test(document.getElementById('adminChangeStatus').textContent), null, { timeout: 15000 });
+        await page.click('#adminEmailHistory > summary');
         await page.waitForSelector('#adminNotificationList li');
         const calls = await page.evaluate(() => window.__q45calls);
         const grant = calls.find((c) => c.action === 'set_complimentary');
         ck(`${label}: Grant goes to the owner-admin server function with the chosen end date, never a direct database change`,
           grant && grant.fn === 'owner-admin' && grant.body.expiresAt === '2026-12-31T10:59:59.999Z' && !calls.some((c) => /admin_set_complimentary_access|admin_revoke_builder_access/.test(c.rpc || '')), grant);
-        ck(`${label}: confirmation shows the exact custom expiry`, confirmations[0]?.includes(grant.body.expiresAt), confirmations);
+        ck(`${label}: confirmation shows the exact custom expiry`, shownExpiry?.includes(grant.body.expiresAt), shownExpiry);
         const v = await page.evaluate(() => {
           const li = document.querySelector('#adminNotificationList li');
           const retry = li.querySelector('.admin-notice__retry');
