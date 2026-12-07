@@ -99,24 +99,48 @@ async function main() {
     }
     const realistic = { ...invoice,
       number: `INV-${'a'.repeat(32)}-${Buffer.from('12345678-1234-1234-1234-123456789012').toString('hex')}`,
-      businessLines: ['K-Labs Studio', '123 Example Road', 'Example Suburb', 'Example City 1234',
-        'New Zealand', 'hello@example.test', 'www.example.test'],
-      customerLines: ['Synthetic Customer', 'Synthetic Company', '123 Example Road', 'Example Suburb',
-        'Example City 1234', 'New Zealand', 'customer@example.test'],
-      payments: [
-        { type: 'deposit', amount: 25, date: '2026-11-10' },
-        { type: 'balance', amount: 20, date: '2026-11-11' },
+      issuedDate: '2026-12-07', currency: 'NZD', total: 1582, delivery: 45,
+      businessName: 'Example Rod Building',
+      businessLines: ['12 Workshop Lane', 'Thames RD6', 'Waikato 3576', 'New Zealand',
+        'kevin@example.test', '+64 21 555 0100', 'GST number 123-456-789'],
+      customerLines: ['Taylor Morgan', 'Taylor Angling Limited', '18 Harbour Road',
+        'Whangārei 0110', 'Northland', 'New Zealand', 'taylor@example.test'],
+      rod: '7 ft 3 in custom spinning rod',
+      rodDetails: ['Blank: CTS Vapor Trail', 'Line: 8–17 lb · Lure: 10–35 g',
+        'Spinning configuration · Finished length 2210 mm'],
+      components: [
+        '1 × CTS Vapor Trail blank, 7 ft 3 in, 8–17 lb, 10–35 g',
+        '1 × Fuji TVS reel seat, size 16, matte black',
+        '1 × Pacific Bay cork grip, 250 mm, 27 mm butt',
+        '1 × Pacific Bay cork foregrip, 65 mm, 25 mm',
+        '1 × Fuji K-Series stripper guide, size 20, stainless frame',
+        '1 × Fuji K-Series reduction guide, size 10, stainless frame',
+        '5 × Fuji K-Series running guides, size 5.5, stainless frame',
+        '1 × Fuji LG tip-top, size 5.5, 2.0 mm tube',
+        '1 × Fuji hook keeper, size 8, black finish',
+        '1 × Winding check, 27 mm, black anodised aluminium',
+        '1 × Custom butt cap, 27 mm, black rubber'
       ],
+      tax: { name: 'GST', rate: 15, amount: 206.35, registration: 'GST number 123-456-789' },
+      payments: [{ type: 'deposit', amount: 582, date: '2026-12-01' }],
     };
     await page.emulateMedia({ media: 'screen' });
     await show(realistic, realistic.payments, false);
+    const realisticText = await page.locator('.invoice-document').innerText();
+    for (const value of [...realistic.components, 'Delivery (included in total)', 'GST (15%)',
+      '1582.00 NZD', '582.00 NZD', '1000.00 NZD', 'Thames RD6', 'taylor@example.test']) {
+      assert.ok(realisticText.includes(value), value);
+    }
+    assert.equal(await page.locator('.customer-document-components').evaluate(element =>
+      getComputedStyle(element).gridTemplateColumns.trim().split(/\s+/).length), 2,
+    'the A4 invoice lays its complete component list in two readable columns');
     await page.emulateMedia({ media: 'print' });
     const realisticPdf = await page.pdf({ printBackground: true, preferCSSPageSize: true });
     assert.equal((realisticPdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length, 1,
-      'A typical detailed invoice including its footer should fit on one A4 page');
+      'the $1,582, eleven-component invoice with delivery, one payment and full business/customer details must fit one A4 page');
     if (process.env.INVOICE_REALISTIC_PDF) fs.writeFileSync(process.env.INVOICE_REALISTIC_PDF, realisticPdf);
     await page.emulateMedia({ media: 'screen' });
-    await show({ ...realistic, number: '', issuedDate: '' }, realistic.payments, false, true);
+    await show({ ...realistic, number: '', issuedDate: '', components: [], rod: '', rodDetails: [] }, realistic.payments, false, true);
     await page.emulateMedia({ media: 'print' });
     const realisticDraftPdf = await page.pdf({ printBackground: true, preferCSSPageSize: true });
     assert.equal((realisticDraftPdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length, 1,

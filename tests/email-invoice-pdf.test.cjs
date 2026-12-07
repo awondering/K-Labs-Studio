@@ -402,8 +402,8 @@ test('the reported $1,582 invoice with eleven components, $582 deposit, balance 
   const view = harness({
     componentCount: components.length, componentDescriptions: components, signature: true,
     customerLines: ['Taylor Morgan', '18 Harbour Road', 'Whangārei 0110', 'Northland', 'New Zealand', 'taylor@example.test'],
-    businessFooterLines: ['orders@example.test', '+64 9 555 0100', 'Waikato, New Zealand'],
-    financialRows: [row('Subtotal', '1375.65 NZD'), row('GST (15%)', '206.35 NZD'),
+    businessFooterLines: ['12 Workshop Lane', 'Thames RD6', 'Waikato 3576', 'New Zealand', 'orders@example.test', '+64 9 555 0100', 'GST number 123-456-789'],
+    financialRows: [row('Delivery (included in total)', '45.00 NZD'), row('Subtotal', '1375.65 NZD'), row('GST (15%)', '206.35 NZD'),
       row('Total including GST', '1582.00 NZD'), row('Payments received', '582.00 NZD'), row('Balance owing', '1000.00 NZD')],
     paymentHistoryRows: [
       { querySelectorAll: () => [cell('Type'), cell('Date'), cell('Amount')] },
