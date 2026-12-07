@@ -164,7 +164,7 @@ async function main(){
     ck('No page errors during the Settings unit checks',errors.length===0,errors);
     await context.close();
     ({context,page,errors}=await boot(browser,base,{width:390,height:844},true));
-    await installBrowserServiceWorker(page,['/kr-guide-layout/index.html','/js/kr-guide-layout-host.js'],'build148-v375');
+    await installBrowserServiceWorker(page,['/kr-guide-layout/index.html','/js/kr-guide-layout-host.js'],'build148-v376');
     ck('Service worker precaches the KR document and host script',true);
     await context.setOffline(true);
     await page.reload({waitUntil:'load',timeout:15000});

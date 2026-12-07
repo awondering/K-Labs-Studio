@@ -40,7 +40,7 @@
  * through the same way inside their frames (ftap, fshow, funtil). Replay and chapters reload ?demo&tour=workshop&chapter=N. */
 (function () {
   "use strict";
-  const DEMO_BUILD = "build148-v375";
+  const DEMO_BUILD = "build148-v376";
   // Milliseconds. key: every typed character; beat: before and after every action, and between chapters; a caption is
   // read for captionBase + captionPerChar per character; scroll: reading down a document; view: the longest wait for a
   // control to come fully into view.
@@ -177,16 +177,16 @@
     { title: "Quote", steps: [
       ["caption", "Open the quote, exactly as Jordan will see it."],
       ["tap", "#viewQuoteBtn"],
-      ["until", "#viewQuoteSheet"],
+      ["until", "#invoicePreviewSheet"],
       ["caption", "Parts, spec, delivery and price, under your name."],
-      ["scroll", "#viewQuoteSheet .component-sheet__body"],
+      ["scroll", "#invoicePreviewSheet .invoice-preview__viewport"],
       ["hold", 2400],
       ["caption", "Marked DEMO here. In Studio it's ready to send."],
     ] },
     { title: "Accepted", steps: [
       ["caption", "Jordan says yes. Confirm the build."],
-      ["tap", "#viewQuoteCloseBtn"],
-      ["untilHidden", "#viewQuoteSheet"],
+      ["tap", "#invoicePreviewSheet .component-sheet__close"],
+      ["untilHidden", "#invoicePreviewSheet"],
       ["tap", "#confirmBuildBtn"],
       ["until", "#confirmSheet"],
       ["tap", "#confirmSheet [data-confirm-action=\"confirm\"]"],
@@ -242,8 +242,8 @@
       ["untilHidden", "#invoicePreviewSheet"],
       ["caption", "And the completed build summary, for your records."],
       ["tap", "#viewQuoteBtn"],
-      ["until", "#viewQuoteSheet"],
-      ["scroll", "#viewQuoteSheet .component-sheet__body"],
+      ["until", "#invoicePreviewSheet"],
+      ["scroll", "#invoicePreviewSheet .invoice-preview__viewport"],
       ["hold", 1400],
     ] },
   ]);
@@ -648,9 +648,9 @@
       ["tap", "#quoteFulfilmentGroup [data-fulfilment-method=collection]"],
       ["untilText", "#quoteDeliverySummary", "Collection"],
       ["tap", "#viewQuoteBtn"],
-      ["until", "#viewQuoteSheet"],
+      ["until", "#invoicePreviewSheet"],
       ["caption", "The quote carries your business details and the VAT total in GBP."],
-      ["scroll", "#viewQuoteSheet .component-sheet__body"],
+      ["scroll", "#invoicePreviewSheet .invoice-preview__viewport"],
       ["hold", 2600],
     ] },
   ]);
