@@ -266,7 +266,7 @@ async function checkPlayback(browser, mobile, [id, name, finished]) {
       assert.equal(await page.locator('#settingsTaxRate').inputValue(), '20');
       assert.equal(await page.locator('#quoteDeliverySummary').textContent(), 'Collection');
       assert.match(await page.locator('#quoteGst').textContent(), /£50\.00/);
-      const quoteSheet = page.locator('#viewQuoteSheet');
+      const quoteSheet = page.locator('#invoicePreviewSheet');
       await quoteSheet.waitFor({ state: 'visible' });
       const quote = await quoteSheet.innerText();
       assert.match(quote, /Harbourline Rodworks/);
