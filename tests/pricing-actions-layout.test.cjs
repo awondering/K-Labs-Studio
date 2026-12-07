@@ -151,6 +151,23 @@ test('Payment totals are visible before the first payment and Record Payment hid
   }
 });
 
+test('a $582 deposit on a $1,582 build remains part-paid with exactly $1,000 owing',()=>{
+  const q=app(job({components:[{category:'Guide',description:'Custom rod build',quantity:1,unitPrice:1582,cost:0}],
+    payments:[{id:'owner-deposit',type:'deposit',amount:582,date:'2026-12-01'}]}),{tax:false});
+  const figures=q.c.depositMaths();
+  assert.equal(figures.total,1582);
+  assert.equal(figures.amountReceived,582);
+  assert.equal(figures.balanceOwing,1000);
+  assert.equal(q.attrs()['data-paid-in-full'],'false');
+  assert.equal(q.el('quotePaymentTotalReceived').textContent,'$582.00 NZD');
+  assert.equal(q.el('quotePaymentBalanceOwing').textContent,'$1000.00 NZD');
+  q.c.openRecordPaymentForm();
+  assert.equal(q.el('quoteBalanceReceivedAmount').value,'1000.00');
+  assert.equal(q.el('quoteRecordPaymentBtn').hidden,false);
+  assert.deepEqual(q.spy.financial,[],'opening the prefilled form does not record its amount');
+  assert.equal(q.c.depositMaths().amountReceived,582);
+});
+
 // ---------- delivery ----------
 test('only Courier reveals shipping costs for builds, repairs and Components',()=>{
   for(const kind of [{jobType:'build'},{jobType:'repair'},{jobKind:'components'}]){

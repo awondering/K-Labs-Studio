@@ -11,7 +11,7 @@ const ui = source('js/ui.js');
 const emailAction = ui.slice(ui.indexOf('function isCustomerEmailAddress('), ui.indexOf('function printInvoicePreview('));
 const pdfScript = source('js/invoice-pdf.js');
 
-function harness({ fileSupport = true, result = 'share', clipboardFails = false, paid = false, signature = false, jobTitle = '', componentCount = 0, userAgent = 'Macintosh' } = {}) {
+function harness({ fileSupport = true, result = 'share', clipboardFails = false, paid = false, signature = false, jobTitle = '', componentCount = 0, componentDescriptions = null, customerLines = null, businessFooterLines = null, financialRows = null, paymentHistoryRows = null, userAgent = 'Macintosh' } = {}) {
   const invoice = { number: 'invoice-original', displayNumber: 'INV-1042', jobReference:'KLABS10009', total: 115 };
   const quote = { issuedInvoice: invoice, quoteNumber:'KLABS10009', buildNumber:'BUILD-909', email: 'buyer+rods@example.test', customerName: 'Synthetic Buyer', payments: [{ amount: 25 }] };
   const block = (textContent) => ({ textContent, classList: { contains: () => false } });
@@ -19,8 +19,10 @@ function harness({ fileSupport = true, result = 'share', clipboardFails = false,
     querySelector: (key) => block(key === 'dt' ? label : value),
     classList: { contains: () => false }
   });
-  const footer = { querySelector: () => block('Example Rods'), querySelectorAll: () => [] };
-  const componentRows = Array.from({length: componentCount}, (_, index) => block(`${index + 1} × ${[
+  const footer = { querySelector: () => block('Example Rods'), querySelectorAll: () => businessFooterLines?.length ? [{
+    querySelectorAll: () => businessFooterLines.map(value => block(value))
+  }] : [] };
+  const componentRows = Array.from({length: componentCount}, (_, index) => block(componentDescriptions?.[index] || `${index + 1} × ${[
     'Fuji K Series guide, size 16', 'SeaGuide running guide, size 5', 'ALPS reel seat, size 17',
     'Cork rear grip, 250 mm', 'Hook keeper'
   ][index % 5]}`));
@@ -53,13 +55,13 @@ function harness({ fileSupport = true, result = 'share', clipboardFails = false,
       '.customer-document-signature': signature ? credit : null
     })[selector],
     querySelectorAll: (selector) => ({
-      '.invoice-document__address p': [block('Synthetic Buyer'), block(quote.email)],
+      '.invoice-document__address p': (customerLines || ['Synthetic Buyer', quote.email]).map(block),
       '.invoice-document__metadata div': [row('Invoice number', invoice.displayNumber),row('K-Labs Reference',quote.quoteNumber)],
-      '.invoice-document__amount-row': [
+      '.invoice-document__amount-row': financialRows || [
         row('Delivery (included in total)', '10.00 NZD'), row('GST (15%)', '15.00 NZD'),
         row('Total including GST', '115.00 NZD'), row('Deposit received', '25.00 NZD'), paid ? row('Paid in full', '') : row('Balance', '90.00 NZD')
       ],
-      '.invoice-document__payments tr': [{ querySelectorAll: () => [
+      '.invoice-document__payments tr': paymentHistoryRows || [{ querySelectorAll: () => [
         block('Payment'), block('Date'), block('Amount')
       ] }, { querySelectorAll: () => [block('Deposit'), block('2026-11-30'), block('25.00 NZD')] }]
     })[selector] || []
@@ -377,17 +379,59 @@ test('all four customer documents embed the canonical vector logo and clickable 
   }
 });
 
-test('a normal invoice with eleven components, customer details, totals and business footer stays on one page', async () => {
-  const view = harness({componentCount:11,signature:true});
+test('the reported $1,582 invoice with eleven components, $582 deposit, balance and footer fits one readable A4 page', async () => {
+  const components = [
+    '1 × CTS Vapor Trail blank, 7 ft 3 in, 8–17 lb, 10–35 g',
+    '1 × Fuji TVS reel seat, size 16, matte black',
+    '1 × Pacific Bay cork grip, 250 mm, 27 mm butt',
+    '1 × Pacific Bay cork foregrip, 65 mm, 25 mm',
+    '1 × Fuji K-Series stripper guide, size 20, stainless frame',
+    '1 × Fuji K-Series reduction guide, size 10, stainless frame',
+    '5 × Fuji K-Series running guides, size 5.5, stainless frame',
+    '1 × Fuji LG tip-top, size 5.5, 2.0 mm tube',
+    '1 × Fuji hook keeper, size 8, black finish',
+    '1 × Winding check, 27 mm, black anodised aluminium',
+    '1 × Custom butt cap, 27 mm, black rubber'
+  ];
+  const row = (label, value) => ({
+    querySelector: key => ({ textContent: key === 'dt' ? label : value, classList: { contains: () => false } }),
+    classList: { contains: () => false }
+  });
+  const cell = textContent => ({ textContent, tagName: 'TD' });
+  const paymentHistory = [{ querySelectorAll: () => [cell('Deposit'), cell('2026-12-01'), cell('582.00 NZD')] }];
+  const view = harness({
+    componentCount: components.length, componentDescriptions: components, signature: true,
+    customerLines: ['Taylor Morgan', '18 Harbour Road', 'Whangārei 0110', 'Northland', 'New Zealand', 'taylor@example.test'],
+    businessFooterLines: ['orders@example.test', '+64 9 555 0100', 'Waikato, New Zealand'],
+    financialRows: [row('Subtotal', '1375.65 NZD'), row('GST (15%)', '206.35 NZD'),
+      row('Total including GST', '1582.00 NZD'), row('Payments received', '582.00 NZD'), row('Balance owing', '1000.00 NZD')],
+    paymentHistoryRows: [
+      { querySelectorAll: () => [cell('Type'), cell('Date'), cell('Amount')] },
+      ...paymentHistory
+    ]
+  });
   await view.prepare();
   await view.savePdf();
   const file = view.shares[0].files[0];
   const raw = Buffer.from(await file.arrayBuffer()).toString('latin1');
+  if (process.env.Q69_SAMPLE_PDF) fs.writeFileSync(process.env.Q69_SAMPLE_PDF, Buffer.from(await file.arrayBuffer()));
   const definition = view.definition();
   const serialized = JSON.stringify(definition);
-  for (const value of ['1 × Fuji K Series guide, size 16','11 × Fuji K Series guide, size 16','Synthetic Buyer','Example Rods','115.00 NZD','90.00 NZD']) {
+  for (const value of [components[0], components[10], 'Taylor Morgan', 'Example Rods', '1582.00 NZD', '582.00 NZD', '1000.00 NZD']) {
     assert.ok(serialized.includes(value), value);
   }
   assert.equal(definition.footer, undefined, 'a repeating footer must not reserve page space');
-  assert.equal([...raw.matchAll(/\/Type \/Page\b/g)].length, 1);
+  assert.equal([...raw.matchAll(/\/Type \/Page\b/g)].length, 1, 'all components, payment history, totals and footer fit one A4 page');
+});
+
+test('genuinely long invoices continue to paginate instead of shrinking or dropping components', async () => {
+  const components = Array.from({ length: 60 }, (_, index) =>
+    `${index + 1} × Custom component ${index + 1}, extended model description, size ${index + 1}, stainless construction and premium finish`);
+  const view = harness({ componentCount: components.length, componentDescriptions: components, signature: true });
+  await view.prepare();
+  await view.savePdf();
+  const raw = Buffer.from(await view.shares[0].files[0].arrayBuffer()).toString('latin1');
+  const serialized = JSON.stringify(view.definition());
+  for (const item of [components[0], components.at(-1)]) assert.ok(serialized.includes(item), item);
+  assert.ok([...raw.matchAll(/\/Type \/Page\b/g)].length > 1, 'long content retains normal A4 pagination');
 });

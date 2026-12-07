@@ -13,7 +13,7 @@ function extract(name){
   const next=source.indexOf('\nfunction ',start+1);
   return source.slice(start,next<0?source.length:next);
 }
-function harness(){
+function harness({total=2500,payments=null}={}){
   const elements={};
   for(const id of ['quoteDepositReceivedStatus','quoteRecordPaymentBtn','quotePaymentFormTitle','quotePaymentRemoveBtn',
     'quotePaymentTotalReceived','quotePaymentBalanceOwing','quotePaymentBalanceLabel','quotePaymentHistory','quotePaymentHistoryDetails',
@@ -23,7 +23,7 @@ function harness(){
       getAttribute(name){return this[name];},contains(){return false;},querySelector(){return null;}};
   }
   const quote={id:'unique-123',buildNumber:'BUILD-902',quoteNumber:'KLABS10009',customerName:'<script>Customer</script>',buildName:'Rod & reel',
-    includeGst:true,payments:[{id:'p1',type:'deposit',amount:1180.75,date:'2026-11-10'},{id:'p2',type:'balance',amount:100,date:'2026-11-12'}]};
+    includeGst:true,payments:payments||[{id:'p1',type:'deposit',amount:1180.75,date:'2026-11-10'},{id:'p2',type:'balance',amount:100,date:'2026-11-12'}]};
   const context=vm.createContext({
     customerIncludedParts:()=>[],customerSafeText:(v)=>String(v==null?'':v),
     quote,elements,businessProfile:{businessName:'K-Labs',gstNumber:'123'},TextEncoder,
@@ -51,7 +51,7 @@ function harness(){
     escapeHtml:value=>String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'),
     depositMaths:()=>{
       const amountReceived=quote.payments.reduce((sum,p)=>sum+p.amount,0);
-      return {total:2500,gst:326.09,taxRate:15,amountReceived,balanceOwing:Math.max(0,2500-amountReceived),
+      return {total,gst:326.09,taxRate:15,amountReceived,balanceOwing:Math.max(0,total-amountReceived),
         depositPayment:quote.payments[0]||null,depositReceivedAmount:quote.payments[0]?.amount||0,
         depositReceivedDate:quote.payments[0]?.date||'',depositEnabled:false,depositOutstanding:false};
     },
@@ -60,9 +60,40 @@ function harness(){
   vm.runInContext("let paymentFormBuildKey='';let editingPaymentId='';let pricingSummaryOpen=false;",context);
   for(const name of ['paymentTypeLabel','paymentEntriesMarkup','paymentFormElement','paymentFormHome','placePaymentForm',
     'newPaymentType','updatePaymentFormTitle','openRecordPaymentForm','invoiceNumberForBuild','invoiceRodDescription','buildInvoiceSnapshot','issuedInvoiceForDisplay','roundMoney','numberOrZero','customerPaymentLabels','customerPaymentStatus','customerTaxName','customerTotalLabel','paidInFullAcknowledgement','invoiceDocumentMarkup','readableInvoiceNumberForJob','invoiceDisplayNumber','issuedInvoiceRecordsForReadableNumber','customerInvoicePreviewMarkup','printCustomerDocument',
-    'closeBalanceReceivedForm','updatePaymentBlock','syncPricingLayoutState','normalizeJobType','normalizeJobKind','isComponentsJob','quotePricePending','blockedByPendingPricing'])vm.runInContext(extract(name),context);
+    'bindPaymentFormControls','closeBalanceReceivedForm','updatePaymentBlock','syncPricingLayoutState','normalizeJobType','normalizeJobKind','isComponentsJob','quotePricePending','blockedByPendingPricing'])vm.runInContext(extract(name),context);
   return {context,elements,quote};
 }
+
+test('payment fields cannot save with Enter; only the explicit Confirm Payment button invokes save',()=>{
+  const {context}=harness();
+  let keydown,click;
+  const form={
+    getAttribute(name){return this[name];},
+    setAttribute(name,value){this[name]=value;},
+    addEventListener(name,fn){if(name==='keydown')keydown=fn;}
+  };
+  const confirm={
+    getAttribute(name){return this[name];},
+    setAttribute(name,value){this[name]=value;},
+    addEventListener(name,fn){if(name==='click')click=fn;}
+  };
+  let writes=0;
+  context.saveBalanceReceived=()=>{writes++;};
+  context.bindPaymentFormControls(form,confirm);
+  for(const field of ['quoteBalanceReceivedAmount','quoteBalanceReceivedDate']){
+    let prevented=false;
+    keydown({key:'Enter',target:{matches:selector=>selector==='input',id:field},preventDefault(){prevented=true;}});
+    assert.equal(prevented,true,`${field} must suppress implicit Enter submission`);
+    assert.equal(writes,0,`${field} Enter must not call payment save`);
+  }
+  let prevented=false;
+  keydown({key:'Tab',target:{matches:()=>true},preventDefault(){prevented=true;}});
+  assert.equal(prevented,false,'other keyboard navigation remains untouched');
+  context.bindPaymentFormControls(form,confirm);
+  assert.equal(writes,0,'binding twice cannot submit a payment');
+  click();
+  assert.equal(writes,1,'only clicking Confirm Payment invokes the saver');
+});
 
 test('payment status displays all received payments and balance without changing records',()=>{
   const {context,elements,quote}=harness();
@@ -120,6 +151,18 @@ test('settled builds show paid in full; tax is omitted when not applicable',()=>
   const preview=context.customerInvoicePreviewMarkup();
   assert.match(preview,/Paid in full/);
   assert.doesNotMatch(preview,/GST/);
+});
+test('a $582 deposit on $1,582 stays PART PAID with $1,000 owing on the customer invoice',()=>{
+  const {context,elements,quote}=harness({total:1582,payments:[{id:'deposit-582',type:'deposit',amount:582,date:'2026-12-01'}]});
+  quote.includeGst=false;
+  context.updatePaymentBlock();
+  const preview=context.customerInvoicePreviewMarkup();
+  assert.equal(elements.quotePaymentTotalReceived.textContent,'$582.00 NZD');
+  assert.equal(elements.quotePaymentBalanceOwing.textContent,'$1000.00 NZD');
+  assert.match(preview,/582\.00 NZD/);
+  assert.match(preview,/1000\.00 NZD/);
+  assert.doesNotMatch(preview,/Paid in full/i);
+  assert.equal(quote.payments.length,1);
 });
 test('switching accounts closes and clears an unsaved balance form',()=>{
   const {context,elements}=harness();

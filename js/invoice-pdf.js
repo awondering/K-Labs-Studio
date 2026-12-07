@@ -167,7 +167,7 @@
     const address = Array.from(node.querySelectorAll('.invoice-document__address p'), (p) => text(p.textContent.trim(), {}, 215));
     const metadata = Array.from(node.querySelectorAll('.invoice-document__metadata div'), (row) => ({
       columns: [
-        { width: 82, ...text(requireText(row, 'dt'), { color: '#77716f' }, 82) },
+        { width: 100, ...text(requireText(row, 'dt'), { color: '#77716f' }, 100) },
         { width: '*', ...text(requireText(row, 'dd'), { alignment: 'right' }, 130) }
       ], columnGap: 6, margin: [0, 0, 0, 5]
     }));
@@ -207,9 +207,28 @@
       const paragraphs = Array.from(description.querySelectorAll('p'), (p) =>
         text(p.textContent.trim(), { fontSize: p.classList.contains('invoice-document__detail') ? 9.5 : 12, margin: [0, 5, 0, 0] }));
       const parts = Array.from(description.querySelectorAll('.customer-document-components li'));
-      if (parts.length) paragraphs.push(label('Components'), ...parts.map((part) =>
-        text(part.textContent.trim(), { fontSize: 9, margin: [0, 2, 0, 0] })));
-      content.push({ stack: [label('Description'), ...paragraphs], margin: [0, 12, 0, 0] });
+      const sections = [label('Description'), ...paragraphs];
+      if (parts.length) {
+        // Pair the complete component list into two reading-order columns. This
+        // uses page width efficiently on ordinary invoices while allowing long
+        // descriptions to wrap naturally inside their own cell.
+        const split = Math.ceil(parts.length / 2);
+        const rows = Array.from({ length: split }, (_, index) => [
+          text(parts[index].textContent.trim(), { fontSize: 9, margin: [0, 0, 0, 3] }, 235),
+          index + split < parts.length
+            ? text(parts[index + split].textContent.trim(), { fontSize: 9, margin: [0, 0, 0, 3] }, 235)
+            : ''
+        ]);
+        sections.push(label('Components'), {
+          table: { widths: ['*', '*'], body: rows },
+          layout: {
+            hLineWidth: () => 0, vLineWidth: () => 0,
+            paddingLeft: () => 0, paddingRight: () => 12,
+            paddingTop: () => 0, paddingBottom: () => 0
+          }
+        });
+      }
+      content.push({ stack: sections, margin: [0, 12, 0, 0] });
     }
     content.push(
       { columns: [{ width: '*', text: '' }, { width: 290, stack: [label('Summary'),
