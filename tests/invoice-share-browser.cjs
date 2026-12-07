@@ -167,7 +167,7 @@ async function main() {
       openInvoicePreview();
     });
     result = await sharedPdf();
-    assert.equal(result.name, 'Draft-Invoice.pdf');
+    assert.equal(result.name, 'KLABS10009-Draft-Invoice.pdf');
     assert.ok(await page.locator('[data-invoice-preview-action="email"]').isHidden());
     assert.equal(result.pages.length, 1);
     assert.match(result.text, /DRAFT.*NOT ISSUED/);

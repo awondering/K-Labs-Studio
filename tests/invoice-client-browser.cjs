@@ -78,7 +78,7 @@ async function main() {
           await sheet.locator('[data-invoice-preview-action="print"]').click();
           await page.waitForFunction(() => window.sharedPDF);
           assert.deepEqual(await page.evaluate(() => [window.sharedPDF.name, window.sharedPDF.header, window.sharedPDF.size > 0]),
-            ['Draft-Invoice.pdf', '%PDF-', true]);
+            ['KLABS10009-Draft-Invoice.pdf', '%PDF-', true]);
         }
         assert.equal(writes, 0);
       } finally { await context.close(); }

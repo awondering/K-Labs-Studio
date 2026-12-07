@@ -917,10 +917,16 @@
             <button id="quoteBuildRenameSave" class="primary-action" type="button">Save</button>
             <button id="quoteBuildRenameCancel" class="ghost-action" type="button">Cancel</button>
           </div>
+          <div id="quoteReferenceEditor" class="studio-component-rename-editor" hidden>
+            <input id="quoteReferenceInput" type="text" aria-label="K-Labs Reference" autocomplete="off" spellcheck="false" />
+            <button id="quoteReferenceSave" class="primary-action" type="button">Save</button>
+            <button id="quoteReferenceCancel" class="ghost-action" type="button">Cancel</button>
+          </div>
           <p id="quoteBuilderOverview" class="quote-builder__overview" hidden>
             <span id="quoteBuilderOverviewStatus" class="saved-build-card__status quote-builder__overview-status">Active</span>
             <span id="quoteBuilderOverviewDue" class="quote-builder__overview-due"></span>
             <span id="quoteBuilderOverviewJobType" class="quote-builder__overview-due"></span>
+            <span id="quoteBuilderOverviewReference" class="quote-builder__overview-due"></span>
           </p>
         </header>
 
@@ -1203,6 +1209,7 @@
                     <button id="currentBuildActionsMenuBtn" class="ghost-action saved-build-card__menu-toggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Build actions">&hellip;</button>
                     <div id="currentBuildActionsMenu" class="saved-build-card__menu workshop-build-actions-menu" role="menu" aria-label="Build actions menu" hidden>
                       <button class="saved-build-card__menu-item" type="button" role="menuitem" data-current-build-action="rename">Rename Build</button>
+                      <button class="saved-build-card__menu-item" type="button" role="menuitem" data-current-build-action="edit-reference">Edit K-Labs Reference</button>
                       <button class="saved-build-card__menu-item" type="button" role="menuitem" data-current-build-action="statement">Payment Statement</button>
                       <button class="saved-build-card__menu-item saved-build-card__menu-item--danger" type="button" role="menuitem" data-current-build-action="delete">Delete Build</button>
                     </div>

@@ -392,7 +392,7 @@
       const draft = !!copy.querySelector('.invoice-document__draft');
       const statement = !jobTitle && requireText(copy, '.invoice-document__heading h3') === 'Payment Statement';
       const file = copy.getAttribute(jobTitle ? 'data-job-document-file' : 'data-invoice-file') || '';
-      const name = !draft && /^[A-Za-z0-9-]+$/.test(file) ? `${file}.pdf` : statement ? 'Payment-Statement.pdf' : draft ? 'Draft-Invoice.pdf' : 'Invoice.pdf';
+      const name = /^[A-Za-z0-9-]+$/.test(file) ? `${file}.pdf` : statement ? 'Payment-Statement.pdf' : draft ? 'Draft-Invoice.pdf' : 'Invoice.pdf';
       let shareFile = null;
       if (typeof File === 'function') {
         try { shareFile = new File([blob], name, { type: 'application/pdf' }); }
