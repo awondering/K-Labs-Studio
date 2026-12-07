@@ -23,18 +23,20 @@
       `<div class="customer-document-business-lines">${group.map((line) => `<span>${escape(line)}</span>`).join('')}</div>`).join('');
   }
 
-  function businessFooterContent(footer) {
+  function businessFooterContent(footer, signature = null) {
     const groups = Array.from(footer.querySelectorAll('.customer-document-business-lines'), (group) => ({
       width: 215,
       stack: Array.from(group.querySelectorAll('span'), (line) =>
         textNode(line.textContent.trim(), { fontSize: 9, color: '#635e5b' }, 215))
     }));
     const name = footer.querySelector('strong')?.textContent.trim();
-    if (!name && !groups.length) return [];
+    if (!name && !groups.length && !signature) return [];
     return [{
+      ...(signature ? { unbreakable: true } : {}),
       stack: [
         ...(name ? [textNode(name, { bold: true, fontSize: 9, margin: [0, 0, 0, 3] }, 490)] : []),
-        ...(groups.length ? [{ columns: groups, columnGap: 24 }] : [])
+        ...(groups.length ? [{ columns: groups, columnGap: 24 }] : []),
+        ...(signature ? [{ ...signature, margin: [0, 8, 0, 0] }] : [])
       ],
       margin: [0, 9, 0, 0]
     }];
@@ -157,7 +159,7 @@
     return { stack: images, margin: options.margin || 0 };
   }
 
-  function documentDefinition(node, logo) {
+  function documentDefinition(node, logo, signature = null) {
     // logo: null (text-only heading), { svg } for the legacy K-Labs vector mark, or { image } for an uploaded raster logo.
     const text = (value, options = {}, width = 490) => textNode(value, options, width);
     const label = (value) => text(value.toUpperCase(), { fontSize: 8, bold: true, color: '#77716f' });
@@ -209,18 +211,16 @@
       const parts = Array.from(description.querySelectorAll('.customer-document-components li'));
       const sections = [label('Description'), ...paragraphs];
       if (parts.length) {
-        // Pair the complete component list into two reading-order columns. This
-        // uses page width efficiently on ordinary invoices while allowing long
-        // descriptions to wrap naturally inside their own cell.
-        const split = Math.ceil(parts.length / 2);
-        const rows = Array.from({ length: split }, (_, index) => [
-          text(parts[index].textContent.trim(), { fontSize: 9, margin: [0, 0, 0, 3] }, 235),
-          index + split < parts.length
-            ? text(parts[index + split].textContent.trim(), { fontSize: 9, margin: [0, 0, 0, 3] }, 235)
+        // Pair consecutive components so reading order continues naturally
+        // across page breaks: left-to-right, then the next row.
+        const rows = Array.from({ length: Math.ceil(parts.length / 2) }, (_, index) => [
+          text(parts[index * 2].textContent.trim(), { fontSize: 9, margin: [0, 0, 0, 3] }, 235),
+          parts[index * 2 + 1]
+            ? text(parts[index * 2 + 1].textContent.trim(), { fontSize: 9, margin: [0, 0, 0, 3] }, 235)
             : ''
         ]);
         sections.push(label('Components'), {
-          table: { widths: ['*', '*'], body: rows },
+          table: { widths: ['*', '*'], body: rows, dontBreakRows: true },
           layout: {
             hLineWidth: () => 0, vLineWidth: () => 0,
             paddingLeft: () => 0, paddingRight: () => 12,
@@ -230,16 +230,19 @@
       }
       content.push({ stack: sections, margin: [0, 12, 0, 0] });
     }
-    content.push(
-      { columns: [{ width: '*', text: '' }, { width: 290, stack: [label('Summary'),
-        { table: { widths: ['*', 100], body: financial }, layout: 'noBorders', margin: [0, 5, 0, 0] }] }],
-      margin: [0, 18, 0, 0] },
-      ...(paymentRows.length ? [{
-        stack: [label('Payments received'), { table: { headerRows: 1, keepWithHeaderRows: 1, widths: ['*', '*', 110], body: paymentRows }, layout: 'lightHorizontalLines', margin: [0, 5, 0, 0] }],
-        margin: [0, 12, 0, 0]
-      }] : []),
-      ...businessFooterContent(footer)
-    );
+    content.push({ columns: [{ width: '*', text: '' }, { width: 290, stack: [label('Summary'),
+      { table: { widths: ['*', 100], body: financial }, layout: 'noBorders', margin: [0, 5, 0, 0] }] }],
+    margin: [0, 18, 0, 0] });
+    const paymentContent = paymentRows.length ? [{
+      stack: [label('Payments received'), { table: { headerRows: 1, keepWithHeaderRows: 1, widths: ['*', '*', 110], body: paymentRows }, layout: 'lightHorizontalLines', margin: [0, 5, 0, 0] }],
+      margin: [0, 12, 0, 0]
+    }] : [];
+    const footerContent = businessFooterContent(footer, signature);
+    if (signature && paymentRows.length > 0 && paymentRows.length <= 5) {
+      // For a short payment history, move the payment block with the business
+      // footer rather than leave a nearly empty final page containing only the footer.
+      content.push({ unbreakable: true, stack: [...paymentContent, ...footerContent] });
+    } else content.push(...paymentContent, ...footerContent);
     return { pageSize: 'A4', pageMargins: [51, 45, 51, 45], defaultStyle: { font: 'Roboto', fontSize: 10 }, content };
   }
 
@@ -350,8 +353,10 @@
     await loadLibraries();
     const [logo, signature] = await Promise.all([documentLogo(node), signatureMarkupForPdf(node)]);
     const jobTitle = node.getAttribute('data-job-document-title');
-    const definition = jobTitle ? jobDocumentDefinition(node, logo, jobTitle) : documentDefinition(node, logo);
-    if (signature) {
+    const definition = jobTitle
+      ? jobDocumentDefinition(node, logo, jobTitle)
+      : documentDefinition(node, logo, signature);
+    if (signature && jobTitle) {
       const content = definition.content;
       content.push({ stack: [signature], margin: [0, 0, 0, 0] });
     }
@@ -375,6 +380,7 @@
   function prepare(node, ...controls) {
     const serial = ++generation;
     const markup = node.outerHTML;
+    if (prepared?.url) URL.revokeObjectURL(prepared.url);
     prepared = null;
     const buttons = controls.filter(Boolean);
     buttons.forEach((button) => { button.disabled = true; });
@@ -392,7 +398,7 @@
         try { shareFile = new File([blob], name, { type: 'application/pdf' }); }
         catch { /* The prepared Blob is still available for download. */ }
       }
-      prepared = { markup, blob, name, file: shareFile };
+      prepared = { markup, blob, name, file: shareFile, url: URL.createObjectURL(blob) };
       buttons.forEach((button) => { button.disabled = false; });
     }).catch((error) => {
       if (serial !== generation) return;
@@ -402,12 +408,58 @@
     });
   }
 
-  function share(node, { downloadOnly = false, nativeOnly = false, title, text } = {}) {
+  function preparedDocument(node) {
     if (!prepared || prepared.markup !== node.outerHTML) {
       throw new Error('The PDF is not ready. Close and reopen the preview.');
     }
     if (prepared.error) throw new Error('The PDF could not be prepared. Close and reopen the preview to try again.', { cause: prepared.error });
-    const { file, blob, name } = prepared;
+    return prepared;
+  }
+
+  function previewUrl(node) {
+    return preparedDocument(node).url;
+  }
+
+  function clear() {
+    generation += 1;
+    if (prepared?.url) URL.revokeObjectURL(prepared.url);
+    prepared = null;
+  }
+
+  function print(node) {
+    const current = preparedDocument(node);
+    const frame = document.createElement('iframe');
+    frame.className = 'invoice-preview__print-frame';
+    frame.setAttribute('aria-hidden', 'true');
+    return new Promise((resolve, reject) => {
+      let timer = window.setTimeout(() => {
+        frame.remove();
+        reject(new Error('The PDF print view did not open. Please try again.'));
+      }, 15000);
+      const fail = (error) => {
+        window.clearTimeout(timer);
+        frame.remove();
+        reject(error);
+      };
+      frame.addEventListener('error', () => fail(new Error('The PDF print view could not be loaded.')), { once: true });
+      frame.addEventListener('load', () => {
+        const target = frame.contentWindow;
+        if (!target) { fail(new Error('Could not open the PDF print view.')); return; }
+        target.addEventListener('afterprint', () => window.setTimeout(() => frame.remove(), 0), { once: true });
+        try {
+          target.focus();
+          target.print();
+          window.clearTimeout(timer);
+          resolve();
+        } catch (error) { fail(error); }
+      }, { once: true });
+      frame.src = current.url;
+      document.body.appendChild(frame);
+    });
+  }
+
+  function share(node, { downloadOnly = false, nativeOnly = false, title, text } = {}) {
+    const { file, blob, name } = preparedDocument(node);
     const shareData = { files: [file], title: title || name, ...(text ? { text } : {}) };
     let shareable = false;
     if (!downloadOnly && file && typeof navigator.share === 'function' && typeof navigator.canShare === 'function') {
@@ -440,5 +492,5 @@
     return Promise.resolve('downloaded');
   }
 
-  window.KLABS_INVOICE_PDF = { isStandaloneIOS, signatureMarkup, businessLinesMarkup, prepare, share };
+  window.KLABS_INVOICE_PDF = { isStandaloneIOS, signatureMarkup, businessLinesMarkup, prepare, previewUrl, print, share, clear };
 })();
