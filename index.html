@@ -21,7 +21,7 @@
      a blank Total Price, old payment buttons). If Studio's code is not this release, clear the cached files and reload
      once; if that does not help, say so plainly instead of showing a half-working screen. */
   (function () {
-    var BUILD = 'build148-v378';
+    var BUILD = 'build148-v379';
     window.KLABS_SHELL_BUILD = BUILD;
     function notice(text) {
       var show = function () {
@@ -1168,6 +1168,7 @@
                   <div class="price-flow__form-actions">
                     <button id="quoteBalanceReceivedSave" class="primary-action" type="button">Confirm Payment</button>
                     <button id="quoteBalanceReceivedCancel" class="ghost-action" type="button">Cancel</button>
+                    <button id="quoteBalanceReceivedRemove" class="ghost-action" type="button" hidden>Remove Payment</button>
                   </div>
                 </div>
                 <div class="quote-payment__actions">
@@ -1684,7 +1685,7 @@
       </div>
     </div>
   </section>
-  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v378" hidden>
+  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v379" hidden>
     <div class="demo-dock__bar" role="status">
       <strong class="demo-dock__tag">DEMO</strong>
       <span id="demoModeMessage" class="demo-dock__message">Fictional records stay in the demo.</span>

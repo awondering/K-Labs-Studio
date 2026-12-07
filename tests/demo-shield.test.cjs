@@ -330,7 +330,7 @@ test('Q18 2B: the director\'s write window closes while the demonstration is pau
 // and in 2B Confirm Build, Record Payment, Mark Complete, Customer Invoice and Issue Invoice - are turned away like
 // any other tap on Studio; only the demonstration's own controls respond to the visitor.
 const DIRECTOR_CONTROLS = ['viewQuoteBtn', 'invoicePreviewClose', 'fulfilmentCollection', 'fulfilmentShipping', 'confirmBuildBtn', 'confirmSheetConfirm',
-  'quoteRecordPaymentBtn', 'paymentTypeDeposit', 'quoteBalanceReceivedSave', 'toggleCurrentBuildStatusBtn', 'viewInvoicePreviewBtn', 'invoiceIssue', 'invoiceClose'];
+  'quoteRecordPaymentBtn', 'paymentTypeDeposit', 'quoteBalanceReceivedSave', 'quoteBalanceReceivedRemove', 'toggleCurrentBuildStatusBtn', 'viewInvoicePreviewBtn', 'invoiceIssue', 'invoiceClose'];
 test('Q18 2B: the shield turns away visitor taps on View Quote, Close, the fulfilment choice and every control the director uses in steps 6-10', () => {
   const p = page();
   p.window.KLABS_DEMO.installShield(p.document);

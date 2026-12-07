@@ -16183,20 +16183,43 @@ async function removeIssuedInvoice(){
   });
 }
 async function removePaymentEntry(id){
+  if(paymentRemovalInFlight || financialOperationInFlight)return;
   const payment=(Array.isArray(quote.payments)?quote.payments:[]).find((item)=>item&&String(item.id)===String(id));
   if(!payment)return;
-  if(!await recordRemovalReady('a payment entry'))return;
   const target=quote;
-  const when=payment.date?formatDateDisplay(`${payment.date}T00:00:00`):'an unknown date';
-  openConfirmDialog({
-    title:'Remove this payment?',
-    message:`${paymentTypeLabel(payment)} of ${currencyWithCode(numberOrZero(payment.amount))} received on ${when}.`,
-    actions:[{id:'cancel',label:'Cancel',kind:'ghost'},{id:'remove',label:'Remove',kind:'danger'}]
-  },(action)=>{
-    if(action!=='remove' || !isSameOpenBuild(target))return;
-    saveFinancialRemoval(()=>{quote.payments=quote.payments.filter((item)=>!(item&&String(item.id)===String(id)));},
-      payment.type==='balance'?'Payment removed':'Deposit removed');
-  });
+  const paymentSnapshot={id:String(payment.id),type:payment.type,amount:numberOrZero(payment.amount),date:String(payment.date||'')};
+  paymentRemovalInFlight=true;
+  let awaitingConfirmation=false;
+  try{
+    if(!await recordRemovalReady('a payment entry'))return;
+    if(!isSameOpenBuild(target)){
+      flashWorkshopStatus('The open build changed. Reopen the payment before removing it.',{pending:true,duration:3200});
+      return;
+    }
+    const currentPayment=(Array.isArray(quote.payments)?quote.payments:[]).find((item)=>item&&String(item.id)===String(id));
+    if(!currentPayment)return;
+    const when=currentPayment.date?formatDateDisplay(`${currentPayment.date}T00:00:00`):'an unknown date';
+    awaitingConfirmation=true;
+    openConfirmDialog({
+      title:'Remove this payment?',
+      message:`${paymentTypeLabel(currentPayment)} of ${currencyWithCode(numberOrZero(currentPayment.amount))} received on ${when}.`,
+      actions:[{id:'cancel',label:'Cancel',kind:'ghost'},{id:'remove',label:'Remove',kind:'danger'}]
+    },(action)=>{
+      if(!awaitingConfirmation)return;
+      awaitingConfirmation=false;
+      if(action!=='remove' || !isSameOpenBuild(target)){paymentRemovalInFlight=false;return;}
+      const latestPayment=(Array.isArray(quote.payments)?quote.payments:[]).find((item)=>item&&String(item.id)===String(id));
+      if(!latestPayment || latestPayment.type!==paymentSnapshot.type ||
+         Math.abs(numberOrZero(latestPayment.amount)-paymentSnapshot.amount)>=0.005 || String(latestPayment.date||'')!==paymentSnapshot.date){
+        paymentRemovalInFlight=false;
+        openInfoDialog('Payment Changed','This payment changed while the confirmation was open. Review the current payment and try again.');
+        return;
+      }
+      saveFinancialRemoval(()=>{quote.payments=quote.payments.filter((item)=>!(item&&String(item.id)===String(id)));},
+        payment.type==='balance'?'Payment removed':'Deposit removed').finally(()=>{paymentRemovalInFlight=false;});
+    });
+  }catch(error){paymentRemovalInFlight=false;throw error;}
+  finally{if(!awaitingConfirmation)paymentRemovalInFlight=false;}
 }
 async function issueCustomerInvoice(){
   if(quote.issuedInvoice){openInfoDialog('Invoice Already Issued','To issue a corrected invoice, open the invoice and use Remove Invoice first.');return;}
@@ -18213,7 +18236,7 @@ function bindWorkshopQuoteBuilder(){
     depositEnabledInput.addEventListener('change',onDepositToggle);
   }
   bindDepositTypeAndValue();
-  [['quoteRecordPaymentBtn',openRecordPaymentForm],['quoteBalanceReceivedCancel',closeBalanceReceivedForm],['viewInvoicePreviewBtn',openInvoicePreview],['retryFinancialBtn',retryFinancialOperation],['quotePricingSummaryBtn',toggleQuotePricingSummary]].forEach(([id,handler])=>{
+  [['quoteRecordPaymentBtn',openRecordPaymentForm],['quoteBalanceReceivedCancel',closeBalanceReceivedForm],['quoteBalanceReceivedRemove',removeEditingPayment],['viewInvoicePreviewBtn',openInvoicePreview],['retryFinancialBtn',retryFinancialOperation],['quotePricingSummaryBtn',toggleQuotePricingSummary]].forEach(([id,handler])=>{
     const el=$(id);
     if(!el || el.getAttribute('data-payment-bound')==='true')return;
     el.setAttribute('data-payment-bound','true');
@@ -18722,6 +18745,7 @@ function updateQuoteSummary(){
 // the existing server routes (add_payment, correct_payment, Q32 removal); none of them touches status, price or costs.
 let paymentFormBuildKey='';
 let editingPaymentId='';
+let paymentRemovalInFlight=false;
 // Pricing & Actions layout: screen-only state. Opening or closing these never changes the job, so nothing is saved or synced.
 let pricingSummaryOpen=false;     // the "Rod price" line, once an invoice is issued or the job is complete
 let financialOperationInFlight=false;
@@ -18764,14 +18788,21 @@ function newPaymentType(amount){
 }
 function updatePaymentFormTitle(){
   const title=$('quotePaymentFormTitle');
+  const remove=$('quoteBalanceReceivedRemove');
   if(editingPaymentId){
     const payment=(quote.payments||[]).find((item)=>item&&item.id===editingPaymentId);
     if(title)title.textContent=`Edit ${paymentTypeLabel(payment)}`;
     if($('quoteBalanceReceivedSave'))$('quoteBalanceReceivedSave').textContent='Save Changes';
+    if(remove)remove.hidden=false;
   }else{
     if(title)title.textContent='Record Payment';
     if($('quoteBalanceReceivedSave'))$('quoteBalanceReceivedSave').textContent='Confirm Payment';
+    if(remove)remove.hidden=true;
   }
+}
+function removeEditingPayment(){
+  if(!editingPaymentId)return;
+  removePaymentEntry(editingPaymentId);
 }
 function openRecordPaymentForm(){
   if(blockedByPendingPricing('recording a payment'))return;
@@ -18937,13 +18968,6 @@ async function saveBalanceReceived(){
   const error=$('quoteBalanceReceivedError');
   const save=$('quoteBalanceReceivedSave');
   if(financialOperationInFlight)return;
-  // An existing payment saved as $0 is removed (after "Remove this payment?"), never kept as a zero payment.
-  if(editingPaymentId && /^0*(\.0{0,2})?$/.test(String($('quoteBalanceReceivedAmount').value||'').trim())
-     && String($('quoteBalanceReceivedAmount').value||'').trim()!==''){
-    error.textContent='';
-    removePaymentEntry(editingPaymentId);
-    return;
-  }
   const values=paymentFormValues();
   if(values.error){error.textContent=values.error;return;}
   const math=depositMaths();
@@ -20334,7 +20358,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('focus',()=>{refreshServerQuoteCounter();});
 // Q33 production fix: the release this code belongs to. index.html compares it with its own release the moment KLABS_UI is set.
-window.KLABS_UI_BUILD='build148-v378';
+window.KLABS_UI_BUILD='build148-v379';
 // An older page (before v279) has no such check; it names its release on the demo bar. Older page + this code: reload the whole release.
 (function checkShellRelease(){
   if(window.KLABS_SHELL_BUILD)return;

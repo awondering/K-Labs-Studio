@@ -257,7 +257,7 @@ test('an unchanged edit just closes; an edit above the total is refused in plain
   assert.equal(q.el('quoteBalanceReceivedError').textContent,'Enter an amount, for example 150.00.');
 });
 
-test('tapping the open payment again closes it; saving it as $0 hands the id to the confirmed removal, never a $0 payment',async()=>{
+test('tapping the open payment again closes it; zero is rejected and cannot implicitly remove the payment',async()=>{
   const q=app(job({quoteStatus:'active',payments:[{id:'p9',type:'balance',amount:40,date:'2026-11-18'}]}));
   q.c.openPaymentEditor('p9');
   q.c.openPaymentEditor('p9');
@@ -268,9 +268,9 @@ test('tapping the open payment again closes it; saving it as $0 hands the id to 
     q.c.openPaymentEditor('p9');
     q.el('quoteBalanceReceivedAmount').value=zero;
     await q.c.saveBalanceReceived();
-    assert.deepEqual(q.spy.removed,['p9'],`${zero}: removePaymentEntry asks "Remove this payment?" itself`);
+    assert.deepEqual(q.spy.removed,[],`${zero}: removal requires the explicit Remove Payment action`);
     assert.deepEqual(q.spy.financial,[],`${zero}: no correct_payment with a zero amount`);
-    assert.equal(q.el('quoteBalanceReceivedError').textContent,'');
+    assert.equal(q.el('quoteBalanceReceivedError').textContent,'Enter an amount, for example 150.00.');
     q.c.closeBalanceReceivedForm();
   }
   // A new payment of $0 is simply not valid; nothing is removed or written.
