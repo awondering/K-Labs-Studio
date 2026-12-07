@@ -17956,6 +17956,20 @@ function bindWorkshopCollapsibleSections(){
     });
   });
 }
+function bindPaymentFormControls(paymentForm,confirmButton){
+  if(paymentForm && paymentForm.getAttribute('data-payment-bound')!=='true'){
+    paymentForm.setAttribute('data-payment-bound','true');
+  // A payment is recorded only by the explicit Confirm Payment action.
+  // Prevent implicit Enter behaviour from submitting the payment fields.
+    paymentForm.addEventListener('keydown',(event)=>{
+      if(event.key==='Enter' && event.target.matches('input'))event.preventDefault();
+    });
+  }
+  if(confirmButton && confirmButton.getAttribute('data-payment-confirm-bound')!=='true'){
+    confirmButton.setAttribute('data-payment-confirm-bound','true');
+    confirmButton.addEventListener('click',saveBalanceReceived);
+  }
+}
 function bindWorkshopQuoteBuilder(){
   bindWorkshopCollapsibleSections();
   bindWorkshopKeyboardDismissGuard();
@@ -18199,7 +18213,7 @@ function bindWorkshopQuoteBuilder(){
     depositEnabledInput.addEventListener('change',onDepositToggle);
   }
   bindDepositTypeAndValue();
-  [['quoteRecordPaymentBtn',openRecordPaymentForm],['quoteBalanceReceivedSave',saveBalanceReceived],['quoteBalanceReceivedCancel',closeBalanceReceivedForm],['viewInvoicePreviewBtn',openInvoicePreview],['retryFinancialBtn',retryFinancialOperation],['quotePricingSummaryBtn',toggleQuotePricingSummary]].forEach(([id,handler])=>{
+  [['quoteRecordPaymentBtn',openRecordPaymentForm],['quoteBalanceReceivedCancel',closeBalanceReceivedForm],['viewInvoicePreviewBtn',openInvoicePreview],['retryFinancialBtn',retryFinancialOperation],['quotePricingSummaryBtn',toggleQuotePricingSummary]].forEach(([id,handler])=>{
     const el=$(id);
     if(!el || el.getAttribute('data-payment-bound')==='true')return;
     el.setAttribute('data-payment-bound','true');
@@ -18210,16 +18224,7 @@ function bindWorkshopQuoteBuilder(){
     paymentAmountInput.setAttribute('data-payment-bound','true');
     paymentAmountInput.addEventListener('input',updatePaymentFormTitle);
   }
-  const paymentForm=$('quoteBalanceReceivedForm');
-  if(paymentForm && paymentForm.getAttribute('data-payment-bound')!=='true'){
-    paymentForm.setAttribute('data-payment-bound','true');
-    // Enter in Amount or Date saves; one Save per form, so a second press while saving does nothing.
-    paymentForm.addEventListener('keydown',(event)=>{
-      if(event.key!=='Enter' || !event.target.matches('input'))return;
-      event.preventDefault();
-      saveBalanceReceived();
-    });
-  }
+  bindPaymentFormControls($('quoteBalanceReceivedForm'),$('quoteBalanceReceivedSave'));
   const paymentHistory=$('quotePaymentHistory');
   if(paymentHistory && paymentHistory.getAttribute('data-payment-bound')!=='true'){
     paymentHistory.setAttribute('data-payment-bound','true');
@@ -20329,7 +20334,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('focus',()=>{refreshServerQuoteCounter();});
 // Q33 production fix: the release this code belongs to. index.html compares it with its own release the moment KLABS_UI is set.
-window.KLABS_UI_BUILD='build148-v377';
+window.KLABS_UI_BUILD='build148-v378';
 // An older page (before v279) has no such check; it names its release on the demo bar. Older page + this code: reload the whole release.
 (function checkShellRelease(){
   if(window.KLABS_SHELL_BUILD)return;
