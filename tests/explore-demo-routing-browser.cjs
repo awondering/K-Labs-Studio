@@ -95,7 +95,17 @@ async function run() {
       const open = async (acct, query = '') => {
         const context = await browser.newContext({ viewport, serviceWorkers: 'block' });
         const outside = [];
-        await context.route(/.*/, (r) => { const url = r.request().url(); if (url.startsWith(base)) return r.continue(); outside.push(url); return r.abort(); });
+        // Cloudflare Web Analytics loads only on a plain Studio address, never on a demonstration page; recorded apart from
+        // every other outside request (still refused) with the address of the page that asked for it.
+        const analytics = [];
+        await context.route(/.*/, (r) => {
+          const url = r.request().url();
+          if (url.startsWith(base)) return r.continue();
+          let from = '';
+          try { from = r.request().frame().url(); } catch (e) { /* worker */ }
+          if (/^https:\/\/(static\.)?cloudflareinsights\.com\//.test(url)) analytics.push(from); else outside.push(url);
+          return r.abort();
+        });
         // The account's own stored session and record are in real browser storage before Studio loads (once per context).
         await context.addInitScript(({ acct, data }) => {
           if (acct) window.__acct = acct;
@@ -106,7 +116,7 @@ async function run() {
         page.on('pageerror', (e) => errors.push(e.message));
         page.on('console', (m) => { if (/demonstration stopped/i.test(m.text())) errors.push(m.text()); });
         await page.goto(base + query);
-        return { context, page, outside, errors };
+        return { context, page, outside, analytics, errors };
       };
       const sideways = (page) => page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
       const accessScreen = (page) => page.waitForFunction(() => { const s = document.getElementById('accountAccessScreen'); return s && !s.hidden && document.querySelector('#accessBillingPanel .billing-status'); }, null, { timeout: 20000 });
@@ -192,7 +202,7 @@ async function run() {
         ck(`${size}: ${label} - Exit returns to the account screen, still signed in`, !calls.some((c) => c.signOut) && (await t.page.evaluate(() => document.getElementById('enterExploreDemoBtn').getClientRects().length > 0)));
         ck(`${size}: ${label} - the account's stored session and records unchanged; the demonstration wrote nothing to browser storage`,
           changed.length === 0 && Object.keys(PRIVATE).every((k) => after[k] === PRIVATE[k]) && added.every((k) => !/demo|quote|build|customer|component/i.test(k)), { changed, added });
-        ck(`${size}: ${label} - no server write, no outside request, no page error`, !calls.some((c) => c.write) && t.outside.length === 0 && t.errors.length === 0, [calls.filter((c) => c.write), t.outside, t.errors]);
+        ck(`${size}: ${label} - no server write, no outside request, no page error`, !calls.some((c) => c.write) && t.outside.length === 0 && t.errors.length === 0 && t.analytics.every((from) => !/[?&]demo/.test(from)), [calls.filter((c) => c.write), t.outside, t.errors, t.analytics]);
         if (size === 'iPhone 13' && label === 'ended') {
           await Promise.all([t.page.waitForEvent('load', { timeout: 20000 }), t.page.click('#accessSignOutBtn')]);
           ck(`${size}: ${label} - Sign Out signs out through Supabase and reloads`, (await t.page.evaluate(() => sessionStorage.getItem('__signedOut'))) === '1');

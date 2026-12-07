@@ -21,7 +21,7 @@
      a blank Total Price, old payment buttons). If Studio's code is not this release, clear the cached files and reload
      once; if that does not help, say so plainly instead of showing a half-working screen. */
   (function () {
-    var BUILD = 'build148-v374';
+    var BUILD = 'build148-v375';
     window.KLABS_SHELL_BUILD = BUILD;
     function notice(text) {
       var show = function () {
@@ -68,6 +68,33 @@
   <link rel="stylesheet" href="css/knowledge.css" />
   <link rel="stylesheet" href="css/invoice-document.css" />
   <link rel="stylesheet" href="css/admin-access.css" />
+  <!-- Cloudflare Web Analytics: free and cookieless; the official snippet's script, added only for a plain address.
+       Sign-in and email links (tokens after #), Stripe returns (?checkout, ?billing) and Demo Mode (?demo) carry a query
+       or fragment, so those page loads never load the beacon and never send their address. Marketing-only parameters
+       (utm_*, fbclid, gclid, msclkid; Studio reads none of them) are removed from the address first, so a visit from a
+       shared link is counted by its path alone. The address is checked at once, before sign-in code can change it; the
+       beacon is added only after the page's load event, so it never delays Studio's start-up or offline set-up. Skipped
+       offline. -->
+  <script>
+  (function () {
+    if (location.hash || !navigator.onLine) return;
+    if (location.search) {
+      var keys = [];
+      try { new URLSearchParams(location.search).forEach(function (value, key) { keys.push(key); }); } catch (e) { return; }
+      for (var i = 0; i < keys.length; i++) if (!/^(utm_[a-z]+|fbclid|gclid|msclkid)$/.test(keys[i])) return;
+      try { history.replaceState(history.state, '', location.pathname); } catch (e) { return; }
+    }
+    function addBeacon() {
+      var beacon = document.createElement('script');
+      beacon.type = 'module';
+      beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+      beacon.setAttribute('data-cf-beacon', '{"token": "291fbfa9277441518af4571825840a1e"}');
+      document.head.appendChild(beacon);
+    }
+    if (document.readyState === 'complete') addBeacon(); else window.addEventListener('load', addBeacon, { once: true });
+  })();
+  </script>
+  <!-- End Cloudflare Web Analytics -->
 </head>
 <body class="klabs-auth-resolving klabs-logged-out">
  <section id="authScreen" style="display:none">
@@ -1657,7 +1684,7 @@
       </div>
     </div>
   </section>
-  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v374" hidden>
+  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v375" hidden>
     <div class="demo-dock__bar" role="status">
       <strong class="demo-dock__tag">DEMO</strong>
       <span id="demoModeMessage" class="demo-dock__message">Fictional records stay in the demo.</span>
