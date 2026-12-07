@@ -329,7 +329,7 @@ test('Q18 2B: the director\'s write window closes while the demonstration is pau
 // Visitor taps on the controls the director is allowed to use - View Quote, the quote's Close, the fulfilment choice,
 // and in 2B Confirm Build, Record Payment, Mark Complete, Customer Invoice and Issue Invoice - are turned away like
 // any other tap on Studio; only the demonstration's own controls respond to the visitor.
-const DIRECTOR_CONTROLS = ['viewQuoteBtn', 'viewQuoteCloseBtn', 'fulfilmentCollection', 'fulfilmentShipping', 'confirmBuildBtn', 'confirmSheetConfirm',
+const DIRECTOR_CONTROLS = ['viewQuoteBtn', 'invoicePreviewClose', 'fulfilmentCollection', 'fulfilmentShipping', 'confirmBuildBtn', 'confirmSheetConfirm',
   'quoteRecordPaymentBtn', 'paymentTypeDeposit', 'quoteBalanceReceivedSave', 'quoteBalanceReceivedRemove', 'toggleCurrentBuildStatusBtn', 'viewInvoicePreviewBtn', 'invoiceIssue', 'invoiceClose'];
 test('Q18 2B: the shield turns away visitor taps on View Quote, Close, the fulfilment choice and every control the director uses in steps 6-10', () => {
   const p = page();
@@ -382,7 +382,7 @@ const surface = ['.workshop-build-actions-surface'];
 const GUARDED = {
   seatReference: [['[data-layout-seat-ref]', 'button'], ['#quoteSpecReelSeatRef'], 'Centre of seat'],
   viewQuote: [['#viewQuoteBtn', 'button'], surface, 'View Quote'],
-  viewQuoteClose: [['#viewQuoteCloseBtn', 'button'], ['#viewQuoteSheet'], 'Close'],
+  viewQuoteClose: [['[data-invoice-preview-action="close"]', 'button'], ['#invoicePreviewSheet'], 'Close'],
   fulfilment: [['[data-fulfilment-method]', 'button'], ['#quoteFulfilmentGroup', ...surface], 'Courier / Shipping'],
   confirmBuild: [['#confirmBuildBtn', 'button'], surface, 'Confirm Build'],
   confirmSheet: [['[data-confirm-action]', 'button'], ['#confirmSheet'], 'Issue Invoice'],
@@ -408,7 +408,7 @@ test('Q18 2B: behind the shield, the click guard lets only the director (never a
 test('Q18 2B: everything else stays blocked for the director too - email, print/PDF, statements, More documents, account and sync', () => {
   const g = clickGuard();
   const blocked = {
-    email: [['#viewQuoteEmailBtn', 'button'], ['#viewQuoteSheet'], 'Email Open an email draft'],
+    email: [['[data-invoice-preview-action="email"]', 'button'], ['#invoicePreviewSheet'], 'Email Open an email draft'],
     print: [['[data-invoice-preview-action="print"]', 'button'], ['#invoicePreviewSheet'], 'PDF'],
     statement: [['[data-current-build-action="statement"]', 'button'], ['[data-current-build-action]', '#currentBuildActionsMenu'], 'Payment Statement'],
     moreDocuments: [['#quoteMoreDocumentsBtn', 'button'], surface, 'More documents'],
