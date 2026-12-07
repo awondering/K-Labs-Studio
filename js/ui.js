@@ -18759,21 +18759,22 @@ function newPaymentType(amount){
 }
 function updatePaymentFormTitle(){
   const title=$('quotePaymentFormTitle');
-  if(!title)return;
   if(editingPaymentId){
     const payment=(quote.payments||[]).find((item)=>item&&item.id===editingPaymentId);
-    title.textContent=`Edit ${paymentTypeLabel(payment)}`;
-    return;
+    if(title)title.textContent=`Edit ${paymentTypeLabel(payment)}`;
+    if($('quoteBalanceReceivedSave'))$('quoteBalanceReceivedSave').textContent='Save Changes';
+  }else{
+    if(title)title.textContent='Record Payment';
+    if($('quoteBalanceReceivedSave'))$('quoteBalanceReceivedSave').textContent='Confirm Payment';
   }
-  title.textContent=newPaymentType($('quoteBalanceReceivedAmount')?.value)==='deposit'?'New Deposit':'New Payment';
 }
 function openRecordPaymentForm(){
   if(blockedByPendingPricing('recording a payment'))return;
   closeBalanceReceivedForm();
   const math=depositMaths();
-  const payments=Array.isArray(quote.payments)?quote.payments:[];
-  // Suggest the requested deposit for the first payment, otherwise what is still owing.
-  const suggested=!payments.length && math.depositEnabled && math.depositAmount>0?math.depositAmount:math.balanceOwing;
+  // Suggest the remaining balance after a payment, or the agreed deposit for the first payment.
+  // With no deposit term, leave the first amount blank so the builder enters what was received.
+  const suggested=math.amountReceived>0?math.balanceOwing:(math.depositEnabled&&math.depositAmount>0?math.depositAmount:0);
   const amount=$('quoteBalanceReceivedAmount');
   amount.value=suggested>0?roundMoney(suggested).toFixed(2):'';
   $('quoteBalanceReceivedDate').value=localDateInputValue();
@@ -18811,13 +18812,17 @@ function updatePaymentBlock(){
   const payments=Array.isArray(quote.payments)?quote.payments:[];
   const hasPayments=payments.length>0;
   const paidInFull=math.total>0&&math.balanceOwing===0;
+  if((paidInFull||math.balanceOwing<=0)&&!editingPaymentId&&paymentFormElement()&&!paymentFormElement().hidden)closeBalanceReceivedForm();
   const received=$('quotePaymentTotalReceived');
   const balance=$('quotePaymentBalanceOwing');
   if(received)received.textContent=currencyWithCode(math.amountReceived);
   if(balance)balance.textContent=paidInFull?'Paid in full':currencyWithCode(math.balanceOwing);
   if($('quotePaymentBalanceLabel'))$('quotePaymentBalanceLabel').textContent=paidInFull?'Balance':'Balance Owing';
-  const summary=document.querySelector('#quotePaymentBlock .quote-payment__summary');
-  if(summary)summary.hidden=!hasPayments;
+  const recordButton=$('quoteRecordPaymentBtn');
+  if(recordButton){
+    recordButton.hidden=paidInFull||math.balanceOwing<=0;
+    recordButton.setAttribute('aria-expanded',String(!!paymentFormElement()&&!paymentFormElement().hidden&&!editingPaymentId));
+  }
   // Re-render the list only when it changes, so an open edit form is not thrown away by an unrelated update.
   const history=$('quotePaymentHistory');
   if(history){
@@ -18844,7 +18849,7 @@ function updatePaymentBlock(){
   // Deposit Required shows the amount asked for; the Deposit row shows what was received. No extra status line.
   status.textContent='';
   const addLabel=$('quoteRecordPaymentLabel');
-  if(addLabel)addLabel.textContent=!hasPayments&&!isComponentsJob(quote)&&math.depositEnabled?'Add Deposit':'Add Payment';
+  if(addLabel)addLabel.textContent='Record Payment';
   const section=$('workshopPricingSection');
   if(section){
     section.setAttribute('data-paid-in-full',String(paidInFull));
@@ -18952,12 +18957,12 @@ async function saveBalanceReceived(){
   if(existing)entry.reason=PAYMENT_EDIT_REASON;
   const label=type==='deposit'?'Deposit':'Payment';
   error.textContent='';
-  if(save)save.disabled=true;
+  if(save){save.disabled=true;save.setAttribute?.('aria-busy','true');}
   try{
     await commitFinancialOperation(existing?'correct_payment':'add_payment',entry,false,`${label} saved`);
     closeBalanceReceivedForm();
   }catch(failure){error.textContent=paymentErrorMessage(failure);}
-  finally{if(save)save.disabled=false;}
+  finally{if(save){save.disabled=false;save.removeAttribute?.('aria-busy');}}
 }
 // Deposit requested (optional quote term): a % or $ amount of the total. Shown until a deposit has been received.
 function updateDepositFields(){
@@ -20324,7 +20329,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('focus',()=>{refreshServerQuoteCounter();});
 // Q33 production fix: the release this code belongs to. index.html compares it with its own release the moment KLABS_UI is set.
-window.KLABS_UI_BUILD='build148-v376';
+window.KLABS_UI_BUILD='build148-v377';
 // An older page (before v279) has no such check; it names its release on the demo bar. Older page + this code: reload the whole release.
 (function checkShellRelease(){
   if(window.KLABS_SHELL_BUILD)return;

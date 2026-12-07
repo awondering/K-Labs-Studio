@@ -21,7 +21,7 @@
      a blank Total Price, old payment buttons). If Studio's code is not this release, clear the cached files and reload
      once; if that does not help, say so plainly instead of showing a half-working screen. */
   (function () {
-    var BUILD = 'build148-v376';
+    var BUILD = 'build148-v377';
     window.KLABS_SHELL_BUILD = BUILD;
     function notice(text) {
       var show = function () {
@@ -1133,11 +1133,15 @@
                   <label id="quoteGstField" class="build-pricing__tax-total"><span id="quoteTaxLabel">Tax</span><output id="quoteGst"></output></label>
                 </div>
                 <label id="quoteTaxRateField" class="build-pricing__tax-rate-field" hidden><span id="quoteTaxRateLabel">Tax Rate (%)</span><input id="quoteTaxRate" type="number" inputmode="decimal" min="0" step="0.1" placeholder="0.0" /></label>
-                <div id="quoteTotalPriceRow" class="price-flow__row price-flow__row--total"><span>Total Price<small id="quoteTotalNote" hidden></small></span><strong id="quoteTotalPrice"></strong></div>
                 <p id="quoteInvoiceMismatch" class="price-flow__warning" role="status" hidden></p>
               </div>
               <div id="quotePaymentBlock" class="price-flow__group quote-payment">
                 <h3 class="quote-payment__heading build-section-heading">Payments</h3>
+                <div id="quotePaymentSummaryDetails" class="quote-payment__summary" aria-live="polite">
+                  <div id="quoteTotalPriceRow" class="price-flow__row price-flow__row--total"><span>Total Price<small id="quoteTotalNote" hidden></small></span><strong id="quoteTotalPrice"></strong></div>
+                  <div id="quotePaymentReceivedRow" class="price-flow__row"><span>Payments Received</span><strong id="quotePaymentTotalReceived"></strong></div>
+                  <div id="quotePaymentBalanceRow" class="price-flow__row price-flow__row--total"><span id="quotePaymentBalanceLabel">Balance Owing</span><strong id="quotePaymentBalanceOwing"></strong></div>
+                </div>
                 <div id="quoteDepositTerms" class="quote-payment__terms">
                   <label id="quoteDepositEnabledField" class="price-flow__switch"><span>Deposit Required</span><input id="quoteDepositEnabled" type="checkbox" /></label>
                   <div id="quoteDepositValueRow" class="price-flow__deposit" hidden>
@@ -1153,25 +1157,21 @@
                 <div id="quotePaymentHistoryDetails" class="quote-payment__history-details" hidden>
                   <div id="quotePaymentHistory" class="quote-payment__entries" aria-label="Payments received"></div>
                 </div>
-                <div class="quote-payment__summary" aria-live="polite">
-                  <div id="quotePaymentReceivedRow" class="price-flow__row"><span>Payments Received</span><strong id="quotePaymentTotalReceived"></strong></div>
-                  <div id="quotePaymentBalanceRow" class="price-flow__row price-flow__row--total"><span id="quotePaymentBalanceLabel">Balance Owing</span><strong id="quotePaymentBalanceOwing"></strong></div>
-                </div>
                 <p id="quoteDepositReceivedStatus" class="quote-payment__status price-flow__hint" aria-live="polite"></p>
                 <div id="quoteBalanceReceivedForm" class="price-flow__form" role="group" aria-labelledby="quotePaymentFormTitle" hidden>
                   <span id="quotePaymentFormTitle" class="visually-hidden">Payment</span>
                   <div class="price-flow__pair">
                     <label><span>Amount</span><input id="quoteBalanceReceivedAmount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" /></label>
-                    <label><span>Date</span><input id="quoteBalanceReceivedDate" type="date" /></label>
+                    <label><span>Date Received</span><input id="quoteBalanceReceivedDate" type="date" /></label>
                   </div>
                   <p id="quoteBalanceReceivedError" class="price-flow__error" role="alert"></p>
                   <div class="price-flow__form-actions">
-                    <button id="quoteBalanceReceivedSave" class="primary-action" type="button">Save</button>
+                    <button id="quoteBalanceReceivedSave" class="primary-action" type="button">Confirm Payment</button>
                     <button id="quoteBalanceReceivedCancel" class="ghost-action" type="button">Cancel</button>
                   </div>
                 </div>
                 <div class="quote-payment__actions">
-                  <button id="quoteRecordPaymentBtn" class="price-flow__disclosure price-flow__add" type="button" aria-expanded="false" aria-controls="quoteBalanceReceivedForm"><span id="quoteRecordPaymentLabel">Add Payment</span><b aria-hidden="true">+</b></button>
+                  <button id="quoteRecordPaymentBtn" class="ghost-action" type="button" aria-expanded="false" aria-controls="quoteBalanceReceivedForm"><span id="quoteRecordPaymentLabel">Record Payment</span></button>
                   <button id="retryFinancialBtn" class="ghost-action" type="button" hidden>Retry saving payment</button>
                 </div>
               </div>
@@ -1684,7 +1684,7 @@
       </div>
     </div>
   </section>
-  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v376" hidden>
+  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v377" hidden>
     <div class="demo-dock__bar" role="status">
       <strong class="demo-dock__tag">DEMO</strong>
       <span id="demoModeMessage" class="demo-dock__message">Fictional records stay in the demo.</span>

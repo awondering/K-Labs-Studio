@@ -5,7 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname, '..', 'js/ui.js'), 'utf8');
 
-// Pricing redesign: one payment form (Amount, Date, Save). A new payment goes through add_payment; tapping a payment
+// Payment workflow: one payment form (Amount, Date Received, Confirm Payment). A new payment goes through add_payment; tapping a payment
 // edits it through correct_payment with the same id and type, and Studio supplies the server's edit reason itself.
 function extract(name, prefix = '') {
   const start = source.indexOf(`${prefix}function ${name}(`);
@@ -49,6 +49,24 @@ test('a new payment is submitted once and does not alter the original deposit', 
   assert.equal(h.calls[0].kind, 'add_payment');
   assert.deepEqual({ ...h.calls[0].data }, { id: 'new-payment-id', type: 'balance', amount: 50, date: '2026-11-11' });
   assert.equal(h.quote.payments[0].id, 'deposit-1');
+  assert.equal(h.closed, true);
+});
+
+test('a second tap while the server operation is pending cannot submit a duplicate', async () => {
+  const h = harness();
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  h.context.commitFinancialOperation = async (kind, data) => {
+    h.context.financialOperationInFlight = true;
+    h.calls.push({ kind, data });
+    try { await gate; } finally { h.context.financialOperationInFlight = false; }
+  };
+  const first = h.context.saveBalanceReceived();
+  const second = await h.context.saveBalanceReceived();
+  assert.equal(second, undefined);
+  assert.equal(h.calls.length, 1);
+  release();
+  await first;
   assert.equal(h.closed, true);
 });
 

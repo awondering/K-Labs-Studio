@@ -8392,7 +8392,8 @@ textarea::-moz-selection,
 #workshopPricingSection[data-pricing-collapsed="true"] #workshopPricingFields > :not(#quotePricingSummaryBtn){display:none}
 
 #workshopPricingSection:not([data-lifecycle="quote"])[data-deposit-received="true"] :is(#quoteDepositEnabledField,#quoteDepositValueRow,#quoteDepositValueError){display:none}
-#workshopPricingSection[data-paid-in-full="true"]:not([data-job-kind="components"]) #quoteRecordPaymentBtn{display:none}
+#workshopPricingSection[data-paid-in-full="true"] #quoteRecordPaymentBtn,
+#workshopScreen #workshopPricingSection #quoteRecordPaymentBtn[hidden]{display:none}
 
 #workshopPricingSection[data-lifecycle="quote"] #viewInvoicePreviewBtn{display:none}
 /* Quote stage: a compact "More documents" menu holds Customer Invoice. Opening it only shows the menu. */
@@ -13196,7 +13197,7 @@ body.klabs-read-only #app [data-write-action] { opacity:.5;pointer-events:none; 
 .quote-payment__status{margin:0;font-size:13px;color:var(--appearance-ink,#ddd6ca);overflow-wrap:anywhere}
 .quote-payment__status:empty{display:none}
 .quote-payment__actions{display:flex;flex-wrap:wrap;gap:8px}
-.quote-payment__actions button{min-height:44px;flex:1 1 auto}
+.quote-payment__actions button{min-height:44px;flex:0 0 auto}
 
 .quote-payment__error{margin:0;min-height:0;font-size:12px;color:var(--appearance-accent,#e4aeb4)}
 .quote-payment__error:empty{display:none}
@@ -13239,8 +13240,7 @@ body.klabs-read-only #app [data-write-action] { opacity:.5;pointer-events:none; 
    from the Sell Prices) and Your Return show as for every job; Advanced Pricing, labour, deposit and per-job tax-rate
    controls are hidden; payments and the invoice appear once the order is confirmed. */
 #workshopPricingSection[data-job-kind="components"] :is(#quoteLegacyLabourLine,#quoteAdvancedToggle,#quoteAdvancedPricing,#quoteLabourRateField,#quoteLabourHoursField,#quotePriceWarning,#quoteTaxRateField,#quoteTaxRateChip,#quoteDepositEnabledField,#quoteDepositValueRow,#quoteDepositValueError){display:none}
-#workshopPricingSection[data-job-kind="components"] #quoteMoreDocumentsWrap,
-#workshopPricingSection[data-job-kind="components"][data-lifecycle="quote"][data-has-payments="false"] #quotePaymentBlock > :not(#quoteDepositTerms){display:none}
+#workshopPricingSection[data-job-kind="components"] #quoteMoreDocumentsWrap{display:none}
 /* Build Details, Repair / Refurbishment: a short form with the rod measurements in an optional collapsed section.
    For a New Build the two rod-specification wrappers are transparent, so that layout is exactly as before. */
 #workshopScreen .build-details__rod-specs{display:contents}
@@ -13958,11 +13958,8 @@ body.klabs-read-only #app [data-write-action] { opacity:.5;pointer-events:none; 
 #workshopScreen #workshopPricingSection .price-flow__row--apply > strong{margin-left:auto}
 #workshopScreen #workshopPricingSection .price-flow__row--apply > .price-flow__apply{flex:0 0 auto;min-height:36px;padding:0 14px}
 #workshopScreen #workshopPricingSection .price-flow__advanced{margin:0 0 8px;padding:6px 10px 4px}
-/* Payments: Add Payment is the last row of the list, not a floating button. */
-#workshopScreen #studioWorkflowPanel #workshopPricingSection #quoteRecordPaymentBtn{width:100%;justify-content:space-between;padding:0;border:0;border-top:1px solid var(--appearance-edge,rgba(214,210,200,.07));border-radius:0;background:transparent;box-shadow:none;color:var(--ds-text-strong);font-size:13px;font-weight:600;letter-spacing:.01em;text-transform:none}
-#workshopScreen #studioWorkflowPanel #workshopPricingSection #quoteRecordPaymentBtn > span{font-size:13px;font-weight:600;letter-spacing:.01em;text-transform:none;color:var(--ds-text-strong)}
-#workshopScreen #workshopPricingSection #quoteRecordPaymentBtn > b{color:var(--titanium);font-size:18px}
-#workshopScreen #workshopPricingSection #quotePaymentBlock .quote-payment__actions{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;gap:0}
+/* Record Payment uses the existing compact secondary button; hidden when no balance remains. */
+#workshopScreen #workshopPricingSection #quotePaymentBlock .quote-payment__actions > #quoteRecordPaymentBtn{flex:0 0 auto}
 /* Components jobs take no deposit (the earlier hide rule is outranked by the switch layout rule above). */
 #workshopScreen #studioWorkflowPanel #workshopPricingSection[data-job-kind="components"] :is(#quoteDepositEnabledField,#quoteDepositValueRow){display:none}
 #workshopScreen #workshopPricingSection #quotePaymentBlock{gap:0}
@@ -13970,7 +13967,7 @@ body.klabs-read-only #app [data-write-action] { opacity:.5;pointer-events:none; 
 #workshopScreen #workshopPricingSection #quotePaymentBlock .price-flow__payments > li:last-child .price-flow__payment{border-bottom:0}
 #workshopScreen #workshopPricingSection .quote-payment__summary{border-top:1px solid var(--appearance-edge,rgba(214,210,200,.07))}
 #workshopScreen #workshopPricingSection .quote-payment__status:empty{display:none}
-/* The payment form: Amount and Date, then Save and Cancel at equal width. */
+/* The payment form: Amount and Date Received, then Confirm Payment and Cancel. */
 #workshopScreen #workshopPricingSection .price-flow__form{gap:8px;margin:2px 0 8px;padding:8px 10px}
 #workshopScreen #workshopPricingSection .price-flow__form-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #workshopScreen #workshopPricingSection .price-flow__form-actions > button{min-width:0;padding:0 12px}

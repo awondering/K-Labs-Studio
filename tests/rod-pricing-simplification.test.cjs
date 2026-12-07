@@ -292,20 +292,22 @@ test('one tax row - Include tax, the rate chip, the tax total - with the per-bui
   assert.match(html,/<label id="quoteTaxRateField"[^>]*hidden>/);
   assert.doesNotMatch(row,/>GST|15%|15\.0/,'no hard-coded tax name or rate');
 });
-test('Payments: Deposit Required, the payment rows, Payments Received/Balance Owing, then Add Payment; one form for add and edit',()=>{
+test('Payments: total, received and balance stay visible; one Record Payment form supports add and edit',()=>{
   const block=html.slice(html.indexOf('id="quotePaymentBlock"'),html.indexOf('class="workshop-build-actions-docs"'));
   const at=(id)=>block.indexOf(`id="${id}"`);
-  for(const id of ['quoteDepositTerms','quoteDepositEnabledField','quoteDepositTypeField','quoteDepositValueField','quotePaymentHistory',
+  for(const id of ['quoteTotalPriceRow','quoteDepositTerms','quoteDepositEnabledField','quoteDepositTypeField','quoteDepositValueField','quotePaymentHistory',
     'quotePaymentBalanceOwing','quoteBalanceReceivedForm','quoteBalanceReceivedAmount','quoteBalanceReceivedDate',
     'quoteBalanceReceivedSave','quoteBalanceReceivedCancel','quoteRecordPaymentBtn'])assert.ok(at(id)>0,id);
   // Q33: no separate Remove button; an edited payment saved as $0 asks "Remove this payment?".
   assert.doesNotMatch(block,/quotePaymentRemoveBtn|Remove payment/);
   assert.match(block,/<span>Deposit Required<\/span>/);
+  assert.match(block,/id="quoteTotalPriceRow"[^>]*>\s*<span>Total Price/);
   assert.match(block,/<span>Payments Received<\/span>/);
   assert.match(block,/id="quotePaymentBalanceLabel">Balance Owing</);
-  assert.match(block,/id="quoteRecordPaymentBtn" class="price-flow__disclosure price-flow__add"[^>]*><span id="quoteRecordPaymentLabel">Add Payment<\/span>/);
-  assert.ok(at('quoteDepositTerms')<at('quotePaymentHistory')&&at('quotePaymentHistory')<at('quotePaymentBalanceOwing')&&at('quotePaymentBalanceOwing')<at('quoteRecordPaymentBtn'));
-  assert.match(block,/id="quoteBalanceReceivedSave"[^>]*class="[^"]*primary-action/);
+  assert.match(block,/id="quoteRecordPaymentBtn" class="ghost-action"[^>]*><span id="quoteRecordPaymentLabel">Record Payment<\/span>/);
+  assert.ok(at('quoteTotalPriceRow')<at('quotePaymentReceivedRow')&&at('quotePaymentReceivedRow')<at('quotePaymentBalanceOwing')&&at('quotePaymentBalanceOwing')<at('quoteRecordPaymentBtn'));
+  assert.match(block,/id="quoteBalanceReceivedSave"[^>]*class="[^"]*primary-action[^>]*>Confirm Payment</);
+  assert.match(block,/Date Received/);
   assert.doesNotMatch(block,/Correct|Correction|Reason|quotePaymentTypeField|quoteDepositReceivedForm|quoteBalanceRemaining/);
   assert.doesNotMatch(block,/<summary>/);
 });
