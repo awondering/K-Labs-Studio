@@ -202,7 +202,11 @@ ul.customer-document-components > li { padding-block: 1px; break-inside: avoid; 
   #invoicePreviewSheet .invoice-preview__columns.view-quote :is(.invoice-document__label,.invoice-document__metadata dt,.view-quote__row span,.view-quote__specs span,.view-quote__delivery > span,.view-quote__delivery div span,.view-quote__pricing div span,.view-quote__notes > span,.view-quote__payment > span,.view-quote__payment div span) {
     color: #77716f;
   }
+  #invoicePreviewSheet .invoice-preview__columns.view-quote .quote-preview-parts > span { color: #77716f; }
   #invoicePreviewSheet .invoice-preview__columns.view-quote :is(.invoice-document__address p,.invoice-document__metadata dd,.view-quote__row strong,.view-quote__specs strong,.view-quote__delivery p,.view-quote__delivery div strong,.view-quote__pricing div strong,.view-quote__notes p,.view-quote__payment div strong,.view-quote__confirmation) {
+    color: #242323;
+  }
+  #invoicePreviewSheet .invoice-preview__columns.view-quote :is(.view-quote__business strong,.quote-preview-parts .customer-document-components > li) {
     color: #242323;
   }
   #invoicePreviewSheet .invoice-preview__columns.view-quote .view-quote__balance-owing > :is(span,strong) { color: #861e2a; }

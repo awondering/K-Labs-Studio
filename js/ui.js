@@ -16093,7 +16093,9 @@ function openInvoicePreview({statement=false,allowUnpriced=false}={}){
       else if(selected==='issue')issueCustomerInvoice();
       else if(selected==='remove')removeIssuedInvoice();
       else if(selected==='previous'||selected==='next'){
-        sheet.invoicePreviewPage=Math.max(0,(sheet.invoicePreviewPage||0)+(selected==='next'?1:-1));
+        const currentPage=sheet.invoicePreviewPage||0;
+        sheet.invoicePreviewPage=Math.max(0,currentPage+(selected==='next'?1:-1));
+        if(sheet.invoicePreviewPage!==currentPage)sheet.querySelector('.invoice-preview__viewport').scrollLeft=0;
         updateInvoicePreview();
       }else if(selected==='zoom'){
         sheet.invoicePreviewActual=!sheet.invoicePreviewActual;
