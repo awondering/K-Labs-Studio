@@ -84,8 +84,8 @@ function stage({ search = '?demo', nearestFails = [], coveredOnce = [], localDay
   const show = (key, on) => { get(key).hidden = !on; };
   const reactions = {
     '#layoutSaveToBuildBtn': () => { get('#guideSpecCount').textContent = '7'; },
-    '#viewQuoteBtn': () => show('#viewQuoteSheet', true),
-    '#viewQuoteCloseBtn': () => show('#viewQuoteSheet', false),
+    // The real viewQuoteBtn opens the shared customer-document preview, not the retired quote-only sheet.
+    '#viewQuoteBtn': () => show('#invoicePreviewSheet', true),
     '#confirmBuildBtn': () => show('#confirmSheet', true),
     '#confirmSheet [data-confirm-action="confirm"]': () => { show('#confirmSheet', false); get('#workshopBuildLifecycleStatus').textContent = 'Active'; },
     '#quoteRecordPaymentBtn': () => show('#quoteBalanceReceivedForm', true),
@@ -123,7 +123,7 @@ function stage({ search = '?demo', nearestFails = [], coveredOnce = [], localDay
   let captionText = '';
   Object.defineProperty(captionEl, 'textContent', { get: () => captionText, set: (v) => { captionText = String(v); log.push(['caption', captionText, clock]); } });
   // As in index.html and ui.js: the introduction, the player and Studio's sheets start hidden.
-  for (const key of ['#demoIntro', '#demoPlayer', '#choicePickerSheet', '#customerFinderSheet', '#viewQuoteSheet', '#confirmSheet', '#quoteBalanceReceivedForm', '#invoicePreviewSheet',
+  for (const key of ['#demoIntro', '#demoPlayer', '#choicePickerSheet', '#customerFinderSheet', '#confirmSheet', '#quoteBalanceReceivedForm', '#invoicePreviewSheet',
     '#studioFamilySizeSheet', '#studioComponentDuplicateSheet']) get(key).hidden = true;
   // The dock across the top of the page (the visible page starts below it).
   get('#demoModeBar').getBoundingClientRect = () => ({ top: 0, bottom: 80, left: 0, right: 1280, width: 1280, height: 80 });
@@ -336,6 +336,17 @@ test('Q18 2A: the director works the real Studio controls in workflow order: cus
   }
 });
 
+test('Q67: Rod Studio and Business Settings use the shared document preview and its visible viewport', () => {
+  const rod=player(stage()).journey;
+  const settings=player(stage({search:'?demo&tour=settings'})).journeys.settings;
+  const all=[...rod,...settings].flatMap((chapter)=>chapter.steps);
+  assert.ok(all.some(([kind,selector])=>kind==='until'&&selector==='#invoicePreviewSheet'));
+  assert.ok(all.some(([kind,selector])=>kind==='untilHidden'&&selector==='#invoicePreviewSheet'));
+  assert.ok(all.some(([kind,selector])=>kind==='scroll'&&selector==='#invoicePreviewSheet .invoice-preview__viewport'));
+  assert.ok(all.some(([kind,selector])=>kind==='tap'&&selector==='#invoicePreviewSheet .component-sheet__close'));
+  assert.doesNotMatch(directorSource,/viewQuoteSheet|viewQuoteCloseBtn/,'no tour depends on the retired quote-only preview');
+});
+
 test('Q18 2A: field values are typed one character at a time, visibly - never filled in at once', async () => {
   const h = stage();
   player(h).open(h.director);
@@ -495,7 +506,7 @@ test('Q18 2B: steps 6-10 on the real controls in workflow order - accept, deposi
   const keyHold = ({ step }) => (step[0] === 'hold' && step[1] >= 1000 && step[1] <= 3000) || (step[0] === 'show' && step[2] >= 1000 && step[2] <= 2000);
   const holdAfter = (index) => flat.slice(index + 1, index + 4).some(keyHold);
   assert.ok(holdAfter(at((s) => s[0] === 'type' && s[1] === '#quoteTotal')), 'hold on live pricing');
-  assert.ok(holdAfter(at((s) => s[0] === 'scroll' && /viewQuoteSheet/.test(s[1]))), 'hold on the quote');
+  assert.ok(holdAfter(at((s) => s[0] === 'scroll' && /invoicePreviewSheet/.test(s[1]))), 'hold on the quote');
   assert.ok(flat.slice(marks.issued, marks.summary).some(keyHold), 'hold on the final invoice');
 });
 
@@ -1062,7 +1073,9 @@ test('Settings plays each builder card, explains protected actions, and replays 
   const h = stage({ search: '?demo&tour=settings&chapter=2' });
   const journey = player(h).journeys.settings;
   const steps = journey.flatMap((chapter) => chapter.steps);
-  const screen = html.slice(html.indexOf('id="settingsScreen"'), html.indexOf('id="settingsAdminEntry"'));
+  const settingsStart=html.indexOf('<section class="screen" id="settingsScreen">');
+  const nextScreen=html.indexOf('<section class="screen"',settingsStart+1);
+  const screen=html.slice(settingsStart,nextScreen);
   const cards = [...screen.matchAll(/<details[^>]* id="(settings\w+Card)"/g)].map((match) => match[1]);
   const demonstrated = steps.filter(([kind, selector]) => kind === 'tap' && selector.endsWith(' > summary'))
     .map(([, selector]) => selector.split(' ')[0].slice(1));

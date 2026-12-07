@@ -493,7 +493,10 @@ test('Q18 2B: the stand-in is put in place only after the isolation check (a rea
 
 test('Q18 2B: every document shown in the demonstration carries a DEMO watermark: quote, build summary and the invoice', () => {
   assert.match(css, /html\.klabs-demo \.view-quote::after \{[^}]*content:"DEMO";/);
-  assert.match(css, /html\.klabs-demo #viewQuoteSheet \[aria-label="Build summary"\] \.view-quote::before \{[^}]*content:"DEMONSTRATION BUILD SUMMARY[^"]*";/);
+  assert.match(css, /html\.klabs-demo \.view-quote::after \{[^}]*content:"DEMO";/, 'the shared customer-document preview keeps its DEMO watermark');
+  assert.match(css, /html\.klabs-demo #invoicePreviewSheet \[aria-label="Build summary"\] \.view-quote::before \{[^}]*content:"DEMONSTRATION BUILD SUMMARY[^\"]*";/, 'the shared preview labels the completed build summary correctly');
+  assert.match(css, /html\.klabs-demo #invoicePreviewSheet \[aria-label="Build confirmation"\] \.view-quote::before \{[^}]*content:"DEMONSTRATION BUILD CONFIRMATION[^\"]*";/, 'the shared preview labels the build confirmation correctly');
+  assert.doesNotMatch(css, /html\.klabs-demo #viewQuoteSheet \[aria-label=/, 'demo document labels do not target the retired quote-only preview');
   assert.match(css, /html\.klabs-demo #invoicePreviewSheet \.invoice-preview__page::after \{[^}]*content:"DEMO";/);
   assert.match(css, /html\.klabs-demo #invoicePreviewSheet \.invoice-preview__page \{[^}]*position:relative;/);
   assert.match(css, /html\.klabs-demo #invoicePreviewSheet \.invoice-preview__page::before \{[^}]*content:"DEMONSTRATION INVOICE[^"]*";/);

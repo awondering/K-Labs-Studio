@@ -382,7 +382,7 @@ async function fullPlayback(browser, base, label, contextOptions, touch, shots) 
   // Phase 3 change: the quote's last caption is now "Marked DEMO here. In Studio it's ready to send." (2B: "...marked DEMO
   // and goes nowhere...").
   await page.waitForFunction(() => /Marked DEMO here\. In Studio it's ready to send\./.test(document.getElementById('demoCaption').textContent), null, { timeout: 120000 });
-  const quoteDoc = await documentShown(page, '#viewQuoteSheet');
+  const quoteDoc = await documentShown(page, '#invoicePreviewSheet');
   ck(`${label}: the customer quote is open`, quoteDoc.open && quoteDoc.title === 'Customer Quote', quoteDoc.title);
   ck(`${label}: the quote carries the DEMO watermark and banner`, quoteDoc.watermark === '"DEMO"' && /DEMONSTRATION QUOTE/.test(quoteDoc.banner || ''), [quoteDoc.watermark, quoteDoc.banner]);
   ck(`${label}: the customer quote shows Estimated Completion`,
@@ -413,10 +413,10 @@ async function fullPlayback(browser, base, label, contextOptions, touch, shots) 
   // Self-check of the check below (DEMO_PLANT=1 only): a Studio write while paused, not the probe's - the run must fail.
   if (process.env.DEMO_PLANT) await page.evaluate(() => window.Store.set('klabs-workshop-builds:klabs-demo', []));
   ck(`${label}: while paused the write window is closed (a write is refused)`, true);
-  for (const target of ['#viewQuoteCloseBtn', '#confirmBuildBtn', '[data-fulfilment-method="collection"]', '#viewQuoteSheet .component-sheet__close']) await visitorPress(page, target, touch);
+  for (const target of ['#invoicePreviewSheet .component-sheet__close', '#confirmBuildBtn', '[data-fulfilment-method="collection"]']) await visitorPress(page, target, touch);
   await page.keyboard.type('9');
   await page.waitForTimeout(1500);
-  const pausedState = await page.evaluate(() => ({ sheet: !document.getElementById('viewQuoteSheet').hidden, lifecycle: currentBuildLifecycleStatus(), fulfilment: quote.fulfilmentMethod, button: document.getElementById('demoPlayPauseBtn').textContent }));
+  const pausedState = await page.evaluate(() => ({ sheet: !document.getElementById('invoicePreviewSheet').hidden, lifecycle: currentBuildLifecycleStatus(), fulfilment: quote.fulfilmentMethod, button: document.getElementById('demoPlayPauseBtn').textContent }));
   ck(`${label}: paused in chapter 6, the visitor's taps on Close, Confirm Build and Customer Collection do nothing`, pausedState.sheet && pausedState.lifecycle === 'quote' && pausedState.fulfilment === 'shipping' && pausedState.button === 'Play', pausedState);
   await visitorPress(page, '#demoPlayPauseBtn', touch);
   await page.waitForFunction(() => currentBuildLifecycleStatus() === 'active', null, { timeout: 60000 });
@@ -491,7 +491,7 @@ async function fullPlayback(browser, base, label, contextOptions, touch, shots) 
   if (shots) await page.screenshot({ path: path.join(shots, `${label}-5-invoice.png`) });
 
   await finished(page);
-  const summary = await documentShown(page, '#viewQuoteSheet');
+  const summary = await documentShown(page, '#invoicePreviewSheet');
   ck(`${label}: the demonstration finishes on the completed Build Summary`, summary.open && summary.title === 'Build Summary', summary.title);
   ck(`${label}: the build summary carries the DEMO watermark and banner`, summary.watermark === '"DEMO"' && /DEMONSTRATION BUILD SUMMARY/.test(summary.banner || ''), [summary.watermark, summary.banner]);
   ck(`${label}: the Build Summary retains the original estimated completion date`,
@@ -565,9 +565,10 @@ async function fullPlayback(browser, base, label, contextOptions, touch, shots) 
 function documentShown(page, sheetSelector) {
   return page.evaluate((selector) => {
     const sheet = document.querySelector(selector);
-    const doc = sheet && sheet.querySelector('.view-quote');
-    const after = doc ? getComputedStyle(doc, '::after') : null;
-    const before = doc ? getComputedStyle(doc, '::before') : null;
+    const doc = sheet && (sheet.querySelector('.invoice-preview__columns.view-quote') || sheet.querySelector('.view-quote'));
+    const page = sheet && sheet.querySelector('.invoice-preview__page');
+    const after = doc ? getComputedStyle(doc, '::after') : page ? getComputedStyle(page, '::after') : null;
+    const before = page ? getComputedStyle(page, '::before') : doc ? getComputedStyle(doc, '::before') : null;
     const rows = doc ? [...doc.querySelectorAll('.view-quote__pricing div, .view-quote__row, .view-quote__delivery div')].map((r) => [r.querySelector('span')?.textContent, r.querySelector('strong')?.textContent]) : [];
     const outgoing = ['viewQuoteEmailBtn', 'emailQuoteBtn'].map((id) => { const el = document.getElementById(id); return el ? { id, shown: el.getClientRects().length > 0, disabled: el.disabled } : { id, absent: true }; });
     return { open: !!sheet && !sheet.hidden, title: sheet && sheet.querySelector('h2')?.textContent, watermark: after && after.content, banner: before && before.content, rows, text: doc ? doc.innerText : '', outgoing };
