@@ -62,6 +62,15 @@ test('quotes, build confirmations and summaries use the invoice document preview
   assert.match(read('css','invoice-document.css'),/#invoicePreviewSheet \.invoice-preview__columns\.view-quote \.customer-document-business-footer[\s\S]*?color: #635e5b/);
 });
 
+test('the shared white document preview overrides Dark Carbon text colours for brand and components',()=>{
+  const css=read('css','invoice-document.css');
+  assert.match(css,/#invoicePreviewSheet \.invoice-preview__columns\.view-quote \.quote-preview-parts > span \{ color: #77716f; \}/);
+  assert.match(css,/#invoicePreviewSheet \.invoice-preview__columns\.view-quote :is\(\.view-quote__business strong,\.quote-preview-parts \.customer-document-components > li\)[\s\S]*?color: #242323/);
+  assert.match(css,/#invoicePreviewSheet \.invoice-preview__columns\.view-quote :is\([^}]+\) \{\s*color: #77716f/);
+  assert.match(ui,/if\(sheet\.invoicePreviewPage!==currentPage\)sheet\.querySelector\('\.invoice-preview__viewport'\)\.scrollLeft=0/,
+    'page navigation clears the previous page horizontal pan');
+});
+
 test('new invoice snapshots carry the issuing business logo; legacy snapshots are recognised by the missing brand',()=>{
   assert.match(ui,/brand:\{logo:typeof currentBusinessLogo==='function'\?currentBusinessLogo\(\):''\}/);
   const fn=ui.slice(ui.indexOf('function invoiceBrand('),ui.indexOf('\n}',ui.indexOf('function invoiceBrand('))+2);

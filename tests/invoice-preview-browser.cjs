@@ -5,6 +5,10 @@ const path = require('node:path');
 const playwright = require(process.env.PLAYWRIGHT_MODULE);
 
 const root = path.join(__dirname, '..');
+const screenshots = process.argv[2] || '';
+if (screenshots && !(fs.existsSync(screenshots) && fs.statSync(screenshots).isDirectory())) {
+  throw new Error(`Screenshots folder does not exist: ${screenshots}`);
+}
 const source = fs.readFileSync(path.join(root, 'js/ui.js'), 'utf8');
 function extract(name) {
   const start = source.indexOf(`function ${name}(`);
@@ -17,7 +21,7 @@ const functions = ['customerPaymentLabels', 'invoiceDocumentMarkup', 'invoiceDis
   'scheduleViewQuoteViewportSync', 'bindViewQuoteViewportHandlers', 'unbindViewQuoteViewportHandlers', 'lockModalLayer', 'unlockModalLayer'].map(extract).join('\n');
 const invoice = { number: `INV-${'a'.repeat(32)}-${Buffer.from('12345678-1234-1234-1234-123456789012').toString('hex')}`, issuedDate: '2026-11-11', businessName: 'K-Labs',
   businessLines: ['Synthetic address'], customerLines: ['Synthetic customer'], jobReference: 'KLABS10009',
-  rod: 'Custom Fishing Rod', rodDetails: ['Blank: Northstar NS702'], currency: 'NZD', total: 115,
+  rod: 'Custom Fishing Rod', rodDetails: ['Blank: Northstar NS702'], components: ['2 × Fuji K-Series guides, size 16'], currency: 'NZD', total: 115,
   tax: { name: 'GST', rate: 15, amount: 15, registration: 'GST Number: SYNTHETIC' },
   payments: [{ type: 'deposit', amount: 25, date: '2026-11-10' }] };
 
@@ -53,7 +57,18 @@ async function main() {
         window.modalLockedScrollY = 0;
         window.modalReturnFocusEl = null;
         window.updateWorkshopBackToTopVisibility = () => {};
-        window.customerQuoteSummaryMarkup = () => '<p>Synthetic build</p>'.repeat(100);
+        window.customerQuoteSummaryMarkup = () => `<div class="view-quote">
+          <header class="invoice-document__header"><div class="view-quote__business"><img class="view-quote__logo" src="/assets/logo.svg" alt=""><div><strong>Northstar Custom Rods</strong></div></div>
+            <div class="invoice-document__heading"><h3>${window.previewName}</h3></div></header>
+          <section class="invoice-document__details"><div><h4 class="invoice-document__label">Customer</h4><div class="invoice-document__address"><p>Synthetic Customer</p></div></div>
+            <dl class="invoice-document__metadata"><div><dt>Reference</dt><dd>KLABS10009</dd></div></dl></section>
+          <div class="view-quote__row"><span>Rod</span><strong>Custom fishing rod</strong></div>
+          <div class="quote-preview-parts"><span>Components</span><ul class="customer-document-components"><li>2 × Fuji K-Series guides, size 16</li></ul></div>
+          <div class="view-quote__pricing"><div class="view-quote__total"><span>Total Price</span><strong>NZD 1,150.00</strong></div></div>
+        </div>`;
+        window.blockedByPendingPricing = () => false;
+        window.customerInvoicePreviewMarkup = () => invoiceDocumentMarkup(
+          { ...window.syntheticInvoice, number: '', issuedDate: '' }, window.syntheticInvoice.payments, false, true);
         window.customerDocumentLabels = () => ({ title: window.previewName, ariaLabel: window.previewName, closeLabel: 'Close ' + window.previewName });
         const opener = document.createElement('button');
         opener.id = 'buildOpener';
@@ -62,16 +77,71 @@ async function main() {
       }, invoice);
       await page.addScriptTag({ content: functions });
       for (const theme of ['dark', 'light']) {
-        for (const title of ['Customer Quote', 'Build Confirmation', 'Completed Build Summary', 'Invoice']) {
+        for (const title of ['Customer Quote', 'Build Confirmation', 'Completed Build Summary',
+          'Draft Invoice', 'Issued Invoice', 'Part-paid Invoice', 'Paid-in-full Invoice']) {
           await page.evaluate(({ theme, title }) => {
             document.documentElement.dataset.appearance = theme;
             document.querySelector('#buildOpener').focus();
             window.previewName = title;
-            if (title === 'Invoice') openInvoicePreview();
-            else showViewQuote();
+            if (title.includes('Invoice')) {
+              if (title === 'Draft Invoice') quote.issuedInvoice = null;
+              else {
+                const payments = title === 'Paid-in-full Invoice'
+                  ? [{ type: 'balance', amount: 115, date: '2026-11-11' }]
+                  : [{ type: 'deposit', amount: 25, date: '2026-11-10' }];
+                quote.issuedInvoice = { ...window.syntheticInvoice, payments };
+                quote.payments = payments;
+              }
+              openInvoicePreview();
+            } else showViewQuote();
           }, { theme, title });
+          if (title.includes('Invoice')) {
+            const invoiceContrast = await page.evaluate(() => {
+              const luminance = color => {
+                const values = color.match(/[\d.]+/g).slice(0, 3).map(Number).map(value => value / 255)
+                  .map(value => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4);
+                return values[0] * .2126 + values[1] * .7152 + values[2] * .0722;
+              };
+              const selectors = ['.invoice-document__brand span', '.invoice-document__heading h3', '.invoice-document__label',
+                '.invoice-document__components-heading', '.invoice-document__detail', '.customer-document-components > li'];
+              return Object.fromEntries(selectors.map(selector => {
+                const element = document.querySelector(`#invoicePreviewSheet ${selector}`);
+                const color = getComputedStyle(element).color;
+                const dark = Math.min(luminance(color), 1);
+                return [selector, { color, ratio: 1.05 / (dark + .05) }];
+              }));
+            });
+            for (const [selector, result] of Object.entries(invoiceContrast)) {
+              assert.ok(result.ratio >= 4.5, `${theme} ${viewport.width}px ${title} ${selector} contrast ${result.ratio}: ${result.color}`);
+            }
+          } else {
+            const textContrast = await page.evaluate(() => {
+              const luminance = (color) => {
+                const values = color.match(/[\d.]+/g).slice(0, 3).map(Number).map(value => value / 255)
+                  .map(value => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4);
+                return values[0] * .2126 + values[1] * .7152 + values[2] * .0722;
+              };
+              const selectors = ['.view-quote__business strong', '.invoice-document__label', '.quote-preview-parts > span',
+                '.customer-document-components > li', '.invoice-document__metadata dd', '.view-quote__pricing strong'];
+              return Object.fromEntries(selectors.map(selector => {
+                const element = document.querySelector(`#invoicePreviewSheet ${selector}`);
+                const color = getComputedStyle(element).color;
+                const light = Math.max(luminance(color), 1), dark = Math.min(luminance(color), 1);
+                return [selector, { color, ratio: (light + .05) / (dark + .05) }];
+              }));
+            });
+            for (const [selector, result] of Object.entries(textContrast)) {
+              assert.ok(result.ratio >= 4.5, `${theme} ${viewport.width}px ${title} ${selector} contrast ${result.ratio}: ${result.color}`);
+            }
+          }
+          if (screenshots && [1440, 390].includes(viewport.width)) {
+            const safeTitle = title.replace(/[^a-z0-9]+/gi, '-').toLowerCase();
+            await page.screenshot({ path: path.join(screenshots, `document-${theme}-${viewport.width}-${safeTitle}.png`), fullPage: true });
+          }
           const preview = page.locator('.document-preview-sheet:not([hidden])');
           const close = preview.locator('.component-sheet__close');
+          assert.ok((await preview.locator('.invoice-preview__columns').innerText()).includes('KLABS10009'),
+            `${theme} ${viewport.width}px ${title} retains the existing job reference`);
           const geometry = await preview.evaluate(panel => {
             panel.style.paddingTop = '60px'; // Simulate the safe-area padding on a notched phone.
             const scroll = panel.querySelector('.component-sheet__body, .invoice-preview__viewport');
@@ -169,6 +239,17 @@ async function main() {
       const count = await sheet.locator('.invoice-preview__counter').innerText();
       const total = Number(count.match(/of (\d+)/)[1]);
       assert.ok(total > 1, count);
+      if (viewport.width <= 600) {
+        await sheet.locator('[data-invoice-preview-action="zoom"]').click();
+        await stage.evaluate(element => { element.scrollLeft = element.scrollWidth; });
+        assert.ok(await stage.evaluate(element => element.scrollLeft > 0), 'actual-size view can scroll horizontally on iPhone width');
+        await sheet.locator('[data-invoice-preview-action="next"]').click();
+        assert.equal(await sheet.locator('.invoice-preview__counter').innerText(), 'Page 2 of ' + total);
+        assert.equal(await stage.evaluate(element => element.scrollLeft), 0,
+          'changing pages resets the prior page pan so page 2 starts unshifted');
+        await sheet.locator('[data-invoice-preview-action="previous"]').click();
+        await sheet.locator('[data-invoice-preview-action="zoom"]').click();
+      }
       const visibleRows = new Set();
       const visibleCharacters = new Set();
       for (let n = 1; n <= total; n++) {
@@ -282,6 +363,8 @@ async function assertFits(page, paper, viewport) {
   assert.ok(a && b && a.x >= b.x - 1 && a.y >= b.y - 1 &&
     a.x + a.width <= b.x + b.width + 1 && a.y + a.height <= b.y + b.height + 1,
   JSON.stringify({ paper: a, viewport: b, size: page.viewportSize() }));
+  assert.ok(Math.abs((a.x + a.width / 2) - (b.x + b.width / 2)) <= 1,
+    `Paper is not centred: ${JSON.stringify({ paper: a, viewport: b })}`);
   assert.ok(Math.abs(a.width / a.height - 210 / 297) < 0.01);
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

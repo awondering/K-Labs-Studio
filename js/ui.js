@@ -16093,7 +16093,9 @@ function openInvoicePreview({statement=false,allowUnpriced=false}={}){
       else if(selected==='issue')issueCustomerInvoice();
       else if(selected==='remove')removeIssuedInvoice();
       else if(selected==='previous'||selected==='next'){
-        sheet.invoicePreviewPage=Math.max(0,(sheet.invoicePreviewPage||0)+(selected==='next'?1:-1));
+        const currentPage=sheet.invoicePreviewPage||0;
+        sheet.invoicePreviewPage=Math.max(0,currentPage+(selected==='next'?1:-1));
+        if(sheet.invoicePreviewPage!==currentPage)sheet.querySelector('.invoice-preview__viewport').scrollLeft=0;
         updateInvoicePreview();
       }else if(selected==='zoom'){
         sheet.invoicePreviewActual=!sheet.invoicePreviewActual;
@@ -20322,7 +20324,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('focus',()=>{refreshServerQuoteCounter();});
 // Q33 production fix: the release this code belongs to. index.html compares it with its own release the moment KLABS_UI is set.
-window.KLABS_UI_BUILD='build148-v375';
+window.KLABS_UI_BUILD='build148-v376';
 // An older page (before v279) has no such check; it names its release on the demo bar. Older page + this code: reload the whole release.
 (function checkShellRelease(){
   if(window.KLABS_SHELL_BUILD)return;
