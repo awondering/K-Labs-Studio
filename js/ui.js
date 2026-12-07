@@ -15969,28 +15969,21 @@ function refreshInvoicePreview({statement=false}={}){
   const source=$('invoicePreviewBody')?.querySelector('.invoice-document');
   const pages=sheet?.querySelector('.invoice-preview__columns');
   if(!sheet||!source||!pages)return;
-  pages.innerHTML=source.innerHTML;
-  const table=pages.querySelector('.invoice-document__payments table');
-  if(table){
-    const list=document.createElement('div');
-    list.className='invoice-preview__payment-list';
-    list.setAttribute('role','table');
-    table.querySelectorAll('tr').forEach((row,index)=>{
-      const line=document.createElement('div');
-      line.className=`invoice-preview__payment-row${index===0?' invoice-preview__payment-row--header':''}`;
-      line.setAttribute('role','row');
-      row.querySelectorAll('th,td').forEach((cell)=>{
-        const value=document.createElement('span');
-        value.setAttribute('role',index===0?'columnheader':'cell');
-        value.textContent=cell.textContent;
-        line.appendChild(value);
-      });
-      list.appendChild(line);
-    });
-    table.replaceWith(list);
-  }
+  // The hidden source is only input to pdfMake. Invoice Preview, Print and Share
+  // all use the resulting PDF; the old HTML invoice pagination is not rendered.
+  pages.replaceChildren();
+  const pdfFrame=sheet.querySelector('.invoice-preview__pdf-frame');
+  if(pdfFrame)pdfFrame.src='about:blank';
   sheet.invoicePreviewPage=0;
   sheet.invoicePreviewActual=false;
+  const htmlPage=sheet.querySelector('.invoice-preview__page');
+  const paper=sheet.querySelector('.invoice-preview__paper');
+  const toolbar=sheet.querySelector('.invoice-preview__toolbar');
+  const isInvoice=sheet.invoicePreviewSource==='invoice';
+  if(pdfFrame)pdfFrame.hidden=!isInvoice;
+  if(htmlPage)htmlPage.classList.toggle('invoice-preview__page--pdf',isInvoice);
+  if(paper)paper.hidden=isInvoice;
+  if(toolbar)toolbar.hidden=isInvoice;
   updateInvoicePreview();
   const pdf=window.KLABS_INVOICE_PDF;
   const printButton=sheet.querySelector('[data-invoice-preview-action="print"]');
@@ -16013,9 +16006,15 @@ function refreshInvoicePreview({statement=false}={}){
   copyButton.setAttribute('aria-label',`Copy customer email: ${recipient}`);
   copyButton.querySelector('.invoice-preview__recipient-address').textContent=copyButton.hidden?'':recipient;
   sheet.querySelector('.invoice-preview__email-status').textContent='';
-  const preparePrint=pdf?.isStandaloneIOS()?printButton:null;
-  printButton.title=preparePrint?'Print via PDF':statement?'Print Statement':'Print Invoice';
-  if(preparePrint||canSharePdf)pdf.prepare(source,preparePrint,canSharePdf?shareButton:null,canEmail?emailButton:null);
+  printButton.title=pdf?.isStandaloneIOS()?'Print via PDF':statement?'Print Statement':'Print Invoice';
+  if(pdf)pdf.prepare(source,printButton,canSharePdf?shareButton:null,canEmail?emailButton:null).then(()=>{
+    if(sheet.hidden || sheet.invoicePreviewSource!=='invoice' || sheet.invoicePdf?.source!==source)return;
+    try{
+      pdfFrame.src=pdf.previewUrl(source);
+    }catch(error){
+      sheet.querySelector('.invoice-preview__email-status').textContent=error.message||'The invoice PDF could not be displayed.';
+    }
+  });
 }
 function syncDocumentPreviewViewport(sheet){
   const vv=window.visualViewport;
@@ -16028,10 +16027,27 @@ function updateInvoicePreview(){
   const sheet=$('invoicePreviewSheet');
   if(!sheet||sheet.hidden)return;
   syncDocumentPreviewViewport(sheet);
-  const viewport=sheet.querySelector('.invoice-preview__viewport');
-  const page=sheet.querySelector('.invoice-preview__page');
-  const columns=sheet.querySelector('.invoice-preview__columns');
+  if(sheet.invoicePreviewSource==='invoice'){
+    const frame=sheet.querySelector('.invoice-preview__pdf-frame');
+    const invoicePage=sheet.querySelector('.invoice-preview__page');
+    const invoicePaper=sheet.querySelector('.invoice-preview__paper');
+    const toolbar=sheet.querySelector('.invoice-preview__toolbar');
+    if(frame)frame.hidden=false;
+    if(invoicePage)invoicePage.classList.add('invoice-preview__page--pdf');
+    if(invoicePaper)invoicePaper.hidden=true;
+    if(toolbar)toolbar.hidden=true;
+    return;
+  }
+  const frame=sheet.querySelector('.invoice-preview__pdf-frame');
+  const htmlPage=sheet.querySelector('.invoice-preview__page');
   const paper=sheet.querySelector('.invoice-preview__paper');
+  const toolbar=sheet.querySelector('.invoice-preview__toolbar');
+  if(frame)frame.hidden=true;
+  if(htmlPage)htmlPage.classList.remove('invoice-preview__page--pdf');
+  if(paper)paper.hidden=false;
+  if(toolbar)toolbar.hidden=false;
+  const viewport=sheet.querySelector('.invoice-preview__viewport');
+  const columns=sheet.querySelector('.invoice-preview__columns');
   const paperStyle=getComputedStyle(paper);
   const stride=parseFloat(paperStyle.width);
   const height=parseFloat(paperStyle.height);
@@ -16040,8 +16056,8 @@ function updateInvoicePreview(){
   const count=Math.max(1,Math.ceil((columns.scrollWidth-columnWidth-1)/stride)+1);
   sheet.invoicePreviewPage=Math.min(sheet.invoicePreviewPage||0,count-1);
   const scale=sheet.invoicePreviewActual?1:Math.min(1,viewport.clientWidth/stride,viewport.clientHeight/height);
-  page.style.width=`${stride*scale}px`;
-  page.style.height=`${height*scale}px`;
+  htmlPage.style.width=`${stride*scale}px`;
+  htmlPage.style.height=`${height*scale}px`;
   paper.style.transform=`scale(${scale})`;
   columns.style.transform=`translateX(${-sheet.invoicePreviewPage*stride}px)`;
   sheet.querySelector('.invoice-preview__pagination').hidden=count===1;
@@ -16063,7 +16079,7 @@ function openInvoicePreview({statement=false,allowUnpriced=false}={}){
       <section class="component-sheet__panel" role="dialog" aria-modal="true" aria-label="Customer invoice preview">
         <header class="component-sheet__header"><h2>Customer Invoice Preview</h2><button class="component-sheet__close" type="button" data-invoice-preview-action="close" aria-label="Close invoice preview">&#215;</button></header>
         <div class="invoice-preview__toolbar"><div class="invoice-preview__pagination" hidden><button class="ghost-action" type="button" data-invoice-preview-action="previous" aria-label="Previous page">Previous</button><span class="invoice-preview__counter" aria-live="polite"></span><button class="ghost-action" type="button" data-invoice-preview-action="next" aria-label="Next page">Next</button></div><button class="ghost-action" type="button" data-invoice-preview-action="zoom">Enlarge / Actual size</button></div>
-        <div class="invoice-preview__viewport"><div class="invoice-preview__page"><div class="invoice-preview__paper"><article class="invoice-document invoice-preview__columns"></article></div></div></div>
+        <div class="invoice-preview__viewport"><div class="invoice-preview__page"><iframe class="invoice-preview__pdf-frame" title="Generated invoice PDF" hidden></iframe><div class="invoice-preview__paper"><article class="invoice-document invoice-preview__columns"></article></div></div></div>
         <div id="invoicePreviewBody" hidden></div>
         <button class="ghost-action invoice-preview__recipient" type="button" data-invoice-preview-action="copy-email" hidden>
           <span class="invoice-preview__recipient-address"></span>
@@ -16102,6 +16118,9 @@ function openInvoicePreview({statement=false,allowUnpriced=false}={}){
         updateInvoicePreview();
       }else if(selected==='close'){
         sheet.hidden=true;
+        window.KLABS_INVOICE_PDF?.clear?.();
+        const pdfFrame=sheet.querySelector('.invoice-preview__pdf-frame');
+        if(pdfFrame)pdfFrame.src='about:blank';
         if(sheet.invoicePreviewReturnSheet){
           const previous=document.getElementById(sheet.invoicePreviewReturnSheet);
           if(previous)previous.hidden=false;
@@ -16114,6 +16133,9 @@ function openInvoicePreview({statement=false,allowUnpriced=false}={}){
       if(event.key!=='Escape')return;
       event.preventDefault();
       sheet.hidden=true;
+      window.KLABS_INVOICE_PDF?.clear?.();
+      const pdfFrame=sheet.querySelector('.invoice-preview__pdf-frame');
+      if(pdfFrame)pdfFrame.src='about:blank';
       if(sheet.invoicePreviewReturnSheet){
         const previous=document.getElementById(sheet.invoicePreviewReturnSheet);
         if(previous)previous.hidden=false;
@@ -16408,6 +16430,16 @@ function printInvoicePreview(){
     }catch(error){
       console.error('[K-Labs Studio] PDF preparation failed:',error);
       openInfoDialog('PDF Unavailable',error.message||'Could not create the PDF. Please try again.');
+    }
+    return;
+  }
+  if(!isCustomerDocument){
+    try{
+      Promise.resolve(window.KLABS_INVOICE_PDF.print(documentNode)).catch(error=>{
+        openInfoDialog('Print Unavailable',error.message||'Could not open the generated invoice PDF for printing.');
+      });
+    }catch(error){
+      openInfoDialog('Print Unavailable',error.message||'Could not open the generated invoice PDF for printing.');
     }
     return;
   }

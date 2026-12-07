@@ -57,6 +57,14 @@ async function main() {
         window.modalLockedScrollY = 0;
         window.modalReturnFocusEl = null;
         window.updateWorkshopBackToTopVisibility = () => {};
+        window.KLABS_INVOICE_PDF = {
+          isStandaloneIOS: () => false,
+          prepare: () => Promise.resolve(),
+          previewUrl: () => 'data:application/pdf;base64,JVBERi0xLjQK',
+          print: node => { window.printCalled = true; window.printSource = node.outerHTML; },
+          share: () => Promise.resolve('shared'),
+          clear: () => {}
+        };
         window.customerQuoteSummaryMarkup = () => `<div class="view-quote">
           <header class="invoice-document__header"><div class="view-quote__business"><img class="view-quote__logo" src="/assets/logo.svg" alt=""><div><strong>Northstar Custom Rods</strong></div></div>
             <div class="invoice-document__heading"><h3>${window.previewName}</h3></div></header>
@@ -105,7 +113,7 @@ async function main() {
               const selectors = ['.invoice-document__brand span', '.invoice-document__heading h3', '.invoice-document__label',
                 '.invoice-document__components-heading', '.invoice-document__detail', '.customer-document-components > li'];
               return Object.fromEntries(selectors.map(selector => {
-                const element = document.querySelector(`#invoicePreviewSheet ${selector}`);
+                const element = document.querySelector(`#invoicePreviewBody .invoice-document ${selector}`);
                 const color = getComputedStyle(element).color;
                 const dark = Math.min(luminance(color), 1);
                 return [selector, { color, ratio: 1.05 / (dark + .05) }];
@@ -134,13 +142,14 @@ async function main() {
               assert.ok(result.ratio >= 4.5, `${theme} ${viewport.width}px ${title} ${selector} contrast ${result.ratio}: ${result.color}`);
             }
           }
-          if (screenshots && [1440, 390].includes(viewport.width)) {
+          if (screenshots && [1440, 390].includes(viewport.width) && !title.includes('Invoice')) {
             const safeTitle = title.replace(/[^a-z0-9]+/gi, '-').toLowerCase();
             await page.screenshot({ path: path.join(screenshots, `document-${theme}-${viewport.width}-${safeTitle}.png`), fullPage: true });
           }
           const preview = page.locator('.document-preview-sheet:not([hidden])');
           const close = preview.locator('.component-sheet__close');
-          assert.ok((await preview.locator('.invoice-preview__columns').innerText()).includes('KLABS10009'),
+          const referenceText = await preview.locator(title.includes('Invoice') ? '#invoicePreviewBody .invoice-document' : '.invoice-preview__columns').innerText();
+          assert.ok(referenceText.includes('KLABS10009'),
             `${theme} ${viewport.width}px ${title} retains the existing job reference`);
           const geometry = await preview.evaluate(panel => {
             panel.style.paddingTop = '60px'; // Simulate the safe-area padding on a notched phone.
@@ -169,160 +178,94 @@ async function main() {
       await page.evaluate(() => { document.documentElement.dataset.appearance = 'dark'; });
       await page.evaluate(() => openInvoicePreview());
       const sheet = page.locator('#invoicePreviewSheet');
-      const paper = sheet.locator('.invoice-preview__paper');
-      const stage = sheet.locator('.invoice-preview__viewport');
-      await assertFits(page, paper, stage);
-      assert.equal(await page.evaluate(() => window.devicePixelRatio > 0 && window.visualViewport.scale === 1), true);
-      assert.ok(await sheet.locator('.invoice-preview__pagination').isHidden());
-      // Q41: the only payment is the deposit, so the invoice says "Deposit received" - as the Build Confirmation and email do.
-      for (const label of ['Total including GST', 'Deposit received', 'Balance owing', 'Payments received']) {
-        assert.ok((await sheet.locator('.invoice-preview__columns').innerText()).toLowerCase().includes(label.toLowerCase()), label);
-      }
-      for (const action of ['close', 'print']) assert.equal(await sheet.locator(`[data-invoice-preview-action="${action}"]`).last().isVisible(), true);
-      for (const selector of ['[data-invoice-preview-action="print"]', '[data-invoice-preview-action="zoom"]',
-        '.component-sheet__close']) {
-        const bounds = await sheet.locator(selector).boundingBox();
-        assert.ok(bounds && bounds.x >= 0 && bounds.y >= 0 &&
-          bounds.x + bounds.width <= viewport.width && bounds.y + bounds.height <= viewport.height, selector);
-      }
-      assert.equal(await sheet.locator('[data-invoice-preview-action="issue"]').isHidden(), true);
-      await assertControls(sheet, false);
-      const onPage = await page.evaluate(() => {
-        const bounds = document.querySelector('.invoice-preview__paper').getBoundingClientRect();
-        return ['.invoice-document__financial', '.invoice-document__payments', '.invoice-document__footer'].every(selector => {
-          const rect = document.querySelector(`.invoice-preview__columns ${selector}`).getBoundingClientRect();
-          return rect.left >= bounds.left - 1 && rect.right <= bounds.right + 1 &&
-            rect.top >= bounds.top - 1 && rect.bottom <= bounds.bottom + 1;
-        });
-      });
-      assert.equal(onPage, true, 'Totals, payments and footer must fit on the visible page');
-      assert.doesNotMatch(await sheet.locator('.invoice-preview__columns').innerText(), /DRAFT — NOT ISSUED/);
-      await page.evaluate(() => {
-        window.openInfoDialog = (title, message) => { window.printFailure = `${title}: ${message}`; };
-        const create = document.createElement.bind(document);
-        document.createElement = function(name, ...args) {
-          const element = create(name, ...args);
-          if (name === 'iframe') element.addEventListener('load', () => {
-            element.contentWindow.print = () => { window.printCalled = true; };
-          }, { once: true });
-          return element;
-        };
-      });
+      const pdfFrame = sheet.locator('.invoice-preview__pdf-frame');
+      await page.waitForFunction(() => !!document.querySelector('.invoice-preview__pdf-frame')?.src);
+      assert.equal(await pdfFrame.isVisible(), true);
+      assert.equal(await sheet.locator('.invoice-preview__toolbar').isHidden(), true,
+        'the separate HTML pagination and zoom controls are not used for invoices');
+      assert.ok((await sheet.locator('#invoicePreviewBody .invoice-document').innerText()).includes('KLABS10009'));
+      assert.equal(await sheet.locator('[data-invoice-preview-action="print"]').isVisible(), true);
+      assert.equal(await sheet.locator('[data-invoice-preview-action="share-pdf"]').isVisible(), true);
+      await assertControls(sheet, false, true);
+      await page.evaluate(() => { window.printCalled = false; window.printSource = ''; });
       await sheet.locator('[data-invoice-preview-action="print"]').click();
-      await page.waitForFunction(() => window.printCalled || window.printFailure);
-      assert.equal(await page.evaluate(() => window.printFailure || ''), '');
-      const issuedPrint = await page.locator('iframe.invoice-preview__print-frame').evaluate(frame => frame.contentDocument.body.innerHTML);
-      assert.doesNotMatch(issuedPrint, /DRAFT — NOT ISSUED/);
-      assert.ok(issuedPrint.includes(invoice.number));
-      await page.locator('iframe.invoice-preview__print-frame').evaluate(frame => frame.remove());
-      await page.evaluate(() => { window.printCalled = false; });
-      await sheet.locator('[data-invoice-preview-action="zoom"]').click();
-      assert.equal(await sheet.locator('[data-invoice-preview-action="zoom"]').innerText(), 'Fit page');
-      assert.ok((await paper.boundingBox()).width > viewport.width / 2);
-      await sheet.locator('[data-invoice-preview-action="zoom"]').click();
-      await assertFits(page, paper, stage);
+      await page.waitForFunction(() => window.printCalled);
+      assert.equal(await page.evaluate(() => window.printSource),
+        await sheet.locator('#invoicePreviewBody .invoice-document').evaluate(node => node.outerHTML),
+        'Print uses the same invoice source as the generated preview PDF');
+
+      const q69Components = [
+        '1 × CTS Vapor Trail blank, 7 ft 3 in, 8–17 lb, 10–35 g',
+        '1 × Fuji TVS reel seat, size 16, matte black',
+        '1 × Pacific Bay cork grip, 250 mm, 27 mm butt',
+        '1 × Pacific Bay cork foregrip, 65 mm, 25 mm',
+        '1 × Fuji K-Series stripper guide, size 20, stainless frame',
+        '1 × Fuji K-Series reduction guide, size 10, stainless frame',
+        '5 × Fuji K-Series running guides, size 5.5, stainless frame',
+        '1 × Fuji LG tip-top, size 5.5, 2.0 mm tube',
+        '1 × Fuji hook keeper, size 8, black finish',
+        '1 × Winding check, 27 mm, black anodised aluminium',
+        '1 × Custom butt cap, 27 mm, black rubber'
+      ];
+      await page.evaluate(components => {
+        const payments = [{ type: 'deposit', amount: 582, date: '2026-12-01' }];
+        quote.payments = payments;
+        quote.issuedInvoice = {
+          ...window.syntheticInvoice,
+          number: 'INV-Q69-1582', displayNumber: 'INV-1043', issuedDate: '2026-12-07',
+          businessName: 'Example Rod Building', currency: 'NZD', total: 1582, delivery: 45,
+          businessLines: ['Waitakaruru, Thames RD6', 'Waikato, New Zealand', 'kevin@example.test'],
+          customerLines: ['Taylor Morgan', '18 Harbour Road', 'Whangārei 0110', 'taylor@example.test'],
+          jobReference: 'KLABS10009', rod: '7 ft 3 in custom spinning rod', components,
+          tax: { name: 'GST', rate: 15, amount: 206.35, registration: 'GST number 123-456-789' }, payments
+        };
+        document.querySelector('#invoicePreviewSheet').hidden = true;
+        openInvoicePreview();
+      }, q69Components);
+      await page.waitForFunction(() => !!document.querySelector('.invoice-preview__pdf-frame')?.src);
+      const q69Text = await sheet.locator('#invoicePreviewBody .invoice-document').innerText();
+      for (const expected of [...q69Components, 'Delivery (included in total)', 'Deposit received',
+        '582.00 NZD', '1000.00 NZD', 'Example Rod Building', 'Thames RD6']) assert.ok(q69Text.includes(expected), expected);
+      assert.match(await pdfFrame.getAttribute('src'), /^data:application\/pdf/);
+      await page.evaluate(() => { window.printCalled = false; window.printSource = ''; });
+      await sheet.locator('[data-invoice-preview-action="print"]').click();
+      await page.waitForFunction(() => window.printCalled);
+      assert.ok((await page.evaluate(() => window.printSource)).includes(q69Components[10]));
+
       await page.evaluate(() => {
-        quote.issuedInvoice.payments = [{ type: 'deposit', amount: 25, date: '2026-11-10' },
-          { type: 'balance', amount: 90, date: '2026-11-11' }];
+        quote.issuedInvoice.payments = [{ type: 'deposit', amount: 582, date: '2026-12-01' },
+          { type: 'balance', amount: 1000, date: '2026-12-02' }];
         document.querySelector('#invoicePreviewSheet').hidden = true;
         openInvoicePreview();
       });
-      assert.match(await sheet.locator('.invoice-preview__columns').innerText(), /Paid in full/i);
-      assert.doesNotMatch(await sheet.locator('.invoice-preview__columns').innerText(), /DRAFT — NOT ISSUED/);
+      await page.waitForFunction(() => !!document.querySelector('.invoice-preview__pdf-frame')?.src);
+      assert.match(await sheet.locator('#invoicePreviewBody .invoice-document').innerText(), /Paid in full/i);
+      assert.doesNotMatch(await sheet.locator('#invoicePreviewBody .invoice-document').innerText(), /DRAFT — NOT ISSUED/);
+
       await page.evaluate(() => {
-        quote.payments = Array.from({ length: 75 }, (_, i) =>
-          ({ type: i === 0 ? 'deposit' : 'balance', amount: 1, date: '2026-11-10' }));
-        quote.issuedInvoice.customerLines.push('long-address-'.repeat(60));
+        quote.payments = [{ type: 'deposit', amount: 582, date: '2026-12-01' }];
         document.querySelector('#invoicePreviewSheet').hidden = true;
         openPaymentStatement();
       });
-      const count = await sheet.locator('.invoice-preview__counter').innerText();
-      const total = Number(count.match(/of (\d+)/)[1]);
-      assert.ok(total > 1, count);
-      if (viewport.width <= 600) {
-        await sheet.locator('[data-invoice-preview-action="zoom"]').click();
-        await stage.evaluate(element => { element.scrollLeft = element.scrollWidth; });
-        assert.ok(await stage.evaluate(element => element.scrollLeft > 0), 'actual-size view can scroll horizontally on iPhone width');
-        await sheet.locator('[data-invoice-preview-action="next"]').click();
-        assert.equal(await sheet.locator('.invoice-preview__counter').innerText(), 'Page 2 of ' + total);
-        assert.equal(await stage.evaluate(element => element.scrollLeft), 0,
-          'changing pages resets the prior page pan so page 2 starts unshifted');
-        await sheet.locator('[data-invoice-preview-action="previous"]').click();
-        await sheet.locator('[data-invoice-preview-action="zoom"]').click();
-      }
-      const visibleRows = new Set();
-      const visibleCharacters = new Set();
-      for (let n = 1; n <= total; n++) {
-        if (n > 1) await sheet.locator('[data-invoice-preview-action="next"]').click();
-        assert.equal(await sheet.locator('.invoice-preview__counter').innerText(), `Page ${n} of ${total}`);
-        await assertFits(page, paper, stage);
-        const rows = await page.evaluate(() => {
-          const paper = document.querySelector('.invoice-preview__paper').getBoundingClientRect();
-          return Array.from(document.querySelectorAll('.invoice-preview__payment-row:not(.invoice-preview__payment-row--header)'), (row, index) => {
-            const rect = row.getBoundingClientRect();
-            return rect.left >= paper.left - 1 && rect.right <= paper.right + 1 &&
-              rect.top >= paper.top - 1 && rect.bottom <= paper.bottom + 1 ? index : -1;
-          }).filter(index => index >= 0);
-        });
-        rows.forEach(index => visibleRows.add(index));
-        const characters = await page.evaluate(() => {
-          const paper = document.querySelector('.invoice-preview__paper').getBoundingClientRect();
-          const text = document.querySelector('.invoice-preview__columns .invoice-document__address p:last-child').firstChild;
-          const range = document.createRange();
-          return Array.from({ length: text.length }, (_, index) => {
-            range.setStart(text, index);
-            range.setEnd(text, index + 1);
-            const rect = range.getBoundingClientRect();
-            return rect.left >= paper.left - 1 && rect.right <= paper.right + 1 &&
-              rect.top >= paper.top - 1 && rect.bottom <= paper.bottom + 1 ? index : -1;
-          }).filter(index => index >= 0);
-        });
-        characters.forEach(index => visibleCharacters.add(index));
-      }
-      assert.equal(visibleRows.size, 75, 'Every payment row must be fully visible on a navigable page');
-      assert.equal(visibleCharacters.size, 'long-address-'.length * 60, 'Long customer details must not be clipped');
-      assert.equal(await sheet.locator('[data-invoice-preview-action="next"]').isDisabled(), true);
-      assert.equal(await sheet.locator('.invoice-preview__payment-row:not(.invoice-preview__payment-row--header)').count(), 75);
-      assert.equal(await sheet.locator('[data-invoice-preview-action="print"]').isVisible(), true);
-      await sheet.locator('[data-invoice-preview-action="previous"]').click();
-      assert.equal(await sheet.locator('.invoice-preview__counter').innerText(), `Page ${total - 1} of ${total}`);
-      await page.setViewportSize({ width: viewport.width - 30, height: viewport.height - 30 });
-      await page.waitForFunction(() => {
-        const paper = document.querySelector('.invoice-preview__paper').getBoundingClientRect();
-        const viewport = document.querySelector('.invoice-preview__viewport').getBoundingClientRect();
-        return paper.bottom <= viewport.bottom + 1 && paper.right <= viewport.right + 1;
-      });
-      await assertFits(page, paper, stage);
-      await page.setViewportSize(viewport);
-      await page.waitForFunction(() => {
-        const paper = document.querySelector('.invoice-preview__paper').getBoundingClientRect();
-        const viewport = document.querySelector('.invoice-preview__viewport').getBoundingClientRect();
-        return paper.bottom <= viewport.bottom + 1 && paper.right <= viewport.right + 1;
-      });
+      await page.waitForFunction(() => !!document.querySelector('.invoice-preview__pdf-frame')?.src);
+      assert.equal(await pdfFrame.isVisible(), true);
+      assert.match(await sheet.locator('#invoicePreviewBody .invoice-document').innerText(), /Payment Statement/);
+
       await page.evaluate(() => {
         quote.issuedInvoice = null;
-        window.customerInvoicePreviewMarkup = () => invoiceDocumentMarkup(
-          { ...window.syntheticInvoice, number: '', issuedDate: '' }, window.syntheticInvoice.payments, false, true);
         document.querySelector('#invoicePreviewSheet').hidden = true;
         openInvoicePreview();
       });
+      await page.waitForFunction(() => !!document.querySelector('.invoice-preview__pdf-frame')?.src);
+      assert.match(await sheet.locator('#invoicePreviewBody .invoice-document').innerText(), /DRAFT — NOT ISSUED/);
       assert.equal(await sheet.locator('[data-invoice-preview-action="issue"]').isVisible(), true);
-      assert.equal(await sheet.locator('[data-invoice-preview-action="print"]').isVisible(), true);
-      await assertControls(sheet, true);
-      assert.ok((await sheet.locator('.invoice-preview__columns').innerText()).includes('DRAFT — NOT ISSUED'));
-      await sheet.locator('[data-invoice-preview-action="print"]').click();
-      await page.waitForFunction(() => window.printCalled || window.printFailure);
-      assert.equal(await page.evaluate(() => window.printFailure || ''), '');
-      const printed = await page.locator('iframe.invoice-preview__print-frame').evaluate(frame => frame.contentDocument.body.innerHTML);
-      assert.match(printed, /DRAFT — NOT ISSUED/);
-      assert.doesNotMatch(printed, /invoice-preview__columns|transform:|Invoice number|Issue date/);
-      assert.equal(await page.evaluate(() => !!quote.issuedInvoice), false);
+      assert.equal(await sheet.locator('.invoice-preview__pdf-frame').isVisible(), true);
       await page.close();
     }
-    console.log(`PASS: ${engine} MacBook and iPhone A4 fit, zoom, fixed actions and multi-page navigation.`);
+    console.log(`PASS: ${engine} desktop and iPhone customer-document navigation; invoice PDF action wiring.`);
   } finally { await browser.close(); }
 }
-async function assertControls(sheet, draft) {
+async function assertControls(sheet, draft, pdfPreview = false) {
   const controls = await sheet.evaluate(root => {
     const box = element => {
       const rect = element.getBoundingClientRect();
@@ -341,7 +284,7 @@ async function assertControls(sheet, draft) {
       printSecondary: action('print').classList.contains('ghost-action')
     };
   });
-  for (const name of ['closeIcon', 'zoom', ...(draft ? ['issue'] : ['remove']), 'print']) {
+  for (const name of ['closeIcon', ...(pdfPreview ? [] : ['zoom']), ...(draft ? ['issue'] : ['remove']), 'print']) {
     assert.ok(controls[name].width >= 44 && controls[name].height >= 44 && controls[name].fits,
       `${name}: ${JSON.stringify(controls[name])}`);
     assert.ok(controls[name].x >= controls.panel.x &&

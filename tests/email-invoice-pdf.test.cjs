@@ -81,6 +81,7 @@ function harness({ fileSupport = true, result = 'share', clipboardFails = false,
   const downloads = [];
   const shares = [];
   const copiedAddresses = [];
+  const printedPdfUrls = [];
   let definition;
   let blob;
   const window = {
@@ -95,11 +96,23 @@ function harness({ fileSupport = true, result = 'share', clipboardFails = false,
     }
   };
   const document = {
-    body: { appendChild() {}, classList: { contains: () => false } },
+    body: { appendChild(element) {
+      if (element.tagName === 'IFRAME') setImmediate(() => element.listeners.load?.());
+    }, classList: { contains: () => false } },
     head: { appendChild: (script) => script.onload() },
     createElement(type) {
       if (type === 'script') return {};
       if (type === 'canvas') return { getContext: () => ({ measureText: (text) => ({ width: text.length * 8 }) }) };
+      if (type === 'iframe') {
+        const frame = {
+          tagName: 'IFRAME', listeners: {}, src: '', contentWindow: {
+            addEventListener() {}, focus() {}, print() { printedPdfUrls.push(frame.src); }
+          },
+          addEventListener(name, listener) { this.listeners[name] = listener; },
+          setAttribute() {}, remove() {}
+        };
+        return frame;
+      }
       return { download: '', remove() {}, click() { downloads.push({ filename: this.download, blob }); } };
     }
   };
@@ -137,7 +150,7 @@ function harness({ fileSupport = true, result = 'share', clipboardFails = false,
   vm.runInContext(pdfScript + '\n' + emailAction, context);
   return {
     sheet, quote, email, pdfButton, status, window, downloads, shares, documentNode,
-    copiedAddresses, copy,
+    copiedAddresses, printedPdfUrls, copy,
     copyEmail: () => context.copyInvoiceCustomerEmail(sheet, copy),
     prepare: () => window.KLABS_INVOICE_PDF.prepare(documentNode, null, email, pdfButton),
     action: () => context.emailInvoicePreview(sheet),
@@ -324,24 +337,52 @@ test('paid status without an amount survives export to an actual PDF', async () 
   assert.doesNotMatch(contents, /"text":"0\.00 NZD"/);
 });
 
-test('single page hides pagination, multiple pages restore it and zoom remains available', () => {
+test('invoice preview, print and share use the same prepared PDF', async () => {
+  const view = harness();
+  const api = view.window.KLABS_INVOICE_PDF;
+  await view.prepare();
+  const previewUrl = api.previewUrl(view.documentNode);
+  await api.print(view.documentNode);
+  assert.deepEqual(view.printedPdfUrls, [previewUrl]);
+  await api.share(view.documentNode);
+  const shared = view.shares[0].files[0];
+  assert.equal(shared.type, 'application/pdf');
+  assert.match(Buffer.from(await shared.arrayBuffer()).subarray(0, 8).toString(), /^%PDF-/);
+  assert.equal(api.previewUrl(view.documentNode), previewUrl);
+  api.clear();
+  assert.throws(() => api.previewUrl(view.documentNode), /PDF is not ready/);
+});
+
+test('invoice preview uses the generated PDF while other customer documents retain their HTML pagination', () => {
   const elements = {
     '.invoice-preview__viewport': { clientWidth: 400, clientHeight: 600 },
-    '.invoice-preview__page': { style: {} },
+    '.invoice-preview__page': { style: {}, classList: { add(value) { this.value = value; }, remove() { this.value = ''; } } },
     '.invoice-preview__paper': { style: {} },
     '.invoice-preview__columns': { clientWidth: 660, scrollWidth: 660, style: {} },
+    '.invoice-preview__pdf-frame': { hidden: true },
+    '.invoice-preview__paper': { hidden: false, style: {} },
+    '.invoice-preview__toolbar': { hidden: false },
     '.invoice-preview__pagination': {},
     '.invoice-preview__counter': {},
     ...Object.fromEntries(['previous','next','zoom'].map(action =>
       [`[data-invoice-preview-action="${action}"]`, {}]))
   };
-  const sheet = { style: { setProperty() {} }, querySelector: selector => elements[selector] };
+  const sheet = { invoicePreviewSource: 'invoice', style: { setProperty() {} }, querySelector: selector => elements[selector] };
   const update = vm.runInNewContext(
     ui.slice(ui.indexOf('function syncDocumentPreviewViewport('), ui.indexOf('function openInvoicePreview(')) +
       '\nupdateInvoicePreview',
     { $: () => sheet, window: {}, getComputedStyle: () => ({ width: '800px', height: '1100px' }) }
   );
   update();
+  assert.equal(elements['.invoice-preview__pdf-frame'].hidden, false);
+  assert.equal(elements['.invoice-preview__page'].classList.value, 'invoice-preview__page--pdf');
+  assert.equal(elements['.invoice-preview__paper'].hidden, true);
+  assert.equal(elements['.invoice-preview__toolbar'].hidden, true);
+  sheet.invoicePreviewSource = 'customer-document';
+  update();
+  assert.equal(elements['.invoice-preview__pdf-frame'].hidden, true);
+  assert.equal(elements['.invoice-preview__page'].classList.value, '');
+  assert.equal(elements['.invoice-preview__paper'].hidden, false);
   assert.equal(elements['.invoice-preview__pagination'].hidden, true);
   assert.equal(elements['[data-invoice-preview-action="zoom"]'].textContent, 'Enlarge / Actual size');
   elements['.invoice-preview__columns'].scrollWidth += 800;
@@ -364,7 +405,13 @@ test('all four customer documents embed the canonical vector logo and clickable 
     const file = view.shares[0].files[0];
     const raw = Buffer.from(await file.arrayBuffer()).toString('latin1');
     const def = view.definition();
-    const signature = def.content.flatMap((item) => item.stack || []).find((item) => item.columns?.some((column) => column.svg));
+    const findSignature = value => {
+      if (!value || typeof value !== 'object') return null;
+      if (value.columns?.some(column => column.svg)) return value;
+      for (const child of Object.values(value)) { const found = findSignature(child); if (found) return found; }
+      return null;
+    };
+    const signature = findSignature(def.content);
     assert.ok(signature, 'the signature is part of the document content and does not reserve space on every page');
     assert.match(signature.columns[1].svg, /d="M28 28h20v29l29-29h25L67 64l37 36H78L48 70v30H28z"/);
     assert.match(signature.columns[1].svg, /fill="#a8121f"/);
@@ -415,6 +462,10 @@ test('the reported $1,582 invoice with eleven components, $582 deposit, balance 
   const file = view.shares[0].files[0];
   const raw = Buffer.from(await file.arrayBuffer()).toString('latin1');
   if (process.env.Q69_SAMPLE_PDF) fs.writeFileSync(process.env.Q69_SAMPLE_PDF, Buffer.from(await file.arrayBuffer()));
+  if (process.env.Q69_PDF_OUTPUT_DIR) {
+    fs.mkdirSync(process.env.Q69_PDF_OUTPUT_DIR, { recursive: true });
+    fs.writeFileSync(path.join(process.env.Q69_PDF_OUTPUT_DIR, '11-components-part-paid-1582-NZD.pdf'), Buffer.from(await file.arrayBuffer()));
+  }
   const definition = view.definition();
   const serialized = JSON.stringify(definition);
   for (const value of [components[0], components[10], 'Taylor Morgan', 'Example Rods', '1582.00 NZD', '582.00 NZD', '1000.00 NZD']) {
@@ -422,6 +473,28 @@ test('the reported $1,582 invoice with eleven components, $582 deposit, balance 
   }
   assert.equal(definition.footer, undefined, 'a repeating footer must not reserve page space');
   assert.equal([...raw.matchAll(/\/Type \/Page\b/g)].length, 1, 'all components, payment history, totals and footer fit one A4 page');
+  const find = (value, predicate) => {
+    if (!value || typeof value !== 'object') return null;
+    if (predicate(value)) return value;
+    for (const child of Object.values(value)) {
+      const result = find(child, predicate);
+      if (result) return result;
+    }
+    return null;
+  };
+  const componentTable = find(definition.content, value => value.table?.body?.some(row =>
+    JSON.stringify(row).includes(components[0])));
+  assert.ok(componentTable, 'the two-column component table is present');
+  assert.equal(componentTable.table.body[0][0].text, components[0]);
+  assert.equal(componentTable.table.body[0][1].text, components[1]);
+  assert.equal(componentTable.table.body[1][0].text, components[2]);
+  assert.equal(componentTable.table.body[1][1].text, components[3]);
+  assert.equal(componentTable.table.dontBreakRows, true);
+  const footerGroup = find(definition.content, value => value.unbreakable &&
+    JSON.stringify(value).includes('Example Rods'));
+  assert.ok(footerGroup, 'business identity, contact and Studio signature are one unbreakable group when space permits');
+  assert.ok(JSON.stringify(footerGroup).includes('Powered by '));
+  assert.ok(JSON.stringify(footerGroup).includes('K-Labs Studio'));
 });
 
 test('genuinely long invoices continue to paginate instead of shrinking or dropping components', async () => {
@@ -434,4 +507,60 @@ test('genuinely long invoices continue to paginate instead of shrinking or dropp
   const serialized = JSON.stringify(view.definition());
   for (const item of [components[0], components.at(-1)]) assert.ok(serialized.includes(item), item);
   assert.ok([...raw.matchAll(/\/Type \/Page\b/g)].length > 1, 'long content retains normal A4 pagination');
+});
+
+test('5, 11, 18 and 40 component invoices paginate consistently when unpaid, part-paid and paid', async () => {
+  const expectedPages = new Map([[5, [1, 1, 1]], [11, [1, 1, 1]], [18, [1, 2, 2]], [40, [2, 2, 2]]]);
+  const financial = (label, value) => ({
+    querySelector: key => ({ textContent: key === 'dt' ? label : value, classList: { contains: () => false } }),
+    classList: { contains: () => false }
+  });
+  const paymentRow = (values, heading = false) => ({ querySelectorAll: () => values.map(textContent => ({
+    textContent, tagName: heading ? 'TH' : 'TD'
+  })) });
+  const headers = paymentRow(['Type', 'Date', 'Amount'], true);
+  const statuses = [
+    ['unpaid', [financial('Total including GST', '1582.00 NZD'), financial('Payments received', '0.00 NZD'), financial('Balance owing', '1582.00 NZD')], []],
+    ['part-paid', [financial('Total including GST', '1582.00 NZD'), financial('Payments received', '582.00 NZD'), financial('Balance owing', '1000.00 NZD')],
+      [headers, paymentRow(['Deposit', '2026-12-01', '582.00 NZD'])]],
+    ['paid', [financial('Total including GST', '1582.00 NZD'), financial('Payments received', '1582.00 NZD'), financial('Paid in full', '')],
+      [headers, paymentRow(['Deposit', '2026-12-01', '582.00 NZD']), paymentRow(['Balance', '2026-12-02', '1000.00 NZD'])]]
+  ];
+  for (const count of [5, 11, 18, 40]) {
+    const components = Array.from({ length: count }, (_, index) =>
+      `${index + 1} × Component ${index + 1}, illustrative Fuji model ${index + 1}, size ${index + 1}, stainless steel frame with polished finish, compatible with the selected blank and intended saltwater spinning application; retain the supplied ring insert and frame size`);
+    for (const [statusIndex, [status, financialRows, paymentHistoryRows]] of statuses.entries()) {
+      const view = harness({ componentCount: count, componentDescriptions: components, signature: true,
+        financialRows, paymentHistoryRows, businessFooterLines: ['Waitakaruru, Thames RD6', 'orders@example.test', '+64 9 555 0100'] });
+      await view.prepare();
+      await view.savePdf();
+      const file = view.shares[0].files[0];
+      const bytes = Buffer.from(await file.arrayBuffer());
+      const raw = bytes.toString('latin1');
+      const countPages = [...raw.matchAll(/\/Type \/Page\b/g)].length;
+      assert.equal(countPages, expectedPages.get(count)[statusIndex], `${count} components, ${status}`);
+      const definition = JSON.stringify(view.definition());
+      for (const component of [components[0], components.at(-1)]) assert.ok(definition.includes(component), `${count} ${status}: ${component}`);
+      const findTable = value => {
+        if (!value || typeof value !== 'object') return null;
+        if (value.table?.body?.some(row => JSON.stringify(row).includes(components[0]))) return value.table;
+        for (const child of Object.values(value)) { const found = findTable(child); if (found) return found; }
+        return null;
+      };
+      const table = findTable(view.definition().content);
+      assert.ok(table, `${count} ${status}: component table is present`);
+      for (let index = 0; index < count; index += 2) {
+        assert.equal(table.body[index / 2][0].text, components[index], `${count} ${status}: component ${index + 1} stays in reading order`);
+        if (components[index + 1]) assert.equal(table.body[index / 2][1].text, components[index + 1], `${count} ${status}: component ${index + 2} stays in reading order`);
+      }
+      assert.ok(definition.includes('Powered by '));
+      assert.ok(definition.includes('K-Labs Studio'));
+      if (status === 'part-paid') assert.ok(definition.includes('1000.00 NZD'));
+      if (status === 'paid') assert.ok(definition.includes('Paid in full'));
+      if (process.env.Q69_PDF_OUTPUT_DIR) {
+        fs.mkdirSync(process.env.Q69_PDF_OUTPUT_DIR, { recursive: true });
+        fs.writeFileSync(path.join(process.env.Q69_PDF_OUTPUT_DIR, `${count}-components-${status}.pdf`), bytes);
+      }
+    }
+  }
 });

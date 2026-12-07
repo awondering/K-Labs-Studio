@@ -38,8 +38,12 @@ test('the Studio credit is separate from the issuing business identity',()=>{
   assert.doesNotMatch(ui,/businessProfile\.businessName\)\|\|'K-Labs'/,'no K-Labs name fallback');
   assert.match(pdf, /studioLogoPath = 'assets\/logo\.svg'/);
   assert.match(pdf, /signatureMarkupForPdf\(node\)/);
-  assert.match(pdf, /if \(signature\) \{[\s\S]*?content\.push\(\{ stack: \[signature\]/,
-    'the embedded Studio signature is flowed with document content rather than reserving footer space on every page');
+  assert.match(pdf, /documentDefinition\(node, logo, signature\)/,
+    'invoice PDF uses the shared signature source');
+  assert.match(pdf, /businessFooterContent\(footer, signature\)/,
+    'the invoice business footer and Studio signature are grouped together');
+  assert.match(pdf, /if \(signature && jobTitle\) \{[\s\S]*?content\.push\(\{ stack: \[signature\]/,
+    'other customer documents retain their existing signature placement');
   const markup=ui.slice(ui.indexOf('function invoiceDocumentMarkup('),ui.indexOf('function invoiceDocumentMarkup(')+3000);
   assert.doesNotMatch(markup,/<img src="assets\/logo\.svg"/,'the invoice header does not hard-code the K-Labs mark');
   assert.match(markup,/brand\.legacy\?/,'the eyebrow exists only for legacy K-Labs invoices');

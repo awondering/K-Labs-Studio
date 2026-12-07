@@ -219,7 +219,7 @@ test('invoice preview takes focus, closes with Escape and avoids duplicate modal
   assert.equal(sheet.hidden,true);
   assert.equal(unlocks,1);
 });
-test('issued preview, print and standalone PDF source retain issued delivery, tax and currency when the job changes at the same total',()=>{
+test('issued PDF preview, print and standalone share retain issued delivery, tax and currency when the job changes at the same total',()=>{
   const {context,quote}=harness();
   const originalMath=context.depositMaths;
   context.depositMaths=()=>({...originalMath(),deliveryCharge:27.60});
@@ -242,53 +242,38 @@ test('issued preview, print and standalone PDF source retain issued delivery, ta
   assert.match(markup,/Delivery \(included in total\)<\/dt><dd>27\.60 NZD/);
   assert.doesNotMatch(markup,/VAT|416\.67 NZD/);
   assert.equal(JSON.stringify(quote.issuedInvoice),stored);
-  const frame={setAttribute(){},addEventListener(name,fn){this.onLoad=fn;},remove(){this.removed=true;}};
-  let printed=false,focusRestored=false,afterPrint;
-  frame.contentWindow={document:{querySelector(selector){return selector.startsWith('link')?{sheet:{}}:{complete:true,naturalWidth:128};}},
-    addEventListener(name,fn){afterPrint=fn;},focus(){},print(){printed=true;}};
-  const sheet={hidden:false,querySelector(){return {getClientRects(){return [{}];},focus(){focusRestored=true;}};}};
+  let printed=false,pdfSource='';
+  const sheet={hidden:false,querySelector(){return {getClientRects(){return [{}];},focus(){}};}};
   context.$=id=>id==='invoicePreviewBody'?{querySelector(){return {outerHTML:markup,querySelector(){return null;},getAttribute(name){return name==='data-invoice-issued'?'true':quote.issuedInvoice.number;}};}}:id==='invoicePreviewSheet'?sheet:null;
-  context.document={
-    baseURI:'https://example.test/studio/',
-    createElement:()=>frame,
-    body:{appendChild(element){assert.doesNotMatch(element.srcdoc,/DRAFT — NOT ISSUED/);element.onLoad();}},
-  };
-  context.window={setTimeout(fn){fn();}};
+  context.window={KLABS_INVOICE_PDF:{isStandaloneIOS:()=>false,print(node){printed=true;pdfSource=node.outerHTML;}}};
+  context.openInfoDialog=(title,message)=>{throw new Error(`${title}: ${message}`);};
   vm.runInContext(extract('printInvoicePreview'),context);
   context.printInvoicePreview();
   assert.equal(printed,true);
-  assert.match(frame.srcdoc,/1219\.25 NZD/);
-  assert.match(frame.srcdoc,/css\/invoice-document\.css/);
-  assert.doesNotMatch(frame.srcdoc.split('</head>')[1],/profit|margin|labour|purchase cost/i);
-  afterPrint();
-  assert.equal(frame.removed,true);
-  assert.equal(focusRestored,true);
-  assert.ok(frame.srcdoc.includes(markup), 'print uses the issued preview markup');
+  assert.equal(pdfSource,markup,'Print receives the same issued source used to create the PDF');
+  assert.doesNotMatch(pdfSource,/profit|margin|labour|purchase cost/i);
 
-  let pdfSource;
+  let iosPdfSource;
   context.window.KLABS_INVOICE_PDF={
     isStandaloneIOS:()=>true,
-    share(node){pdfSource=node.outerHTML;return Promise.resolve();}
+    share(node){iosPdfSource=node.outerHTML;return Promise.resolve();}
   };
   context.printInvoicePreview();
-  assert.equal(pdfSource,markup,'standalone PDF receives the same issued preview');
+  assert.equal(iosPdfSource,markup,'standalone PDF receives the same issued preview');
 });
-test('printing a draft preserves the warning without issuing or writing an invoice',()=>{
+test('printing a draft sends the unchanged draft source to pdfMake without issuing or writing an invoice',()=>{
   const {context,quote}=harness();
   const before=JSON.stringify(quote);
   const markup=context.customerInvoicePreviewMarkup();
-  const frame={setAttribute(){},addEventListener(name,fn){this.onLoad=fn;},remove(){}};
-  let printed=false;
-  frame.contentWindow={document:{querySelector(selector){return selector.startsWith('link')?{sheet:{}}:{complete:true,naturalWidth:128};}},
-    addEventListener(){},focus(){},print(){printed=true;}};
+  let printed=false,pdfSource='';
   context.$=()=>({querySelector:()=>({outerHTML:markup,getAttribute:name=>name==='data-invoice-issued'?'false':'',querySelector:()=>({})})});
-  context.document={baseURI:'https://example.test/',createElement:()=>frame,body:{appendChild(){frame.onLoad();}}};
+  context.window={KLABS_INVOICE_PDF:{isStandaloneIOS:()=>false,print(node){printed=true;pdfSource=node.outerHTML;}}};
   context.openInfoDialog=title=>{throw new Error(title);};
   vm.runInContext(extract('printInvoicePreview'),context);
   context.printInvoicePreview();
   assert.equal(printed,true);
-  assert.match(frame.srcdoc,/DRAFT — NOT ISSUED/);
-  assert.doesNotMatch(frame.srcdoc,/Invoice number|Issue date|INV-/);
+  assert.match(pdfSource,/DRAFT — NOT ISSUED/);
+  assert.doesNotMatch(pdfSource,/Invoice number|Issue date|INV-/);
   assert.equal(JSON.stringify(quote),before);
 });
 test('a stale draft cannot be printed after invoice issuance',()=>{
@@ -331,21 +316,18 @@ test('successful issuance immediately replaces the preview and enables printing'
   assert.match(body.innerHTML,/data-invoice-issued="true"/);
   assert.doesNotMatch(body.innerHTML,/DRAFT — NOT ISSUED/);
 });
-test('printing stops with an explicit error if the document stylesheet or logo fails',()=>{
+test('printing reports an explicit error when the prepared invoice PDF is unavailable',()=>{
   const {context,quote}=harness();
   quote.issuedInvoice=context.buildInvoiceSnapshot();
-  const frame={setAttribute(){},addEventListener(name,fn){this.onLoad=fn;},remove(){this.removed=true;},
-    contentWindow:{document:{querySelector(){return null;}}}};
-  let title='',printed=false;
-  frame.contentWindow.print=()=>{printed=true;};
+  let title='',message='',printed=false;
   context.$=()=>({querySelector:()=>({outerHTML:'<article></article>',querySelector:()=>null,getAttribute:name=>name==='data-invoice-issued'?'true':quote.issuedInvoice.number})});
-  context.document={baseURI:'https://example.test/',createElement:()=>frame,body:{appendChild(){frame.onLoad();}}};
-  context.openInfoDialog=value=>{title=value;};
+  context.window={KLABS_INVOICE_PDF:{isStandaloneIOS:()=>false,print(){throw new Error('PDF is not ready. Close and reopen the preview.');}}};
+  context.openInfoDialog=(value,detail)=>{title=value;message=detail;};
   vm.runInContext(extract('printInvoicePreview'),context);
   context.printInvoicePreview();
   assert.equal(title,'Print Unavailable');
-  assert.equal(frame.removed,true);
   assert.equal(printed,false);
+  assert.match(message,/PDF is not ready/);
 });
 // Q41 live regression (BUILD-902): an invoice issued before a payment is recorded shows the job's current payments when
 // reopened. What was issued (number, date, amount invoiced) stays fixed; the stored invoice is never rewritten.
