@@ -89,9 +89,25 @@ test('policy navigation has spaced, themed links, one contact form link and a cl
   assert.match(policies, /#subscriptions">Subscriptions and Cancellation/);
   assert.match(policies, /\.studio-policies a:any-link \{ color: var\(--ds-text-strong\)/);
   assert.match(policies, /\.studio-policies \.knowledge-crumbs \{ gap: var\(--ds-space-2\) var\(--ds-space-6\)/);
-  const contacts = policies.match(/href="https:\/\/klabs\.co\.nz\/contact-page\/"/g);
+  const contacts = policies.match(/href="https:\/\/klabs\.co\.nz\/contact\/"/g);
   assert.equal(contacts.length, 1);
   const contact = policies.split('<h2 id="contact"')[1];
   assert.match(contact, /access to or correction of your personal information/);
   assert.match(contact, /request account closure/);
+});
+
+test('public pages show no personal email or telephone; the K-Labs contact form is the contact method', () => {
+  const { execFileSync } = require('node:child_process');
+  const root = path.join(__dirname, '..');
+  const pages = execFileSync('git', ['ls-files', 'index.html', 'policies', 'knowledge', 'rod-building-software'], { cwd: root, encoding: 'utf8' })
+    .split('\n').filter((file) => file.endsWith('.html'));
+  assert.ok(pages.length > 100, 'every public page is checked');
+  for (const file of pages) {
+    const html = read(file);
+    assert.doesNotMatch(html, /kevin@klabs\.co\.nz|mailto:|tel:|554\s?4660/, `${file}: no personal contact details`);
+  }
+  const contact = policies.split('<h2 id="contact"')[1];
+  assert.match(contact, /For support, billing enquiries, subscription management, account requests or privacy matters, please use our <a href="https:\/\/klabs\.co\.nz\/contact\/">K-Labs contact form<\/a>\./);
+  assert.match(policies, /replying to that email or by contacting us as described in <a href="#contact">Contact K-Labs Studio<\/a>/);
+  assert.match(policies, /opt out by using the contact form below or by replying to the follow-up/);
 });
