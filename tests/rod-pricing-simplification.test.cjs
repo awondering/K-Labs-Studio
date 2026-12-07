@@ -297,9 +297,8 @@ test('Payments: total, received and balance stay visible; one Record Payment for
   const at=(id)=>block.indexOf(`id="${id}"`);
   for(const id of ['quoteTotalPriceRow','quoteDepositTerms','quoteDepositEnabledField','quoteDepositTypeField','quoteDepositValueField','quotePaymentHistory',
     'quotePaymentBalanceOwing','quoteBalanceReceivedForm','quoteBalanceReceivedAmount','quoteBalanceReceivedDate',
-    'quoteBalanceReceivedSave','quoteBalanceReceivedCancel','quoteRecordPaymentBtn'])assert.ok(at(id)>0,id);
-  // Q33: no separate Remove button; an edited payment saved as $0 asks "Remove this payment?".
-  assert.doesNotMatch(block,/quotePaymentRemoveBtn|Remove payment/);
+    'quoteBalanceReceivedSave','quoteBalanceReceivedCancel','quoteBalanceReceivedRemove','quoteRecordPaymentBtn'])assert.ok(at(id)>0,id);
+  assert.match(block,/id="quoteBalanceReceivedRemove" class="ghost-action" type="button" hidden>Remove Payment<\/button>/);
   assert.match(block,/<span>Deposit Required<\/span>/);
   assert.match(block,/id="quoteTotalPriceRow"[^>]*>\s*<span>Total Price/);
   assert.match(block,/<span>Payments Received<\/span>/);

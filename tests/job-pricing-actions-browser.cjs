@@ -96,9 +96,9 @@ async function main(){
     ck('the entry is readable without expanding anything: type, date and amount',/^Deposit.*2026.*\$200\.00/.test(entry),entry);
     // Tapping the row opens its edit form in place; tapping again closes it. Nothing is written.
     await page.locator('#quotePaymentHistory [data-edit-payment="p1"]').click();
-    // Q33: Amount, Date, Save and Cancel only - saving $0 asks "Remove this payment?" instead of a separate Remove button.
-    ck('tapping a payment opens its edit form with the amount filled in, and no separate Remove button',await page.locator('#quoteBalanceReceivedForm').isVisible()
-      &&await page.locator('#quoteBalanceReceivedAmount').inputValue()==='200.00'&&await page.locator('#quotePaymentRemoveBtn').count()===0);
+    // The edit form keeps Amount, Date, Save and Cancel and exposes a deliberate, separately confirmed Remove Payment action.
+    ck('tapping a payment opens its edit form with the amount and explicit Remove Payment action',await page.locator('#quoteBalanceReceivedForm').isVisible()
+      &&await page.locator('#quoteBalanceReceivedAmount').inputValue()==='200.00'&&await page.locator('#quoteBalanceReceivedRemove').isVisible());
     await page.locator('#quotePaymentHistory [data-edit-payment="p1"]').click();
     ck('tapping it again closes the form',await page.locator('#quoteBalanceReceivedForm').isHidden());
     ck('the payment is unchanged',await page.evaluate(()=>JSON.stringify(quote.payments))==='[{"id":"p1","type":"deposit","amount":200,"date":"2026-11-10"}]');

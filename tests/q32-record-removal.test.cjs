@@ -38,8 +38,9 @@ function harness({supported=true,persist=true}={}){
     escapeHtml:(v)=>String(v),
   };
   vm.createContext(c);
+  vm.runInContext("let editingPaymentId='';let paymentRemovalInFlight=false;let financialOperationInFlight=false;",c);
   vm.runInContext(['normalizeJobType','normalizeJobKind','isComponentsJob','deletionNoun','invoiceDisplayNumber','recordRemovalReady',
-    'specificationValue','isSameOpenBuild','saveFinancialRemoval','removeIssuedInvoice','removePaymentEntry','paymentTypeLabel','paymentEntriesMarkup'].map(functionSource).join('\n'),c);
+    'specificationValue','isSameOpenBuild','saveFinancialRemoval','removeIssuedInvoice','removePaymentEntry','removeEditingPayment','paymentTypeLabel','paymentEntriesMarkup'].map(functionSource).join('\n'),c);
   return c;
 }
 
@@ -80,6 +81,45 @@ test('Remove (payment) removes only that entry and saves; the other entry and th
   d.dialogs[0].handler('remove');await settle();
   assert.deepEqual(plain(d.quote.payments),[balance]);
   assert.deepEqual(d.flashes,['Deposit removed']);
+});
+
+test('the explicit Remove Payment action identifies the selected payment; Cancel leaves it unchanged',async()=>{
+  const c=harness();
+  vm.runInContext("editingPaymentId='bal-1'",c);
+  c.removeEditingPayment();
+  await settle();
+  assert.equal(c.dialogs.length,1);
+  assert.equal(c.dialogs[0].config.title,'Remove this payment?');
+  assert.equal(c.dialogs[0].config.message,'Payment of $150.00 NZD received on 21/11/2026.');
+  c.dialogs[0].handler('cancel');
+  await settle();
+  assert.deepEqual(plain(c.quote.payments),[deposit,balance]);
+  assert.deepEqual(c.steps,[]);
+  assert.equal(vm.runInContext('paymentRemovalInFlight',c),false);
+});
+
+test('duplicate Remove Payment taps open one confirmation and one saved removal',async()=>{
+  const c=harness();
+  const first=c.removePaymentEntry('bal-1');
+  const second=c.removePaymentEntry('bal-1');
+  await Promise.all([first,second]);
+  assert.equal(c.dialogs.length,1);
+  c.dialogs[0].handler('remove');
+  await settle();await settle();
+  assert.deepEqual(plain(c.quote.payments),[deposit]);
+  assert.equal(c.steps.filter((step)=>Array.isArray(step)&&step[0]==='persist').length,1);
+});
+
+test('removal is refused if sync changes the selected payment while confirmation is open',async()=>{
+  const c=harness();
+  await c.removePaymentEntry('bal-1');
+  c.quote=JSON.parse(JSON.stringify(c.quote));
+  c.quote.payments.find((payment)=>payment.id==='bal-1').amount=175;
+  c.dialogs[0].handler('remove');
+  await settle();
+  assert.equal(c.quote.payments.find((payment)=>payment.id==='bal-1').amount,175);
+  assert.deepEqual(c.steps,[]);
+  assert.equal(c.info.at(-1).title,'Payment Changed');
 });
 
 // Q33 production regression: sync replaces the open build's object with a fresh copy of the same build
@@ -128,16 +168,16 @@ test('an unknown payment id or a build without an invoice does nothing',async()=
   assert.equal(c.dialogs.length,0);assert.equal(c.info.length,0);
 });
 
-test('a payment is tapped to edit, and saving it as $0 uses the confirmed Q32 removal; the invoice preview offers Remove Invoice',()=>{
+test('payment editor provides a deliberate Remove Payment action; zero is not a hidden removal command',()=>{
   const c=harness();
-  // Pricing redesign: one tappable row per payment opens the edit form; Remove lives in that form (no Correct button).
+  // Payment row opens editing; the distinct Remove Payment control is only shown for an existing payment.
   const markup=c.paymentEntriesMarkup([deposit],{money:c.currencyWithCode,date:(v)=>v,editable:true});
   assert.match(markup,/<button type="button" class="price-flow__payment" data-edit-payment="dep-1"/);
   assert.doesNotMatch(markup,/Correct|data-correct-payment|data-remove-payment/);
   assert.doesNotMatch(c.paymentEntriesMarkup([deposit],{money:c.currencyWithCode,date:(v)=>v}),/data-edit-payment/,'read-only where not editable');
-  // Q33: no separate Remove button; Save with $0 asks "Remove this payment?" through the existing confirmed removal.
-  assert.doesNotMatch(html,/quotePaymentRemoveBtn/);
-  assert.match(source,/function saveBalanceReceived\(\)\{[\s\S]*?removePaymentEntry\(editingPaymentId\);\n    return;/,'$0 goes through the existing confirmed removal');
+  assert.match(html,/id="quoteBalanceReceivedRemove" class="ghost-action" type="button" hidden>Remove Payment<\/button>/);
+  assert.match(source,/\['quoteBalanceReceivedRemove',removeEditingPayment\]/,'Remove Payment uses the existing confirmed removal function');
+  assert.doesNotMatch(source,/function saveBalanceReceived\(\)\{[\s\S]{0,450}removePaymentEntry\(editingPaymentId\)/,'zero cannot implicitly remove a payment');
   assert.match(source,/data-invoice-preview-action="remove" hidden>Remove Invoice<\/button>/);
   assert.match(source,/else if\(selected==='remove'\)removeIssuedInvoice\(\);/);
   assert.match(source,/openInfoDialog\('Invoice Already Issued','To issue a corrected invoice, open the invoice and use Remove Invoice first\.'\)/);

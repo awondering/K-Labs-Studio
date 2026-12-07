@@ -15,11 +15,11 @@ function extract(name){
 }
 function harness({total=2500,payments=null}={}){
   const elements={};
-  for(const id of ['quoteDepositReceivedStatus','quoteRecordPaymentBtn','quotePaymentFormTitle','quotePaymentRemoveBtn',
+  for(const id of ['quoteDepositReceivedStatus','quoteRecordPaymentBtn','quotePaymentFormTitle','quoteBalanceReceivedRemove','quoteBalanceReceivedSave','quotePaymentRemoveBtn',
     'quotePaymentTotalReceived','quotePaymentBalanceOwing','quotePaymentBalanceLabel','quotePaymentHistory','quotePaymentHistoryDetails',
     'workshopPricingSection','quotePricingSummaryBtn','quotePricingSummaryValue','quoteBalanceReceivedError',
     'quoteBalanceReceivedForm','quoteBalanceReceivedAmount','quoteBalanceReceivedDate']){
-    elements[id]={hidden:false,value:'',textContent:'',innerHTML:'',setAttribute(name,value){this[name]=value;},
+    elements[id]={hidden:id==='quoteBalanceReceivedRemove',value:'',textContent:'',innerHTML:'',setAttribute(name,value){this[name]=value;},
       getAttribute(name){return this[name];},contains(){return false;},querySelector(){return null;}};
   }
   const quote={id:'unique-123',buildNumber:'BUILD-902',quoteNumber:'KLABS10009',customerName:'<script>Customer</script>',buildName:'Rod & reel',
@@ -59,7 +59,7 @@ function harness({total=2500,payments=null}={}){
   context.quoteMaths=()=>context.depositMaths();
   vm.runInContext("let paymentFormBuildKey='';let editingPaymentId='';let pricingSummaryOpen=false;",context);
   for(const name of ['paymentTypeLabel','paymentEntriesMarkup','paymentFormElement','paymentFormHome','placePaymentForm',
-    'newPaymentType','updatePaymentFormTitle','openRecordPaymentForm','invoiceNumberForBuild','invoiceRodDescription','buildInvoiceSnapshot','issuedInvoiceForDisplay','roundMoney','numberOrZero','customerPaymentLabels','customerPaymentStatus','customerTaxName','customerTotalLabel','paidInFullAcknowledgement','invoiceDocumentMarkup','readableInvoiceNumberForJob','invoiceDisplayNumber','issuedInvoiceRecordsForReadableNumber','customerInvoicePreviewMarkup','printCustomerDocument',
+    'newPaymentType','updatePaymentFormTitle','openRecordPaymentForm','removeEditingPayment','invoiceNumberForBuild','invoiceRodDescription','buildInvoiceSnapshot','issuedInvoiceForDisplay','roundMoney','numberOrZero','customerPaymentLabels','customerPaymentStatus','customerTaxName','customerTotalLabel','paidInFullAcknowledgement','invoiceDocumentMarkup','readableInvoiceNumberForJob','invoiceDisplayNumber','issuedInvoiceRecordsForReadableNumber','customerInvoicePreviewMarkup','printCustomerDocument',
     'bindPaymentFormControls','closeBalanceReceivedForm','updatePaymentBlock','syncPricingLayoutState','normalizeJobType','normalizeJobKind','isComponentsJob','quotePricePending','blockedByPendingPricing'])vm.runInContext(extract(name),context);
   return {context,elements,quote};
 }
@@ -124,6 +124,21 @@ test('Record Payment suggests the remaining balance after prior receipts and clo
   assert.equal(JSON.stringify(quote),before);
   assert.doesNotMatch(html,/balance payment recording is not available/i);
   assert.match(html,/id="quoteBalanceReceivedSave"/);
+});
+test('Remove Payment is visible only while editing and delegates to the existing confirmed removal',()=>{
+  const {context,elements}=harness();
+  let removed='';
+  context.removePaymentEntry=(id)=>{removed=id;};
+  vm.runInContext("editingPaymentId='p1'",context);
+  context.updatePaymentFormTitle();
+  assert.equal(elements.quotePaymentFormTitle.textContent,'Edit Deposit');
+  assert.equal(elements.quoteBalanceReceivedSave.textContent,'Save Changes');
+  assert.equal(elements.quoteBalanceReceivedRemove.hidden,false);
+  context.removeEditingPayment();
+  assert.equal(removed,'p1');
+  vm.runInContext("editingPaymentId=''",context);
+  context.updatePaymentFormTitle();
+  assert.equal(elements.quoteBalanceReceivedRemove.hidden,true);
 });
 test('invoice preview is escaped, clearly unissued, and includes only customer totals and payments',()=>{
   const {context,quote}=harness();
