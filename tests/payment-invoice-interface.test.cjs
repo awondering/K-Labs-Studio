@@ -78,13 +78,13 @@ test('payment status displays all received payments and balance without changing
   assert.equal(elements.quoteDepositReceivedStatus.textContent,'','the deposit is not repeated in a sentence');
   assert.equal(JSON.stringify(quote.payments),before);
 });
-test('Add payment opens with the balance owing and today, and closes without writing',()=>{
+test('Record Payment suggests the remaining balance after prior receipts and closes without writing',()=>{
   const {context,elements,quote}=harness();
   const before=JSON.stringify(quote);
   context.openRecordPaymentForm();
   assert.equal(elements.quoteBalanceReceivedForm.hidden,false);
   assert.equal(elements.quoteBalanceReceivedAmount.value,'1219.25');
-  assert.equal(elements.quotePaymentFormTitle.textContent,'New Payment');
+  assert.equal(elements.quotePaymentFormTitle.textContent,'Record Payment');
   assert.equal(elements.quoteBalanceReceivedDate.value,'2026-11-15');
   elements.quoteBalanceReceivedAmount.value='10.00';
   context.closeBalanceReceivedForm();

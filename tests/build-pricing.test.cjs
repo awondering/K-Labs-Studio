@@ -410,9 +410,10 @@ test('Customer document and email render received-payment wording and markup wir
   assert.match(source,/<span>Deposit Still Required<\/span>/);
   assert.match(source,/\$\{payment\.receivedLabel\}: \$\{currencyWithCode\(math\.amountReceived\)\}/);
   const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
-  // Pricing redesign: Studio has one payment form (Amount, Date, Save) for deposits and payments; customer documents unchanged.
+  // Q69: one Record Payment form for deposits and payments; customer documents unchanged.
   ['quoteRecordPaymentBtn','quoteBalanceReceivedAmount','quoteBalanceReceivedDate','quoteBalanceReceivedSave'].forEach(id=>assert.match(html,new RegExp(`id="${id}"`)));
-  assert.match(html,/id="quoteRecordPaymentBtn"[^>]*><span id="quoteRecordPaymentLabel">Add Payment</);
+  assert.match(html,/id="quoteRecordPaymentBtn" class="ghost-action"[^>]*><span id="quoteRecordPaymentLabel">Record Payment</);
+  assert.match(html,/id="quoteBalanceReceivedSave"[^>]*>Confirm Payment</);
   assert.match(html,/id="quotePaymentBalanceLabel">Balance Owing</);
   assert.doesNotMatch(html,/quoteDepositReceivedAmount|quoteBalanceRemainingLabel|Balance After Deposit/);
 });

@@ -73,13 +73,15 @@ const noSideEffects=(spy,label)=>{
 };
 
 // ---------- markup ----------
-test('one Add payment button and one Amount / Date / Save form; no type chooser, no correction wording',()=>{
+test('one Record Payment action and one Amount / Date Received / Confirm Payment form; no type chooser',()=>{
   assert.equal((section.match(/id="quoteRecordPaymentBtn"/g)||[]).length,1);
   assert.doesNotMatch(section,/quoteRecordDepositBtn|quoteRecordBalanceBtn|Record Deposit Received|Record Balance Received/);
   const form=section.slice(section.indexOf('id="quoteBalanceReceivedForm"'),section.indexOf('class="quote-payment__actions"'));
-  assert.match(form,/Amount[\s\S]*id="quoteBalanceReceivedAmount"[\s\S]*Date[\s\S]*id="quoteBalanceReceivedDate"[\s\S]*id="quoteBalanceReceivedSave"[^>]*>Save</);
+  assert.match(form,/Amount[\s\S]*id="quoteBalanceReceivedAmount"[\s\S]*Date Received[\s\S]*id="quoteBalanceReceivedDate"[\s\S]*id="quoteBalanceReceivedSave"[^>]*>Confirm Payment</);
   assert.doesNotMatch(form,/data-payment-type|quotePaymentTypeField|>DEPOSIT<|>BALANCE<|Correct|[Rr]eason|[Aa]udit/);
-  assert.equal((form.match(/primary-action/g)||[]).length,1,'Save is the one primary action');
+  assert.equal((form.match(/primary-action/g)||[]).length,1,'Confirm Payment is the one primary action');
+  assert.match(section,/id="quoteRecordPaymentBtn" class="ghost-action"[^>]*><span id="quoteRecordPaymentLabel">Record Payment<\/span><\/button>/);
+  assert.doesNotMatch(section,/Add Deposit|Add Payment|Record Deposit|Record Balance|aria-hidden="true">\+</);
 });
 
 test('documents: the customer document and the Invoice (each opens its preview, where Email or PDF sit), then a More documents menu holding Customer Invoice; ••• keeps Payment Statement and Delete',()=>{
@@ -104,7 +106,8 @@ test('the layout rules are screen-only and scoped to the Pricing & Actions secti
   assert.match(layoutCss,/\[data-lifecycle="quote"\] #viewInvoicePreviewBtn\{display:none\}/);
   assert.match(layoutCss,/#workshopPricingSection:not\(\[data-lifecycle="quote"\]\) #quoteMoreDocumentsWrap\{display:none\}/,'More documents is Quote-stage only');
   assert.match(layoutCss,/:not\(\[data-invoice-issued="true"\]\) #currentBuildActionsMenu \[data-current-build-action="statement"\]/);
-  assert.match(layoutCss,/\[data-paid-in-full="true"\]:not\(\[data-job-kind="components"\]\) #quoteRecordPaymentBtn\{display:none\}/);
+  assert.match(layoutCss,/\[data-paid-in-full="true"\] #quoteRecordPaymentBtn/);
+  assert.match(layoutCss,/#quoteRecordPaymentBtn\[hidden\]\{display:none\}/);
   assert.match(layoutCss,/\[data-pricing-collapsed="true"\] #workshopPricingFields > :not\(#quotePricingSummaryBtn\)\{display:none\}/,'Payment stays visible when pricing folds');
 });
 
@@ -132,10 +135,20 @@ for(const jobType of ['build','repair']){
   });
 }
 
-test('paid in full hides Record Payment; money owing or no payment yet keeps it',()=>{
-  assert.equal(app(job()).attrs()['data-paid-in-full'],'false');
-  assert.equal(app(job({quoteStatus:'complete',payments:[{id:'p1',type:'balance',amount:40,date:'2026-11-18'}]})).attrs()['data-paid-in-full'],'false');
-  assert.equal(app(job({quoteStatus:'complete',payments:[{id:'p1',type:'balance',amount:100,date:'2026-11-18'}]})).attrs()['data-paid-in-full'],'true');
+test('Payment totals are visible before the first payment and Record Payment hides at zero balance for every job kind',()=>{
+  const none=app(job());
+  assert.equal(none.attrs()['data-paid-in-full'],'false');
+  assert.equal(none.el('quotePaymentSummaryDetails').hidden,false);
+  assert.equal(none.el('quotePaymentTotalReceived').textContent,'$0.00 NZD');
+  assert.equal(none.el('quotePaymentBalanceOwing').textContent,'$100.00 NZD');
+  assert.equal(none.el('quoteRecordPaymentBtn').hidden,false);
+  assert.equal(app(job({quoteStatus:'complete',payments:[{id:'p1',type:'balance',amount:40,date:'2026-11-18'}]})).el('quoteRecordPaymentBtn').hidden,false);
+  for(const kind of [{jobType:'build'},{jobKind:'components'}]){
+    const paid=app(job({...kind,quoteStatus:'complete',payments:[{id:'p1',type:'balance',amount:100,date:'2026-11-18'}]}));
+    assert.equal(paid.attrs()['data-paid-in-full'],'true');
+    assert.equal(paid.el('quotePaymentBalanceOwing').textContent,'Paid in full');
+    assert.equal(paid.el('quoteRecordPaymentBtn').hidden,true);
+  }
 });
 
 // ---------- delivery ----------
@@ -159,27 +172,28 @@ test('only Courier reveals shipping costs for builds, repairs and Components',()
 });
 
 // ---------- Payments ----------
-test('Add payment suggests the requested deposit first, and the first payment below the total is a Deposit',()=>{
+test('Record Payment suggests the configured first deposit and keeps Deposit classification automatic',()=>{
   const q=app(job({depositEnabled:true,depositType:'percent',depositValue:30}));
-  assert.equal(q.el('quoteRecordPaymentLabel').textContent,'Add Deposit');
+  assert.equal(q.el('quoteRecordPaymentLabel').textContent,'Record Payment');
   q.c.openRecordPaymentForm();
   assert.equal(q.el('quoteBalanceReceivedForm').hidden,false);
   assert.equal(q.el('quoteBalanceReceivedAmount').value,'30.00');
   assert.equal(q.el('quoteBalanceReceivedDate').value,'2026-11-18');
-  assert.equal(q.el('quotePaymentFormTitle').textContent,'New Deposit');
+  assert.equal(q.el('quotePaymentFormTitle').textContent,'Record Payment');
+  assert.equal(q.el('quoteBalanceReceivedSave').textContent,'Confirm Payment');
   assert.equal(q.c.newPaymentType(30),'deposit');
   assert.equal(q.c.newPaymentType(100),'balance','paying the whole total at once is a payment');
   noSideEffects(q.spy,'Add payment form');
 });
 
-test('Add payment otherwise suggests the balance owing; later payments and Components jobs are Payments',()=>{
+test('First payment without a deposit starts blank; later payments suggest the remaining balance',()=>{
   const none=app(job());
-  assert.equal(none.el('quoteRecordPaymentLabel').textContent,'Add Payment');
   none.c.openRecordPaymentForm();
-  assert.equal(none.el('quoteBalanceReceivedAmount').value,'100.00');
+  assert.equal(none.el('quoteBalanceReceivedAmount').value,'');
   const paid=app(job({quoteStatus:'active',depositEnabled:true,depositValue:30,payments:[{id:'p1',type:'deposit',amount:30,date:'2026-11-18'}]}));
   paid.c.openRecordPaymentForm();
   assert.equal(paid.el('quoteBalanceReceivedAmount').value,'70.00');
+  assert.equal(paid.el('quoteBalanceReceivedSave').textContent,'Confirm Payment');
   assert.equal(paid.c.newPaymentType(20),'balance','one deposit only');
   assert.equal(app(job({jobKind:'components'})).c.newPaymentType(20),'balance','Components jobs take no deposit');
 });
@@ -192,6 +206,7 @@ test('Save adds a payment once through the unchanged operation and closes the fo
   assert.equal(q.el('quoteBalanceReceivedForm').hidden,true,'closed after saving');
   const b=app(job());
   b.c.openRecordPaymentForm();
+  b.el('quoteBalanceReceivedAmount').value='100';
   await b.c.saveBalanceReceived();
   assert.deepEqual(b.spy.financial.map((f)=>[f.kind,f.type,f.amount]),[['add_payment','balance',100]]);
 });
@@ -257,7 +272,7 @@ test('tapping the open payment again closes it; saving it as $0 hands the id to 
   assert.equal(q.el('quoteBalanceReceivedError').textContent,'Enter an amount, for example 150.00.');
 });
 
-test('Payments Received and Balance Owing appear only once there is a payment, and update from the payments',()=>{
+test('Total Price, Payments Received and Balance Owing stay visible and update from payment history',()=>{
   const none=app(job());
   assert.equal(none.el('quotePaymentHistoryDetails').hidden,true);
   const some=app(job({quoteStatus:'active',payments:[{id:'p9',type:'balance',amount:40,date:'2026-11-18'}]}));
@@ -321,7 +336,7 @@ test('More documents and ••• close each other, and every ••• close p
 
 test('More documents is hidden for Components jobs and outside the Quote stage',()=>{
   assert.match(layoutCss,/#workshopPricingSection:not\(\[data-lifecycle="quote"\]\) #quoteMoreDocumentsWrap\{display:none\}/);
-  assert.match(css,/#workshopPricingSection\[data-job-kind="components"\] #quoteMoreDocumentsWrap,/);
+  assert.match(css,/#workshopPricingSection\[data-job-kind="components"\] #quoteMoreDocumentsWrap\{display:none\}/);
   assert.match(layoutCss,/\[data-lifecycle="quote"\] #viewInvoicePreviewBtn\{display:none\}/,'the full-width invoice button stays Active/Complete only');
 });
 
@@ -334,13 +349,15 @@ test('rendering the section at every stage builds no document and makes no save 
   }
 });
 
-test('Components: pricing never folds into one line, and Record Payment is not hidden by the paid-in-full rule',()=>{
+test('Components: pricing never folds into one line and a fully paid order hides Record Payment',()=>{
   for(const extra of [{quoteStatus:'complete'},{quoteStatus:'active',issuedInvoice:{number:'INV-1',total:100,payments:[]}}]){
     const q=app(job({jobKind:'components',...extra}));
     assert.equal(q.attrs()['data-pricing-collapsible'],'false');
     assert.equal(q.attrs()['data-pricing-collapsed'],'false');
   }
-  assert.match(layoutCss,/:not\(\[data-job-kind="components"\]\) #quoteRecordPaymentBtn/);
+  const paid=app(job({jobKind:'components',quoteStatus:'active',payments:[{id:'p1',type:'balance',amount:100,date:'2026-11-18'}]}));
+  assert.equal(paid.el('quoteRecordPaymentBtn').hidden,true);
+  assert.doesNotMatch(layoutCss,/:not\(\[data-job-kind="components"\]\).*#quoteRecordPaymentBtn/);
 });
 
 test('the Pricing & Actions ••• button is a 44×44 px touch target, and its fallback menu keeps a gap above it',()=>{

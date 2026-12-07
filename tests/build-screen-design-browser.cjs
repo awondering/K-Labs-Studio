@@ -136,15 +136,14 @@ async function main(){
         if(size==='mac'){
           ck(`${label}: Documents are one row of compact buttons`,rows.length===1&&m.docs.every((d)=>d.w<=m.gridW*0.4),{rows:rows.length,docs:m.docs,gridW:m.gridW});
           ck(`${label}: Document buttons are 40px tall`,m.docs.every((d)=>d.h===40),m.docs);
-          // Q33: Add Payment is the last row of the payment list (full width, 40px), not a floating button.
-          if(m.pay)ck(`${label}: Add Payment is a full-width list row, 40px tall`,m.pay.w>=m.surfaceW*0.95&&m.pay.h===40,[m.pay,m.surfaceW]);
+          if(m.pay)ck(`${label}: Record Payment is discreet, compact and at least 40px tall`,m.pay.w<m.surfaceW*0.75&&m.pay.h>=40&&m.pay.h<=44,[m.pay,m.surfaceW]);
           if(m.confirm)ck(`${label}: Confirm Build is a sensible width, not edge to edge, 40px tall`,m.confirm.w<=m.surfaceW*0.5&&m.confirm.h===40,[m.confirm,m.surfaceW]);
           if(m.toggle)ck(`${label}: Mark Complete is 40px tall like the other actions`,m.toggle.h===40,m.toggle);
         }else{
           ck(`${label}: Documents are two per row, and a row with one button spans the full width (no lone half-width button)`,
             rows.every((row)=>row.length===2||(row.length===1&&row[0].w>=m.gridW-1)),{rows,gridW:m.gridW});
           ck(`${label}: Document buttons are 44-48px tall`,m.docs.every((d)=>d.h>=44&&d.h<=48),m.docs);
-          if(m.pay)ck(`${label}: Add Payment is a full-width list row, 44-48px tall`,m.pay.w>=m.surfaceW*0.95&&m.pay.h>=44&&m.pay.h<=48,[m.pay,m.surfaceW]);
+          if(m.pay)ck(`${label}: Record Payment is discreet and meets the 44px touch target`,m.pay.w<m.surfaceW*0.75&&m.pay.h>=44&&m.pay.h<=48,[m.pay,m.surfaceW]);
         }
         ck(`${label}: Pricing, Payments and Documents share one heading style`,
           m.headings.every((h)=>h&&h===m.headings[0]),m.headings);
@@ -392,7 +391,30 @@ async function main(){
         await page.screenshot({path:path.join(process.env.BSD_SHOTS,`${size}-advanced-pricing.png`)});
         await page.evaluate(()=>toggleAdvancedPricing());
       }
-      // Payments: one tappable line per payment, no repeated heading, no deposit sentence, Add payment at its natural width.
+      // Payments: totals are visible before receipt; one discreet action opens the existing amount/date form.
+      const firstPayment=await page.evaluate(()=>{
+        quote.payments=[];updatePaymentBlock();
+        const btn=document.getElementById('quoteRecordPaymentBtn');
+        const before=JSON.stringify(quote.payments);
+        btn.click();
+        const form=document.getElementById('quoteBalanceReceivedForm');
+        const state={total:document.getElementById('quoteTotalPrice').textContent,
+          received:document.getElementById('quotePaymentTotalReceived').textContent,
+          owing:document.getElementById('quotePaymentBalanceOwing').textContent,
+          amount:document.getElementById('quoteBalanceReceivedAmount').value,
+          date:document.getElementById('quoteBalanceReceivedDate').value,
+          form:!form.hidden,buttons:[...form.querySelectorAll('button')].filter(b=>b.getClientRects().length).map(b=>b.textContent.trim()),
+          width:Math.round(btn.getBoundingClientRect().width),blockWidth:Math.round(document.getElementById('quotePaymentBlock').getBoundingClientRect().width)};
+        document.getElementById('quoteBalanceReceivedCancel').click();
+        state.cancelled=JSON.stringify(quote.payments)===before&&form.hidden;
+        return state;
+      });
+      const today=await page.evaluate(()=>{const now=new Date();return [now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');});
+      ck(`${size}: the first payment shows total, zero received and balance, with a blank amount, today's date and cancellation without a write`,
+        firstPayment.total&&firstPayment.received.includes('0.00')&&firstPayment.owing&&firstPayment.amount===''&&firstPayment.date===today
+          &&firstPayment.form&&firstPayment.buttons.includes('Confirm Payment')&&firstPayment.buttons.includes('Cancel')&&firstPayment.cancelled,firstPayment);
+      ck(`${size}: the Record Payment action is compact rather than full-width`,firstPayment.width<firstPayment.blockWidth*.75&&firstPayment.width>=96,firstPayment);
+      // Existing history remains editable and multiple receipts remain visible without changing their records.
       const pay=await page.evaluate(()=>{
         quote.payments=[{id:'p1',type:'deposit',amount:300,date:'2026-11-22'},{id:'p2',type:'balance',amount:100,date:'2026-11-29'}];
         updatePaymentBlock();
@@ -428,11 +450,11 @@ async function main(){
       });
       ck(`${size}: Payments lists each payment with its type, date and amount, with no repeated heading, deposit sentence or audit wording`,
         pay.entries.length===2&&/^Deposit.*2026.*\$300\.00/.test(pay.entries[0])&&/^Payment.*2026.*\$100\.00/.test(pay.entries[1])&&!/payment history|correct|reason/i.test(pay.text)&&pay.status==='',pay);
-      ck(`${size}: Payments reads Deposit Required, the payments, Payments Received, Balance Owing, then Add Payment`,
+      ck(`${size}: Payments shows the payment history, Total Price, Payments Received, Balance Owing, then Record Payment`,
         pay.order.every((t,i)=>i===0||t>pay.order[i-1])&&pay.received==='Payments Received'&&pay.owing==='Balance Owing',pay.order);
-      ck(`${size}: Add Payment is the last row of the list, full width`,pay.btnW>=pay.blockW-1&&pay.btnH>=(size==='mac'?40:44),pay);
-      ck(`${size}: tapping a payment shows only Amount, Date, Save and Cancel (no Remove button)`,
-        pay.form.shown&&JSON.stringify(pay.form.buttons)==='["Save","Cancel"]'&&JSON.stringify(pay.form.inputs)==='["number","date"]',pay.form);
+      ck(`${size}: Record Payment is compact and meets its touch target`,pay.btnW< pay.blockW*.75&&pay.btnH>=(size==='mac'?40:44),pay);
+      ck(`${size}: tapping a payment shows Amount, Date Received, Save Changes and Cancel (no Remove button)`,
+        pay.form.shown&&JSON.stringify(pay.form.buttons)==='["Save Changes","Cancel"]'&&JSON.stringify(pay.form.inputs)==='["number","date"]',pay.form);
       ck(`${size}: saving a payment as $0 asks "Remove this payment?" (Cancel | Remove); Cancel keeps it unchanged`,
         pay.zero.title==='Remove this payment?'&&JSON.stringify(pay.zero.actions)==='["Cancel","Remove"]'&&pay.zero.kept,pay.zero);
       ck(`${size}: no page errors`,errors.length===0,errors);
