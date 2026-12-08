@@ -318,6 +318,18 @@ ul.customer-document-components > li { min-width: 0; padding-block: 1px; break-i
     column-gap: 36mm;
     column-fill: auto;
   }
+  .invoice-preview--inline .invoice-preview__paper {
+    box-sizing: border-box;
+    height: auto;
+    min-height: 297mm;
+    padding: 16mm 18mm;
+  }
+  .invoice-preview--inline .invoice-preview__columns.invoice-document {
+    position: static;
+    width: auto;
+    height: auto;
+    columns: auto;
+  }
   .invoice-preview__columns .invoice-document__header { gap: 20px; }
   .invoice-preview__columns .invoice-document__brand { font-size: 13pt; }
   .invoice-preview__columns .invoice-document__logo { height: 39px; max-width: 132px; }

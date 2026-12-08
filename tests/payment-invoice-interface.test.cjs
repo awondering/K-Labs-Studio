@@ -196,19 +196,21 @@ test('invoice preview takes focus, closes with Escape and avoids duplicate modal
   let focused=false;
   const close={focus(){focused=true;}};
   const columns={classList:{add(){},remove(){}}};
-  const sheet={hidden:true,addEventListener(name,fn){listeners[name]=fn;},
-    querySelector(selector){return selector==='.component-sheet__body'?body:selector==='.invoice-preview__columns'?columns:close;}};
+  const sheet={hidden:true,classList:{toggle(){}},addEventListener(name,fn){listeners[name]=fn;},
+    querySelector(selector){return selector==='.invoice-preview__viewport'?body:selector==='.invoice-preview__columns'?columns:close;}};
   let inserted=false,locks=0,unlocks=0;
   context.$=id=>id==='invoicePreviewSheet'?(inserted?sheet:null):id==='invoicePreviewBody'?body:null;
   context.document={activeElement:{},createElement:()=>sheet,body:{appendChild(){inserted=true;}}};
   context.window.addEventListener=()=>{};
+  context.navigator={userAgent:'Mozilla/5.0 (iPhone)'};
   context.updateInvoicePreview=()=>{};
-  context.refreshInvoicePreview=()=>{body.scrollTop=0;};
+  context.refreshInvoicePreview=()=>{};
   context.lockModalLayer=()=>{locks++;};
   context.unlockModalLayer=()=>{unlocks++;};
   for(const name of ['normalizeJobType','normalizeJobKind','isComponentsJob','quotePricePending','blockedByPendingPricing'])vm.runInContext(extract(name),context);vm.runInContext(extract('openInvoicePreview'),context);
   context.openInvoicePreview();
   assert.equal(sheet.hidden,false);
+  assert.equal(sheet.invoicePreviewInline,true);
   assert.equal(focused,true);
   assert.equal(body.scrollTop,0);
   context.openInvoicePreview();
@@ -218,6 +220,13 @@ test('invoice preview takes focus, closes with Escape and avoids duplicate modal
   assert.equal(prevented,true);
   assert.equal(sheet.hidden,true);
   assert.equal(unlocks,1);
+  body.scrollTop=42;
+  context.openInvoicePreview();
+  assert.equal(sheet.hidden,false);
+  assert.equal(body.scrollTop,0);
+  assert.equal(locks,2);
+  listeners.keydown({key:'Escape',preventDefault(){}});
+  assert.equal(unlocks,2);
 });
 test('issued PDF preview, print and standalone share retain issued delivery, tax and currency when the job changes at the same total',()=>{
   const {context,quote}=harness();

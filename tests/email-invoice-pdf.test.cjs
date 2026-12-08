@@ -358,7 +358,6 @@ test('invoice preview uses the generated PDF while other customer documents reta
   const elements = {
     '.invoice-preview__viewport': { clientWidth: 400, clientHeight: 600 },
     '.invoice-preview__page': { style: {}, classList: { add(value) { this.value = value; }, remove() { this.value = ''; } } },
-    '.invoice-preview__paper': { style: {} },
     '.invoice-preview__columns': { clientWidth: 660, scrollWidth: 660, style: {} },
     '.invoice-preview__pdf-frame': { hidden: true },
     '.invoice-preview__paper': { hidden: false, style: {} },
@@ -393,6 +392,19 @@ test('invoice preview uses the generated PDF while other customer documents reta
   assert.equal(elements['.invoice-preview__counter'].textContent, 'Page 1 of 2');
   assert.equal(elements['[data-invoice-preview-action="next"]'].disabled, false);
   assert.equal(elements['[data-invoice-preview-action="zoom"]'].textContent, 'Fit page');
+
+  sheet.invoicePreviewInline = true;
+  Object.assign(elements['.invoice-preview__paper'], { offsetWidth: 800, offsetHeight: 1800 });
+  for (const source of ['invoice', 'customer-document']) {
+    sheet.invoicePreviewSource = source;
+    update();
+    assert.equal(elements['.invoice-preview__pdf-frame'].hidden, true);
+    assert.equal(elements['.invoice-preview__toolbar'].hidden, true);
+    assert.equal(elements['.invoice-preview__paper'].hidden, false);
+    assert.equal(elements['.invoice-preview__paper'].style.transform, 'scale(0.5)');
+    assert.equal(elements['.invoice-preview__page'].style.width, '400px');
+    assert.equal(elements['.invoice-preview__page'].style.height, '900px');
+  }
 });
 
 

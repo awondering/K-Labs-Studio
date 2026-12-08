@@ -16100,21 +16100,13 @@ function refreshInvoicePreview({statement=false}={}){
   const source=$('invoicePreviewBody')?.querySelector('.invoice-document');
   const pages=sheet?.querySelector('.invoice-preview__columns');
   if(!sheet||!source||!pages)return;
-  // The hidden source is only input to pdfMake. Invoice Preview, Print and Share
-  // all use the resulting PDF; the old HTML invoice pagination is not rendered.
-  pages.replaceChildren();
+  // iOS uses the same document source as the PDF, without relying on its embedded PDF viewer.
+  if(sheet.invoicePreviewInline)pages.innerHTML=source.innerHTML;
+  else pages.replaceChildren();
   const pdfFrame=sheet.querySelector('.invoice-preview__pdf-frame');
   if(pdfFrame)pdfFrame.src='about:blank';
   sheet.invoicePreviewPage=0;
   sheet.invoicePreviewActual=false;
-  const htmlPage=sheet.querySelector('.invoice-preview__page');
-  const paper=sheet.querySelector('.invoice-preview__paper');
-  const toolbar=sheet.querySelector('.invoice-preview__toolbar');
-  const isInvoice=sheet.invoicePreviewSource==='invoice';
-  if(pdfFrame)pdfFrame.hidden=!isInvoice;
-  if(htmlPage)htmlPage.classList.toggle('invoice-preview__page--pdf',isInvoice);
-  if(paper)paper.hidden=isInvoice;
-  if(toolbar)toolbar.hidden=isInvoice;
   updateInvoicePreview();
   const pdf=window.KLABS_INVOICE_PDF;
   const printButton=sheet.querySelector('[data-invoice-preview-action="print"]');
@@ -16139,7 +16131,7 @@ function refreshInvoicePreview({statement=false}={}){
   sheet.querySelector('.invoice-preview__email-status').textContent='';
   printButton.title=pdf?.isStandaloneIOS()?'Print via PDF':statement?'Print Statement':'Print Invoice';
   if(pdf)pdf.prepare(source,printButton,canSharePdf?shareButton:null,canEmail?emailButton:null).then(()=>{
-    if(sheet.hidden || sheet.invoicePreviewSource!=='invoice' || sheet.invoicePdf?.source!==source)return;
+    if(sheet.invoicePreviewInline || sheet.hidden || sheet.invoicePreviewSource!=='invoice' || sheet.invoicePdf?.source!==source)return;
     try{
       pdfFrame.src=pdf.previewUrl(source);
     }catch(error){
@@ -16158,13 +16150,17 @@ function updateInvoicePreview(){
   const sheet=$('invoicePreviewSheet');
   if(!sheet||sheet.hidden)return;
   syncDocumentPreviewViewport(sheet);
-  if(sheet.invoicePreviewSource==='invoice'){
+  if(sheet.invoicePreviewSource==='invoice'&&!sheet.invoicePreviewInline){
     const frame=sheet.querySelector('.invoice-preview__pdf-frame');
     const invoicePage=sheet.querySelector('.invoice-preview__page');
     const invoicePaper=sheet.querySelector('.invoice-preview__paper');
     const toolbar=sheet.querySelector('.invoice-preview__toolbar');
     if(frame)frame.hidden=false;
-    if(invoicePage)invoicePage.classList.add('invoice-preview__page--pdf');
+    if(invoicePage){
+      invoicePage.classList.add('invoice-preview__page--pdf');
+      invoicePage.style.width='';
+      invoicePage.style.height='';
+    }
     if(invoicePaper)invoicePaper.hidden=true;
     if(toolbar)toolbar.hidden=true;
     return;
@@ -16179,6 +16175,15 @@ function updateInvoicePreview(){
   if(toolbar)toolbar.hidden=false;
   const viewport=sheet.querySelector('.invoice-preview__viewport');
   const columns=sheet.querySelector('.invoice-preview__columns');
+  if(sheet.invoicePreviewInline){
+    toolbar.hidden=true;
+    if(!paper.offsetWidth||!viewport.clientWidth)return;
+    const scale=Math.min(1,viewport.clientWidth/paper.offsetWidth);
+    htmlPage.style.width=`${paper.offsetWidth*scale}px`;
+    htmlPage.style.height=`${Math.ceil(paper.offsetHeight*scale)}px`;
+    paper.style.transform=`scale(${scale})`;
+    return;
+  }
   const paperStyle=getComputedStyle(paper);
   const stride=parseFloat(paperStyle.width);
   const height=parseFloat(paperStyle.height);
@@ -16206,6 +16211,9 @@ function openInvoicePreview({statement=false,allowUnpriced=false}={}){
     sheet=document.createElement('div');
     sheet.id='invoicePreviewSheet';
     sheet.className='component-sheet document-preview-sheet';
+    sheet.invoicePreviewInline=/iPhone|iPad|iPod/.test(navigator.userAgent)||
+      (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    sheet.classList.toggle('invoice-preview--inline',sheet.invoicePreviewInline);
     sheet.innerHTML=`<div class="component-sheet__scrim" data-invoice-preview-action="close"></div>
       <section class="component-sheet__panel" role="dialog" aria-modal="true" aria-label="Customer invoice preview">
         <header class="component-sheet__header"><h2>Customer Invoice Preview</h2><button class="component-sheet__close" type="button" data-invoice-preview-action="close" aria-label="Close invoice preview">&#215;</button></header>
@@ -16279,7 +16287,11 @@ function openInvoicePreview({statement=false,allowUnpriced=false}={}){
       window.visualViewport.addEventListener('resize',updateInvoicePreview);
       window.visualViewport.addEventListener('scroll',updateInvoicePreview);
     }
-    if(window.ResizeObserver)new ResizeObserver(updateInvoicePreview).observe(sheet.querySelector('.invoice-preview__viewport'));
+    if(window.ResizeObserver){
+      const observer=new ResizeObserver(updateInvoicePreview);
+      observer.observe(sheet.querySelector('.invoice-preview__viewport'));
+      if(sheet.invoicePreviewInline)observer.observe(sheet.querySelector('.invoice-preview__paper'));
+    }
   }
   $('invoicePreviewBody').innerHTML=quote.issuedInvoice
     ?invoiceDocumentMarkup(issuedInvoiceForDisplay(),quote.payments||[],statement):customerInvoicePreviewMarkup();
@@ -16294,6 +16306,7 @@ function openInvoicePreview({statement=false,allowUnpriced=false}={}){
   if(remove)remove.hidden=!quote.issuedInvoice||statement;
   sheet.hidden=false;
   if(!alreadyOpen)lockModalLayer(document.activeElement);
+  sheet.querySelector('.invoice-preview__viewport').scrollTop=0;
   refreshInvoicePreview({statement});
   sheet.querySelector('.component-sheet__close').focus({preventScroll:true});
 }
@@ -16750,6 +16763,7 @@ function showViewQuote(){
   // openInvoicePreview already locks the body when it creates the shared sheet.
   if(sheet.hidden)lockModalLayer(document.activeElement);
   sheet.hidden=false;
+  sheet.querySelector('.invoice-preview__viewport').scrollTop=0;
   const preparePrint=pdf?.isStandaloneIOS()?printButton:null;
   if(!demo&&pdf&&(preparePrint||!shareButton.hidden))pdf.prepare(source,preparePrint,shareButton.hidden?null:shareButton);
   updateInvoicePreview();
@@ -20540,7 +20554,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('focus',()=>{refreshServerQuoteCounter();});
 // Q33 production fix: the release this code belongs to. index.html compares it with its own release the moment KLABS_UI is set.
-window.KLABS_UI_BUILD='build148-v382';
+window.KLABS_UI_BUILD='build148-v383';
 // An older page (before v279) has no such check; it names its release on the demo bar. Older page + this code: reload the whole release.
 (function checkShellRelease(){
   if(window.KLABS_SHELL_BUILD)return;
