@@ -11,7 +11,7 @@
   margin: 0 auto;
   padding: 18mm 18mm 16mm;
   background: #fff;
-  color: #242323;
+  color: #202020;
   font: 10pt/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
   overflow-wrap: anywhere;
 }
@@ -23,7 +23,7 @@
   align-items: flex-start;
   gap: 20px;
   padding-bottom: 16px;
-  border-bottom: 2px solid #861e2a;
+  border-bottom: 2px solid #A52A36;
 }
 .invoice-document__brand { display: flex; align-items: center; gap: 12px; font-weight: 650; font-size: 13pt; letter-spacing: -.025em; }
 .invoice-document__logo { display: block; width: auto; height: 39px; max-width: 132px; object-fit: contain; flex: none; }
@@ -31,24 +31,24 @@
 .invoice-document__brand--text { font-size: 17pt; font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 .invoice-document__heading { text-align: right; }
 .invoice-document__eyebrow, .invoice-document__label {
-  color: #77716f;
+  color: #686868;
   font-size: 8pt;
   font-weight: 700;
   letter-spacing: .13em;
   text-transform: uppercase;
 }
 .invoice-document__heading h3 { margin-top: 5px; font-size: 22pt; font-weight: 500; letter-spacing: -.035em; line-height: 1.15; }
-.invoice-document__draft { margin-top: 18px !important; color: #861e2a; font-size: 9pt; font-weight: 700; letter-spacing: .08em; }
+.invoice-document__draft { margin-top: 18px !important; color: #A52A36; font-size: 9pt; font-weight: 700; letter-spacing: .08em; }
 .invoice-document__details { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10mm; margin-top: 8mm; }
 .invoice-document__address { margin-top: 9px; }
 .invoice-document__address p:first-child { font-weight: 650; }
 .invoice-document__metadata { display: grid; gap: 7px; align-content: start; min-width: 0; }
 .invoice-document__metadata div { display: grid; grid-template-columns: minmax(85px, .75fr) minmax(0, 1.25fr); gap: 10px; align-items: start; }
-.invoice-document__metadata dt { color: #77716f; }
+.invoice-document__metadata dt { color: #686868; }
 .invoice-document__metadata dd { text-align: right; font-variant-numeric: tabular-nums; }
 .invoice-document__description { margin-top: 8mm; padding: 10px 0 12px; border-top: 1px solid #d6d3d0; border-bottom: 1px solid #d6d3d0; }
 .invoice-document__description p { margin-top: 8px; font-size: 12pt; font-weight: 550; }
-.invoice-document__description .invoice-document__detail { margin-top: 4px; color: #635e5b; font-size: 9.5pt; font-weight: 400; }
+.invoice-document__description .invoice-document__detail { margin-top: 4px; color: #202020; font-size: 9.5pt; font-weight: 400; }
 .invoice-document__description .invoice-document__components-heading { margin-top: 8px; }
 ul.customer-document-components {
   display: grid;
@@ -86,25 +86,25 @@ ul.customer-document-components > li { min-width: 0; padding-block: 1px; break-i
 .invoice-document__financial { margin-top: 9mm; }
 .invoice-document__amounts { width: 58%; margin: 8px 0 0 auto !important; }
 .invoice-document__amount-row { display: flex; justify-content: space-between; gap: 16px; padding: 5px 0; }
-.invoice-document__amount-row dt { color: #635e5b; }
+.invoice-document__amount-row dt { color: #686868; }
 .invoice-document__amount-row dd { flex: none; text-align: right; font-variant-numeric: tabular-nums; }
 .invoice-document__total { margin-top: 3px; padding-top: 10px; border-top: 1px solid #d6d3d0; font-weight: 650; }
-.invoice-document__balance { margin-top: 10px; padding: 13px 0; border-top: 2px solid #861e2a; border-bottom: 1px solid #d6d3d0; font-size: 12pt; font-weight: 700; }
-.invoice-document__balance dt, .invoice-document__balance dd { color: #861e2a; text-transform: uppercase; letter-spacing: .035em; }
-.invoice-document__amounts--settled .invoice-document__balance dt { color: #302d2c; }
+.invoice-document__balance { margin-top: 10px; padding: 13px 0; border-top: 2px solid #A52A36; border-bottom: 1px solid #d6d3d0; font-size: 12pt; font-weight: 700; }
+.invoice-document__balance dt, .invoice-document__balance dd { color: #A52A36; text-transform: uppercase; letter-spacing: .035em; }
+.invoice-document__amounts--settled .invoice-document__balance dt { color: #686868; }
 .invoice-document__financial { break-inside: avoid; }
 .invoice-document__label { break-after: avoid; }
 .view-quote .view-quote__pricing strong { margin-inline-start: auto; text-align: end; font-variant-numeric: tabular-nums; }
 .view-quote .view-quote__pricing { break-inside: avoid; }
 .view-quote .view-quote__total > span { font-weight: 700; }
-.view-quote .view-quote__balance-owing > :is(span,strong) { color: var(--appearance-accent, #861e2a); }
+.view-quote .view-quote__balance-owing > :is(span,strong) { color: var(--appearance-accent, #A52A36); }
 .invoice-document__payments { margin-top: 8mm; }
 .invoice-document__payments table { width: 100%; margin-top: 10px; border-collapse: collapse; text-align: left; }
-.invoice-document__payments th { padding: 7px 0; border-bottom: 1px solid #bbb6b2; color: #77716f; font-size: 8pt; font-weight: 600; }
+.invoice-document__payments th { padding: 7px 0; border-bottom: 1px solid #bbb6b2; color: #686868; font-size: 8pt; font-weight: 600; }
 .invoice-document__payments td { padding: 8px 0; border-bottom: 1px solid #e8e5e2; }
 .invoice-document__payments th:last-child, .invoice-document__payments td:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .invoice-document__payments tr { break-inside: avoid; }
-.invoice-document__empty { margin-top: 9px !important; color: #77716f; }
+.invoice-document__empty { margin-top: 9px !important; color: #686868; }
 .customer-document-business-footer {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -112,22 +112,22 @@ ul.customer-document-components > li { min-width: 0; padding-block: 1px; break-i
   margin-top: 8mm;
   padding-top: 8px;
   border-top: 1px solid #d6d3d0;
-  color: #635e5b;
+  color: #686868;
   font-size: 9pt;
   line-height: 1.35;
   break-inside: avoid;
   break-before: avoid;
 }
-.customer-document-business-footer > strong { grid-column: 1 / -1; color: #302d2c; margin-bottom: 3px; }
+.customer-document-business-footer > strong { grid-column: 1 / -1; color: #202020; margin-bottom: 3px; }
 .customer-document-business-lines { display: grid; gap: 2px; overflow-wrap: anywhere; }
 .customer-document-business-lines:empty { display: none; }
 .view-quote .customer-document-business-footer { margin-top: 0; }
 @media screen {
   .view-quote .customer-document-business-footer {
     border-color: var(--appearance-edge, #d6d3d0);
-    color: var(--appearance-muted, #635e5b);
+    color: var(--appearance-muted, #686868);
   }
-  .view-quote .customer-document-business-footer > strong { color: var(--appearance-ink, #302d2c); }
+  .view-quote .customer-document-business-footer > strong { color: var(--appearance-ink, #202020); }
 }
 .customer-document-signature {
   display: flex;
@@ -136,7 +136,7 @@ ul.customer-document-components > li { min-width: 0; padding-block: 1px; break-i
   justify-self: end;
   gap: 5px;
   margin: 6px 0 0 auto;
-  color: var(--appearance-muted, #635e5b);
+  color: var(--appearance-muted, #686868);
   font-size: 8pt;
   line-height: 1.25;
   text-decoration: none;
@@ -146,7 +146,7 @@ ul.customer-document-components > li { min-width: 0; padding-block: 1px; break-i
 .customer-document-signature:hover,
 .customer-document-signature:focus-visible { text-decoration: underline; }
 .customer-document-signature img { display: block; flex: none; }
-.invoice-document .customer-document-signature { grid-column: 1 / -1; color: #635e5b; }
+.invoice-document .customer-document-signature { grid-column: 1 / -1; color: #686868; }
 .quote-document-output-status { margin: 8px 0 0; font-size: 12px; }
 .quote-document-output-status:empty { display: none; }
 
@@ -177,8 +177,11 @@ ul.customer-document-components > li { min-width: 0; padding-block: 1px; break-i
   .invoice-document__footer { margin-top: 6mm; }
   .invoice-document__header, .invoice-document__description, .invoice-document__amount-row { break-inside: avoid; }
   .invoice-document__payments thead { display: table-header-group; }
-  .invoice-print .customer-document-signature { color: #635e5b; }
-  .invoice-print .view-quote { color: #242323; font: 10pt/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  .invoice-print .customer-document-signature { color: #686868; }
+  .invoice-print .view-quote { color: #202020; font: 10pt/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  .invoice-print .view-quote :where(.view-quote__business span,.view-quote__confirmation,.view-quote__row span,.view-quote__specs span,.view-quote__delivery > span,.view-quote__delivery div span,.view-quote__pricing div span,.view-quote__notes > span,.view-quote__payment span,.quote-preview-parts > span) {
+    color: #686868;
+  }
   .invoice-print .view-quote > div { margin-bottom: 8pt; }
   .invoice-print .view-quote .invoice-document__details { margin-block: 10pt; }
   .invoice-print .view-quote__business span { display: block; }
@@ -198,28 +201,28 @@ ul.customer-document-components > li { min-width: 0; padding-block: 1px; break-i
     display: block;
     gap: 0;
     padding-bottom: 0;
-    color: #242323;
+    color: #202020;
     font: 10pt/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
   }
   #invoicePreviewSheet .invoice-preview__columns.view-quote > * + * { margin-top: var(--ds-space-2, 8px); }
-  #invoicePreviewSheet .invoice-preview__columns.view-quote :is(.invoice-document__label,.invoice-document__metadata dt,.view-quote__row span,.view-quote__specs span,.view-quote__delivery > span,.view-quote__delivery div span,.view-quote__pricing div span,.view-quote__notes > span,.view-quote__payment > span,.view-quote__payment div span) {
-    color: #77716f;
+  #invoicePreviewSheet .invoice-preview__columns.view-quote :is(.view-quote__business span,.view-quote__confirmation,.invoice-document__label,.invoice-document__metadata dt,.view-quote__row span,.view-quote__specs span,.view-quote__delivery > span,.view-quote__delivery div span,.view-quote__pricing div span,.view-quote__notes > span,.view-quote__payment > span,.view-quote__payment div span) {
+    color: #686868;
   }
-  #invoicePreviewSheet .invoice-preview__columns.view-quote .quote-preview-parts > span { color: #77716f; }
-  #invoicePreviewSheet .invoice-preview__columns.view-quote :is(.invoice-document__address p,.invoice-document__metadata dd,.view-quote__row strong,.view-quote__specs strong,.view-quote__delivery p,.view-quote__delivery div strong,.view-quote__pricing div strong,.view-quote__notes p,.view-quote__payment div strong,.view-quote__confirmation) {
-    color: #242323;
+  #invoicePreviewSheet .invoice-preview__columns.view-quote .quote-preview-parts > span { color: #686868; }
+  #invoicePreviewSheet .invoice-preview__columns.view-quote :is(.invoice-document__address p,.invoice-document__metadata dd,.view-quote__row strong,.view-quote__specs strong,.view-quote__delivery p,.view-quote__delivery div strong,.view-quote__pricing div strong,.view-quote__notes p,.view-quote__payment div strong) {
+    color: #202020;
   }
   #invoicePreviewSheet .invoice-preview__columns.view-quote :is(.view-quote__business strong,.quote-preview-parts .customer-document-components > li) {
-    color: #242323;
+    color: #202020;
   }
-  #invoicePreviewSheet .invoice-preview__columns.view-quote .view-quote__balance-owing > :is(span,strong) { color: #861e2a; }
+  #invoicePreviewSheet .invoice-preview__columns.view-quote .view-quote__balance-owing > :is(span,strong) { color: #A52A36; }
   #invoicePreviewSheet .invoice-preview__columns.view-quote .customer-document-business-footer {
     margin-top: 0;
     border-color: #d6d3d0;
-    color: #635e5b;
+    color: #686868;
   }
-  #invoicePreviewSheet .invoice-preview__columns.view-quote .customer-document-business-footer > strong { color: #302d2c; }
-  #invoicePreviewSheet .invoice-preview__columns.view-quote .customer-document-signature { color: #635e5b; }
+  #invoicePreviewSheet .invoice-preview__columns.view-quote .customer-document-business-footer > strong { color: #202020; }
+  #invoicePreviewSheet .invoice-preview__columns.view-quote .customer-document-signature { color: #686868; }
   #invoicePreviewSheet .component-sheet__panel {
     width: min(96vw, 1100px);
     max-width: 1100px;
@@ -356,7 +359,7 @@ ul.customer-document-components > li { min-width: 0; padding-block: 1px; break-i
   .invoice-preview__payment-row--header {
     padding: 7px 0;
     border-color: #bbb6b2;
-    color: #77716f;
+    color: #686868;
     font-size: 8pt;
     font-weight: 600;
   }

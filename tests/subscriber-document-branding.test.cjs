@@ -62,15 +62,15 @@ test('quotes, build confirmations and summaries use the invoice document preview
   const openInvoice=ui.slice(ui.indexOf('function openInvoicePreview('),ui.indexOf('\nfunction openPaymentStatement('));
   assert.match(openInvoice,/columns\.classList\.remove\('view-quote'\)/,'opening an invoice after a quote restores the original invoice preview class');
   assert.match(ui,/isCustomerDocument\s*\? !documentNode\.getAttribute\('data-job-document-title'\)/);
-  assert.match(read('css','invoice-document.css'),/#invoicePreviewSheet \.invoice-preview__columns\.view-quote[\s\S]*?color: #242323/);
-  assert.match(read('css','invoice-document.css'),/#invoicePreviewSheet \.invoice-preview__columns\.view-quote \.customer-document-business-footer[\s\S]*?color: #635e5b/);
+  assert.match(read('css','invoice-document.css'),/#invoicePreviewSheet \.invoice-preview__columns\.view-quote[\s\S]*?color: #202020/);
+  assert.match(read('css','invoice-document.css'),/#invoicePreviewSheet \.invoice-preview__columns\.view-quote \.customer-document-business-footer[\s\S]*?color: #686868/);
 });
 
 test('the shared white document preview overrides Dark Carbon text colours for brand and components',()=>{
   const css=read('css','invoice-document.css');
-  assert.match(css,/#invoicePreviewSheet \.invoice-preview__columns\.view-quote \.quote-preview-parts > span \{ color: #77716f; \}/);
-  assert.match(css,/#invoicePreviewSheet \.invoice-preview__columns\.view-quote :is\(\.view-quote__business strong,\.quote-preview-parts \.customer-document-components > li\)[\s\S]*?color: #242323/);
-  assert.match(css,/#invoicePreviewSheet \.invoice-preview__columns\.view-quote :is\([^}]+\) \{\s*color: #77716f/);
+  assert.match(css,/#invoicePreviewSheet \.invoice-preview__columns\.view-quote \.quote-preview-parts > span \{ color: #686868; \}/);
+  assert.match(css,/#invoicePreviewSheet \.invoice-preview__columns\.view-quote :is\(\.view-quote__business strong,\.quote-preview-parts \.customer-document-components > li\)[\s\S]*?color: #202020/);
+  assert.match(css,/#invoicePreviewSheet \.invoice-preview__columns\.view-quote :is\([^}]+\) \{\s*color: #686868/);
   assert.match(ui,/if\(sheet\.invoicePreviewPage!==currentPage\)sheet\.querySelector\('\.invoice-preview__viewport'\)\.scrollLeft=0/,
     'page navigation clears the previous page horizontal pan');
 });
