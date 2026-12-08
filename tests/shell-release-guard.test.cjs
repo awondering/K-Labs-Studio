@@ -5,6 +5,7 @@ const { test } = require('node:test');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const { execFileSync } = require('node:child_process');
 
 const root = path.join(__dirname, '..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
@@ -12,6 +13,55 @@ const html = read('index.html');
 const ui = read('js/ui.js');
 const worker = read('service-worker.js');
 const guardScript = /<script>\s*(\/\* Q33 production fix[\s\S]*?)<\/script>/.exec(html)[1];
+
+function shellReleaseViolation({ baseWorker, currentWorker, changedFiles }) {
+  const versionOf = (source) => /const APP_SHELL_VERSION='([^']+)';/.exec(source)?.[1];
+  const assetsOf = (source) => {
+    const block = /const APP_SHELL_ASSETS=\[([\s\S]*?)\];/.exec(source)?.[1];
+    return block ? [...block.matchAll(/'([^']+)'/g)].map((match) => match[1]) : [];
+  };
+  const previousVersion = versionOf(baseWorker);
+  const currentVersion = versionOf(currentWorker);
+  if (!previousVersion || !currentVersion) return 'Could not read APP_SHELL_VERSION from both release workers.';
+  const previousAssets = assetsOf(baseWorker);
+  const currentAssets = assetsOf(currentWorker);
+  if (!previousAssets.length || !currentAssets.length) return 'Could not read APP_SHELL_ASSETS from both release workers.';
+  const shellPaths = new Set([...previousAssets, ...currentAssets]);
+  const assetsChanged = changedFiles.some((file) => shellPaths.has(file));
+  const workerChanged = changedFiles.includes('service-worker.js');
+  const shellListChanged = JSON.stringify(previousAssets) !== JSON.stringify(currentAssets);
+  if (!assetsChanged && !workerChanged && !shellListChanged) return null;
+  const previous = /^(.*-v)(\d+)$/.exec(previousVersion);
+  const current = /^(.*-v)(\d+)$/.exec(currentVersion);
+  if (!previous || !current || previous[1] !== current[1] || Number(current[2]) <= Number(previous[2])) {
+    return `App-shell files changed, so APP_SHELL_VERSION must increase from ${previousVersion} (found ${currentVersion}).`;
+  }
+  return null;
+}
+
+test('release guard rejects app-shell changes without a higher service-worker cache version', () => {
+  const baseWorker = "const APP_SHELL_VERSION='build148-v380';\nconst APP_SHELL_ASSETS=['index.html','js/ui.js'];";
+  const sameVersion = "const APP_SHELL_VERSION='build148-v380';\nconst APP_SHELL_ASSETS=['index.html','js/ui.js'];";
+  const higherVersion = "const APP_SHELL_VERSION='build148-v381';\nconst APP_SHELL_ASSETS=['index.html','js/ui.js'];";
+  assert.match(shellReleaseViolation({ baseWorker, currentWorker: sameVersion, changedFiles: ['js/ui.js'] }), /must increase/);
+  assert.equal(shellReleaseViolation({ baseWorker, currentWorker: sameVersion, changedFiles: ['README.md'] }), null);
+  assert.equal(shellReleaseViolation({ baseWorker, currentWorker: higherVersion, changedFiles: ['js/ui.js'] }), null);
+  assert.match(shellReleaseViolation({ baseWorker: higherVersion, currentWorker: baseWorker, changedFiles: ['service-worker.js'] }), /must increase/);
+});
+
+test('release branch changes that ship in the app shell carry a cache-version increment', () => {
+  let baseWorker;
+  let changedFiles;
+  try {
+    baseWorker = execFileSync('git', ['show', 'origin/main:service-worker.js'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+    changedFiles = execFileSync('git', ['diff', '--name-only', 'origin/main'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
+      .split(/\r?\n/).filter(Boolean);
+  } catch {
+    assert.fail('Release check requires a current origin/main ref. Run `git fetch origin main` before the focused release tests.');
+  }
+  const violation = shellReleaseViolation({ baseWorker, currentWorker: worker, changedFiles });
+  assert.equal(violation, null, violation || 'App-shell release version is current.');
+});
 
 test('the page, Studio\'s code, the service worker and the demo bar all name the same release', () => {
   const shell = /var BUILD = '([^']+)';/.exec(guardScript)[1];
