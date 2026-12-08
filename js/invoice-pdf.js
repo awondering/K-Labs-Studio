@@ -6,6 +6,10 @@
   let prepared = null;
   let measureContext;
 
+  const primaryText = '#202020';
+  const secondaryText = '#686868';
+  const accent = '#A52A36';
+
   const studioLogoPath = 'assets/logo.svg';
   const studioUrl = 'https://studio.klabs.co.nz';
   let studioLogo;
@@ -27,7 +31,7 @@
     const groups = Array.from(footer.querySelectorAll('.customer-document-business-lines'), (group) => ({
       width: 215,
       stack: Array.from(group.querySelectorAll('span'), (line) =>
-        textNode(line.textContent.trim(), { fontSize: 9, color: '#635e5b' }, 215))
+        textNode(line.textContent.trim(), { fontSize: 9, color: secondaryText }, 215))
     }));
     const name = footer.querySelector('strong')?.textContent.trim();
     if (!name && !groups.length && !signature) return [];
@@ -62,7 +66,7 @@
         { width: 'auto', text: [
           { text: 'Powered by ', link: studioUrl },
           { text: 'K-Labs Studio', bold: true, link: studioUrl }
-        ], color: '#635e5b', fontSize: 8, margin: [0, 2, 0, 0] }
+        ], color: secondaryText, fontSize: 8, margin: [0, 2, 0, 0] }
       ],
       margin: [0, 12, 0, 0]
     };
@@ -152,7 +156,7 @@
       canvas.height = Math.ceil(size * 3);
       context.font = font;
       context.textBaseline = 'middle';
-      context.fillStyle = options.color || '#242323';
+      context.fillStyle = options.color || primaryText;
       context.fillText(value, 2, canvas.height / 2);
       return { image: canvas.toDataURL('image/png'), width };
     });
@@ -162,14 +166,14 @@
   function documentDefinition(node, logo, signature = null) {
     // logo: null (text-only heading), { svg } for the legacy K-Labs vector mark, or { image } for an uploaded raster logo.
     const text = (value, options = {}, width = 490) => textNode(value, options, width);
-    const label = (value) => text(value.toUpperCase(), { fontSize: 8, bold: true, color: '#77716f' });
+    const label = (value) => text(value.toUpperCase(), { fontSize: 8, bold: true, color: secondaryText });
     const heading = requireText(node, '.invoice-document__heading h3');
     const business = (node.querySelector('.invoice-document__brand span')?.textContent || '').trim();
     const eyebrow = node.querySelector('.invoice-document__eyebrow')?.textContent.trim().toUpperCase() || '';
     const address = Array.from(node.querySelectorAll('.invoice-document__address p'), (p) => text(p.textContent.trim(), {}, 215));
     const metadata = Array.from(node.querySelectorAll('.invoice-document__metadata div'), (row) => ({
       columns: [
-        { width: 100, ...text(requireText(row, 'dt'), { color: '#77716f' }, 100) },
+        { width: 100, ...text(requireText(row, 'dt'), { color: secondaryText }, 100) },
         { width: '*', ...text(requireText(row, 'dd'), { alignment: 'right' }, 130) }
       ], columnGap: 6, margin: [0, 0, 0, 5]
     }));
@@ -178,14 +182,14 @@
       const balance = row.classList.contains('invoice-document__balance');
       const bold = balance || row.classList.contains('invoice-document__total');
       const amount = requireText(row, 'dd');
-      const color = balance && amount ? '#861e2a' : '#242323';
-      return [text(requireText(row, 'dt'), { bold, color }, 185),
-        text(amount, { alignment: 'right', bold, color }, 100)];
+      const emphasiseBalance = balance && amount;
+      return [text(requireText(row, 'dt'), { bold, color: emphasiseBalance ? accent : secondaryText }, 185),
+        text(amount, { alignment: 'right', bold, color: emphasiseBalance ? accent : primaryText }, 100)];
     });
     if (!financial.length) throw new Error('The invoice totals are missing.');
     const paymentRows = Array.from(node.querySelectorAll('.invoice-document__payments tr'), (row) =>
       Array.from(row.querySelectorAll('th,td'), (cell, index) =>
-        text(cell.textContent.trim(), { bold: cell.tagName === 'TH', alignment: index === 2 ? 'right' : 'left' }, index === 2 ? 110 : 180)));
+        text(cell.textContent.trim(), { bold: cell.tagName === 'TH', color: cell.tagName === 'TH' ? secondaryText : primaryText, alignment: index === 2 ? 'right' : 'left' }, index === 2 ? 110 : 180)));
     const footer = node.querySelector('.invoice-document__footer');
     if (!footer) throw new Error('The invoice footer is missing.');
     const content = [
@@ -194,13 +198,13 @@
           ? [logo.svg ? { svg: logo.svg, width: 29 } : { image: logo.image, fit: [120, 44] },
              ...(business ? [{ width: '*', ...text(business, { fontSize: 13, bold: true }, 200), margin: [9, 4, 0, 0] }] : [])]
           : [{ width: '*', ...text(business, { fontSize: 17, bold: true }, 250) }] },
-        { width: 160, stack: [...(eyebrow ? [text(eyebrow, { fontSize: 8, color: '#77716f', alignment: 'right' }, 160)] : []),
+        { width: 160, stack: [...(eyebrow ? [text(eyebrow, { fontSize: 8, color: secondaryText, alignment: 'right' }, 160)] : []),
           text(heading, { fontSize: 22, alignment: 'right' }, 160)] }
       ], margin: [0, 0, 0, 12] },
-      { canvas: [{ type: 'line', x1: 0, y1: 0, x2: 493, y2: 0, lineWidth: 1.5, lineColor: '#861e2a' }] }
+      { canvas: [{ type: 'line', x1: 0, y1: 0, x2: 493, y2: 0, lineWidth: 1.5, lineColor: accent }] }
     ];
     const draft = node.querySelector('.invoice-document__draft');
-    if (draft) content.push(text(draft.textContent.trim(), { bold: true, color: '#861e2a', margin: [0, 12, 0, 0] }));
+    if (draft) content.push(text(draft.textContent.trim(), { bold: true, color: accent, margin: [0, 12, 0, 0] }));
     content.push({ columns: [
       { width: 225, stack: [label('Bill to'), ...address] },
       { width: '*', stack: metadata }
@@ -243,7 +247,7 @@
       // footer rather than leave a nearly empty final page containing only the footer.
       content.push({ unbreakable: true, stack: [...paymentContent, ...footerContent] });
     } else content.push(...paymentContent, ...footerContent);
-    return { pageSize: 'A4', pageMargins: [51, 45, 51, 45], defaultStyle: { font: 'Roboto', fontSize: 10 }, content };
+    return { pageSize: 'A4', pageMargins: [51, 45, 51, 45], defaultStyle: { font: 'Roboto', fontSize: 10, color: primaryText }, content };
   }
 
   function imageLoads(src) {
@@ -291,7 +295,8 @@
     const business = node.querySelector('.view-quote__business');
     const footer = node.querySelector('.customer-document-business-footer');
     const businessLines = Array.from(business?.querySelectorAll('strong, span') || [], (line) =>
-      textNode(line.textContent.trim(), { bold: line.tagName === 'STRONG', fontSize: line.tagName === 'STRONG' ? 14 : 9 }, 300));
+      textNode(line.textContent.trim(), { bold: line.tagName === 'STRONG', fontSize: line.tagName === 'STRONG' ? 14 : 9,
+        color: line.tagName === 'STRONG' ? primaryText : secondaryText }, 300));
     const heading = { text: title, fontSize: 20, alignment: 'right', width: 170 };
     const brand = logo?.svg ? { svg: logo.svg, width: 29 } : logo?.image ? { image: logo.image, fit: [100, 35] } : null;
     const businessIdentity = brand
@@ -299,19 +304,19 @@
       : { stack: businessLines };
     const content = [
       { columns: [{ width: '*', ...businessIdentity }, heading], margin: [0, 0, 0, 12] },
-      { canvas: [{ type: 'line', x1: 0, y1: 0, x2: 493, y2: 0, lineWidth: 1.5, lineColor: '#861e2a' }], margin: [0, 0, 0, 8] }
+      { canvas: [{ type: 'line', x1: 0, y1: 0, x2: 493, y2: 0, lineWidth: 1.5, lineColor: accent }], margin: [0, 0, 0, 8] }
     ];
     if (details) {
       const address = Array.from(details.querySelectorAll('.invoice-document__address p'), (line, index) =>
         textNode(line.textContent.trim(), { bold: index === 0 }, 215));
       const metadata = Array.from(details.querySelectorAll('.invoice-document__metadata div'), (row) => ({
         columns: [
-          { width: 107, ...textNode(requireText(row, 'dt'), { color: '#635e5b' }, 107) },
+          { width: 107, ...textNode(requireText(row, 'dt'), { color: secondaryText }, 107) },
           { width: '*', ...textNode(requireText(row, 'dd'), { alignment: 'right' }, 150) }
         ], columnGap: 6, margin: [0, 0, 0, 4]
       }));
       content.push({ columns: [
-        { width: 225, stack: [{ text: 'CUSTOMER', fontSize: 8, bold: true, color: '#635e5b' }, ...address] },
+        { width: 225, stack: [{ text: 'CUSTOMER', fontSize: 8, bold: true, color: secondaryText }, ...address] },
         { width: '*', stack: metadata }
       ], columnGap: 24, margin: [0, 3, 0, 10] });
     }
@@ -321,10 +326,10 @@
       if (children.length === 2 && children[0].tagName === 'SPAN' && children[1].tagName === 'STRONG') {
         content.push({ columns: [
           { width: 145, ...textNode(children[0].textContent.trim(), {
-            color: element.classList?.contains('view-quote__balance-owing') ? '#861e2a' : '#635e5b'
+            color: element.classList?.contains('view-quote__balance-owing') ? accent : secondaryText
           }, 145) },
           { width: '*', ...textNode(children[1].textContent.trim(), {
-            bold: true, alignment: 'right', color: element.classList?.contains('view-quote__balance-owing') ? '#861e2a' : '#242323'
+            bold: true, alignment: 'right', color: element.classList?.contains('view-quote__balance-owing') ? accent : primaryText
           }, 335) }
         ], columnGap: 10, margin: [0, 0, 0, 5] });
       } else if (children.length && element.tagName !== 'P') {
@@ -334,6 +339,7 @@
         const value = Array.from(element.childNodes, (child) => child.nodeName === 'BR' ? '\n' : child.textContent).join('').trim();
         if (value) content.push(textNode(value, {
           bold: element.tagName === 'SPAN', fontSize: element.tagName === 'LI' ? 9 : 10,
+          color: element.tagName === 'SPAN' || element.classList?.contains('view-quote__confirmation') ? secondaryText : primaryText,
           margin: [0, 0, 0, element.tagName === 'LI' ? 2 : 5]
         }, 490));
       }
@@ -346,7 +352,7 @@
       }
     }
     if (footer) content.push(...businessFooterContent(footer));
-    return { pageSize: 'A4', pageMargins: [51, 45, 51, 45], defaultStyle: { font: 'Roboto', fontSize: 10 }, content };
+    return { pageSize: 'A4', pageMargins: [51, 45, 51, 45], defaultStyle: { font: 'Roboto', fontSize: 10, color: primaryText }, content };
   }
 
   async function create(node) {

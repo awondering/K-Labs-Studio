@@ -429,6 +429,10 @@ test('all four customer documents embed the canonical vector logo and clickable 
     assert.match(signature.columns[1].svg, /d="M28 28h20v29l29-29h25L67 64l37 36H78L48 70v30H28z"/);
     assert.match(signature.columns[1].svg, /fill="#a8121f"/);
     assert.equal(signature.columns[2].text.map(({ text }) => text).join(''), 'Powered by K-Labs Studio');
+    assert.equal(signature.columns[2].color, '#686868');
+    assert.equal(def.defaultStyle.color, '#202020');
+    const label = jobTitle ? 'Total Price' : 'Invoice number';
+    assert.match(JSON.stringify(def.content), new RegExp(`"text":"${label}"[^}]*"color":"#686868"`));
     assert.equal(def.footer, undefined);
     assert.match(raw, /\/URI \(https:\/\/studio\.klabs\.co\.nz\)/);
     assert.equal([...raw.matchAll(/\/Type \/Page\b/g)].length, 1);
@@ -456,7 +460,7 @@ test('the reported $1,582 invoice with eleven components, $582 deposit, balance 
   ];
   const row = (label, value) => ({
     querySelector: key => ({ textContent: key === 'dt' ? label : value, classList: { contains: () => false } }),
-    classList: { contains: () => false }
+    classList: { contains: name => name === 'invoice-document__balance' && label === 'Balance owing' }
   });
   const cell = textContent => ({ textContent, tagName: 'TD' });
   const paymentHistory = [{ querySelectorAll: () => [cell('Deposit'), cell('2026-12-01'), cell('582.00 NZD')] }];
@@ -498,6 +502,9 @@ test('the reported $1,582 invoice with eleven components, $582 deposit, balance 
   };
   const componentTable = find(definition.content, value => value.table?.body?.some(row =>
     JSON.stringify(row).includes(components[0])));
+  assert.equal(find(definition.content, value => value.text === 'Balance owing').color, '#A52A36');
+  assert.equal(find(definition.content, value => value.text === '1000.00 NZD').color, '#A52A36');
+  assert.equal(find(definition.content, value => value.text === '1582.00 NZD').color, '#202020');
   assert.ok(componentTable, 'the two-column component table is present');
   assert.equal(componentTable.table.body[0][0].text, components[0]);
   assert.equal(componentTable.table.body[0][1].text, components[1]);
