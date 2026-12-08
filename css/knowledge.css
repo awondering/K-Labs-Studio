@@ -28,8 +28,15 @@
 .knowledge-article__brief p{margin:0;font-size:15px;line-height:1.55;color:var(--ds-text-strong)}
 .knowledge-article__label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--titanium)}
 .knowledge-article__section{display:grid;gap:var(--ds-space-4);min-width:0}
+.knowledge-article__section[id]{scroll-margin-top:var(--ds-space-6)}
 .knowledge-article__heading{margin:0;padding-top:calc(var(--ds-space-6) + 2px);border-top:1px solid var(--edge);font-size:14px;line-height:1.4;letter-spacing:.04em;color:var(--ds-text-strong)}
 .knowledge-article__section p,.knowledge-article li{margin:0;font-size:15px;line-height:1.6}
+.knowledge-glossary-index{display:flex;flex-wrap:wrap;gap:var(--ds-space-1) var(--ds-space-2);min-width:0}
+.knowledge-glossary-index a{display:inline-flex;align-items:center;justify-content:center;min-width:30px;min-height:44px;color:var(--titanium);text-decoration:none;border-bottom:1px solid var(--edge);font-size:13px}
+.knowledge-glossary-index a:hover,.knowledge-glossary-index a:focus-visible{color:var(--ds-text-strong);border-color:var(--kl-red-base)}
+.knowledge-glossary-index a:focus-visible{outline:2px solid var(--ds-text-strong);outline-offset:2px}
+.knowledge-glossary{display:grid;gap:var(--ds-space-2);min-width:0}
+.knowledge-glossary__entry{overflow-wrap:anywhere}
 .knowledge-article__list,.knowledge-article__steps{margin:0;padding-left:22px;display:grid;gap:var(--ds-space-3)}
 .knowledge-article__steps li::marker{color:var(--titanium);font-variant-numeric:tabular-nums}
 .knowledge-article__caution{padding:var(--ds-space-4) var(--ds-space-5) var(--ds-space-4) var(--ds-space-6);border-left:2px solid var(--kl-red-base);

@@ -36,6 +36,1588 @@
   // An article is added here only after technical review, with status 'verified'.
   const ARTICLES=Object.freeze([
     {
+      "id": "rod-building-glossary",
+      "source": "Owner-supplied K-Labs Rod Building Glossary, preserved with definitions unchanged.",
+      "category": "techniques",
+      "status": "verified",
+      "updated": "2026-12-08",
+      "title": "Rod Building Glossary",
+      "summary": "An A–Z reference to terminology used in custom fishing rod building and its components.",
+      "aliases": [
+        "rod building terms",
+        "rod-building terminology",
+        "custom rod building definitions",
+        "fishing rod building glossary"
+      ],
+      "tags": [
+        "glossary",
+        "rod building terms",
+        "rod-building terminology"
+      ],
+      "related": [],
+      "sections": [
+        {
+          "id": "glossary-index",
+          "heading": "A–Z index",
+          "blocks": [
+            {
+              "type": "glossary-index",
+              "items": [
+                {
+                  "letter": "A",
+                  "id": "glossary-a"
+                },
+                {
+                  "letter": "B",
+                  "id": "glossary-b"
+                },
+                {
+                  "letter": "C",
+                  "id": "glossary-c"
+                },
+                {
+                  "letter": "D",
+                  "id": "glossary-d"
+                },
+                {
+                  "letter": "E",
+                  "id": "glossary-e"
+                },
+                {
+                  "letter": "F",
+                  "id": "glossary-f"
+                },
+                {
+                  "letter": "G",
+                  "id": "glossary-g"
+                },
+                {
+                  "letter": "H",
+                  "id": "glossary-h"
+                },
+                {
+                  "letter": "I",
+                  "id": "glossary-i"
+                },
+                {
+                  "letter": "J",
+                  "id": "glossary-j"
+                },
+                {
+                  "letter": "K",
+                  "id": "glossary-k"
+                },
+                {
+                  "letter": "L",
+                  "id": "glossary-l"
+                },
+                {
+                  "letter": "M",
+                  "id": "glossary-m"
+                },
+                {
+                  "letter": "N",
+                  "id": "glossary-n"
+                },
+                {
+                  "letter": "O",
+                  "id": "glossary-o"
+                },
+                {
+                  "letter": "P",
+                  "id": "glossary-p"
+                },
+                {
+                  "letter": "Q",
+                  "id": "glossary-q"
+                },
+                {
+                  "letter": "R",
+                  "id": "glossary-r"
+                },
+                {
+                  "letter": "S",
+                  "id": "glossary-s"
+                },
+                {
+                  "letter": "T",
+                  "id": "glossary-t"
+                },
+                {
+                  "letter": "U",
+                  "id": "glossary-u"
+                },
+                {
+                  "letter": "V",
+                  "id": "glossary-v"
+                },
+                {
+                  "letter": "W",
+                  "id": "glossary-w"
+                },
+                {
+                  "letter": "X",
+                  "id": "glossary-x"
+                },
+                {
+                  "letter": "Y",
+                  "id": "glossary-y"
+                },
+                {
+                  "letter": "Z",
+                  "id": "glossary-z"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "glossary-a",
+          "heading": "A",
+          "blocks": [
+            {
+              "type": "glossary",
+              "items": [
+                {
+                  "term": "Action",
+                  "definition": "Describes where and how a rod bends under load."
+                },
+                {
+                  "term": "Action Angle (AA)",
+                  "definition": "A measured angle used to describe rod action in the Common Cents System."
+                },
+                {
+                  "term": "Adhesive",
+                  "definition": "A bonding material used to secure rod components."
+                },
+                {
+                  "term": "Alconite",
+                  "definition": "A ceramic guide-ring material used in Fuji guides."
+                },
+                {
+                  "term": "Alignment Marks",
+                  "definition": "Small marks showing how rod sections should line up."
+                },
+                {
+                  "term": "Aluminium Oxide",
+                  "definition": "A ceramic material commonly used for guide rings."
+                },
+                {
+                  "term": "Anodising",
+                  "definition": "A protective surface treatment applied to aluminium components."
+                },
+                {
+                  "term": "Arbor",
+                  "definition": "A sleeve or spacer used to fit a reel seat onto a rod blank."
+                },
+                {
+                  "term": "Assembly",
+                  "definition": "The process of fitting and securing rod components."
+                },
+                {
+                  "term": "Asymmetrical Wrap",
+                  "definition": "A decorative thread pattern that differs on opposite sides of the blank."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "glossary-b",
+          "heading": "B",
+          "blocks": [
+            {
+              "type": "glossary",
+              "items": [
+                {
+                  "term": "Backbone",
+                  "definition": "A term sometimes used to describe a rod's strength or resistance to bending."
+                },
+                {
+                  "term": "Baitcasting Rod",
+                  "definition": "A rod designed for use with a baitcasting reel."
+                },
+                {
+                  "term": "Balance Point",
+                  "definition": "The point at which a rod or assembled outfit balances."
+                },
+                {
+                  "term": "Belly",
+                  "definition": "The middle section of a fishing rod."
+                },
+                {
+                  "term": "Bending Curve",
+                  "definition": "The shape a rod takes when placed under load."
+                },
+                {
+                  "term": "Blank",
+                  "definition": "The unfinished rod shaft before components are fitted."
+                },
+                {
+                  "term": "Blank Diameter",
+                  "definition": "The outside measurement across a rod blank."
+                },
+                {
+                  "term": "Blank Finish",
+                  "definition": "The outer surface coating or appearance of a rod blank."
+                },
+                {
+                  "term": "Blank Wall",
+                  "definition": "The material forming the hollow tube of a rod blank."
+                },
+                {
+                  "term": "Bonding",
+                  "definition": "Joining components together using adhesive."
+                },
+                {
+                  "term": "Bore",
+                  "definition": "The internal hole through a grip, reel seat or fitting."
+                },
+                {
+                  "term": "Braided Line",
+                  "definition": "Fishing line made from multiple interwoven fibres."
+                },
+                {
+                  "term": "Build Specification",
+                  "definition": "The recorded details of a custom rod's design and components."
+                },
+                {
+                  "term": "Butt",
+                  "definition": "The lower end of a fishing rod."
+                },
+                {
+                  "term": "Butt Cap",
+                  "definition": "A protective fitting attached to the end of the handle."
+                },
+                {
+                  "term": "Butt Diameter",
+                  "definition": "The diameter of the blank at its lower end."
+                },
+                {
+                  "term": "Butt Guide",
+                  "definition": "The guide nearest the reel, also called the stripper guide."
+                },
+                {
+                  "term": "Butt Joint",
+                  "definition": "A connection where two sections meet end to end."
+                },
+                {
+                  "term": "Butt Wrap",
+                  "definition": "A decorative thread wrap on the lower portion of a rod."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "glossary-c",
+          "heading": "C",
+          "blocks": [
+            {
+              "type": "glossary",
+              "items": [
+                {
+                  "term": "Carbon Fibre",
+                  "definition": "A strong, lightweight material widely used in rod blanks."
+                },
+                {
+                  "term": "Carbon Scrim",
+                  "definition": "A reinforcing layer within a composite blank."
+                },
+                {
+                  "term": "Casting Guide",
+                  "definition": "A guide designed for a rod used with an overhead reel."
+                },
+                {
+                  "term": "Casting Weight",
+                  "definition": "The recommended weight range of lures or casting loads."
+                },
+                {
+                  "term": "CCS",
+                  "definition": "Common Cents System, a method of measuring rod characteristics."
+                },
+                {
+                  "term": "Ceramic Insert",
+                  "definition": "The hard, smooth ring fitted inside many fishing rod guides."
+                },
+                {
+                  "term": "Chevron Wrap",
+                  "definition": "A decorative thread pattern forming repeated V shapes."
+                },
+                {
+                  "term": "Choke Guide",
+                  "definition": "The guide marking the transition from reduction guides to running guides."
+                },
+                {
+                  "term": "Choke Point",
+                  "definition": "The position where a spinning rod's line-reduction system ends."
+                },
+                {
+                  "term": "Clear Coat",
+                  "definition": "A transparent protective coating."
+                },
+                {
+                  "term": "Closed Length",
+                  "definition": "The length of a rod when packed or collapsed."
+                },
+                {
+                  "term": "Cold Cure",
+                  "definition": "Hardening of an adhesive or coating at a relatively low temperature."
+                },
+                {
+                  "term": "Colour Preserver",
+                  "definition": "A treatment used to help wrapping thread retain its original colour."
+                },
+                {
+                  "term": "Common Cents Frequency (CCF)",
+                  "definition": "A measurement of rod vibration frequency under specified test conditions."
+                },
+                {
+                  "term": "Component",
+                  "definition": "An individual part used in a rod build."
+                },
+                {
+                  "term": "Composite Blank",
+                  "definition": "A blank made using more than one type of reinforcing material."
+                },
+                {
+                  "term": "Compression",
+                  "definition": "A force that squeezes or shortens a material."
+                },
+                {
+                  "term": "Concentric",
+                  "definition": "Having parts arranged around the same centre."
+                },
+                {
+                  "term": "Cork",
+                  "definition": "A natural material commonly used for rod grips."
+                },
+                {
+                  "term": "Cork Composite",
+                  "definition": "Cork mixed with binding materials to form a grip material."
+                },
+                {
+                  "term": "Cork Ring",
+                  "definition": "A section of cork used to construct a grip."
+                },
+                {
+                  "term": "Cross Wrap",
+                  "definition": "A decorative thread pattern formed by crossing threads around the blank."
+                },
+                {
+                  "term": "Cure Time",
+                  "definition": "The time required for an adhesive or finish to harden."
+                },
+                {
+                  "term": "Custom Rod",
+                  "definition": "A fishing rod built to a selected specification rather than a standard factory configuration."
+                },
+                {
+                  "term": "Customer Build",
+                  "definition": "A rod constructed to an individual customer's requirements."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "glossary-d",
+          "heading": "D",
+          "blocks": [
+            {
+              "type": "glossary",
+              "items": [
+                {
+                  "term": "Decal",
+                  "definition": "A printed graphic or marking applied to a rod blank."
+                },
+                {
+                  "term": "Defined Bending Index (DBI)",
+                  "definition": "A Common Cents System designation combining rod power and action measurements."
+                },
+                {
+                  "term": "Deflection",
+                  "definition": "The amount a rod bends from its unloaded position."
+                },
+                {
+                  "term": "Deflection Test",
+                  "definition": "A test measuring how a rod bends under a controlled load."
+                },
+                {
+                  "term": "Diameter",
+                  "definition": "The distance across a circular component or blank."
+                },
+                {
+                  "term": "Diameter Reduction",
+                  "definition": "The decrease in blank diameter along its length."
+                },
+                {
+                  "term": "Diamond Wrap",
+                  "definition": "A decorative thread pattern forming diamond shapes."
+                },
+                {
+                  "term": "Double-Foot Guide",
+                  "definition": "A guide with two attachment feet."
+                },
+                {
+                  "term": "Downlocking Reel Seat",
+                  "definition": "A reel seat whose locking mechanism tightens towards the rod butt."
+                },
+                {
+                  "term": "DPS Reel Seat",
+                  "definition": "A widely used Fuji tubular reel seat design."
+                },
+                {
+                  "term": "Dry Fit",
+                  "definition": "Assembling components temporarily before applying adhesive."
+                },
+                {
+                  "term": "Drying Motor",
+                  "definition": "A motor that rotates a rod while wrapping finish cures."
+                },
+                {
+                  "term": "Durability",
+                  "definition": "A component's ability to resist wear and damage."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "glossary-e",
+          "heading": "E",
+          "blocks": [
+            {
+              "type": "glossary",
+              "items": [
+                {
+                  "term": "Effective Rod Number (ERN)",
+                  "definition": "A Common Cents System value describing a rod's measured intrinsic power."
+                },
+                {
+                  "term": "Elastic Recovery",
+                  "definition": "A material's ability to return to its original shape after bending."
+                },
+                {
+                  "term": "Epoxy Adhesive",
+                  "definition": "A two-part bonding material used to secure rod components."
+                },
+                {
+                  "term": "Epoxy Finish",
+                  "definition": "A protective coating commonly applied over thread wraps."
+                },
+                {
+                  "term": "EVA",
+                  "definition": "Ethylene-vinyl acetate foam, widely used for rod grips."
+                },
+                {
+                  "term": "Exposed Blank Reel Seat",
+                  "definition": "A reel seat allowing part of the blank to remain exposed."
+                },
+                {
+                  "term": "Extension Butt",
+                  "definition": "A removable or additional section used to extend a rod handle."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "glossary-f",
+          "heading": "F",
+          "blocks": [
+            {
+              "type": "glossary",
+              "items": [
+                {
+                  "term": "Fast Action",
+                  "definition": "A rod action in which bending is concentrated towards the tip."
+                },
+                {
+                  "term": "Feather Inlay",
+                  "definition": "A decorative design using feathers beneath a clear finish."
+                },
+                {
+                  "term": "Ferrule",
+                  "definition": "The joint connecting sections of a multi-piece rod."
+                },
+                {
+                  "term": "Ferrule Fit",
+                  "definition": "How securely two rod sections connect."
+                },
+                {
+                  "term": "Ferrule Gap",
+                  "definition": "The visible space between sections of certain fitted ferrules."
+                },
+                {
+                  "term": "Fibreglass",
+                  "definition": "Glass-fibre reinforcement used to manufacture rod blanks."
+                },
+                {
+                  "term": "Fighting Butt",
+                  "definition": "A rear handle extension providing extra support when fighting fish."
+                },
+                {
+                  "term": "Filament",
+                  "definition": "An individual fibre used in a material or thread."
+                },
+                {
+                  "term": "Finish",
+                  "definition": "The protective coating applied to thread wraps or other rod surfaces."
+                },
+                {
+                  "term": "Finish Build-Up",
+                  "definition": "The thickness of coating applied over a wrap."
+                },
+                {
+                  "term": "Finish Levelling",
+                  "definition": "The process of allowing a coating to settle into an even surface."
+                },
+                {
+                  "term": "Flex",
+                  "definition": "The bending movement of a rod under load."
+                },
+                {
+                  "term": "Foregrip",
+                  "definition": "The grip located forward of the reel seat."
+                },
+                {
+                  "term": "Frame",
+                  "definition": "The metal structure supporting a guide ring."
+                },
+                {
+                  "term": "Frequency",
+                  "definition": "The rate at which a rod oscillates or vibrates."
+                },
+                {
+                  "term": "Fuji K-Series",
+                  "definition": "A family of rod guides designed with features that help reduce line tangling."
+                },
+                {
+                  "term": "Fuji KR Concept",
+                  "definition": "A guide-train system using high-frame reduction guides and smaller running guides."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "glossary-g",
+          "heading": "G",
+          "blocks": [
+            {
+              "type": "glossary",
+              "items": [
+                {
+                  "term": "Gap Filling",
+                  "definition": "Using an adhesive to fill spaces between fitted components."
+                },
+                {
+                  "term": "Gimbal",
+                  "definition": "A shaped fitting on the rod butt used with a matching fighting belt or holder."
+                },
+                {
+                  "term": "Gimbal Cap",
+                  "definition": "A butt cap incorporating a gimbal fitting."
+                },
+                {
+                  "term": "Glass Fibre",
+                  "definition": "The reinforcing material used in fibreglass composites."
+                },
+                {
+                  "term": "Graphite",
+                  "definition": "A common trade description for carbon-fibre rod blank materials."
+                },
+                {
+                  "term": "Grip",
+                  "definition": "The part of the handle designed to be held."
+                },
+                {
+                  "term": "Grip Bore",
+                  "definition": "The internal opening through a grip."
+                },
+                {
+                  "term": "Grip Diameter",
+                  "definition": "The measurement across the outside of a grip."
+                },
+                {
+                  "term": "Grip Length",
+                  "definition": "The distance from one end of a grip to the other."
+                },
+                {
+                  "term": "Grip Profile",
+                  "definition": "The external shape and contour of a grip."
+                },
+                {
+                  "term": "Guide",
+                  "definition": "A fitting that directs fishing line along the rod."
+                },
+                {
+                  "term": "Guide Alignment",
+                  "definition": "Positioning guides along the intended line path."
+                },
+                {
+                  "term": "Guide Foot",
+                  "definition": "The part of a guide attached to the blank with thread."
+                },
+                {
+                  "term": "Guide Foot Preparation",
+                  "definition": "Smoothing or shaping a guide foot before wrapping."
+                },
+                {
+                  "term": "Guide Frame",
+                  "definition": "The metal structure connecting a guide ring to its foot."
+                },
+                {
+                  "term": "Guide Height",
+                  "definition": "The distance from the blank to the guide ring's centre or another stated reference point."
+                },
+                {
+                  "term": "Guide Ring",
+                  "definition": "The opening through which fishing line passes."
+                },
+                {
+                  "term": "Guide Size",
+                  "definition": "A manufacturer's size designation for a guide or its ring."
+                },
+                {
+                  "term": "Guide Spacing",
+                  "definition": "The distances between guides along a rod."
+                },
+                {
+                  "term": "Guide Train",
+                  "definition": "The complete arrangement of guides along a fishing rod."
+                },
+                {
+                  "term": "Guide Wrap",
+                  "definition": "Thread wrapped around a guide foot to secure it to the blank."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "glossary-h",
+          "heading": "H",
+          "blocks": [
+            {
+              "type": "glossary",
+              "items": [
+                {
+                  "term": "Handle Assembly",
+                  "definition": "The complete grip, reel seat and butt arrangement."
+                },
+                {
+                  "term": "Handle Length",
+                  "definition": "The measured length of a rod handle using specified reference points."
+                },
+                {
+                  "term": "Hardener",
+                  "definition": "The component mixed with resin to initiate curing."
+                },
+                {
+                  "term": "Helical Wrap",
+                  "definition": "A thread pattern that follows a spiral around the blank."
+                },
+                {
+                  "term": "High-Frame Guide",
+                  "definition": "A guide with a relatively tall frame."
+                },
+                {
+                  "term": "High-Modulus Carbon",
+                  "definition": "Carbon reinforcement with relatively high stiffness."
+                },
+                {
+                  "term": "Hook Keeper",
+                  "definition": "A small fitting used to secure a hook or lure when the rod is not in use."
+                },
+                {
+                  "term": "Hook Keeper Wrap",
+                  "definition": "Thread securing a hook keeper to the blank."
+                },
+                {
+                  "term": "Hoop Strength",
+                  "definition": "A tube's ability to resist forces that deform or crush its circular shape."
+                },
+                {
+                  "term": "Hybrid Blank",
+                  "definition": "A rod blank combining different materials or construction approaches."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "glossary-i",
+          "heading": "I",
+          "blocks": [
+            {
+              "type": "glossary",
+              "items": [
+                {
+                  "term": "Inch",
+                  "definition": "A unit of length equal to 25.4 millimetres."
+                },
+                {
+                  "term": "Inlay",
+                  "definition": "Decorative material incorporated into a rod's surface or threadwork."
+                },
+                {
+                  "term": "Insert",
+                  "definition": "A component fitted inside another part, such as a guide ring or reel seat spacer."
+                },
+                {
+                  "term": "Inside Diameter (ID)",
+                  "definition": "The internal measurement across a hole or tube."
+                },
+                {
+                  "term": "Interference Fit",
+                  "definition": "A tight fit where components press together."
+                },
+                {
+                  "term": "Intermediate Wrap",
+                  "definition": "A thread wrap located between guides or other main fittings."
+                },
+                {
+                  "term": "Internal Ferrule",
+                  "definition": "A joint using an internal connecting section."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "glossary-j",
+          "heading": "J",
+          "blocks": [
+            {
+              "type": "glossary",
+              "items": [
+                {
+                  "term": "Jigging Rod",
+                  "definition": "A rod designed for working jigs vertically or through the water."
+                },
+                {
+                  "term": "Jigging Weight",
+                  "definition": "A manufacturer's recommended jig-weight range."
+                },
+                {
+                  "term": "Joint",
+                  "definition": "The connection between rod sections or components."
+                },
+                {
+                  "term": "Joint Alignment",
+                  "definition": "Positioning joined rod sections in the intended orientation."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "glossary-k",
+          "heading": "K",
+          "blocks": [
+            {
+              "type": "glossary",
+              "items": [
+                {
+                  "term": "K-Series Guide",
+                  "definition": "A Fuji guide design family incorporating anti-tangle frame geometry."
+                },
+                {
+                  "term": "KB Guide",
+                  "definition": "A Fuji K-Series guide with a reinforced frame, often used in higher-load positions."
+                },
+                {
+                  "term": "KL Guide",
+                  "definition": "A Fuji K-Series guide commonly used in spinning rod reduction systems."
+                },
+                {
+                  "term": "KR Guide Train",
+                  "definition": "A guide layout based on Fuji's KR Concept."
+                },
+                {
+                  "term": "KT Guide",
+                  "definition": "A compact Fuji K-Series guide commonly used as a running guide."
+                },
+                {
+                  "term": "KW Guide",
+                  "definition": "A Fuji double-foot K-Series guide."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "glossary-l",
+          "heading": "L",
+          "blocks": [
+            {
+              "type": "glossary",
+              "items": [
+                {
+                  "term": "Laminate",
+                  "definition": "Layers of reinforcing material bonded together to form a composite."
+                },
+                {
+                  "term": "Layup",
+                  "definition": "The arrangement of fibre layers used to manufacture a rod blank."
+                },
+                {
+                  "term": "Leader",
+                  "definition": "A section of line attached between the main line and the lure or terminal rig."
+                },
+                {
+                  "term": "Line Angle",
+                  "definition": "The angle fishing line takes as it passes through or between guides."
+                },
+                {
+                  "term": "Line Class",
+                  "definition": "A manufacturer's indication of the line strength or rating suited to a rod."
+                },
+                {
+                  "term": "Line Clearance",
+                  "definition": "The distance between fishing line and the rod blank under specified conditions."
+                },
+                {
+                  "term": "Line Rating",
+                  "definition": "The manufacturer's recommended line range for a rod."
+                },
+                {
+                  "term": "Line Twist",
+                  "definition": "Unwanted twisting of fishing line around its length."
+                },
+                {
+                  "term": "Loading",
+                  "definition": "The bending force applied to a rod during casting or fighting a fish."
+                },
+                {
+                  "term": "Locking Hood",
+                  "definition": "The movable fitting that clamps a reel foot into its seat."
+                },
+                {
+                  "term": "Locking Nut",
+                  "definition": "The threaded part used to tighten a reel seat."
+                },
+                {
+                  "term": "Longitudinal Fibre",
+                  "definition": "Reinforcing fibre running along the length of a blank."
+                },
+                {
+                  "term": "Lure Rating",
+                  "definition": "The recommended lure-weight range for a rod."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "glossary-m",
+          "heading": "M",
+          "blocks": [
+            {
+              "type": "glossary",
+              "items": [
+                {
+                  "term": "Mandrel",
+                  "definition": "The shaped core around which composite material is formed during blank manufacture."
+                },
+                {
+                  "term": "Matte Finish",
+                  "definition": "A surface finish with little shine."
+                },
+                {
+                  "term": "Medium Action",
+                  "definition": "A rod action with bending extending farther down the blank than a fast-action design."
+                },
+                {
+                  "term": "Medium Power",
+                  "definition": "A rod power classification between light and heavy categories."
+                },
+                {
+                  "term": "Metric",
+                  "definition": "A measurement system using units such as millimetres, centimetres and metres."
+                },
+                {
+                  "term": "Micro Guide",
+                  "definition": "A guide with a particularly small ring."
+                },
+                {
+                  "term": "Millimetre (mm)",
+                  "definition": "A unit of length equal to one-thousandth of a metre."
+                },
+                {
+                  "term": "Modulus",
+                  "definition": "A measure of material stiffness."
+                },
+                {
+                  "term": "Multi-Piece Rod",
+                  "definition": "A rod made from two or more connecting sections."
+                },
+                {
+                  "term": "Multi-Start Thread",
+                  "definition": "A decorative wrapping technique using multiple threads laid simultaneously."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "glossary-n",
+          "heading": "N",
+          "blocks": [
+            {
+              "type": "glossary",
+              "items": [
+                {
+                  "term": "Natural Cork",
+                  "definition": "Cork material obtained from cork oak bark."
+                },
+                {
+                  "term": "New Guide Concept (NGC)",
+                  "definition": "A Fuji approach to guide layouts using reduction and running-guide sections."
+                },
+                {
+                  "term": "Nickel Silver",
+                  "definition": "A copper alloy sometimes used for decorative rod hardware."
+                },
+                {
+                  "term": "Non-Slip Grip",
+                  "definition": "A grip surface designed to reduce slipping when wet."
+                },
+                {
+                  "term": "Nylon Thread",
+                  "definition": "A commonly used material for rod guide and decorative wraps."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "glossary-o",
+          "heading": "O",
+          "blocks": [
+            {
+              "type": "glossary",
+              "items": [
+                {
+                  "term": "Offset Guide",
+                  "definition": "A guide positioned away from the blank's normal guide centreline."
+                },
+                {
+                  "term": "One-Piece Rod",
+                  "definition": "A rod constructed from one continuous blank."
+                },
+                {
+                  "term": "Open Bridge Wrap",
+                  "definition": "A decorative wrapping technique leaving visible spaces between thread elements."
+                },
+                {
+                  "term": "Outside Diameter (OD)",
+                  "definition": "The external distance across a circular component."
+                },
+                {
+                  "term": "Overhead Rod",
+                  "definition": "A rod designed for a reel mounted above the blank."
+                },
+                {
+                  "term": "Overwrap",
+                  "definition": "Thread or reinforcing material wrapped over an existing structure."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "glossary-p",
+          "heading": "P",
+          "blocks": [
+            {
+              "type": "glossary",
+              "items": [
+                {
+                  "term": "Parabolic Action",
+                  "definition": "A bending characteristic involving a broad, progressive curve through much of the rod."
+                },
+                {
+                  "term": "PE Rating",
+                  "definition": "A line-size designation commonly used for braided fishing line."
+                },
+                {
+                  "term": "Permanent Bond",
+                  "definition": "A connection intended to remain fixed during normal use."
+                },
+                {
+                  "term": "Pigment",
+                  "definition": "Colouring material added to resin, finish or another medium."
+                },
+                {
+                  "term": "Pilot Hole",
+                  "definition": "A small initial hole made to guide further drilling."
+                },
+                {
+                  "term": "Plug",
+                  "definition": "A component used to close, support or connect part of a rod assembly."
+                },
+                {
+                  "term": "Plug Ferrule",
+                  "definition": "A ferrule using a connecting insert fitted inside adjoining rod sections."
+                },
+                {
+                  "term": "Polished Finish",
+                  "definition": "A smooth, reflective surface treatment."
+                },
+                {
+                  "term": "Polyurethane",
+                  "definition": "A polymer used in certain rod components and coatings."
+                },
+                {
+                  "term": "Power",
+                  "definition": "The relative force required to bend a rod."
+                },
+                {
+                  "term": "Power Rating",
+                  "definition": "A manufacturer's classification such as ultralight, medium or heavy."
+                },
+                {
+                  "term": "Prepreg",
+                  "definition": "Fibre reinforcement supplied with resin already incorporated."
+                },
+                {
+                  "term": "Progressive Action",
+                  "definition": "A bending characteristic where increasing load engages more of the rod."
+                },
+                {
+                  "term": "Progressive Spiral",
+                  "definition": "A spiral guide layout using a gradual transition around the blank."
+                },
+                {
+                  "term": "Protective Finish",
+                  "definition": "A coating applied to help resist wear, moisture or damage."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "glossary-q",
+          "heading": "Q",
+          "blocks": [
+            {
+              "type": "glossary",
+              "items": [
+                {
+                  "term": "Quick-Release Gimbal",
+                  "definition": "A gimbal arrangement designed for convenient engagement or release."
+                },
+                {
+                  "term": "Quote",
+                  "definition": "An estimate of the price and specification for a proposed rod build."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "glossary-r",
+          "heading": "R",
+          "blocks": [
+            {
+              "type": "glossary",
+              "items": [
+                {
+                  "term": "Reaming",
+                  "definition": "Enlarging the internal bore of a component to achieve the required fit."
+                },
+                {
+                  "term": "Rear Grip",
+                  "definition": "The section of handle behind the reel seat."
+                },
+                {
+                  "term": "Recovery",
+                  "definition": "The return of a bent rod towards its original position."
+                },
+                {
+                  "term": "Reduction Guide",
+                  "definition": "A guide used to progressively control line coming from a spinning reel."
+                },
+                {
+                  "term": "Reduction Train",
+                  "definition": "The group of guides managing line movement before the running guides."
+                },
+                {
+                  "term": "Reel Foot",
+                  "definition": "The mounting portion of a reel held by the reel seat."
+                },
+                {
+                  "term": "Reel Seat",
+                  "definition": "The fitting that attaches a reel securely to a fishing rod."
+                },
+                {
+                  "term": "Reel Seat Hood",
+                  "definition": "The part of a reel seat that grips one end of the reel foot."
+                },
+                {
+                  "term": "Reel Seat Insert",
+                  "definition": "A fitted section within or beneath a reel seat assembly."
+                },
+                {
+                  "term": "Reel Seat Position",
+                  "definition": "The location of the reel seat along the rod blank."
+                },
+                {
+                  "term": "Refurbishment",
+                  "definition": "Repairing or renewing existing rod components or finishes."
+                },
+                {
+                  "term": "Resin",
+                  "definition": "A polymer material used to bond composite fibres or form a coating."
+                },
+                {
+                  "term": "Resin Content",
+                  "definition": "The proportion of resin within a composite material."
+                },
+                {
+                  "term": "Ring Insert",
+                  "definition": "The wear-resistant lining fitted into a guide frame."
+                },
+                {
+                  "term": "Rod Blank",
+                  "definition": "The basic shaft from which a fishing rod is built."
+                },
+                {
+                  "term": "Rod Butt",
+                  "definition": "The lower end of a rod or its handle assembly."
+                },
+                {
+                  "term": "Rod Dryer",
+                  "definition": "Equipment that rotates a rod while finish cures."
+                },
+                {
+                  "term": "Rod Length",
+                  "definition": "The overall length of an assembled fishing rod."
+                },
+                {
+                  "term": "Rod Power",
+                  "definition": "A classification of a rod's resistance to bending."
+                },
+                {
+                  "term": "Rod Tip",
+                  "definition": "The uppermost section of a fishing rod."
+                },
+                {
+                  "term": "Running Guide",
+                  "definition": "A smaller guide positioned after the reduction system or along the tip section."
+                },
+                {
+                  "term": "Running Train",
+                  "definition": "The group of running guides between the reduction section and tip-top."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "glossary-s",
+          "heading": "S",
+          "blocks": [
+            {
+              "type": "glossary",
+              "items": [
+                {
+                  "term": "Saltwater Resistance",
+                  "definition": "A material's ability to withstand exposure to saltwater conditions."
+                },
+                {
+                  "term": "Satin Finish",
+                  "definition": "A smooth surface with a subdued sheen."
+                },
+                {
+                  "term": "Scrim",
+                  "definition": "Reinforcing material used to improve a blank's structural properties."
+                },
+                {
+                  "term": "Section",
+                  "definition": "One individual piece of a multi-piece rod."
+                },
+                {
+                  "term": "Section Alignment",
+                  "definition": "Correctly orienting the sections of an assembled rod."
+                },
+                {
+                  "term": "Shim",
+                  "definition": "A spacer used to achieve the correct fit between parts."
+                },
+                {
+                  "term": "Shore Hardness",
+                  "definition": "A scale used to measure the hardness of materials such as rubber."
+                },
+                {
+                  "term": "Shrink Tubing",
+                  "definition": "Tubing that contracts when heated, sometimes used over rod handles."
+                },
+                {
+                  "term": "SiC",
+                  "definition": "Silicon carbide, a hard ceramic used for guide rings."
+                },
+                {
+                  "term": "Single-Foot Guide",
+                  "definition": "A guide secured to the blank by one attachment foot."
+                },
+                {
+                  "term": "Sleeve",
+                  "definition": "A tubular component fitted over or inside another part."
+                },
+                {
+                  "term": "Slow Action",
+                  "definition": "A rod action where bending extends relatively far towards the butt."
+                },
+                {
+                  "term": "Solid Tip",
+                  "definition": "A rod tip made from solid material rather than a hollow tube."
+                },
+                {
+                  "term": "Spigot Ferrule",
+                  "definition": "A joint using an internal connecting section between rod sections."
+                },
+                {
+                  "term": "Spine",
+                  "definition": "A preferred bending tendency that can be detected in some rod blanks."
+                },
+                {
+                  "term": "Spine Finding",
+                  "definition": "Testing a blank to identify its preferred bending tendency."
+                },
+                {
+                  "term": "Spinning Rod",
+                  "definition": "A rod designed for use with a spinning reel mounted beneath the blank."
+                },
+                {
+                  "term": "Spiral Guide Layout",
+                  "definition": "A casting rod guide arrangement that transitions from above to below the blank."
+                },
+                {
+                  "term": "Spiral Wrap",
+                  "definition": "A guide layout that rotates the line path around a casting rod blank."
+                },
+                {
+                  "term": "Split Grip",
+                  "definition": "A handle with separated grip sections and an exposed area between them."
+                },
+                {
+                  "term": "Static Load Test",
+                  "definition": "Testing a rod under load to evaluate guide positions and line clearance."
+                },
+                {
+                  "term": "Static Testing",
+                  "definition": "Assessing a rod's bending behaviour without casting it."
+                },
+                {
+                  "term": "Stiffness",
+                  "definition": "A material or rod's resistance to bending."
+                },
+                {
+                  "term": "Stripper Guide",
+                  "definition": "The first guide nearest the reel."
+                },
+                {
+                  "term": "Structural Wrap",
+                  "definition": "Thread wrapping used primarily to secure or reinforce a component."
+                },
+                {
+                  "term": "Surf Rod",
+                  "definition": "A rod designed for casting and fishing from beaches or shorelines."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "glossary-t",
+          "heading": "T",
+          "blocks": [
+            {
+              "type": "glossary",
+              "items": [
+                {
+                  "term": "Taper",
+                  "definition": "The change in diameter along a blank or component."
+                },
+                {
+                  "term": "Taper Rate",
+                  "definition": "How quickly diameter changes over a measured length."
+                },
+                {
+                  "term": "Tapered Grip",
+                  "definition": "A grip that changes in diameter along its length."
+                },
+                {
+                  "term": "Tension",
+                  "definition": "A pulling force applied to a material or component."
+                },
+                {
+                  "term": "Thread",
+                  "definition": "Fine material used to secure guides or create decorative wraps."
+                },
+                {
+                  "term": "Thread Burnishing",
+                  "definition": "Smoothing and closing gaps between adjacent thread turns."
+                },
+                {
+                  "term": "Thread Carriage",
+                  "definition": "A device used to hold and feed thread during wrapping."
+                },
+                {
+                  "term": "Thread Inlay",
+                  "definition": "Decorative thread incorporated within another wrap."
+                },
+                {
+                  "term": "Thread Packing",
+                  "definition": "Moving adjacent thread turns together to eliminate gaps."
+                },
+                {
+                  "term": "Thread Tension",
+                  "definition": "The pulling force applied to wrapping thread."
+                },
+                {
+                  "term": "Thread Tunnel",
+                  "definition": "An unwanted gap beneath wrapping thread, often near a guide foot."
+                },
+                {
+                  "term": "Tip Diameter",
+                  "definition": "The outside diameter of the blank near its upper end."
+                },
+                {
+                  "term": "Tip Section",
+                  "definition": "The upper section of a fishing rod."
+                },
+                {
+                  "term": "Tip-Over-Butt Ferrule",
+                  "definition": "A joint where the upper section fits over the lower section."
+                },
+                {
+                  "term": "Tip-Top",
+                  "definition": "The guide fitted at the very end of a rod."
+                },
+                {
+                  "term": "Tip-Top Tube",
+                  "definition": "The tubular part of the tip-top that fits onto the blank."
+                },
+                {
+                  "term": "Titanium Frame",
+                  "definition": "A guide frame manufactured from titanium."
+                },
+                {
+                  "term": "Tolerance",
+                  "definition": "The permitted variation from a specified measurement."
+                },
+                {
+                  "term": "Torzite",
+                  "definition": "A Fuji ceramic material used in premium guide rings."
+                },
+                {
+                  "term": "Trigger Grip",
+                  "definition": "A reel seat or handle incorporating a finger trigger for casting control."
+                },
+                {
+                  "term": "Trim Band",
+                  "definition": "A narrow decorative thread band."
+                },
+                {
+                  "term": "Tubular Blank",
+                  "definition": "A hollow rod blank."
+                },
+                {
+                  "term": "Two-Part Epoxy",
+                  "definition": "An adhesive or coating formed by mixing resin and hardener."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "glossary-u",
+          "heading": "U",
+          "blocks": [
+            {
+              "type": "glossary",
+              "items": [
+                {
+                  "term": "Ultralight Power",
+                  "definition": "A rod classification intended for relatively light loads."
+                },
+                {
+                  "term": "Underbinding",
+                  "definition": "Thread applied beneath guide feet, often for protection or appearance."
+                },
+                {
+                  "term": "Underwrap",
+                  "definition": "A protective or decorative thread layer beneath a guide."
+                },
+                {
+                  "term": "Unidirectional Carbon",
+                  "definition": "Carbon reinforcement with fibres predominantly aligned in one direction."
+                },
+                {
+                  "term": "Up-Locking Reel Seat",
+                  "definition": "A reel seat whose locking mechanism tightens towards the rod tip."
+                },
+                {
+                  "term": "UV Resistance",
+                  "definition": "A material's ability to withstand damage from ultraviolet light."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "glossary-v",
+          "heading": "V",
+          "blocks": [
+            {
+              "type": "glossary",
+              "items": [
+                {
+                  "term": "Varnish",
+                  "definition": "A protective liquid coating sometimes used on traditional rod builds."
+                },
+                {
+                  "term": "Vertical Jigging",
+                  "definition": "Working a jig predominantly beneath a boat."
+                },
+                {
+                  "term": "Vibration Damping",
+                  "definition": "The reduction of oscillation or vibration in a material or rod."
+                },
+                {
+                  "term": "Void",
+                  "definition": "An unwanted empty space within an adhesive bond or composite material."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "glossary-w",
+          "heading": "W",
+          "blocks": [
+            {
+              "type": "glossary",
+              "items": [
+                {
+                  "term": "Wall Thickness",
+                  "definition": "The distance between a blank's inner and outer surfaces."
+                },
+                {
+                  "term": "Weight Distribution",
+                  "definition": "How mass is arranged along a rod."
+                },
+                {
+                  "term": "Whipping",
+                  "definition": "Wrapping thread around a rod to secure or decorate components."
+                },
+                {
+                  "term": "Winding Check",
+                  "definition": "A trim fitting used where a grip meets the rod blank."
+                },
+                {
+                  "term": "Winding Check Diameter",
+                  "definition": "The internal size of a winding check."
+                },
+                {
+                  "term": "Winding Machine",
+                  "definition": "Equipment used to rotate a rod during wrapping."
+                },
+                {
+                  "term": "Winding Thread",
+                  "definition": "Thread used for attaching guides and creating decorative wraps."
+                },
+                {
+                  "term": "Wrap",
+                  "definition": "Thread applied around a blank or component."
+                },
+                {
+                  "term": "Wrap Finish",
+                  "definition": "A protective coating applied over thread wrapping."
+                },
+                {
+                  "term": "Wrap Pattern",
+                  "definition": "The design formed by decorative threadwork."
+                },
+                {
+                  "term": "Wrapping Jig",
+                  "definition": "A support device used to hold a rod during thread wrapping."
+                },
+                {
+                  "term": "Wrapping Tension",
+                  "definition": "The controlled pulling force applied to wrapping thread."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "glossary-x",
+          "heading": "X",
+          "blocks": [
+            {
+              "type": "glossary",
+              "items": [
+                {
+                  "term": "X-Pattern Wrap",
+                  "definition": "A decorative thread design forming repeated crossing X shapes."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "glossary-y",
+          "heading": "Y",
+          "blocks": [
+            {
+              "type": "glossary",
+              "items": [
+                {
+                  "term": "Y-Frame Guide",
+                  "definition": "A guide with a frame shaped broadly like the letter Y."
+                },
+                {
+                  "term": "Yarn Inlay",
+                  "definition": "A decorative design incorporating yarn into a wrap."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "glossary-z",
+          "heading": "Z",
+          "blocks": [
+            {
+              "type": "glossary",
+              "items": [
+                {
+                  "term": "Zigzag Wrap",
+                  "definition": "A decorative thread pattern forming a repeated zigzag design."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "glossary-note",
+          "heading": "Using the glossary",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Definitions are intended as a general reference. Manufacturer specifications and terminology may vary. Always follow the recommendations for the particular blank, guide, reel seat or component being used."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "how-to-remove-dents-from-eva-fishing-rod-grips",
     "source": "Mud Hole grip-material guidance; documented independent steam trial, with heat and material limitations.",
       "category": "repairs",
@@ -6319,8 +7901,13 @@
   function tokens(query){
     return normalise(query).split(' ').filter((t)=>t.length>0);
   }
+  function blockSearchText(block){
+    if(block.type==='glossary')return block.items.map((item)=>`${item.term} ${item.definition}`).join(' ');
+    if(block.type==='glossary-index')return block.items.map((item)=>item.letter).join(' ');
+    return block.text||(block.items||[]).join(' ');
+  }
   function articleBody(article){
-    return article.sections.map((s)=>[s.heading,...s.blocks.map((b)=>b.text||(b.items||[]).join(' '))].join(' ')).join(' ');
+    return article.sections.map((s)=>[s.heading,...s.blocks.map(blockSearchText)].join(' ')).join(' ');
   }
   // Studio's articles: the verified ones, plus drafts for local review when present (never on the live site).
   let drafts=[];
@@ -6570,6 +8157,7 @@
     doc.appendChild(brief);
     for(const section of article.sections){
       const part=el('section','knowledge-article__section');
+      if(section.id)part.id=section.id;
       part.appendChild(el('h5','knowledge-article__heading',section.heading));
       for(const block of section.blocks){
         if(block.type==='p'){
@@ -6588,6 +8176,24 @@
           caution.appendChild(el('strong','','Caution. '));
           caution.appendChild(document.createTextNode(block.text));
           part.appendChild(caution);
+        }else if(block.type==='glossary-index'){
+          const nav=el('nav','knowledge-glossary-index');
+          nav.setAttribute('aria-label','Glossary letters');
+          for(const item of block.items){
+            const link=el('a','',item.letter);
+            link.href=`#${item.id}`;
+            nav.appendChild(link);
+          }
+          part.appendChild(nav);
+        }else if(block.type==='glossary'){
+          const list=el('div','knowledge-glossary');
+          for(const item of block.items){
+            const entry=el('p','knowledge-glossary__entry');
+            entry.appendChild(el('strong','',item.term));
+            entry.appendChild(document.createTextNode(` — ${item.definition}`));
+            list.appendChild(entry);
+          }
+          part.appendChild(list);
         }else{
           const list=el(block.type==='steps'?'ol':'ul',block.type==='steps'?'knowledge-article__steps':'knowledge-article__list');
           for(const item of block.items)list.appendChild(el('li','',item));

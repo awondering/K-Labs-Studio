@@ -116,6 +116,8 @@ function block(b, articleId, articleParagraph) {
     return `        <p>${text}</p>`;
   }
   if (b.type === 'caution') return `        <p class="knowledge-article__caution"><strong>Caution. </strong>${escapeHtml(b.text)}</p>`;
+  if (b.type === 'glossary-index') return `        <nav class="knowledge-glossary-index" aria-label="Glossary letters">${b.items.map((item) => `<a href="#${escapeHtml(item.id)}">${escapeHtml(item.letter)}</a>`).join('')}</nav>`;
+  if (b.type === 'glossary') return `        <div class="knowledge-glossary">\n${b.items.map((item) => `          <p class="knowledge-glossary__entry"><strong>${escapeHtml(item.term)}</strong> — ${escapeHtml(item.definition)}</p>`).join('\n')}\n        </div>`;
   const tag = b.type === 'steps' ? 'ol' : 'ul';
   const cls = b.type === 'steps' ? 'knowledge-article__steps' : 'knowledge-article__list';
   return `        <${tag} class="${cls}">\n${b.items.map((i) => `          <li>${escapeHtml(i)}</li>`).join('\n')}\n        </${tag}>`;
@@ -148,7 +150,7 @@ ${topbar}
         <span class="knowledge-article__label">In brief</span>
         <p>${escapeHtml(article.summary)}</p>
       </div>
-${article.sections.map((s) => `      <section class="knowledge-article__section">
+${article.sections.map((s) => `      <section${s.id ? ` id="${escapeHtml(s.id)}"` : ''} class="knowledge-article__section">
         <h2 class="knowledge-article__heading">${escapeHtml(s.heading)}</h2>
 ${s.blocks.map((b) => block(b, article.id, articleParagraph)).join('\n')}
       </section>`).join('\n')}
