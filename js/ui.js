@@ -16747,8 +16747,9 @@ function showViewQuote(){
   const printButton=sheet.querySelector('[data-invoice-preview-action="print"]');
   shareButton.hidden=!pdf||demo||document.body.classList.contains('klabs-offline-session');
   printButton.hidden=demo;
+  // openInvoicePreview already locks the body when it creates the shared sheet.
+  if(sheet.hidden)lockModalLayer(document.activeElement);
   sheet.hidden=false;
-  if(!wasVisible)lockModalLayer(document.activeElement);
   const preparePrint=pdf?.isStandaloneIOS()?printButton:null;
   if(!demo&&pdf&&(preparePrint||!shareButton.hidden))pdf.prepare(source,preparePrint,shareButton.hidden?null:shareButton);
   updateInvoicePreview();
@@ -20539,7 +20540,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('focus',()=>{refreshServerQuoteCounter();});
 // Q33 production fix: the release this code belongs to. index.html compares it with its own release the moment KLABS_UI is set.
-window.KLABS_UI_BUILD='build148-v381';
+window.KLABS_UI_BUILD='build148-v382';
 // An older page (before v279) has no such check; it names its release on the demo bar. Older page + this code: reload the whole release.
 (function checkShellRelease(){
   if(window.KLABS_SHELL_BUILD)return;
