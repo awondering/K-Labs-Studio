@@ -16747,8 +16747,9 @@ function showViewQuote(){
   const printButton=sheet.querySelector('[data-invoice-preview-action="print"]');
   shareButton.hidden=!pdf||demo||document.body.classList.contains('klabs-offline-session');
   printButton.hidden=demo;
+  // openInvoicePreview already locks the body when it creates the shared sheet.
+  if(sheet.hidden)lockModalLayer(document.activeElement);
   sheet.hidden=false;
-  if(!wasVisible)lockModalLayer(document.activeElement);
   const preparePrint=pdf?.isStandaloneIOS()?printButton:null;
   if(!demo&&pdf&&(preparePrint||!shareButton.hidden))pdf.prepare(source,preparePrint,shareButton.hidden?null:shareButton);
   updateInvoicePreview();
