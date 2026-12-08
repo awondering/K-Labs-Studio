@@ -32,6 +32,30 @@ test('the existing Studio Knowledge Base search finds glossary terms',()=>{
   }
 });
 
+test('glossary has its own first card in public and Workshop Knowledge Base, not under Techniques or Latest Articles',()=>{
+  assert.deepEqual(kb.CATEGORIES.map((category)=>category.title),['FAQs','Techniques','Troubleshooting','Component Selection','Repairs']);
+  assert.equal(glossary.category,'glossary');
+  assert.equal(kb.ARTICLES.filter((article)=>article.category==='glossary').length,1);
+
+  const files=pages.generate(kb);
+  const landing=files['knowledge/index.html'];
+  const browse=landing.slice(landing.indexOf('aria-label="Browse the Knowledge Base"'),landing.indexOf('aria-labelledby="knowledge-latest"'));
+  const cardTitles=[...browse.matchAll(/class="workshop-tool-launch__title knowledge-row__title">([^<]+)<\/h3>/g)].map((match)=>match[1]);
+  assert.deepEqual(cardTitles,['Rod Building Glossary',...kb.CATEGORIES.map((category)=>category.title)]);
+  assert.match(browse,/An A–Z reference to rod building terminology\./);
+  assert.match(browse,/1 article · 287 terms/);
+  assert.doesNotMatch(files['knowledge/category/techniques/index.html'],/href="\/knowledge\/rod-building-glossary\/"/);
+  assert.doesNotMatch(files['knowledge/index.html'].slice(files['knowledge/index.html'].indexOf('id="knowledge-latest"')),/href="\/knowledge\/rod-building-glossary\/"/);
+  assert.equal((files['sitemap.xml'].match(/https:\/\/studio\.klabs\.co\.nz\/knowledge\/rod-building-glossary\//g)||[]).length,1);
+  assert.doesNotMatch(files['sitemap.xml'],/knowledge\/category\/glossary/);
+
+  const source=require('node:fs').readFileSync(require('node:path').join(__dirname,'../js/knowledge-base.js'),'utf8');
+  const home=source.slice(source.indexOf('function renderHome('),source.indexOf('function renderResults('));
+  assert.ok(home.indexOf("article.id==='rod-building-glossary'")<home.indexOf('for(const category of CATEGORIES)'));
+  assert.match(home,/An A–Z reference to rod building terminology\./);
+  assert.match(home,/1 article · \$\{count\} terms/);
+});
+
 test('the public static page is indexable, includes all terms and provides working A–Z anchors',()=>{
   const output=pages.generate(kb);
   const page=output[`knowledge/${id}/index.html`];
@@ -46,7 +70,7 @@ test('the public static page is indexable, includes all terms and provides worki
   }
   assert.ok(letters.every((letter)=>page.includes(`id="glossary-${letter.toLowerCase()}"`)));
   assert.ok(output['knowledge/index.html'].includes(`/knowledge/${id}/`));
-  assert.ok(output['knowledge/category/techniques/index.html'].includes(`/knowledge/${id}/`));
+  assert.ok(!output['knowledge/category/techniques/index.html'].includes(`/knowledge/${id}/`));
   assert.ok(output['sitemap.xml'].includes(`<loc>https://studio.klabs.co.nz/knowledge/${id}/</loc>`));
   assert.doesNotMatch(page,/Create Account|Sign In|Subscribe/);
 });
