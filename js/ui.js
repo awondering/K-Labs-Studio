@@ -151,6 +151,7 @@ let customerFinderNewJobType='build';
 let customerFinderCreateInFlight=false;
 let activeCustomerRenameContext={key:'',existingName:''};
 let buildRenameQuoteRef=null;
+let quoteReferenceEditQuote=null;
 let activeCustomerEditContext={key:''};
 let selectedBlankEditState=null;
 let selectedBlankControlsBound=false;
@@ -15076,8 +15077,12 @@ function applyWorkshopBuildOverview(){
   }
   const renameEditor=$('quoteBuildRenameEditor');
   if(renameEditor && !renameEditor.hidden && (!hasIdentity || buildRenameQuoteRef!==quote))closeBuildRenameEditor();
+  const referenceEditor=$('quoteReferenceEditor');
+  if(referenceEditor && !referenceEditor.hidden && (!hasIdentity || quoteReferenceEditQuote!==quote))closeQuoteReferenceEditor();
   const renameItem=document.querySelector('#currentBuildActionsMenu [data-current-build-action="rename"]');
   if(renameItem)renameItem.hidden=!hasIdentity;
+  const referenceItem=document.querySelector('#currentBuildActionsMenu [data-current-build-action="edit-reference"]');
+  if(referenceItem)referenceItem.hidden=!quote?.id || !specificationValue(quote?.quoteNumber) || !!quote?.issuedInvoice || !canEditCurrentBuild();
   // Opened individual build: hide the New Build/Find Customer entry actions and intro hint so Customer Details is the first section.
   const entryActionsEl=$('quoteBuilderEntryActions');
   if(entryActionsEl)entryActionsEl.hidden=hasActiveBuildRef||hasIdentity;
@@ -15098,6 +15103,12 @@ function applyWorkshopBuildOverview(){
   if(dueEl){
     const dueRaw=specificationValue(quote&&quote.estimatedCompletionDate);
     dueEl.textContent=dueRaw?`Due ${formatDateDisplay(dueRaw,{includeTime:false})}`:'No due date set';
+  }
+  const referenceEl=$('quoteBuilderOverviewReference');
+  if(referenceEl){
+    const reference=specificationValue(quote&&quote.quoteNumber);
+    referenceEl.textContent=reference?`K-Labs Reference ${reference}`:'';
+    referenceEl.hidden=!reference;
   }
 }
 async function ensureCurrentBuildReference(){
@@ -15212,6 +15223,12 @@ function handleCurrentBuildAction(action){
     $('quoteBuildRenameEditor')?.scrollIntoView?.({block:'center'});
     return;
   }
+  if(action==='edit-reference'){
+    closeCurrentBuildActionsMenu();
+    openQuoteReferenceEditor();
+    $('quoteReferenceEditor')?.scrollIntoView?.({block:'center'});
+    return;
+  }
   if(action==='statement'){
     closeCurrentBuildActionsMenu();
     openPaymentStatement();
@@ -15313,6 +15330,116 @@ function positionWorkshopScreenAtTop(){
     window.setTimeout(()=>{
       window.scrollTo(0,0);
     },44);
+  });
+}
+function canEditCurrentBuild(){
+  if(!quote || !quote.id || !specificationValue(quote.quoteNumber) || quote.issuedInvoice)return false;
+  if(window.KLABS_DEMO?.active || window.KLABS_ACCESS_STATE?.demo || document.body.classList.contains('klabs-demo-mode'))return false;
+  return typeof window.KLABS_CAN_WRITE==='function' ? !!window.KLABS_CAN_WRITE() : window.KLABS_ACCESS_STATE?.can_write!==false;
+}
+function openQuoteReferenceEditor(){
+  const editor=$('quoteReferenceEditor');
+  const input=$('quoteReferenceInput');
+  if(!canEditCurrentBuild()){
+    openInfoDialog('Reference Cannot Be Changed',quote?.issuedInvoice
+      ?'This invoice has already been issued. Its saved reference is kept with the issued document.'
+      :'Save this build first and make sure this account has permission to edit it.');
+    return;
+  }
+  if(!editor || !input)return;
+  quoteReferenceEditQuote=quote;
+  input.value=specificationValue(quote.quoteNumber);
+  editor.hidden=false;
+  try{input.focus({preventScroll:true});}catch{input.focus();}
+  try{input.select();}catch{}
+}
+function closeQuoteReferenceEditor(){
+  const editor=$('quoteReferenceEditor');
+  if(editor)editor.hidden=true;
+  quoteReferenceEditQuote=null;
+}
+function quoteReferenceDuplicate(value,recordId){
+  const key=String(value||'').trim().toLocaleUpperCase();
+  return [...savedBuildRecords(),...savedQuoteRecords()].some((record)=>
+    record && record!==quote && String(record.id||'')!==String(recordId||'')
+      && String(record.quoteNumber||'').trim().toLocaleUpperCase()===key);
+}
+async function reserveManualQuoteReference(value){
+  const suffix=String(value||'').match(/(\d+)$/);
+  if(!suffix)throw new Error('Use a reference ending in its number, such as KLABS10009.');
+  const sequence=Number(suffix[1]);
+  if(!Number.isSafeInteger(sequence) || sequence<1)throw new Error('The reference number must be a positive whole number.');
+  const currentSuffix=String(specificationValue(quote?.quoteNumber)).match(/(\d+)$/);
+  const currentSequence=currentSuffix?Number(currentSuffix[1]):null;
+  const accountId=String(window.KLABS_ACCOUNT_ID||'').trim();
+  if(accountId){
+    if(window.KLABS_BUILD_SYNC?.getStatus?.()!=='synced'){
+      throw new Error('Synchronise this account before changing its reference.');
+    }
+    const allocator=window.KLABS_QUOTE_NUMBERS;
+    if(!allocator || typeof allocator.peek!=='function' || typeof allocator.allocate!=='function'){
+      throw new Error('The quote number service is unavailable.');
+    }
+    const counter=await allocator.peek();
+    if(counter.userId!==accountId)throw new Error('The signed-in account changed. Try again.');
+    const nextUnused=Math.max(counter.nextNumber||1,historicalQuoteSequenceFloor());
+    if(sequence<nextUnused && sequence!==currentSequence){
+      throw new Error('A previously allocated reference number cannot be reused.');
+    }
+    if(counter.nextNumber===null || counter.nextNumber<=sequence){
+      const reserved=await allocator.allocate(sequence);
+      if(reserved!==sequence)throw new Error('Another quote number was allocated at the same time. The reference was not changed; try again.');
+    }
+  }else{
+    const nextUnused=historicalQuoteSequenceFloor();
+    if(sequence<nextUnused && sequence!==currentSequence)throw new Error('A previously allocated reference number cannot be reused.');
+    businessProfile.quoteNextNumber=Math.max(1,Math.round(numberOrZero(businessProfile.quoteNextNumber))||1000,sequence+1);
+    saveBusinessProfile();
+  }
+  return sequence;
+}
+async function saveQuoteReference(){
+  const input=$('quoteReferenceInput');
+  const button=$('quoteReferenceSave');
+  const target=quoteReferenceEditQuote;
+  if(!input || target!==quote || !canEditCurrentBuild())return false;
+  const next=String(input.value||'').trim();
+  if(next.length>40 || !/^[A-Za-z0-9][A-Za-z0-9-]*\d$/.test(next)){
+    openInfoDialog('Check K-Labs Reference','Use letters, numbers or hyphens, ending in the reference number.');
+    input.focus();
+    return false;
+  }
+  if(next===specificationValue(quote.quoteNumber)){
+    closeQuoteReferenceEditor();
+    return true;
+  }
+  return runExplicitSave(button,async()=>{
+    if(quote!==target || !canEditCurrentBuild())throw new Error('The build changed or is no longer editable.');
+    if(depositValidationMessage())throw new Error('Fix the payment details before saving this build.');
+    if(quoteReferenceDuplicate(next,target.id))throw new Error('Another build already uses this K-Labs Reference.');
+    await reserveManualQuoteReference(next);
+    if(quote!==target || quoteReferenceEditQuote!==target)throw new Error('The build changed before its reference was saved.');
+    if(quoteReferenceDuplicate(next,target.id))throw new Error('Another build now uses this K-Labs Reference. The reference was not changed.');
+    const previous=specificationValue(quote.quoteNumber);
+    quote.quoteNumber=next;
+    markQuoteDirty();
+    clearQuoteAutosaveTimer();
+    saveQuoteCurrent();
+    try{
+      if(!await persistCurrentQuoteRecord())throw new Error('The build could not be saved.');
+    }catch(error){
+      quote.quoteNumber=previous;
+      saveQuoteCurrent();
+      markQuoteDirty();
+      updateWorkshopBuildOverview();
+      throw error;
+    }
+    markQuoteSaved();
+    closeQuoteReferenceEditor();
+    updateWorkshopBuildOverview();
+    updateQuoteSummary();
+    flashWorkshopStatus('K-Labs Reference updated successfully');
+    return true;
   });
 }
 // Presentation-only reset when landing on an opened build: closes any leftover modal/picker/menu
@@ -15737,8 +15864,11 @@ function customerQuoteSummaryMarkup(){
   const paymentBlock=!pricePending&&payment.paymentDue&&businessProfileHasPaymentDetails()
     ?`<div class="view-quote__payment"><span>Payment Details</span><div><span>Account name</span><strong>${escapeHtml(businessProfile.paymentAccountName)}</strong></div><div><span>Bank account</span><strong>${escapeHtml(businessProfile.paymentAccountNumber)}</strong></div>${quoteNumber?`<div><span>Reference</span><strong>${escapeHtml(quoteNumber)}</strong></div>`:''}</div>`
     :'';
+  const fileReference=quoteNumber.replace(/[^A-Za-z0-9-]+/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'');
+  const fileTitle=labels.emailName.replace(/[^A-Za-z0-9-]+/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'');
+  const documentFileName=[fileReference,fileTitle].filter(Boolean).join('-');
   return `
-    <div class="view-quote" data-job-document-title="${escapeHtml(labels.title)}" data-job-document-file="${escapeHtml([labels.title,quoteNumber].filter(Boolean).join('-').replace(/[^A-Za-z0-9-]+/g,'-'))}">
+    <div class="view-quote" data-job-document-title="${escapeHtml(labels.title)}"${documentFileName?` data-job-document-file="${escapeHtml(documentFileName)}"`:''}>
       <header class="invoice-document__header">${businessBlock}<div class="invoice-document__heading"><h3>${escapeHtml(labels.title)}</h3></div></header>
       <section class="invoice-document__details">
         <div><h4 class="invoice-document__label">Customer</h4><div class="invoice-document__address">${customerLines.map((line)=>`<p>${escapeHtml(line)}</p>`).join('')}</div></div>
@@ -15927,9 +16057,10 @@ function invoiceDocumentMarkup(invoice,payments,statement,preview=false){
   const reference=specificationValue(invoice.jobReference);
   const brand=typeof invoiceBrand==='function'?invoiceBrand(invoice):{logo:'',legacy:false};
   const shownNumber=invoiceDisplayNumber(invoice);
-  // File name for the saved PDF / print: Invoice-INV-1042, Payment-Statement-INV-1042; unchanged when there is no readable number.
-  const readable=/^INV-\d+$/.test(shownNumber)&&!preview?shownNumber:'';
-  const fileName=readable?`${statement?'Payment-Statement':'Invoice'}-${readable}`:'';
+  // Customer downloads use the persistent build reference, never the separate invoice display number.
+  const fileReference=specificationValue(invoice.jobReference).replace(/[^A-Za-z0-9-]+/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'');
+  const fileKind=statement?'Payment-Statement':preview?'Draft-Invoice':'Invoice';
+  const fileName=fileReference?`${fileReference}-${fileKind}`:'';
   const tax=invoice.tax?`${line(`Subtotal excluding ${invoice.tax.name}`,roundMoney(numberOrZero(invoice.total)-numberOrZero(invoice.tax.amount)))}
     ${line(`${invoice.tax.name} (${invoice.tax.rate}%)`,invoice.tax.amount)}`:'';
   const businessLines=[...(invoice.businessLines||[]),...(invoice.tax?.registration?[invoice.tax.registration]:[])].filter(Boolean);
@@ -18458,6 +18589,24 @@ function bindWorkshopQuoteBuilder(){
       if(!actionButton)return;
       const action=actionButton.getAttribute('data-current-build-action')||'';
       handleCurrentBuildAction(action);
+    });
+  }
+  const quoteReferenceSave=$('quoteReferenceSave');
+  if(quoteReferenceSave && quoteReferenceSave.getAttribute('data-reference-save-bound')!=='true'){
+    quoteReferenceSave.setAttribute('data-reference-save-bound','true');
+    quoteReferenceSave.addEventListener('click',saveQuoteReference);
+  }
+  const quoteReferenceCancel=$('quoteReferenceCancel');
+  if(quoteReferenceCancel && quoteReferenceCancel.getAttribute('data-reference-cancel-bound')!=='true'){
+    quoteReferenceCancel.setAttribute('data-reference-cancel-bound','true');
+    quoteReferenceCancel.addEventListener('click',closeQuoteReferenceEditor);
+  }
+  const quoteReferenceInput=$('quoteReferenceInput');
+  if(quoteReferenceInput && quoteReferenceInput.getAttribute('data-reference-key-bound')!=='true'){
+    quoteReferenceInput.setAttribute('data-reference-key-bound','true');
+    quoteReferenceInput.addEventListener('keydown',(event)=>{
+      if(event.key==='Enter'){event.preventDefault();saveQuoteReference();}
+      else if(event.key==='Escape'){event.preventDefault();closeQuoteReferenceEditor();}
     });
   }
   const moreDocumentsBtn=$('quoteMoreDocumentsBtn');

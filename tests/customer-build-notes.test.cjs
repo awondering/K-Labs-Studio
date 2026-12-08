@@ -56,6 +56,8 @@ for(const [status,title] of STATUSES){
     const c=harness({status,notes:NOTE});
     assert.equal(c.customerDocumentLabels().title,title);
     const html=c.customerQuoteSummaryMarkup();
+    const fileKind={quote:'Quote',active:'Build-Confirmation',complete:'Build-Summary'}[status];
+    assert.match(html,new RegExp(`data-job-document-file="Q-1001-${fileKind}"`));
     const parts=html.indexOf('<span>Components</span>');
     const notes=html.indexOf('<span>Build Notes</span>');
     const delivery=html.indexOf('DELIVERY-BLOCK');

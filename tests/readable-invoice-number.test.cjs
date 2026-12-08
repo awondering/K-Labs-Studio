@@ -47,7 +47,7 @@ test('Q7: Q-1042 issues as INV-1042; the internal number is unchanged and still 
   const html = context.invoiceDocumentMarkup(invoice, invoice.payments, false);
   assert.equal(shownNumber(html), 'INV-1042');
   assert.match(html, new RegExp(`data-invoice-number="${invoice.number}"`), 'print check still uses the internal number');
-  assert.match(html, /data-invoice-file="Invoice-INV-1042"/);
+  assert.match(html, /data-invoice-file="Q-1042-Invoice"/);
   assert.doesNotMatch(html.replace(/<article[^>]*>/, ''), new RegExp(invoice.number.slice(4, 20)), 'the long number is not shown on the document');
 });
 
@@ -56,7 +56,7 @@ test('Q7: the payment statement shows the same readable number and names its fil
   const invoice = context.buildInvoiceSnapshot();
   const html = context.invoiceDocumentMarkup(invoice, invoice.payments, true);
   assert.equal(shownNumber(html), 'INV-1042');
-  assert.match(html, /data-invoice-file="Payment-Statement-INV-1042"/);
+  assert.match(html, /data-invoice-file="Q-1042-Payment-Statement"/);
 });
 
 test('Q7: uses the quote sequence whatever the prefix; leading zeros kept', () => {
@@ -65,14 +65,14 @@ test('Q7: uses the quote sequence whatever the prefix; leading zeros kept', () =
   }
 });
 
-test('Q7: previously issued invoices keep their original number everywhere (no readable number is added to them)', () => {
+test('previously issued invoice numbers are unchanged and missing legacy references do not invent filenames', () => {
   const { context } = harness();
   const old = { number: internal('old-job'), issuedDate: '2026-11-01', total: 100, currency: 'NZD', payments: [] };
   const before = JSON.stringify(old);
   for (const statement of [false, true]) {
     const html = context.invoiceDocumentMarkup(old, [], statement);
     assert.equal(shownNumber(html), old.number);
-    assert.doesNotMatch(html, /data-invoice-file=/, 'file name unchanged (Invoice.pdf / Payment-Statement.pdf)');
+    assert.doesNotMatch(html, /data-invoice-file=/, 'no build reference is available for a safe filename');
   }
   assert.equal(JSON.stringify(old), before, 'the stored invoice is not modified');
   assert.equal(context.invoiceDisplayNumber({ number: 'INV-LEGACY' }), 'INV-LEGACY');
@@ -113,13 +113,14 @@ test('Q7: an invalid stored readable number is never shown', () => {
   }
 });
 
-test('Q7: draft preview unchanged - no number, no date, no file name', () => {
+test('draft preview has no document number or date and names its file from the build reference', () => {
   const { context } = harness();
   const draft = context.buildInvoiceSnapshot(true);
   assert.equal(draft.number, '');
   assert.equal(draft.displayNumber, undefined);
   const html = context.invoiceDocumentMarkup(draft, draft.payments, false, true);
-  assert.doesNotMatch(html, /Invoice number|INV-|data-invoice-file/);
+  assert.doesNotMatch(html, /Invoice number|INV-/);
+  assert.match(html, /data-invoice-file="Q-1042-Draft-Invoice"/);
 });
 
 test('Q7: only the invoice snapshot gains displayNumber; quote numbering, totals and payments are untouched', () => {
@@ -132,12 +133,13 @@ test('Q7: only the invoice snapshot gains displayNumber; quote numbering, totals
   assert.match(extract('assignNextQuoteNumber'), /allocator\.allocate\(historicalQuoteSequenceFloor\(\)\)/, 'quote allocation unchanged');
 });
 
-test('Q7: PDF file name and print title use the readable number; drafts and old invoices keep their names', () => {
+test('PDF file names use the persistent build reference rather than the invoice display number', () => {
   const pdf = fs.readFileSync(path.join(root, 'js/invoice-pdf.js'), 'utf8');
-  const line = /const name = !draft .*;/.exec(pdf)[0];
+  const prepare = pdf.slice(pdf.indexOf('function prepare('), pdf.indexOf('function preparedDocument('));
+  const line = /const name = .*;/.exec(prepare)[0];
   const name = (file, statement, draft) => new Function('file', 'statement', 'draft', `${line} return name;`)(file, statement, draft);
-  assert.equal(name('Invoice-INV-1042', false, false), 'Invoice-INV-1042.pdf');
-  assert.equal(name('Payment-Statement-INV-1042', true, false), 'Payment-Statement-INV-1042.pdf');
+  assert.equal(name('KLABS10009-Invoice', false, false), 'KLABS10009-Invoice.pdf');
+  assert.equal(name('KLABS10009-Payment-Statement', true, false), 'KLABS10009-Payment-Statement.pdf');
   assert.equal(name('', false, false), 'Invoice.pdf');
   assert.equal(name('', true, false), 'Payment-Statement.pdf');
   assert.equal(name('', false, true), 'Draft-Invoice.pdf');

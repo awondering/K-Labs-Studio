@@ -14,6 +14,7 @@ const pdfScript = source('js/invoice-pdf.js');
 function harness({ fileSupport = true, result = 'share', clipboardFails = false, paid = false, signature = false, jobTitle = '', componentCount = 0, componentDescriptions = null, customerLines = null, businessFooterLines = null, financialRows = null, paymentHistoryRows = null, userAgent = 'Macintosh' } = {}) {
   const invoice = { number: 'invoice-original', displayNumber: 'INV-1042', jobReference:'KLABS10009', total: 115 };
   const quote = { issuedInvoice: invoice, quoteNumber:'KLABS10009', buildNumber:'BUILD-909', email: 'buyer+rods@example.test', customerName: 'Synthetic Buyer', payments: [{ amount: 25 }] };
+  const documentKind = ({ 'Customer Quote': 'Quote', 'Build Confirmation': 'Build-Confirmation', 'Build Summary': 'Build-Summary' })[jobTitle] || '';
   const block = (textContent) => ({ textContent, classList: { contains: () => false } });
   const row = (label, value) => ({
     querySelector: (key) => block(key === 'dt' ? label : value),
@@ -40,9 +41,9 @@ function harness({ fileSupport = true, result = 'share', clipboardFails = false,
     outerHTML: '<article>issued invoice</article>',
     cloneNode() { return this; },
     getAttribute: (name) => ({
-      'data-invoice-file': 'Invoice-INV-1042',
+      'data-invoice-file': 'KLABS10009-Invoice',
       'data-job-document-title': jobTitle,
-      'data-job-document-file': jobTitle && jobTitle.replaceAll(' ', '-')
+      'data-job-document-file': documentKind && `KLABS10009-${documentKind}`
     })[name] || null,
     querySelector: (selector) => ({
       '.invoice-document__heading h3': block('Invoice'),
@@ -178,7 +179,7 @@ test('email shares the actual issued PDF with the original invoice figures and l
     'Kind regards,', 'Alex Builder', 'Example Rods'
   ].join('\n'));
   assert.match(view.status.textContent, /use buyer\+rods@example.test/);
-  assert.equal(file.name, 'Invoice-INV-1042.pdf');
+  assert.equal(file.name, 'KLABS10009-Invoice.pdf');
   assert.equal(file.type, 'application/pdf');
   assert.match(Buffer.from(await file.arrayBuffer()).subarray(0, 8).toString(), /^%PDF-/);
   const definition = JSON.stringify(view.definition());
@@ -216,7 +217,7 @@ for (const options of [
     assertDraft(view);
     assert.equal(view.shares.length, 0);
     await view.savePdf();
-    assert.equal(view.downloads[0].filename, 'Invoice-INV-1042.pdf');
+    assert.equal(view.downloads[0].filename, 'KLABS10009-Invoice.pdf');
     assert.match(Buffer.from(await view.downloads[0].blob.arrayBuffer()).subarray(0, 8).toString(), /^%PDF-/);
   });
 }
@@ -271,7 +272,7 @@ test('Share / Save PDF hands the same prepared file to the device even without a
   assert.equal(view.shares.length, 1, 'the tap starts the share and a duplicate tap is ignored');
   await saving;
   const [file] = view.shares[0].files;
-  assert.equal(file.name, 'Invoice-INV-1042.pdf');
+  assert.equal(file.name, 'KLABS10009-Invoice.pdf');
   assert.equal(file.type, 'application/pdf');
   assert.match(Buffer.from(await file.arrayBuffer()).toString('ascii', 0, 5), /^%PDF-/);
   assert.equal(view.shares[0].text, undefined);
@@ -282,7 +283,7 @@ test('direct PDF save downloads without Web Share and does not open an email dra
   const view = harness({ result: 'no Web Share API' });
   await view.prepare();
   await view.savePdf();
-  assert.equal(view.downloads[0].filename, 'Invoice-INV-1042.pdf');
+  assert.equal(view.downloads[0].filename, 'KLABS10009-Invoice.pdf');
   assert.equal(view.downloads[0].blob.type, 'application/pdf');
   assert.equal(view.window.location.href, undefined);
 });
@@ -419,7 +420,8 @@ test('all four customer documents embed the canonical vector logo and clickable 
     assert.equal(def.footer, undefined);
     assert.match(raw, /\/URI \(https:\/\/studio\.klabs\.co\.nz\)/);
     assert.equal([...raw.matchAll(/\/Type \/Page\b/g)].length, 1);
-    assert.equal(file.name, jobTitle ? jobTitle.replaceAll(' ', '-') + '.pdf' : 'Invoice-INV-1042.pdf');
+    const expectedKind = ({ 'Customer Quote': 'Quote', 'Build Confirmation': 'Build-Confirmation', 'Build Summary': 'Build-Summary' })[jobTitle];
+    assert.equal(file.name, expectedKind ? `KLABS10009-${expectedKind}.pdf` : 'KLABS10009-Invoice.pdf');
     if (jobTitle) {
       assert.match(JSON.stringify(def.content), /Example Rods.*115.00 NZD.*Customer-safe notes/);
     }
