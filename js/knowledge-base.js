@@ -38,7 +38,7 @@
     {
       "id": "rod-building-glossary",
       "source": "Owner-supplied K-Labs Rod Building Glossary, preserved with definitions unchanged.",
-      "category": "techniques",
+      "category": "glossary",
       "status": "verified",
       "updated": "2026-12-08",
       "title": "Rod Building Glossary",
@@ -7955,7 +7955,12 @@
     return all.filter((a)=>a.category===categoryId);
   }
   function categoryOf(article){
-    return CATEGORIES.find((c)=>c.id===article.category)||{title:''};
+    return CATEGORIES.find((c)=>c.id===article.category)||(
+      article.id==='rod-building-glossary'&&article.category==='glossary'?{id:'glossary',title:'Glossary'}:{title:''}
+    );
+  }
+  function glossaryTermCount(article){
+    return (article?.sections||[]).reduce((total,section)=>total+(section.blocks||[]).reduce((count,block)=>count+(block.type==='glossary'?(block.items||[]).length:0),0),0);
   }
   function readMinutes(article){
     const words=(article.title+' '+article.summary+' '+articleBody(article)).split(/\s+/).length;
@@ -8021,6 +8026,18 @@
   function renderHome(host,state,body){
     const list=el('div','knowledge-list');
     list.setAttribute('aria-label','Knowledge Base categories');
+    const glossary=all.find((article)=>article.id==='rod-building-glossary'&&article.category==='glossary');
+    if(glossary){
+      const row=el('button','workshop-tool-launch workshop-tool-launch--landing knowledge-row');
+      row.type='button';
+      row.setAttribute('data-knowledge-article',glossary.id);
+      row.appendChild(el('span','workshop-tool-launch__title knowledge-row__title',glossary.title));
+      row.appendChild(el('span','workshop-tool-launch__meta','An A–Z reference to rod building terminology.'));
+      const count=glossaryTermCount(glossary);
+      row.appendChild(el('span','knowledge-row__detail',`1 article · ${count} terms`));
+      row.addEventListener('click',()=>show(host,{view:'article',articleId:glossary.id,from:{view:'home'}}));
+      list.appendChild(row);
+    }
     for(const category of CATEGORIES){
       const count=articlesIn(category.id).length;
       const row=el('button','workshop-tool-launch workshop-tool-launch--landing knowledge-row');

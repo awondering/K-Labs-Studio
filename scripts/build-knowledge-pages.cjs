@@ -100,6 +100,13 @@ function articleRow(article, categories, readMinutes) {
           <span class="knowledge-row__detail">${escapeHtml(category ? category.title : '')} · ${readMinutes(article)} min read</span>
         </a>`;
 }
+function glossaryRow(article, termCount) {
+  return `        <a class="workshop-tool-launch workshop-tool-launch--landing knowledge-row" href="${articleUrl(article)}">
+          <h3 class="workshop-tool-launch__title knowledge-row__title">${escapeHtml(article.title)}</h3>
+          <span class="workshop-tool-launch__meta">An A–Z reference to rod building terminology.</span>
+          <span class="knowledge-row__detail">1 article · ${termCount} terms</span>
+        </a>`;
+}
 function categoryRow(category, count) {
   return `        <a class="workshop-tool-launch workshop-tool-launch--landing knowledge-row" href="${categoryUrl(category)}">
           <h3 class="workshop-tool-launch__title knowledge-row__title">${escapeHtml(category.title)}</h3>
@@ -124,7 +131,9 @@ function block(b, articleId, articleParagraph) {
 }
 
 function articlePage(article, all, { CATEGORIES, readMinutes, articleParagraph }) {
-  const category = CATEGORIES.find((c) => c.id === article.category);
+  const category = CATEGORIES.find((c) => c.id === article.category)
+    || (article.id === 'rod-building-glossary' && article.category === 'glossary' ? { id: 'glossary', title: 'Glossary' } : null);
+  if (!category) throw new Error(`${article.id}: unknown article category`);
   const related = (article.related || []).map((id) => all.find((a) => a.id === id)).filter(Boolean);
   const title = `${article.title} | K-Labs Studio`;
   const ld = {
@@ -133,7 +142,9 @@ function articlePage(article, all, { CATEGORIES, readMinutes, articleParagraph }
       { '@type': 'Article', headline: article.title, description: article.summary, dateModified: article.updated,
         articleSection: category.title, mainEntityOfPage: `${SITE}${articleUrl(article)}`,
         author: { '@type': 'Organization', name: 'K-Labs' }, publisher: { '@type': 'Organization', name: 'K-Labs' } },
-      breadcrumbLd([['Knowledge Base', SECTION], [category.title, categoryUrl(category)], [article.title, articleUrl(article)]]),
+      breadcrumbLd(article.category === 'glossary'
+        ? [['Knowledge Base', SECTION], [article.title, articleUrl(article)]]
+        : [['Knowledge Base', SECTION], [category.title, categoryUrl(category)], [article.title, articleUrl(article)]]),
     ],
   };
   return `${head({ title, description: article.summary, canonical: articleUrl(article), type: 'article' })}
@@ -142,7 +153,7 @@ ${jsonLd(ld)}
 <body class="knowledge-public">
 ${topbar}
   <main class="knowledge-public__main">
-    <nav class="knowledge-crumbs" aria-label="Breadcrumb"><a href="${SECTION}">Knowledge Base</a><span aria-hidden="true">›</span><a href="${categoryUrl(category)}">${escapeHtml(category.title)}</a></nav>
+    <nav class="knowledge-crumbs" aria-label="Breadcrumb"><a href="${SECTION}">Knowledge Base</a>${article.category === 'glossary' ? '' : `<span aria-hidden="true">›</span><a href="${categoryUrl(category)}">${escapeHtml(category.title)}</a>`}</nav>
     <article class="knowledge-article">
       <p class="knowledge-article__kicker">${escapeHtml(category.title)} · ${readMinutes(article)} min read · Updated <time datetime="${escapeHtml(article.updated)}">${humanDate(article.updated)}</time></p>
       <h1 class="knowledge-article__title">${escapeHtml(article.title)}</h1>
@@ -161,7 +172,7 @@ ${related.map((r) => `          <a class="knowledge-related__card" href="${artic
         </div>
       </section>
 ` : ''}    </article>
-    <a class="knowledge-more" href="${categoryUrl(category)}">More in ${escapeHtml(category.title)} ›</a>
+    <a class="knowledge-more" href="${article.category === 'glossary' ? SECTION : categoryUrl(category)}">${article.category === 'glossary' ? 'Back to Knowledge Base' : `More in ${escapeHtml(category.title)}`} ›</a>
 ${footer}
   </main>
 </body>
@@ -202,7 +213,9 @@ ${footer}
 function indexPage(articles, { CATEGORIES, readMinutes }, guide) {
   const description = 'Rod building techniques, repairs and answers from K-Labs: practical, step-by-step articles for custom fishing rod builders.';
   const topics = CATEGORIES.map((c) => ({ c, n: articles.filter((a) => a.category === c.id).length })).filter((t) => t.n);
-  const latest = [...articles].sort((a, b) => b.updated.localeCompare(a.updated) || a.title.localeCompare(b.title)).slice(0, LATEST);
+  const latest = [...articles].filter((a) => a.id !== 'rod-building-glossary').sort((a, b) => b.updated.localeCompare(a.updated) || a.title.localeCompare(b.title)).slice(0, LATEST);
+  const glossary = articles.find((a) => a.id === 'rod-building-glossary' && a.category === 'glossary');
+  const glossaryTerms = glossary ? glossary.sections.reduce((total, section) => total + section.blocks.reduce((count, block) => count + (block.type === 'glossary' ? block.items.length : 0), 0), 0) : 0;
   const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'K-Labs Rod Building Knowledge Base', description, url: `${SITE}${SECTION}` };
   return `${head({ title: 'Rod Building Knowledge Base | K-Labs Studio', description, canonical: SECTION, type: 'website' })}
 ${jsonLd(ld)}
@@ -227,7 +240,8 @@ ${topbar}
       <p class="knowledge-count" role="status" aria-live="polite" data-knowledge-public-status hidden></p>
     </form>
     <div class="knowledge-list" data-knowledge-public-results hidden></div>
-    <section class="knowledge-section" aria-labelledby="knowledge-topics" data-knowledge-public-browse>
+    <section class="knowledge-section" aria-label="Browse the Knowledge Base" data-knowledge-public-browse>
+      ${glossary ? `<div class="knowledge-list">${glossaryRow(glossary, glossaryTerms)}</div>` : ''}
       <h2 class="knowledge-heading" id="knowledge-topics">Topics</h2>
       <div class="knowledge-list">
 ${topics.map(({ c, n }) => categoryRow(c, n)).join('\n')}
@@ -279,7 +293,8 @@ function generate(kb, { includeGuide = true } = {}) {
   for (const a of articles) {
     if (!slug.test(a.id) || ids.has(a.id) || RESERVED.has(a.id)) throw new Error(`Invalid, reserved or duplicate article id: ${a.id}`);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(a.updated || '')) throw new Error(`${a.id}: updated must be YYYY-MM-DD`);
-    if (!kb.CATEGORIES.some((c) => c.id === a.category)) throw new Error(`${a.id}: unknown category`);
+    const standaloneGlossary = a.id === 'rod-building-glossary' && a.category === 'glossary';
+    if (!kb.CATEGORIES.some((c) => c.id === a.category) && !standaloneGlossary) throw new Error(`${a.id}: unknown category`);
     ids.add(a.id);
   }
   // Related links point only at published articles; a draft is never linked from a public page.

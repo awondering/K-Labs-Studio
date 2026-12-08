@@ -25,7 +25,8 @@
     link.href=`/knowledge/${article.id}/`;
     link.appendChild(KB.marked('span','workshop-tool-launch__title knowledge-row__title',article.title,query));
     link.appendChild(KB.marked('span','workshop-tool-launch__meta',article.summary,query));
-    link.appendChild(el('span','knowledge-row__detail',`${categories.get(article.category)||''} · ${KB.readMinutes(article)} min read`));
+    const collection=categories.get(article.category)||(article.id==='rod-building-glossary'?'Glossary':'');
+    link.appendChild(el('span','knowledge-row__detail',`${collection} · ${KB.readMinutes(article)} min read`));
     return link;
   }
   function render(){

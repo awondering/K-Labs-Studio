@@ -28,7 +28,7 @@ const meta = (html, re) => (html.match(re) || [])[1];
 test('real content: exactly the verified articles are published — landing, their topics, each article, sitemap', () => {
   assert.ok(kb.ARTICLES.length >= 1 && kb.ARTICLES.every((a) => a.status === 'verified'));
   const files = gen.generate(kb);
-  const topics = [...new Set(kb.ARTICLES.map((a) => a.category))];
+  const topics = kb.CATEGORIES.filter((category) => kb.ARTICLES.some((article) => article.category === category.id)).map((category) => category.id);
   const guide = require('../scripts/rod-building-guide.cjs');
   const { chapters, extras } = guide.readGuide();
   const guidePages = [guide.GUIDE, ...[...chapters, ...extras].map((page) => page.url)];
