@@ -119,7 +119,7 @@ async function main(){
 
     // ---- offline: the service worker serves the studio and the host with the network gone
     ({context,page,errors}=await boot(browser,base,{width:390,height:844},{sw:true}));
-    await installBrowserServiceWorker(page,['/thread-studio/index.html','/js/thread-studio-host.js'],'build148-v380');
+    await installBrowserServiceWorker(page,['/thread-studio/index.html','/js/thread-studio-host.js'],'build148-v381');
     ck('Service worker precaches the studio document and host script',true);
     await context.setOffline(true);
     await page.reload({waitUntil:'load',timeout:15000});
