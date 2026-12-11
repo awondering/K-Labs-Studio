@@ -530,9 +530,9 @@
     }
     const { data: result, error } = response;
     if (error) {
-      if (!wasUncertain && /^(P0001|22[0-9A-Z]{3}|23[0-9A-Z]{3}|42501|PGRST202)$/.test(error.code || "")) {
+      if (!wasUncertain && /^(P0001|P0010|22[0-9A-Z]{3}|23[0-9A-Z]{3}|42501|PGRST202)$/.test(error.code || "")) {
         window.localStorage.removeItem(financialKey(ctx.userId));
-        throw new Error(error.message || "The financial operation was rejected.");
+        throw Object.assign(new Error(error.message || "The financial operation was rejected."), { code: error.code });
       }
       throw new Error("The result is unconfirmed. Retry the pending financial operation before making another payment.");
     }
