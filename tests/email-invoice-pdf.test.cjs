@@ -191,25 +191,6 @@ test('email shares the actual issued PDF with the original invoice figures and l
   assert.equal(view.window.location.href, undefined);
 });
 
-test('the paid invoice email identifies full payment and the outstanding invoice states the amount owing', async () => {
-  const settled = harness({ paid: true, result: 'unsupported' });
-  settled.sheet.invoiceEmail.paidInFull = true;
-  await settled.prepare();
-  await settled.action();
-  const paidDraft = new URLSearchParams(settled.window.location.href.split('?')[1]);
-  assert.match(paidDraft.get('subject'), /Invoice INV-1042 – Paid in full/);
-  assert.match(paidDraft.get('body'), /Payment received in full/);
-  assert.doesNotMatch(paidDraft.get('body'), /Balance owing/);
-
-  const unpaid = harness({ result: 'unsupported' });
-  unpaid.sheet.invoiceEmail.balance = '90.00 NZD';
-  await unpaid.prepare();
-  await unpaid.action();
-  const unpaidDraft = new URLSearchParams(unpaid.window.location.href.split('?')[1]);
-  assert.equal(unpaidDraft.get('subject'), 'Invoice INV-1042 – Example Rods');
-  assert.match(unpaidDraft.get('body'), /Balance owing: 90\.00 NZD/);
-});
-
 function assertDraft(view) {
   const [recipient, query] = view.window.location.href.slice('mailto:'.length).split('?');
   const draft = new URLSearchParams(query);

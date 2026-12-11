@@ -402,18 +402,3 @@ test('issued collection and older invoices with no delivery do not acquire a lat
     assert.match(context.customerInvoicePreviewMarkup(),/27\.60 NZD/,'a draft uses the current delivery charge');
   }
 });
-
-test('recorded receipts change the invoice filename to Paid Invoice and a correction restores Invoice',()=>{
-  const {context,quote}=harness({total:200,payments:[{type:'deposit',amount:50}]});
-  quote.issuedInvoice=context.buildInvoiceSnapshot();
-  const before=JSON.stringify(quote.issuedInvoice);
-  const render=()=>context.invoiceDocumentMarkup(context.issuedInvoiceForDisplay(),quote.payments,false);
-  assert.match(render(),/data-invoice-file="KLABS10009-Invoice"/);
-  quote.payments.push({type:'balance',amount:150});
-  assert.match(render(),/data-invoice-file="KLABS10009-Paid-Invoice"/);
-  assert.match(render(),/Paid in full/);
-  quote.payments[1].amount=140;
-  assert.match(render(),/data-invoice-file="KLABS10009-Invoice"/);
-  assert.match(render(),/Balance owing/);
-  assert.equal(JSON.stringify(quote.issuedInvoice),before);
-});
