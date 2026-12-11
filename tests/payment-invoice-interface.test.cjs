@@ -207,7 +207,7 @@ test('invoice preview takes focus, closes with Escape and avoids duplicate modal
   context.refreshInvoicePreview=()=>{};
   context.lockModalLayer=()=>{locks++;};
   context.unlockModalLayer=()=>{unlocks++;};
-  for(const name of ['normalizeJobType','normalizeJobKind','isComponentsJob','quotePricePending','blockedByPendingPricing'])vm.runInContext(extract(name),context);vm.runInContext(extract('openInvoicePreview'),context);
+  for(const name of ['normalizeJobType','normalizeJobKind','isComponentsJob','quotePricePending','blockedByPendingPricing'])vm.runInContext(extract(name),context);vm.runInContext(extract('setDocumentPreviewMode'),context);vm.runInContext(extract('openInvoicePreview'),context);
   context.openInvoicePreview();
   assert.equal(sheet.hidden,false);
   assert.equal(sheet.invoicePreviewInline,true);
@@ -401,4 +401,37 @@ test('issued collection and older invoices with no delivery do not acquire a lat
     assert.doesNotMatch(context.invoiceDocumentMarkup(shown,quote.payments,false),/Delivery \(included in total\)/);
     assert.match(context.customerInvoicePreviewMarkup(),/27\.60 NZD/,'a draft uses the current delivery charge');
   }
+});
+
+test('recorded receipts change the invoice filename to Paid Invoice and a correction restores Invoice',()=>{
+  const {context,quote}=harness({total:200,payments:[{type:'deposit',amount:50}]});
+  quote.issuedInvoice=context.buildInvoiceSnapshot();
+  const before=JSON.stringify(quote.issuedInvoice);
+  const render=()=>context.invoiceDocumentMarkup(context.issuedInvoiceForDisplay(),quote.payments,false);
+  assert.match(render(),/data-invoice-file="KLABS10009-Invoice"/);
+  quote.payments.push({type:'balance',amount:150});
+  assert.match(render(),/data-invoice-file="KLABS10009-Paid-Invoice"/);
+  assert.match(render(),/Paid in full/);
+  quote.payments[1].amount=140;
+  assert.match(render(),/data-invoice-file="KLABS10009-Invoice"/);
+  assert.match(render(),/Balance owing/);
+  assert.equal(JSON.stringify(quote.issuedInvoice),before);
+});
+
+test('Mac Safari uses inline invoices while retaining paginated quote previews',()=>{
+  const {context}=harness();
+  const getMode=invoice=>{
+    const sheet={classList:{toggle(name,enabled){assert.equal(name,'invoice-preview--inline');assert.equal(enabled,sheet.invoicePreviewInline);}}};
+    context.setDocumentPreviewMode(sheet,invoice);
+    return sheet.invoicePreviewInline;
+  };
+  vm.runInContext(extract('setDocumentPreviewMode'),context);
+  const mac='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15';
+  context.navigator={vendor:'Apple Computer, Inc.',userAgent:mac+' (KHTML, like Gecko) Version/27.2 Safari/605.1.15'};
+  assert.equal(getMode(true),true);
+  assert.equal(getMode(false),false);
+  context.navigator={vendor:'Google Inc.',userAgent:mac+' (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36'};
+  assert.equal(getMode(true),false);
+  context.navigator={vendor:'Apple Computer, Inc.',userAgent:mac,platform:'MacIntel',maxTouchPoints:5};
+  assert.equal(getMode(false),true);
 });

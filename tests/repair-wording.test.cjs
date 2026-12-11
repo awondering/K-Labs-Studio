@@ -25,7 +25,10 @@ function app(){
     hasUnsavedQuoteChanges:false,persistCurrentQuoteRecord:async()=>true,
     setCurrentBuildLifecycle:async(next,options)=>{calls.lifecycle.push({next,message:options.message});return true;},
   });
-  vm.runInContext(fnSource('confirmCurrentBuildAsActive'),c);
+  c.isSameOpenBuild=(target)=>c.quote===target;
+  c.financialOperationInFlight=false;
+  c.saveBuildInvoiceWorkflow=async kind=>calls.lifecycle.push({kind});
+  vm.runInContext(['usesAutomaticBuildInvoice','confirmCurrentBuildAsActive'].map(fnSource).join('\n'),c);
   return {c,calls,open:(record)=>{c.quote=c.normalizeQuote(plain(record));return c.quote;}};
 }
 
@@ -97,17 +100,17 @@ test('repair quote: "Confirm Repair" dialog and confirmation; the quote document
   assert.equal(c.customerDocumentLabels().viewLabel,'View Repair Quote');
   await c.confirmCurrentBuildAsActive();
   assert.equal(calls.confirm[0].title,'Confirm Repair');
-  assert.equal(calls.confirm[0].message,'Confirm this quote as an active repair?');
+  assert.equal(calls.confirm[0].message,'Confirm this quote as an active repair? The customer invoice will be issued automatically.');
   assert.equal(calls.confirm[0].actions[1].label,'Confirm Repair');
-  assert.deepEqual(calls.lifecycle,[{next:'active',message:'Repair confirmed — now Active'}],'the same Quote -> Active transition');
+  assert.deepEqual(calls.lifecycle,[{kind:'confirm_build'}],'the same guarded confirmation used for every job');
 });
 
 test('rod builds keep "Confirm Build" and Components keep "Confirm Order"',async()=>{
   const build=app();build.open(job({jobType:'build'}));
   await build.c.confirmCurrentBuildAsActive();
   assert.equal(build.calls.confirm[0].title,'Confirm Build');
-  assert.equal(build.calls.confirm[0].message,'Confirm this quote as an active build?');
-  assert.deepEqual(build.calls.lifecycle,[{next:'active',message:'Build confirmed — now Active'}]);
+  assert.equal(build.calls.confirm[0].message,'Confirm this build and issue its customer invoice?');
+  assert.deepEqual(build.calls.lifecycle,[{kind:'confirm_build'}]);
   const order=app();order.open(job({jobType:'build',jobKind:'components'}));
   await order.c.confirmCurrentBuildAsActive();
   assert.equal(order.calls.confirm[0].title,'Confirm Order');
@@ -116,10 +119,10 @@ test('rod builds keep "Confirm Build" and Components keep "Confirm Order"',async
 test('the actions bar labels the main button by job type',()=>{
   const els={};
   const el=(id)=>els[id]||(els[id]={attrs:{},hidden:false,textContent:'',setAttribute(k,v){this.attrs[k]=v;},classList:{toggle(){}}});
-  const ctx={$:el,document:{querySelector:()=>null},quote:null,buildLifecycleStatusKey:(r)=>r.quoteStatus,buildLifecycleLabel:(k)=>k,
+  const ctx={$:el,window:{},document:{querySelector:()=>null},quote:null,buildLifecycleStatusKey:(r)=>r.quoteStatus,buildLifecycleLabel:(k)=>k,
     customerDocumentLabels:()=>({viewLabel:'View'}),normalizeJobType:(v)=>v==='repair'?'repair':'build',normalizeJobKind:(v)=>v==='components'?'components':''};
   vm.createContext(ctx);
-  vm.runInContext(['isComponentsJob','currentBuildLifecycleStatus','syncPricingLayoutState','updateWorkshopBuildActionsUi'].map(fnSource).join('\n'),ctx);
+  vm.runInContext(['isComponentsJob','usesAutomaticBuildInvoice','canCreateLegacyBuildInvoice','currentBuildLifecycleStatus','syncPricingLayoutState','updateWorkshopBuildActionsUi'].map(fnSource).join('\n'),ctx);
   for(const [record,label] of [[{jobType:'repair'},'Confirm Repair'],[{jobType:'build'},'Confirm Build'],[{jobType:'build',jobKind:'components'},'Confirm Order']]){
     ctx.quote={...record,quoteStatus:'quote',payments:[]};
     ctx.updateWorkshopBuildActionsUi();

@@ -29,7 +29,7 @@ function app(env={}){
   const calls={confirm:[],info:[],lifecycle:[]};
   const c=loadRecordFunctions(['normalizeQuote','quoteForPersistence','roundMoney','numberOrZero','customerPaymentLabels','customerPaymentStatus','customerTaxName','customerTotalLabel','paidInFullAcknowledgement','customerQuoteSummaryMarkup','customerEmailLines','customerDocumentLabels',
     'quoteMaths','quotePricePending','blockedByPendingPricing','componentSellPriceInputAttributes','jobTypeLabel','isComponentsJob',
-    'zeroPricedComponentLabels','currency','saveBuildLifecycleStatusBySource'],{
+    'zeroPricedComponentLabels','currency','saveBuildLifecycleStatusBySource','usesAutomaticBuildInvoice'],{
     Store:{get:(k,f)=>env.records||f,set:(k,v)=>{env.records=v;return true;}},window:{},buildsStorageKey:()=>'builds',
     businessProfile:env.bank?BANK:{businessName:'Synthetic Rods'},
     activeTaxEnabled:()=>env.tax!==false,
@@ -373,14 +373,14 @@ test('the Pricing section is marked with the job kind, stage and delivery choice
   const fn=(name)=>{const at=source.indexOf(`function ${name}(`);return source.slice(at,source.indexOf('\n}',at)+2);};
   const els={};
   const el=(id)=>els[id]||(els[id]={id,attrs:{},hidden:false,textContent:'',setAttribute(k,v){this.attrs[k]=String(v);},classList:{toggle(){}}});
-  const ctx={$:el,document:{querySelector:(q)=>q.includes('data-current-build-action="delete"')?el('deleteItem'):null,querySelectorAll:()=>[]},quote:null,
+  const ctx={$:el,window:{},document:{querySelector:(q)=>q.includes('data-current-build-action="delete"')?el('deleteItem'):null,querySelectorAll:()=>[]},quote:null,
     buildLifecycleStatusKey:(r)=>r.quoteStatus,buildLifecycleLabel:(k)=>k,customerDocumentLabels:()=>({viewLabel:'View'}),
     normalizeJobType:(v)=>v==='repair'?'repair':'build',normalizeJobKind:(v)=>v==='components'?'components':'',
     normalizeFulfilmentMethod:(v)=>v==='shipping'||v==='collection'?v:'',deliveryAmounts:(q)=>({charge:Number(q.freight)||0}),fulfilmentStudioNote:()=>'',
     quoteTaxAvailable:()=>true,activeTaxName:()=>'GST',currencyWithCode:(v)=>`$${Number(v).toFixed(2)} NZD`,pricingSummaryOpen:false,deliveryEditOpen:false};
   vm.createContext(ctx);
   vm.runInContext('var deliveryPanelOpen=false,deliveryPanelQuote=null;var currency=(v)=>"$"+Number(v).toFixed(2);',ctx);
-  vm.runInContext(['isComponentsJob','deletionNoun','currentBuildLifecycleStatus','updateWorkshopBuildActionsUi','deliverySummaryText','syncFulfilmentSelector','syncPricingLayoutState'].map(fn).join('\n'),ctx);
+  vm.runInContext(['isComponentsJob','usesAutomaticBuildInvoice','canCreateLegacyBuildInvoice','deletionNoun','currentBuildLifecycleStatus','updateWorkshopBuildActionsUi','deliverySummaryText','syncFulfilmentSelector','syncPricingLayoutState'].map(fn).join('\n'),ctx);
   const section=()=>el('workshopPricingSection').attrs;
   ctx.quote={jobType:'build',jobKind:'components',quoteStatus:'quote',payments:[]};
   ctx.updateWorkshopBuildActionsUi();ctx.syncFulfilmentSelector();

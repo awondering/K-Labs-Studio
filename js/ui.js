@@ -14720,6 +14720,13 @@ function ensureCustomerFinderSheet(){
       }
       if(action==='confirm-build'){
         closeCustomerFinderBuildRowMenu();
+        if(usesAutomaticBuildInvoice(getSavedEntryBySource(source,index))){
+          const customerKey=customerFinderSelectedKey;
+          closeCustomerFinderSheet();
+          openSavedBuildRecord(source,index,{focusSection:'workshopPricingSection',origin:'customer',customerKey});
+          confirmCurrentBuildAsActive();
+          return;
+        }
         openConfirmDialog({
           title:'Confirm Build',
           message:'Confirm this quote as an active build?',
@@ -15023,6 +15030,10 @@ function updateWorkshopBuildActionsUi(){
   }
   const confirmBtn=$('confirmBuildBtn');
   if(confirmBtn)confirmBtn.hidden=!isQuote;
+  const invoiceButton=$('viewInvoicePreviewBtn');
+  if(invoiceButton){
+    invoiceButton.textContent=canCreateLegacyBuildInvoice() && buildInvoiceConnectionAvailable()?'Create & View Invoice':'Invoice';
+  }
   const componentsKind=isComponentsJob(quote);
   const repairJob=normalizeJobType(quote&&quote.jobType)==='repair';
   if(confirmBtn)confirmBtn.textContent=componentsKind?'Confirm Order':repairJob?'Confirm Repair':'Confirm Build';
@@ -15161,9 +15172,61 @@ async function toggleCurrentBuildLifecycle(){
   if(current==='quote')return false;
   return setCurrentBuildLifecycle(current==='complete'?'active':'complete');
 }
+// All customer jobs use the account's guarded financial transaction.
+function usesAutomaticBuildInvoice(record){
+  return !!record && !!window.KLABS_ACCOUNT_ID && !window.KLABS_ACCESS_STATE?.demo;
+}
+function canCreateLegacyBuildInvoice(){
+  return usesAutomaticBuildInvoice(quote) && currentBuildLifecycleStatus()!=='quote' && !quote.issuedInvoice;
+}
+function buildInvoiceConnectionAvailable(){
+  return window.navigator?.onLine!==false && !document.body?.classList.contains('klabs-offline-session');
+}
+async function saveBuildInvoiceWorkflow(kind,acknowledgeNoCharge=false){
+  const target=quote;
+  const account=window.KLABS_ACCOUNT_ID;
+  if(!buildInvoiceConnectionAvailable()){
+    throw new Error(kind==='confirm_build'?'Connect to confirm the build and issue its invoice. The quote is still available.'
+      :'Connect to create the invoice. Existing payments are saved.');
+  }
+  if(depositValidationMessage())throw new Error('Fix the deposit amount before continuing.');
+  if(quoteAutosaveInFlight)throw new Error('Wait for this build to finish saving before continuing.');
+  if(hasUnsavedQuoteChanges || !findCurrentSavedBuildTarget()){
+    if(!await persistCurrentQuoteRecord())throw new Error('Save this build before continuing.');
+    if(!isSameOpenBuild(target) || window.KLABS_ACCOUNT_ID!==account)throw new Error('The account or build changed.');
+    markQuoteSaved();
+  }
+  if(!isSameOpenBuild(target) || window.KLABS_ACCOUNT_ID!==account)throw new Error('The account or build changed.');
+  const data=quote.issuedInvoice?{}:{invoice:buildInvoiceSnapshot()};
+  if(acknowledgeNoCharge)data.acknowledgeNoCharge=true;
+  return commitFinancialOperation(kind,data,false,kind==='confirm_build'?'Build confirmed · Invoice issued':'Invoice issued');
+}
+function reviewRemovedBuildInvoice(message){
+  openInvoicePreview();
+  const status=$('invoicePreviewSheet')?.querySelector('.invoice-preview__email-status');
+  if(status)status.textContent=message;
+}
+async function openBuildInvoice(){
+  if(!canCreateLegacyBuildInvoice() || !buildInvoiceConnectionAvailable()){openInvoicePreview();return;}
+  if(financialOperationInFlight)return;
+  const target=quote;
+  const account=window.KLABS_ACCOUNT_ID;
+  try{
+    await saveBuildInvoiceWorkflow('issue_legacy_invoice');
+    if(isSameOpenBuild(target) && window.KLABS_ACCOUNT_ID===account)openInvoicePreview();
+  }catch(error){
+    if(!isSameOpenBuild(target) || window.KLABS_ACCOUNT_ID!==account)return;
+    if(error.code==='P0010')reviewRemovedBuildInvoice(error.message);
+    else openInfoDialog('Invoice',error.message);
+  }
+}
 // Confirm Build: QUOTE -> ACTIVE on the same record. Flushes any unsaved edits first so nothing is silently discarded.
 async function confirmCurrentBuildAsActive(){
   if(currentBuildLifecycleStatus()!=='quote')return;
+  const target=quote;
+  const account=window.KLABS_ACCOUNT_ID;
+  const automaticInvoice=usesAutomaticBuildInvoice(quote);
+  if(automaticInvoice && financialOperationInFlight)return;
   const order=isComponentsJob(quote);
   const repair=normalizeJobType(quote&&quote.jobType)==='repair';
   if(order && !componentRowsForTotals().length){
@@ -15171,22 +15234,37 @@ async function confirmCurrentBuildAsActive(){
     return;
   }
   const noCharge=order?zeroPricedComponentLabels():[];
+  const invoiceMessage=automaticInvoice && !quote.issuedInvoice?' The customer invoice will be issued automatically.':'';
   openConfirmDialog(order?{
     title:'Confirm Order',
     message:noCharge.length
-      ?`Supplied at no charge (${currency(0)}): ${noCharge.join(', ')}. Confirm the order?`
-      :'Confirm this order?',
+      ?`Supplied at no charge (${currency(0)}): ${noCharge.join(', ')}. Confirm the order?${invoiceMessage}`
+      :`Confirm this order?${invoiceMessage}`,
     actions:[{id:'cancel',label:'Cancel',kind:'ghost'},{id:'confirm',label:'Confirm Order',kind:'primary'}]
   }:repair?{
     title:'Confirm Repair',
-    message:'Confirm this quote as an active repair?',
+    message:`Confirm this quote as an active repair?${invoiceMessage}`,
     actions:[{id:'cancel',label:'Cancel',kind:'ghost'},{id:'confirm',label:'Confirm Repair',kind:'primary'}]
   }:{
     title:'Confirm Build',
-    message:'Confirm this quote as an active build?',
+    message:automaticInvoice && !quote.issuedInvoice?'Confirm this build and issue its customer invoice?':'Confirm this quote as an active build?',
     actions:[{id:'cancel',label:'Cancel',kind:'ghost'},{id:'confirm',label:'Confirm Build',kind:'primary'}]
   },async(action)=>{
     if(action!=='confirm')return;
+    if(automaticInvoice){
+      if(!isSameOpenBuild(target) || window.KLABS_ACCOUNT_ID!==account || financialOperationInFlight)return;
+      if(order && JSON.stringify(noCharge)!==JSON.stringify(zeroPricedComponentLabels())){
+        openInfoDialog('Confirm Order','The no-charge items changed. Review the order and confirm again.');
+        return;
+      }
+      try{await saveBuildInvoiceWorkflow('confirm_build',noCharge.length>0);}
+      catch(error){
+        if(!isSameOpenBuild(target) || window.KLABS_ACCOUNT_ID!==account)return;
+        if(error.code==='P0010')reviewRemovedBuildInvoice(error.message);
+        else openInfoDialog('Confirm Build',error.message);
+      }
+      return;
+    }
     if(hasUnsavedQuoteChanges){
       try{
         if(!await persistCurrentQuoteRecord())return;
@@ -16059,7 +16137,7 @@ function invoiceDocumentMarkup(invoice,payments,statement,preview=false){
   const shownNumber=invoiceDisplayNumber(invoice);
   // Customer downloads use the persistent build reference, never the separate invoice display number.
   const fileReference=specificationValue(invoice.jobReference).replace(/[^A-Za-z0-9-]+/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'');
-  const fileKind=statement?'Payment-Statement':preview?'Draft-Invoice':'Invoice';
+  const fileKind=statement?'Payment-Statement':preview?'Draft-Invoice':status.paidInFull?'Paid-Invoice':'Invoice';
   const fileName=fileReference?`${fileReference}-${fileKind}`:'';
   const tax=invoice.tax?`${line(`Subtotal excluding ${invoice.tax.name}`,roundMoney(numberOrZero(invoice.total)-numberOrZero(invoice.tax.amount)))}
     ${line(`${invoice.tax.name} (${invoice.tax.rate}%)`,invoice.tax.amount)}`:'';
@@ -16100,7 +16178,7 @@ function refreshInvoicePreview({statement=false}={}){
   const source=$('invoicePreviewBody')?.querySelector('.invoice-document');
   const pages=sheet?.querySelector('.invoice-preview__columns');
   if(!sheet||!source||!pages)return;
-  // iOS uses the same document source as the PDF, without relying on its embedded PDF viewer.
+  // Inline previews use the same document source as the PDF.
   if(sheet.invoicePreviewInline)pages.innerHTML=source.innerHTML;
   else pages.replaceChildren();
   const pdfFrame=sheet.querySelector('.invoice-preview__pdf-frame');
@@ -16119,7 +16197,13 @@ function refreshInvoicePreview({statement=false}={}){
     && source.dataset.invoiceIssued==='true';
   sheet.invoicePdf=canSharePdf?{build:quote,issued,source,downloadOnly:false}:null;
   shareButton.hidden=!canSharePdf;
-  sheet.invoiceEmail=canEmail?{build:quote,issued,source,recipient:String(quote.email||'').trim(),jobReference:specificationValue(quote.quoteNumber),draftOnly:false}:null;
+  sheet.invoiceEmail=canEmail?{
+    build:quote,issued,source,recipient:String(quote.email||'').trim(),
+    jobReference:specificationValue(issued.jobReference)||specificationValue(quote.quoteNumber),
+    paidInFull:!!source.querySelector('.invoice-document__amounts--settled'),
+    balance:source.querySelector('.invoice-document__balance dd')?.textContent||'',
+    draftOnly:false
+  }:null;
   emailButton.hidden=!canEmail;
   emailButton.textContent='Email Invoice';
   const copyButton=sheet.querySelector('[data-invoice-preview-action="copy-email"]');
@@ -16177,6 +16261,7 @@ function updateInvoicePreview(){
   const columns=sheet.querySelector('.invoice-preview__columns');
   if(sheet.invoicePreviewInline){
     toolbar.hidden=true;
+    columns.style.transform='';
     if(!paper.offsetWidth||!viewport.clientWidth)return;
     const scale=Math.min(1,viewport.clientWidth/paper.offsetWidth);
     htmlPage.style.width=`${paper.offsetWidth*scale}px`;
@@ -16202,6 +16287,15 @@ function updateInvoicePreview(){
   sheet.querySelector('[data-invoice-preview-action="next"]').disabled=sheet.invoicePreviewPage>=count-1;
   sheet.querySelector('[data-invoice-preview-action="zoom"]').textContent=sheet.invoicePreviewActual?'Fit page':'Enlarge / Actual size';
 }
+function setDocumentPreviewMode(sheet,includesEmbeddedInvoice){
+  const agent=navigator.userAgent;
+  const mobile=/iPhone|iPad|iPod/.test(agent)||
+    (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  // Desktop Safari can leave a Blob-backed PDF frame blank even when the PDF is ready.
+  const macSafari=navigator.vendor==='Apple Computer, Inc.'&&/Macintosh.*Version\/[\d.]+.*Safari\//.test(agent);
+  sheet.invoicePreviewInline=mobile||(includesEmbeddedInvoice&&macSafari);
+  sheet.classList.toggle('invoice-preview--inline',sheet.invoicePreviewInline);
+}
 function openInvoicePreview({statement=false,allowUnpriced=false}={}){
   if(!allowUnpriced&&!quote.issuedInvoice && blockedByPendingPricing('preparing a customer invoice'))return;
   let sheet=$('invoicePreviewSheet');
@@ -16211,9 +16305,6 @@ function openInvoicePreview({statement=false,allowUnpriced=false}={}){
     sheet=document.createElement('div');
     sheet.id='invoicePreviewSheet';
     sheet.className='component-sheet document-preview-sheet';
-    sheet.invoicePreviewInline=/iPhone|iPad|iPod/.test(navigator.userAgent)||
-      (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-    sheet.classList.toggle('invoice-preview--inline',sheet.invoicePreviewInline);
     sheet.innerHTML=`<div class="component-sheet__scrim" data-invoice-preview-action="close"></div>
       <section class="component-sheet__panel" role="dialog" aria-modal="true" aria-label="Customer invoice preview">
         <header class="component-sheet__header"><h2>Customer Invoice Preview</h2><button class="component-sheet__close" type="button" data-invoice-preview-action="close" aria-label="Close invoice preview">&#215;</button></header>
@@ -16290,11 +16381,12 @@ function openInvoicePreview({statement=false,allowUnpriced=false}={}){
     if(window.ResizeObserver){
       const observer=new ResizeObserver(updateInvoicePreview);
       observer.observe(sheet.querySelector('.invoice-preview__viewport'));
-      if(sheet.invoicePreviewInline)observer.observe(sheet.querySelector('.invoice-preview__paper'));
+      observer.observe(sheet.querySelector('.invoice-preview__paper'));
     }
   }
   $('invoicePreviewBody').innerHTML=quote.issuedInvoice
     ?invoiceDocumentMarkup(issuedInvoiceForDisplay(),quote.payments||[],statement):customerInvoicePreviewMarkup();
+  setDocumentPreviewMode(sheet,true);
   sheet.invoicePreviewSource='invoice';
   sheet.invoicePreviewStatement=statement;
   const columns=sheet.querySelector('.invoice-preview__columns');
@@ -16422,12 +16514,15 @@ function invoiceEmailMessage(context, customerName, withAttachment){
   const business=businessProfile.businessName||source.querySelector('.invoice-document__brand span')?.textContent.trim();
   const builder=businessProfile.contactName;
   const firstName=customerName.trim().split(/\s+/)[0];
-  const subject=[number?`Invoice ${number}`:'Invoice',business].filter(Boolean).join(' – ');
+  const paid=context.paidInFull;
+  const balance=context.balance;
+  const subject=[number?`Invoice ${number}`:'Invoice',paid?'Paid in full':'',business].filter(Boolean).join(' – ');
   const body=[
     firstName?`Hi ${firstName},`:'Hello,',
     '',
     ...(jobReference?[`K-Labs Reference: ${jobReference}`,'']:[]),
     ...(withAttachment?['Please find attached your invoice.','']:[]),
+    ...(paid?['Payment received in full. Thank you.','']:balance?[`Balance owing: ${balance}`,'']:[]),
     business?`Thank you for choosing ${business}. Your business is greatly appreciated.`:'Thank you for your business. It is greatly appreciated.',
     '',
     'If you have any questions, please feel free to get in touch.',
@@ -16439,7 +16534,7 @@ function invoiceEmailMessage(context, customerName, withAttachment){
 }
 function invoiceEmailContextIsCurrent(context){
   return !!context && context.build===quote && context.issued===quote.issuedInvoice &&
-    String(context.jobReference||'')===specificationValue(quote.quoteNumber) &&
+    String(context.jobReference||'')===(specificationValue(context.issued?.jobReference)||specificationValue(quote.quoteNumber)) &&
     context.source===$('invoicePreviewBody')?.querySelector('.invoice-document') &&
     context.recipient===String(quote.email||'').trim();
 }
@@ -16731,6 +16826,7 @@ function showViewQuote(){
   }
   if(!sheet)return;
   sheet.invoicePreviewReturnSheet=wasVisible&&$('viewQuoteSheet')&&!$('viewQuoteSheet').hidden?'viewQuoteSheet':'';
+  setDocumentPreviewMode(sheet,false);
   sheet.invoicePreviewSource='customer-document';
   sheet.invoicePreviewStatement=false;
   sheet.invoicePreviewPage=0;
@@ -18414,7 +18510,7 @@ function bindWorkshopQuoteBuilder(){
     depositEnabledInput.addEventListener('change',onDepositToggle);
   }
   bindDepositTypeAndValue();
-  [['quoteRecordPaymentBtn',openRecordPaymentForm],['quoteBalanceReceivedCancel',closeBalanceReceivedForm],['quoteBalanceReceivedRemove',removeEditingPayment],['viewInvoicePreviewBtn',openInvoicePreview],['retryFinancialBtn',retryFinancialOperation],['quotePricingSummaryBtn',toggleQuotePricingSummary]].forEach(([id,handler])=>{
+  [['quoteRecordPaymentBtn',openRecordPaymentForm],['quoteBalanceReceivedCancel',closeBalanceReceivedForm],['quoteBalanceReceivedRemove',removeEditingPayment],['viewInvoicePreviewBtn',openBuildInvoice],['retryFinancialBtn',retryFinancialOperation],['quotePricingSummaryBtn',toggleQuotePricingSummary]].forEach(([id,handler])=>{
     const el=$(id);
     if(!el || el.getAttribute('data-payment-bound')==='true')return;
     el.setAttribute('data-payment-bound','true');
@@ -19114,7 +19210,10 @@ function isSameOpenBuild(target){
 }
 async function commitFinancialOperation(kind,data,retry=false,doneMessage='Saved'){
   if(financialOperationInFlight)throw new Error('Still saving the last change.');
-  if(quotePricePending())throw new Error('Pricing to be confirmed: add a Sell Price to every component first.');
+  // Confirm Order explicitly resolves quote-stage no-charge lines. Payments and legacy issuance still require final prices.
+  if(!retry && kind!=='confirm_build' && quotePricePending()){
+    throw new Error('Pricing to be confirmed: add a Sell Price to every component first.');
+  }
   if(window.navigator?.onLine===false)throw new Error('Connect to the internet to save payments or issue invoices.');
   if(!window.KLABS_ACCOUNT_ID || !window.KLABS_BUILD_SYNC?.financialOperation)throw new Error('Sign in to save payments.');
   const target=findCurrentSavedBuildTarget();
@@ -19134,6 +19233,10 @@ async function commitFinancialOperation(kind,data,retry=false,doneMessage='Saved
       // Saved to the build that was open when Save was pressed; that build shows it when opened.
       flashWorkshopStatus(`${doneMessage} to the previous build`);
       return result;
+    }
+    if(result.operation?.kind==='confirm_build'){
+      quote.quoteStatus=result.record.quoteStatus;
+      if(isComponentsJob(quote))quote.pricePending=result.record.pricePending;
     }
     quote.payments=normalizePayments(result.record.payments);
     if(result.record.issuedInvoice)quote.issuedInvoice=result.record.issuedInvoice;
@@ -19618,6 +19721,11 @@ function bindBuildsControls(){
       }
       if(action==='confirm-build'){
         closeSavedBuildRowMenu();
+        if(usesAutomaticBuildInvoice(getSavedEntryBySource(source,index))){
+          openSavedBuildRecord(source,index,{focusSection:'workshopPricingSection',origin:'builds'});
+          confirmCurrentBuildAsActive();
+          return;
+        }
         openConfirmDialog({
           title:'Confirm Build',
           message:'Confirm this quote as an active build?',
@@ -20554,7 +20662,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('focus',()=>{refreshServerQuoteCounter();});
 // Q33 production fix: the release this code belongs to. index.html compares it with its own release the moment KLABS_UI is set.
-window.KLABS_UI_BUILD='build148-v386';
+window.KLABS_UI_BUILD='build148-v387';
 // An older page (before v279) has no such check; it names its release on the demo bar. Older page + this code: reload the whole release.
 (function checkShellRelease(){
   if(window.KLABS_SHELL_BUILD)return;
