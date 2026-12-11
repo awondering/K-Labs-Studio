@@ -207,7 +207,7 @@ test('invoice preview takes focus, closes with Escape and avoids duplicate modal
   context.refreshInvoicePreview=()=>{};
   context.lockModalLayer=()=>{locks++;};
   context.unlockModalLayer=()=>{unlocks++;};
-  for(const name of ['normalizeJobType','normalizeJobKind','isComponentsJob','quotePricePending','blockedByPendingPricing'])vm.runInContext(extract(name),context);vm.runInContext(extract('openInvoicePreview'),context);
+  for(const name of ['normalizeJobType','normalizeJobKind','isComponentsJob','quotePricePending','blockedByPendingPricing'])vm.runInContext(extract(name),context);vm.runInContext(extract('setDocumentPreviewMode'),context);vm.runInContext(extract('openInvoicePreview'),context);
   context.openInvoicePreview();
   assert.equal(sheet.hidden,false);
   assert.equal(sheet.invoicePreviewInline,true);
@@ -416,4 +416,22 @@ test('recorded receipts change the invoice filename to Paid Invoice and a correc
   assert.match(render(),/data-invoice-file="KLABS10009-Invoice"/);
   assert.match(render(),/Balance owing/);
   assert.equal(JSON.stringify(quote.issuedInvoice),before);
+});
+
+test('Mac Safari uses inline invoices while retaining paginated quote previews',()=>{
+  const {context}=harness();
+  const getMode=invoice=>{
+    const sheet={classList:{toggle(name,enabled){assert.equal(name,'invoice-preview--inline');assert.equal(enabled,sheet.invoicePreviewInline);}}};
+    context.setDocumentPreviewMode(sheet,invoice);
+    return sheet.invoicePreviewInline;
+  };
+  vm.runInContext(extract('setDocumentPreviewMode'),context);
+  const mac='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15';
+  context.navigator={vendor:'Apple Computer, Inc.',userAgent:mac+' (KHTML, like Gecko) Version/27.2 Safari/605.1.15'};
+  assert.equal(getMode(true),true);
+  assert.equal(getMode(false),false);
+  context.navigator={vendor:'Google Inc.',userAgent:mac+' (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36'};
+  assert.equal(getMode(true),false);
+  context.navigator={vendor:'Apple Computer, Inc.',userAgent:mac,platform:'MacIntel',maxTouchPoints:5};
+  assert.equal(getMode(false),true);
 });

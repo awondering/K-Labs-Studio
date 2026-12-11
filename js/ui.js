@@ -16178,7 +16178,7 @@ function refreshInvoicePreview({statement=false}={}){
   const source=$('invoicePreviewBody')?.querySelector('.invoice-document');
   const pages=sheet?.querySelector('.invoice-preview__columns');
   if(!sheet||!source||!pages)return;
-  // iOS uses the same document source as the PDF, without relying on its embedded PDF viewer.
+  // Inline previews use the same document source as the PDF.
   if(sheet.invoicePreviewInline)pages.innerHTML=source.innerHTML;
   else pages.replaceChildren();
   const pdfFrame=sheet.querySelector('.invoice-preview__pdf-frame');
@@ -16261,6 +16261,7 @@ function updateInvoicePreview(){
   const columns=sheet.querySelector('.invoice-preview__columns');
   if(sheet.invoicePreviewInline){
     toolbar.hidden=true;
+    columns.style.transform='';
     if(!paper.offsetWidth||!viewport.clientWidth)return;
     const scale=Math.min(1,viewport.clientWidth/paper.offsetWidth);
     htmlPage.style.width=`${paper.offsetWidth*scale}px`;
@@ -16286,6 +16287,15 @@ function updateInvoicePreview(){
   sheet.querySelector('[data-invoice-preview-action="next"]').disabled=sheet.invoicePreviewPage>=count-1;
   sheet.querySelector('[data-invoice-preview-action="zoom"]').textContent=sheet.invoicePreviewActual?'Fit page':'Enlarge / Actual size';
 }
+function setDocumentPreviewMode(sheet,includesEmbeddedInvoice){
+  const agent=navigator.userAgent;
+  const mobile=/iPhone|iPad|iPod/.test(agent)||
+    (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  // Desktop Safari can leave a Blob-backed PDF frame blank even when the PDF is ready.
+  const macSafari=navigator.vendor==='Apple Computer, Inc.'&&/Macintosh.*Version\/[\d.]+.*Safari\//.test(agent);
+  sheet.invoicePreviewInline=mobile||(includesEmbeddedInvoice&&macSafari);
+  sheet.classList.toggle('invoice-preview--inline',sheet.invoicePreviewInline);
+}
 function openInvoicePreview({statement=false,allowUnpriced=false}={}){
   if(!allowUnpriced&&!quote.issuedInvoice && blockedByPendingPricing('preparing a customer invoice'))return;
   let sheet=$('invoicePreviewSheet');
@@ -16295,9 +16305,6 @@ function openInvoicePreview({statement=false,allowUnpriced=false}={}){
     sheet=document.createElement('div');
     sheet.id='invoicePreviewSheet';
     sheet.className='component-sheet document-preview-sheet';
-    sheet.invoicePreviewInline=/iPhone|iPad|iPod/.test(navigator.userAgent)||
-      (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-    sheet.classList.toggle('invoice-preview--inline',sheet.invoicePreviewInline);
     sheet.innerHTML=`<div class="component-sheet__scrim" data-invoice-preview-action="close"></div>
       <section class="component-sheet__panel" role="dialog" aria-modal="true" aria-label="Customer invoice preview">
         <header class="component-sheet__header"><h2>Customer Invoice Preview</h2><button class="component-sheet__close" type="button" data-invoice-preview-action="close" aria-label="Close invoice preview">&#215;</button></header>
@@ -16374,11 +16381,12 @@ function openInvoicePreview({statement=false,allowUnpriced=false}={}){
     if(window.ResizeObserver){
       const observer=new ResizeObserver(updateInvoicePreview);
       observer.observe(sheet.querySelector('.invoice-preview__viewport'));
-      if(sheet.invoicePreviewInline)observer.observe(sheet.querySelector('.invoice-preview__paper'));
+      observer.observe(sheet.querySelector('.invoice-preview__paper'));
     }
   }
   $('invoicePreviewBody').innerHTML=quote.issuedInvoice
     ?invoiceDocumentMarkup(issuedInvoiceForDisplay(),quote.payments||[],statement):customerInvoicePreviewMarkup();
+  setDocumentPreviewMode(sheet,true);
   sheet.invoicePreviewSource='invoice';
   sheet.invoicePreviewStatement=statement;
   const columns=sheet.querySelector('.invoice-preview__columns');
@@ -16818,6 +16826,7 @@ function showViewQuote(){
   }
   if(!sheet)return;
   sheet.invoicePreviewReturnSheet=wasVisible&&$('viewQuoteSheet')&&!$('viewQuoteSheet').hidden?'viewQuoteSheet':'';
+  setDocumentPreviewMode(sheet,false);
   sheet.invoicePreviewSource='customer-document';
   sheet.invoicePreviewStatement=false;
   sheet.invoicePreviewPage=0;
