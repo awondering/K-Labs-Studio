@@ -445,3 +445,9 @@
 
 .admin-access-status:empty,
 .admin-access-error:empty{display:none}
+/* Edit Profile: a verified email address is shown but cannot be edited. */
+.admin-action-card input[readonly]{
+  opacity:.62;
+  cursor:not-allowed;
+  border-style:dashed;
+}

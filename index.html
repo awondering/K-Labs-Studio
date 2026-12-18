@@ -21,7 +21,7 @@
      a blank Total Price, old payment buttons). If Studio's code is not this release, clear the cached files and reload
      once; if that does not help, say so plainly instead of showing a half-working screen. */
   (function () {
-    var BUILD = 'build148-v387';
+    var BUILD = 'build148-v388';
     window.KLABS_SHELL_BUILD = BUILD;
     function notice(text) {
       var show = function () {
@@ -1588,6 +1588,8 @@
           <h3>Access actions</h3>
           <p id="adminChangeStatus" class="admin-access-status admin-result-status" role="status" aria-live="polite"></p>
           <div class="admin-action-buttons">
+            <button id="adminEditProfileBtn" class="ghost-action" type="button" hidden>Edit Profile</button>
+            <button id="adminResendVerificationBtn" data-admin-action="resend" class="ghost-action" type="button" hidden>Resend Verification</button>
             <button id="adminGrantComplimentaryBtn" data-admin-action="complimentary" class="ghost-action" type="button" hidden>Grant Access</button>
             <button id="adminExtendTrialBtn" data-admin-action="trial" class="ghost-action" type="button" hidden>Change Expiry</button>
             <button id="adminRevokeComplimentaryBtn" data-admin-action="revoke" class="ghost-action" type="button" hidden>Revoke Access</button>
@@ -1650,6 +1652,37 @@
             </div>
           </form>
         </dialog>
+
+        <dialog id="adminProfileDialog" class="admin-action-dialog" aria-labelledby="adminProfileTitle">
+          <form id="adminProfileForm" class="admin-action-card" novalidate>
+            <h3 id="adminProfileTitle">Edit Profile</h3>
+            <p id="adminProfileTarget" class="admin-action-note"></p>
+            <p class="admin-action-note">Corrects the builder’s details only. Account ID, registration date, access, expiry dates, subscriptions, builds, customers and components are not changed.</p>
+            <label>
+              Full name
+              <input id="adminProfileName" type="text" autocomplete="off" maxlength="120" />
+            </label>
+            <div class="country-picker">
+              <label for="adminProfileCountry">Country</label>
+              <input id="adminProfileCountry" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" />
+              <ul id="adminProfileCountryList" class="country-picker__list" hidden></ul>
+            </div>
+            <label>
+              Email address
+              <input id="adminProfileEmail" type="email" autocomplete="off" maxlength="254" />
+            </label>
+            <p id="adminProfileEmailNote" class="admin-action-note"></p>
+            <label>
+              Reason (optional)
+              <textarea id="adminProfileReason" rows="2" maxlength="500"></textarea>
+            </label>
+            <p id="adminProfileFeedback" class="admin-access-status" role="status" aria-live="polite"></p>
+            <div class="admin-action-buttons">
+              <button id="adminProfileCancel" class="ghost-action" type="button">Cancel</button>
+              <button id="adminProfileSave" class="primary-action" type="submit">Save</button>
+            </div>
+          </form>
+        </dialog>
       </section>
     </section>
 
@@ -1692,7 +1725,7 @@
       </div>
     </div>
   </section>
-  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v387" hidden>
+  <div id="demoModeBar" class="demo-dock" data-demo-player data-demo-build="build148-v388" hidden>
     <div class="demo-dock__bar" role="status">
       <strong class="demo-dock__tag">DEMO</strong>
       <span id="demoModeMessage" class="demo-dock__message">Fictional records stay in the demo.</span>

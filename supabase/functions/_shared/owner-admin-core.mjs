@@ -38,6 +38,33 @@ function optionalExpiry(value) {
   return new Date(value).toISOString();
 }
 
+// Profile correction: the same normalisation the Owner Administration Register applies when it reads Auth metadata
+// (trimmed, single-spaced, capped at 120; country is an upper-case ISO 3166-1 alpha-2 code or nothing).
+function storedProfileName(value) {
+  return typeof value === "string" ? value.trim().replace(/\s+/g, " ").slice(0, 120) : "";
+}
+
+function storedCountry(value) {
+  const code = typeof value === "string" ? value.trim().toUpperCase() : "";
+  return /^[A-Z]{2}$/.test(code) ? code : "";
+}
+
+function correctedProfileName(value) {
+  const name = typeof value === "string" ? value.trim().replace(/\s+/g, " ") : "";
+  if (name && (name.length < 2 || name.length > 120 || !/\p{L}/u.test(name))) {
+    throw new Error("Enter a full name of 2 to 120 characters, or leave it blank.");
+  }
+  return name;
+}
+
+function correctedCountry(value) {
+  const code = typeof value === "string" ? value.trim().toUpperCase() : "";
+  if (code && (!/^[A-Z]{2}$/.test(code) || code === "ZZ" || !COUNTRY_NAMES.of(code))) {
+    throw new Error("Choose a valid country, or leave it blank.");
+  }
+  return code;
+}
+
 function futureBanDuration(value, now) {
   if (!value) return "none";
   const remaining = Date.parse(value) - now().getTime();
@@ -180,6 +207,39 @@ export function createOwnerAdminHandler({
       }
       return `Access saved. The email to the builder was NOT sent: ${notice.error || "unknown error."} Use Retry email under Access emails.`;
     };
+
+    // Profile editing: send a fresh Supabase verification email to an account whose address has never been verified.
+    // An unaccepted owner invitation is re-sent as an invitation; a self-registered account gets the signup
+    // confirmation again. Either way Supabase issues a new token, so an earlier link stops working, and the account
+    // only becomes verified when the builder follows the new link. Nothing here confirms an address.
+    const sendVerification = async (user) => {
+      if (user.email_confirmed_at) return { sent: false, error: "This email address is already verified." };
+      const email = normalizeEmail(user.email);
+      if (!EMAIL_PATTERN.test(email)) return { sent: false, error: "The account has no valid email address." };
+      if (!publicAppUrl || !/^https:\/\//i.test(publicAppUrl)) {
+        return { sent: false, error: "Verification delivery is not configured. Set PUBLIC_APP_URL to the HTTPS Studio address." };
+      }
+      const method = user.invited_at ? "invitation" : "signup_confirmation";
+      try {
+        const { error } = method === "invitation"
+          ? await serviceClient.auth.admin.inviteUserByEmail(email, { redirectTo: publicAppUrl })
+          : await serviceClient.auth.resend({ type: "signup", email, options: { emailRedirectTo: publicAppUrl } });
+        if (error) {
+          console.error("[owner-admin] Verification email was not accepted:", error);
+          return {
+            sent: false, method,
+            error: error.status === 429
+              ? "Supabase is limiting verification emails for this address. Wait a minute and try again."
+              : "Supabase did not accept the verification email."
+          };
+        }
+      } catch (error) {
+        console.error("[owner-admin] Verification email failed:", error);
+        return { sent: false, method, error: "The verification email could not be sent." };
+      }
+      return { sent: true, method, email };
+    };
+    const verificationLabel = (method) => method === "invitation" ? "invitation" : "verification email";
 
     let body;
     try {
@@ -427,6 +487,128 @@ export function createOwnerAdminHandler({
             message: notice.status === "accepted"
               ? "The email was accepted by the email service (this does not confirm delivery)."
               : `The email was NOT sent: ${notice.error || "unknown error."}`
+          });
+        }
+
+        // Owner correction of Full Name, Country and, only while it is unverified, the email address. Identity only:
+        // the account ID, registration date, entitlement, expiry, block, Stripe and every business record are untouched.
+        case "update_profile": {
+          const id = requiredUserId(body.targetUserId);
+          const reason = auditReason(body.reason, "Owner corrected the builder's profile details.");
+          const fullName = correctedProfileName(body.fullName);
+          const country = correctedCountry(body.countryCode);
+          const user = await targetUser(id);
+          const meta = user.user_metadata || {};
+          const before = {
+            email: normalizeEmail(user.email),
+            full_name: storedProfileName(meta.full_name),
+            country_code: storedCountry(meta.country_code)
+          };
+          // The dialog sends the values it was opened with; a change made elsewhere in the meantime is never overwritten.
+          const expected = body.expected && typeof body.expected === "object" ? body.expected : null;
+          if (!expected || normalizeEmail(expected.email) !== before.email
+              || storedProfileName(expected.fullName) !== before.full_name
+              || storedCountry(expected.countryCode) !== before.country_code) {
+            return response(409, { error: "This account changed after it was opened. Close the dialog, reopen the builder and try again." });
+          }
+          const email = body.email === undefined || body.email === null ? before.email : normalizeEmail(body.email);
+          const changes = {
+            name: fullName !== before.full_name,
+            country: country !== before.country_code,
+            email: email !== before.email
+          };
+          if (!changes.name && !changes.country && !changes.email) {
+            return response(400, { error: "No changes to save." });
+          }
+          if (changes.email) {
+            // A verified address is never replaced here: the Admin API would carry its verified status to an address
+            // nobody has confirmed. Only an address that has never been verified can be corrected.
+            if (user.email_confirmed_at) {
+              return response(409, { error: "This email address is verified, so it cannot be changed here. Only an unverified address can be corrected." });
+            }
+            if (!EMAIL_PATTERN.test(email) || email.length > 254) {
+              return response(400, { error: "Enter a valid email address." });
+            }
+            if (!publicAppUrl || !/^https:\/\//i.test(publicAppUrl)) {
+              return response(503, { error: "Verification delivery is not configured. Set PUBLIC_APP_URL to the HTTPS Studio address." });
+            }
+            if (await rpc("admin_get_builder_block", { p_target_user_id: id })) {
+              return response(409, { error: "This builder is blocked. Unblock the account before correcting its email address." });
+            }
+            const available = await rpc("admin_email_available", { p_email: email, p_exclude_user_id: id });
+            if (available !== true) return response(409, { error: "Another account already uses this email address." });
+          }
+          const update = {};
+          if (changes.name || changes.country) {
+            update.user_metadata = { full_name: fullName || null, country_code: country || null };
+            // An unaccepted invitation greets the builder by first name; keep it in step with the corrected name.
+            if (changes.name && user.invited_at && !user.email_confirmed_at) {
+              update.user_metadata.invitation_first_name = fullName ? fullName.split(" ")[0] : null;
+            }
+          }
+          if (changes.email) update.email = email;
+          const { data: updated, error: updateError } = await serviceClient.auth.admin.updateUserById(id, update);
+          if (updateError || !updated?.user) {
+            console.error("[owner-admin] Profile correction was not saved:", updateError);
+            return response(updateError?.status === 422 ? 409 : 502, {
+              error: updateError?.status === 422
+                ? "Supabase refused this email address. It may already be in use."
+                : "The profile could not be saved. Nothing was changed."
+            });
+          }
+          if (changes.email && updated.user.email_confirmed_at) {
+            // Never expected; reported loudly rather than presented as a normal correction.
+            console.error("[owner-admin] Email correction unexpectedly left the account verified.");
+          }
+          const previous = {};
+          const next = {};
+          if (changes.name) { previous.full_name = before.full_name; next.full_name = fullName; }
+          if (changes.country) { previous.country_code = before.country_code; next.country_code = country; }
+          if (changes.email) { previous.email = before.email; next.email = email; next.email_verified = false; }
+          let verification = null;
+          if (changes.email) verification = await sendVerification(updated.user);
+          if (verification) {
+            next.verification = verification.sent ? `${verification.method}_sent` : "not_sent";
+          }
+          try {
+            await record(id, "update_profile", previous, next, reason);
+          } catch (error) {
+            console.error("[owner-admin] Profile saved but audit recording failed:", error);
+            return response(502, { error: "The profile was saved, but its audit record could not be saved. Review the account before retrying." });
+          }
+          const saved = "Profile saved and recorded in Access History.";
+          if (!verification) return response(200, { ok: true, message: saved });
+          return response(200, {
+            ok: true,
+            verification,
+            message: verification.sent
+              ? `${saved} A new ${verificationLabel(verification.method)} was sent to ${email}. The account stays unverified until the builder follows it. The earlier link no longer works.`
+              : `${saved} The new address was NOT sent a ${verificationLabel(verification.method)}: ${verification.error} Use Resend Verification.`
+          });
+        }
+
+        case "resend_verification": {
+          const id = requiredUserId(body.targetUserId);
+          const reason = auditReason(body.reason, "Owner resent the verification email.");
+          const user = await targetUser(id);
+          if (user.email_confirmed_at) return response(409, { error: "This email address is already verified." });
+          const block = await rpc("admin_get_builder_block", { p_target_user_id: id });
+          if (block) return response(409, { error: "This builder is blocked. Unblock the account before resending verification." });
+          const verification = await sendVerification(user);
+          if (!verification.sent) return response(502, { error: verification.error });
+          try {
+            await record(id, "resend_verification", { email_verified: false }, {
+              email: verification.email,
+              verification: `${verification.method}_sent`
+            }, reason);
+          } catch (error) {
+            console.error("[owner-admin] Verification resent but audit recording failed:", error);
+            return response(502, { error: "The email was sent, but its audit record could not be saved. Review Access History before retrying." });
+          }
+          return response(200, {
+            ok: true,
+            verification,
+            message: `A new ${verificationLabel(verification.method)} was sent to ${verification.email}. The earlier link no longer works. Access is unchanged until the builder verifies.`
           });
         }
 
