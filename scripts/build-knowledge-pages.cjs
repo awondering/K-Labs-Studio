@@ -56,6 +56,11 @@ const humanDate = (iso) => { const [y, m, d] = iso.split('-').map(Number); retur
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 const jsonLd = (data) => `  <script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 
+// Reuse the exact guarded Studio loader on every public page, including guide chapters.
+const shell = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+const analytics = shell.match(/  <!-- Cloudflare Web Analytics:[\s\S]*?<!-- End Cloudflare Web Analytics -->/g);
+if (!analytics || analytics.length !== 1) throw new Error('Expected one Studio analytics loader');
+
 function head({ title, description, canonical, type }) {
   return `<!doctype html>
 <html lang="en">
@@ -74,6 +79,8 @@ function head({ title, description, canonical, type }) {
   <meta name="theme-color" content="#020303" />
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
   <script src="/js/appearance.js"></script>
+  <!-- Cloudflare Web Analytics -->
+${analytics[0].slice(analytics[0].indexOf('  <script>'))}
   <link rel="stylesheet" href="/css/theme.css" />
   <link rel="stylesheet" href="/css/appearance.css" />
   <link rel="stylesheet" href="/css/layout.css" />
