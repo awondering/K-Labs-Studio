@@ -26,6 +26,13 @@
   const inviteCountryPicker = inviteCountry && inviteCountryList
     ? window.KLABS_PROFILE?.attachPicker(inviteCountry, inviteCountryList, "")
     : null;
+  const profileDialog = byId("adminProfileDialog");
+  const profileCountry = byId("adminProfileCountry");
+  const profileCountryList = byId("adminProfileCountryList");
+  const profileCountryPicker = profileCountry && profileCountryList
+    ? window.KLABS_PROFILE?.attachPicker(profileCountry, profileCountryList, "")
+    : null;
+  let pendingProfile = null;
 
   function clearInviteCountry() {
     inviteCountryPicker?.set("");
@@ -82,7 +89,9 @@
 
   function hideAdmin() {
     if (actionDialog?.open) actionDialog.close();
+    if (profileDialog?.open) profileDialog.close();
     pendingAction = null;
+    pendingProfile = null;
     state.owner = false;
     state.listRequest++;
     state.loading = false;
@@ -298,6 +307,8 @@
     byId("adminBlockBtn").hidden = protectedOwner || builder.blocked;
     byId("adminUnblockBtn").hidden = protectedOwner || !builder.blocked;
     byId("adminDeleteBtn").hidden = protectedOwner;
+    byId("adminEditProfileBtn").hidden = protectedOwner;
+    byId("adminResendVerificationBtn").hidden = protectedOwner || builder.email_confirmed === true || !!builder.blocked;
   }
 
   function clearSelectedBuilder() {
@@ -315,9 +326,32 @@
     if (row.action === "invite_builder") return ["No account", "Invitation sent"];
     if (row.action === "delete_builder_started") return ["Account exists", "Deletion started"];
     if (row.action === "delete_builder_completed") return ["Deletion started", "Deleted"];
+    if (row.action === "update_profile" || row.action === "resend_verification") return null;
     const before = row.previous_state?.access_state;
     const after = row.new_state?.access_state;
     return before && after ? [statusLabel(before), statusLabel(after)] : null;
+  }
+
+  // Profile corrections and verification resends: show what changed, in the owner's own words.
+  function profileChangeLines(row) {
+    const before = row.previous_state || {};
+    const after = row.new_state || {};
+    const shown = (value) => value ? `“${value}”` : "not provided";
+    const lines = [];
+    if ("full_name" in after) lines.push(`Name: ${shown(before.full_name)} → ${shown(after.full_name)}`);
+    if ("country_code" in after) {
+      lines.push(`Country: ${shown(countryLabel(before.country_code))} → ${shown(countryLabel(after.country_code))}`);
+    }
+    if ("email" in after && row.action === "update_profile") lines.push(`Email: ${before.email || "unknown"} → ${after.email} (unverified)`);
+    if (row.action === "resend_verification" && after.email) lines.push(`Sent to ${after.email}`);
+    if (after.verification) {
+      lines.push(({
+        invitation_sent: "New invitation sent",
+        signup_confirmation_sent: "New verification email sent",
+        not_sent: "Verification email NOT sent"
+      })[after.verification] || "");
+    }
+    return lines.filter(Boolean).join(" · ") || null;
   }
 
   async function loadAudit(builderId) {
@@ -341,9 +375,10 @@
         const actor = document.createElement("small");
         actor.textContent = row.admin_email ? `By ${row.admin_email}` : "Administrator account unavailable";
         const states = auditStateLabels(row);
-        if (states) {
+        const profile = profileChangeLines(row);
+        if (states || profile) {
           const transition = document.createElement("small");
-          transition.textContent = states.join(" → ");
+          transition.textContent = states ? states.join(" → ") : profile;
           item.append(title, transition, reason, actor);
         } else {
           item.append(title, reason, actor);
@@ -518,14 +553,17 @@
       if (!state.owner || state.userId !== requestUserId) return false;
       // Keep the server's delivery outcome and any limitations alongside the confirmed action.
       const detail = data.message?.replace(/^Access saved(?:\.\s*| and recorded in the audit log\.\s*)/i, "") || "";
-      let message = body.action === "retry_access_email" && data.message
+      const serverWorded = ["retry_access_email", "update_profile", "resend_verification"].includes(body.action);
+      let message = serverWorded && data.message
         ? data.message : successMessage === data.message || !detail ? successMessage : `${successMessage} ${detail}`;
       setStatus(statusId, message);
       if (body.action === "invite") {
         await loadBuilders(true, true);
       } else {
         try {
-          await refreshBuilderAfterChange(builder, requestUserId);
+          // A corrected email address is how the refreshed account is found again.
+          await refreshBuilderAfterChange(body.action === "update_profile" && body.email
+            ? { ...builder, email: body.email } : builder, requestUserId);
         } catch (refreshError) {
           message += ` ${refreshError.message}`;
         }
@@ -632,6 +670,7 @@
 
   const billingWarning = "Blocking or deleting a builder does not cancel their Stripe subscription. For a paying customer, resolve the subscription in Stripe first and issue a refund where appropriate.";
   const actions = {
+    resend: "Supabase sends a new verification email (or invitation) to the address shown. The earlier link stops working. Access is unchanged until the builder verifies the address.",
     complimentary: "The builder is emailed if their access changes. Their saved records are retained.",
     trial: "Only the trial expiry changes. This does not convert the trial to a subscription.",
     revoke: "Complimentary access ends. The builder is emailed and their saved records are retained.",
@@ -742,6 +781,9 @@
       if (kind === "trial") body.action = "extend_trial";
       successMessage = kind === "trial" || builder.access_state === "complimentary"
         ? "Access expiry updated successfully." : "Complimentary access granted successfully.";
+    } else if (kind === "resend") {
+      Object.assign(body, { action: "resend_verification" });
+      successMessage = "Verification email resent.";
     } else if (kind === "revoke") {
       Object.assign(body, { action: "revoke_access", expectedRevision: builder.entitlement_revision });
       successMessage = "Complimentary access revoked successfully.";
@@ -781,7 +823,8 @@
   for (const [id, kind] of [
     ["adminGrantComplimentaryBtn", "complimentary"], ["adminExtendTrialBtn", "trial"],
     ["adminRevokeComplimentaryBtn", "revoke"], ["adminBlockBtn", "block"],
-    ["adminUnblockBtn", "unblock"], ["adminDeleteBtn", "delete"]
+    ["adminUnblockBtn", "unblock"], ["adminDeleteBtn", "delete"],
+    ["adminResendVerificationBtn", "resend"]
   ]) {
     byId(id)?.addEventListener("click", (event) => openAction(event.currentTarget, kind));
   }
@@ -795,6 +838,108 @@
     const opener = pendingAction?.button;
     pendingAction = null;
     if (!builderScreen.hidden) (opener?.hidden ? byId("adminBuilderEmail") : opener)?.focus?.({ preventScroll: true });
+  });
+
+  // Edit Profile: owner correction of Full Name, Country and an unverified email address. The server enforces every
+  // rule again (owner only, owner account protected, verified addresses refused, change-in-the-meantime refused).
+  function openProfile() {
+    const builder = state.selected;
+    const button = byId("adminEditProfileBtn");
+    if (!state.owner || !builder || button.hidden || pendingAction || pendingProfile) return;
+    const verified = builder.email_confirmed === true;
+    pendingProfile = {
+      builder,
+      busy: false,
+      expected: { email: builder.email || "", fullName: builder.full_name || "", countryCode: builder.country_code || "" }
+    };
+    setText("adminProfileTarget", builder.email || "Email unavailable");
+    byId("adminProfileName").value = builder.full_name || "";
+    profileCountryPicker?.set(builder.country_code || "");
+    profileCountryPicker?.close();
+    const email = byId("adminProfileEmail");
+    email.value = builder.email || "";
+    email.readOnly = verified;
+    email.setAttribute("aria-describedby", "adminProfileEmailNote");
+    setText("adminProfileEmailNote", verified
+      ? "This address is verified, so it cannot be changed here."
+      : "Unverified address. If you correct it, Supabase sends a new verification email to the new address and the earlier link stops working. The account stays unverified until the builder follows the new link.");
+    byId("adminProfileReason").value = "";
+    setStatus("adminProfileFeedback", "");
+    byId("adminProfileSave").disabled = false;
+    byId("adminProfileCancel").disabled = false;
+    profileDialog.showModal();
+    byId("adminProfileName").focus();
+  }
+
+  async function saveProfile(event) {
+    event.preventDefault();
+    const pending = pendingProfile;
+    const save = byId("adminProfileSave");
+    if (!pending || pending.busy || save.disabled || !state.owner) return;
+    if (state.selected !== pending.builder) {
+      setStatus("adminProfileFeedback", "The account changed. Close this dialog and try again.");
+      return;
+    }
+    const fullName = byId("adminProfileName").value.trim().replace(/\s+/g, " ");
+    if (fullName && (fullName.length < 2 || !/\p{L}/u.test(fullName))) {
+      setStatus("adminProfileFeedback", "Enter a full name of 2 to 120 characters, or leave it blank.");
+      byId("adminProfileName").focus();
+      return;
+    }
+    const countryCode = profileCountryPicker?.value || "";
+    if (profileCountry.value.trim() && !countryCode) {
+      setStatus("adminProfileFeedback", "Choose a country from the list, or leave it blank.");
+      profileCountry.focus();
+      return;
+    }
+    const emailInput = byId("adminProfileEmail");
+    const email = emailInput.value.trim().toLowerCase();
+    const emailChanged = !emailInput.readOnly && email !== String(pending.expected.email).toLowerCase();
+    if (emailChanged && !emailInput.checkValidity()) {
+      setStatus("adminProfileFeedback", "Enter a valid email address.");
+      emailInput.focus();
+      return;
+    }
+    if (fullName === pending.expected.fullName && countryCode === pending.expected.countryCode && !emailChanged) {
+      setStatus("adminProfileFeedback", "No changes to save.");
+      return;
+    }
+    const reason = byId("adminProfileReason").value.trim();
+    const body = {
+      action: "update_profile",
+      targetUserId: pending.builder.builder_user_id,
+      fullName,
+      countryCode,
+      expected: pending.expected,
+      reason
+    };
+    if (emailChanged) body.email = email;
+    const requestUserId = state.userId;
+    pending.busy = true;
+    byId("adminProfileCancel").disabled = true;
+    let saved;
+    try {
+      saved = await performOwnerAction(save, body, "Profile saved.", "adminProfileFeedback");
+    } finally {
+      if (pendingProfile === pending) {
+        pending.busy = false;
+        byId("adminProfileCancel").disabled = false;
+        if (saved && state.owner && state.userId === requestUserId) {
+          setStatus("adminChangeStatus", byId("adminProfileFeedback").textContent);
+          if (profileDialog.open) profileDialog.close();
+        }
+      }
+    }
+  }
+
+  byId("adminEditProfileBtn")?.addEventListener("click", openProfile);
+  byId("adminProfileForm")?.addEventListener("submit", saveProfile);
+  byId("adminProfileCancel")?.addEventListener("click", () => { if (!pendingProfile?.busy) profileDialog.close(); });
+  profileDialog?.addEventListener("cancel", (event) => { if (pendingProfile?.busy) event.preventDefault(); });
+  profileDialog?.addEventListener("close", () => {
+    pendingProfile = null;
+    profileCountryPicker?.close();
+    if (!builderScreen.hidden) byId("adminEditProfileBtn")?.focus?.({ preventScroll: true });
   });
 
   window.KLABS_ADMIN_ACCESS = {

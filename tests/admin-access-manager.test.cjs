@@ -398,6 +398,8 @@ test('paid, grandfathered and owner accounts hide complimentary changes while bl
   assert.equal(owner.document.getElementById('adminBlockBtn').hidden,true);
   assert.equal(owner.document.getElementById('adminUnblockBtn').hidden,true);
   assert.equal(owner.document.getElementById('adminDeleteBtn').hidden,true);
+  assert.equal(owner.document.getElementById('adminEditProfileBtn').hidden,true);
+  assert.equal(owner.document.getElementById('adminResendVerificationBtn').hidden,true);
 });
 
 test('all-account migration authorizes owner RPCs and permits entitlement changes across paid and grandfathered states',()=>{
@@ -762,7 +764,7 @@ test('a confirmed invitation clears and collapses the inline form after refreshi
 test('history controls share the account action group and toggle their panels below it', async () => {
   const group = html.match(/<div class="admin-action-buttons">([\s\S]*?)<\/div>/)[1];
   const buttons = [...group.matchAll(/<button[^>]*class="([^"]+)"/g)];
-  assert.equal(buttons.length, 8);
+  assert.equal(buttons.length, 10); // Edit Profile and Resend Verification joined the group.
   assert.ok(buttons.every(([, className]) => className === 'ghost-action'));
   const h = adminHarness(true);
   const get = id => h.document.getElementById(id);
