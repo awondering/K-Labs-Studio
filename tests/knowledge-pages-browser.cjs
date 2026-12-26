@@ -52,17 +52,22 @@ function serve(dir) {
   return new Promise((r) => server.listen(0, '127.0.0.1', () => r(server)));
 }
 
+// Same-site paths are fetched from the test server; other sites and in-page anchors are not (no network in tests).
+const internal = (l) => l.startsWith('/') && !l.startsWith('//');
+
 async function measure(p, mobile) {
   return p.evaluate((mobile) => {
-    const targets = [...document.querySelectorAll('a')].filter((e) => e.offsetParent && !e.closest('.knowledge-public__studio'));
+    // WCAG 2.5.8 exempts links inside a sentence or block of text; every other link must give a 44 px target.
+    const inText = (e) => getComputedStyle(e).display === 'inline' && !!e.closest('p, li, td, figcaption') && !e.matches('.knowledge-public__link, .knowledge-figure__full');
+    const targets = [...document.querySelectorAll('a')].filter((e) => e.offsetParent && !e.closest('.knowledge-public__studio') && !inText(e));
     const small = targets.map((e) => ({ t: e.textContent.trim().slice(0, 30), h: Math.round(e.getBoundingClientRect().height) })).filter((x) => mobile && x.h < 44);
     const body = getComputedStyle(document.body);
-    const para = document.querySelector('.knowledge-article__section p, .knowledge-article li, .knowledge-public__intro p');
+    const para = document.querySelector('.knowledge-article__section p, .knowledge-article li, .knowledge-public__intro p, .knowledge-glossary__entry');
     return {
       overflow: document.scrollingElement.scrollWidth - window.innerWidth,
       small,
       themed: body.backgroundImage.includes('gradient') && body.color !== 'rgb(0, 0, 0)',
-      fontSize: parseFloat(getComputedStyle(para).fontSize),
+      fontSize: para ? parseFloat(getComputedStyle(para).fontSize) : 0,
       h1: document.querySelector('h1')?.textContent,
       links: [...document.querySelectorAll('a[href], link[href], img[src]')].map((e) => e.getAttribute('href') || e.getAttribute('src')),
     };
@@ -85,7 +90,7 @@ async function run(browser, base, { tag, width, mobile }) {
   let m = await measure(p, mobile);
   const landing = await p.evaluate(() => ({
     searchShown: !!document.querySelector('[data-knowledge-public-search]').offsetParent,
-    topics: [...document.querySelectorAll('[aria-labelledby="knowledge-topics"] a')].map((e) => e.getAttribute('href')),
+    topics: [...document.querySelectorAll('#knowledge-topics + .knowledge-list a')].map((e) => e.getAttribute('href')),
     latest: [...document.querySelectorAll('[aria-labelledby="knowledge-latest"] a')].map((e) => e.getAttribute('href')),
     titleWeight: getComputedStyle(document.querySelector('.knowledge-row__title')).fontWeight,
   }));
@@ -123,7 +128,7 @@ async function run(browser, base, { tag, width, mobile }) {
     (await measure(p, mobile)).links.forEach((l) => all.add(l.replace('https://studio.klabs.co.nz', '')));
   }
   const status = [];
-  for (const l of all) status.push([l, (await p.request.get(base + l)).status()]);
+  for (const l of [...all].filter(internal)) status.push([l, (await p.request.get(base + l)).status()]);
   ck(tag, `all ${all.size} internal links and assets answer 200`, status.every(([, s]) => s === 200), status.filter(([, s]) => s !== 200));
   ck(tag, 'no failed requests (no JS)', bad.length === 0, bad);
   await context.close();
@@ -137,7 +142,8 @@ async function run(browser, base, { tag, width, mobile }) {
   await p.goto(`${base}/knowledge/`);
   await p.waitForSelector('[data-knowledge-public-search]:not([hidden]) input');
   const field = await p.$eval('[data-knowledge-public-search] input', (e) => ({ font: parseFloat(getComputedStyle(e).fontSize), h: e.getBoundingClientRect().height, top: e.getBoundingClientRect().top }));
-  ck(tag, 'search (JS): field shown near the top, 16 px text (no iPhone zoom), >= 44 px tall', field.font >= 16 && field.h >= 44 && field.top < 300, field);
+  // The flagship guide sits above the search; the field must still be on the first screen.
+  ck(tag, 'search (JS): field on the first screen, 16 px text (no iPhone zoom), >= 44 px tall', field.font >= 16 && field.h >= 44 && field.top < 900 * 0.6, field);
   await p.fill('[data-knowledge-public-search] input', 'crosswrap');
   const found = await p.evaluate(() => ({
     status: document.querySelector('[data-knowledge-public-status]').textContent,
@@ -191,7 +197,11 @@ async function runReal(browser, base, { tag, width, mobile }) {
       draft: !!document.querySelector('.knowledge-status, .knowledge-article__draft'),
     }));
     const every = a.sections.every((s) => text.toUpperCase().includes(s.heading.toUpperCase()) && s.blocks.every((b) => {
-      const values = b.type === 'table' ? [b.caption, ...b.columns, ...b.rows.flat()] : b.items || [b.text];
+      const values = b.type === 'table' ? [b.caption, ...b.columns, ...b.rows.flat()]
+        : b.type === 'figure' ? [b.caption]
+        : b.type === 'glossary' ? b.items.map((i) => i.term)
+        : b.type === 'glossary-index' ? []
+        : b.items || [b.text];
       return values.every((t) => text.includes(t));
     }));
     if (a.id === 'fuji-mc-guides') {
@@ -201,22 +211,47 @@ async function runReal(browser, base, { tag, width, mobile }) {
       }));
       ck(tag, 'MC comparison tables fit or scroll independently', tables.length === 3 && tables.every(Boolean) && m.overflow <= 0, tables);
     }
+    const blocks = a.sections.flatMap((s) => s.blocks);
+    if (blocks.some((b) => b.type === 'figure')) {
+      const figs = await p.$$eval('.knowledge-figure', (f) => f.map((x) => {
+        const img = x.querySelector('img'); const full = x.querySelector('.knowledge-figure__full');
+        return { loaded: img.complete && img.naturalWidth > 0, alt: img.alt.length, full: full && full.getAttribute('href'), fullH: full && full.getBoundingClientRect().height, fits: img.getBoundingClientRect().right <= window.innerWidth };
+      }));
+      const fullOk = [];
+      for (const f of figs) fullOk.push((await p.request.get(base + f.full)).status() === 200);
+      ck(tag, `REAL ${a.id}: diagrams load, have alt text, fit the screen and open full size`, figs.length === blocks.filter((b) => b.type === 'figure').length
+        && figs.every((f) => f.loaded && f.alt > 40 && f.fits && (!mobile || f.fullH >= 44)) && fullOk.every(Boolean), figs);
+    }
+    if (blocks.some((b) => b.type === 'table' && b.layout === 'stack')) {
+      const stacks = await p.$$eval('.knowledge-table--stack', (s) => s.map((r) => {
+        const td = r.querySelector('tbody td');
+        return { inside: r.scrollWidth <= r.clientWidth + 1, label: getComputedStyle(td, '::before').content, head: r.querySelector('thead').getBoundingClientRect().height };
+      }));
+      ck(tag, `REAL ${a.id}: key tables ${width <= 640 ? 'stack into labelled cards with no sideways scroll' : 'show as a table'}`, stacks.length > 0 && stacks.every((s) => width <= 640
+        ? s.inside && s.label !== 'none' && s.label !== '' && s.head <= 1
+        : s.label === 'none' || s.label === 'normal' || s.label === ''), stacks);
+    }
     ck(tag, `REAL ${a.id} (no JS): title, summary and every section, step and example readable`, m.h1 === a.title && text.includes(a.summary) && every, { h1: m.h1 });
     ck(tag, 'REAL: canonical, indexable, unique title and description, no draft label', meta.canonical === `https://studio.klabs.co.nz${url}` && meta.robots === 'index, follow'
       && meta.title === (a.seoTitle || `${a.title} | K-Labs Studio`) && meta.description === (a.metaDescription || a.summary) && !meta.draft, meta);
     ck(tag, `REAL: Studio styles, reading text >= 15 px, ${mobile ? '44 px touch targets, ' : ''}no sideways scroll`, m.themed && m.fontSize >= 15 && !m.small.length && m.overflow <= 0, m);
     await shot(p, `article-${a.id}`);
     const status = [];
-    for (const u of [url, '/knowledge/', `/knowledge/category/${a.category}/`, '/sitemap.xml']) {
+    const topicUrl = a.category === 'glossary' ? null : `/knowledge/category/${a.category}/`; // the glossary has no topic page
+    for (const u of [url, '/knowledge/', topicUrl, '/sitemap.xml'].filter(Boolean)) {
       await p.goto(base + u);
-      if (u.endsWith('/')) for (const l of (await measure(p, mobile)).links) status.push([l, (await p.request.get(base + l.replace('https://studio.klabs.co.nz', ''))).status()]);
+      if (u.endsWith('/')) for (const l of (await measure(p, mobile)).links.map((x) => x.replace('https://studio.klabs.co.nz', '')).filter(internal)) status.push([l, (await p.request.get(base + l)).status()]);
     }
     const sitemap = await (await p.request.get(`${base}/sitemap.xml`)).text();
     ck(tag, `REAL: every link on the article, landing and topic page answers 200 (${status.length} checked); in the sitemap`,
       status.every(([, s]) => s === 200) && sitemap.includes(`<loc>https://studio.klabs.co.nz${url}</loc>`) && bad.length === 0, { bad: status.filter(([, s]) => s !== 200), failed: bad });
-    await p.goto(`${base}/knowledge/category/${a.category}/`);
-    ck(tag, 'REAL: listed on its topic page and the landing page (no JS)', (await p.$$eval('.knowledge-list a', (r) => r.map((e) => e.getAttribute('href')))).includes(url)
-      && await (async () => { await p.goto(`${base}/knowledge/`); return (await p.$$eval('a', (r) => r.map((e) => e.getAttribute('href')))).includes(url); })());
+    if (topicUrl) await p.goto(base + topicUrl);
+    // The landing lists topics and the latest articles only, so every article is two clicks away: landing -> topic -> article.
+    const glossary = a.category === 'glossary';
+    ck(tag, 'REAL: reachable without JS: listed on its topic page, and the landing links that topic', glossary
+      ? await (async () => { await p.goto(`${base}/knowledge/`); return (await p.$$eval('a', (r) => r.map((e) => e.getAttribute('href')))).includes(url); })()
+      : (await p.$$eval('.knowledge-list a', (r) => r.map((e) => e.getAttribute('href')))).includes(url)
+        && await (async () => { await p.goto(`${base}/knowledge/`); return (await p.$$eval('a', (r) => r.map((e) => e.getAttribute('href')))).includes(`/knowledge/category/${a.category}/`); })(), { url });
     await context.close();
 
     context = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: mobile ? 3 : 1, isMobile: mobile, hasTouch: mobile });
@@ -226,7 +261,8 @@ async function runReal(browser, base, { tag, width, mobile }) {
     await p.goto(`${base}/knowledge/`);
     await p.waitForSelector('[data-knowledge-public-search]:not([hidden]) input');
     const found = [];
-    for (const q of [...(a.aliases || []).slice(0, 2), a.tags[0]]) {
+    // Articles without tags (the glossary) are found by their title instead.
+    for (const q of [...(a.aliases || []).slice(0, 2), (a.tags || [])[0] || a.title]) {
       await p.fill('[data-knowledge-public-search] input', q);
       found.push([q, await p.$$eval('[data-knowledge-public-results] a', (r) => r.map((e) => e.getAttribute('href')))]);
     }

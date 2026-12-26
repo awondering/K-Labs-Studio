@@ -63,7 +63,21 @@ const shell = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 const analytics = shell.match(/  <!-- Cloudflare Web Analytics:[\s\S]*?<!-- End Cloudflare Web Analytics -->/g);
 if (!analytics || analytics.length !== 1) throw new Error('Expected one Studio analytics loader');
 
-function head({ title, description, canonical, type }) {
+// Social preview image (pattern P3). Social platforms do not render SVG, so every diagram has a 1200 × 630 PNG card at
+// /assets/knowledge/social/<diagram name>.png. A page uses the card of its first figure, or the Knowledge Base default.
+const SOCIAL_DIR = '/assets/knowledge/social/';
+const DEFAULT_SOCIAL = { src: `${SOCIAL_DIR}knowledge-base.png`, alt: 'K-Labs Studio Rod Building Knowledge Base' };
+function socialImage(article) {
+  const blocks = (article && article.sections || []).flatMap((s) => s.blocks || []);
+  const fig = blocks.find((b) => b.type === 'figure');
+  if (!fig) return DEFAULT_SOCIAL;
+  if (!FIGURE_SRC.test(fig.src || '')) throw new Error(`${article.id}: figure source must be a K-Labs diagram under /assets/knowledge/: ${fig.src}`);
+  const src = `${SOCIAL_DIR}${path.basename(fig.src, '.svg')}.png`;
+  if (!fs.existsSync(path.join(__dirname, '..', src))) throw new Error(`${article.id}: missing social card ${src}`);
+  return { src, alt: fig.alt };
+}
+
+function head({ title, description, canonical, type, image = DEFAULT_SOCIAL }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -78,6 +92,11 @@ function head({ title, description, canonical, type }) {
   <meta property="og:title" content="${escapeHtml(title)}" />
   <meta property="og:description" content="${escapeHtml(description)}" />
   <meta property="og:url" content="${SITE}${canonical}" />
+  <meta property="og:image" content="${SITE}${image.src}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="${escapeHtml(image.alt)}" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#020303" />
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
   <script src="/js/appearance.js"></script>
@@ -133,11 +152,13 @@ function block(b, articleId, articleParagraph) {
   }
   if (b.type === 'subheading') return `        <h3 class="knowledge-article__subheading">${escapeHtml(b.text)}</h3>`;
   if (b.type === 'table') {
+    if (b.layout !== undefined && b.layout !== 'stack') throw new Error(`Unknown table layout: ${b.layout}`);
     const caption = escapeHtml(b.caption);
     const headers = b.columns.map((c) => `<th scope="col">${escapeHtml(c)}</th>`).join('');
     const rows = b.rows.map(([label, ...cells]) =>
-      `              <tr><th scope="row">${escapeHtml(label)}</th>${cells.map((c) => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`);
-    return `        <div class="knowledge-table" role="region" aria-label="${caption}" tabindex="0">
+      `              <tr><th scope="row">${escapeHtml(label)}</th>${cells.map((c, i) => `<td data-label="${escapeHtml(b.columns[i + 1])}">${escapeHtml(c)}</td>`).join('')}</tr>`);
+    const tableClass = b.layout === 'stack' ? 'knowledge-table knowledge-table--stack' : 'knowledge-table';
+    return `        <div class="${tableClass}" role="region" aria-label="${caption}" tabindex="0">
           <table>
             <caption>${caption}</caption>
             <thead><tr>${headers}</tr></thead>
@@ -151,7 +172,7 @@ ${rows.join('\n')}
     if (!FIGURE_SRC.test(b.src || '')) throw new Error(`${articleId}: figure source must be a K-Labs diagram under /assets/knowledge/: ${b.src}`);
     return `        <figure class="knowledge-figure">
           <img src="${escapeHtml(b.src)}" alt="${escapeHtml(b.alt)}" width="${Number(b.width) || 720}" height="${Number(b.height) || 360}" loading="lazy" decoding="async" />
-          <figcaption>${escapeHtml(b.caption)}</figcaption>
+          <figcaption>${escapeHtml(b.caption)} <a class="knowledge-figure__full" href="${escapeHtml(b.src)}">Open full size</a></figcaption>
         </figure>`;
   }
   if (b.type === 'caution') return `        <p class="knowledge-article__caution"><strong>Caution. </strong>${escapeHtml(b.text)}</p>`;
@@ -169,10 +190,11 @@ function articlePage(article, all, { CATEGORIES, readMinutes, articleParagraph }
   const related = (article.related || []).map((id) => all.find((a) => a.id === id)).filter(Boolean);
   const description = article.metaDescription || article.summary;
   const title = article.seoTitle || `${article.title} | K-Labs Studio`;
+  const image = socialImage(article);
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'Article', headline: article.title, description, dateModified: article.updated,
+      { '@type': 'Article', headline: article.title, description, image: `${SITE}${image.src}`, dateModified: article.updated,
         ...(article.published ? { datePublished: article.published } : {}),
         articleSection: category.title, mainEntityOfPage: `${SITE}${articleUrl(article)}`,
         author: { '@type': 'Organization', name: 'K-Labs', url: 'https://klabs.co.nz/' }, publisher: { '@type': 'Organization', name: 'K-Labs', url: 'https://klabs.co.nz/' } },
@@ -181,7 +203,7 @@ function articlePage(article, all, { CATEGORIES, readMinutes, articleParagraph }
         : [['Knowledge Base', SECTION], [category.title, categoryUrl(category)], [article.title, articleUrl(article)]]),
     ],
   };
-  return `${head({ title, description, canonical: articleUrl(article), type: 'article' })}
+  return `${head({ title, description, canonical: articleUrl(article), type: 'article', image })}
 ${jsonLd(ld)}
 </head>
 <body class="knowledge-public">
@@ -292,7 +314,7 @@ ${latest.map((a) => articleRow(a, CATEGORIES, readMinutes)).join('\n')}
       <p>Kevin is the rod builder behind K-Labs in New Zealand and the creator of K-Labs Studio.</p>
       <p>The Knowledge Base combines practical workshop experience with established rod-building techniques and manufacturer reference material. Studio was developed to simplify the planning, calculations and everyday tasks involved in building custom fishing rods.</p>
       <p>K-Labs publishes these guides, with drafting and editing assistance from AI. Worked examples are illustrative unless identified as an actual build. Check manufacturer guidance and the physical rod before relying on a calculated layout.</p>
-      <p><a href="https://klabs.co.nz/">See the rods at K-Labs</a>.</p>
+      <p><a class="knowledge-public__link" href="https://klabs.co.nz/">See the rods at K-Labs</a></p>
     </section>
 ${footer}
   </main>
@@ -374,7 +396,7 @@ function write(root, files) {
   }
 }
 
-module.exports = { FIGURE_SRC, SITE, SECTION, MANIFEST, generate, write, escapeHtml, humanDate, DEMO_LINKS, WORKSHOP_DEMO_CHAPTERS, demoUrl };
+module.exports = { FIGURE_SRC, SOCIAL_DIR, DEFAULT_SOCIAL, socialImage, SITE, SECTION, MANIFEST, generate, write, escapeHtml, humanDate, DEMO_LINKS, WORKSHOP_DEMO_CHAPTERS, demoUrl };
 
 if (require.main === module) {
   const root = path.join(__dirname, '..');

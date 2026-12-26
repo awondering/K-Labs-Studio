@@ -455,10 +455,50 @@ test('diagrams: K-Labs SVG figures render with alt text and caption, exist on di
     assert.ok(b.alt && b.alt.length > 40 && b.caption, `${a.id}: figure has descriptive alt text and a caption`);
     const html = files[`knowledge/${a.id}/index.html`];
     assert.ok(html.includes(`<img src="${b.src}" alt="${gen.escapeHtml(b.alt)}"`), a.id);
-    assert.ok(html.includes(`<figcaption>${gen.escapeHtml(b.caption)}</figcaption>`), a.id);
+    assert.ok(html.includes(`<figcaption>${gen.escapeHtml(b.caption)} <a class="knowledge-figure__full" href="${b.src}">Open full size</a></figcaption>`), a.id);
     const svg = fs.readFileSync(path.join(__dirname, '..', b.src), 'utf8');
     assert.doesNotMatch(svg, /<script|on[a-z]+=|href="(?!#)/i, `${b.src} is a static drawing`);
   }
   const bad = { ...figures[0][0], sections: [{ heading: 'Bad', blocks: [{ type: 'figure', src: 'https://example.com/x.svg', alt: 'x', caption: 'x' }] }] };
   assert.throws(() => gen.generate({ ...kb, ARTICLES: [...kb.ARTICLES.filter((x) => x.id !== bad.id), bad] }, { includeGuide: false }), /figure source/);
 });
+
+const pngSize = (file) => { const b = fs.readFileSync(file); assert.equal(b.toString('ascii', 1, 4), 'PNG', `${file} is a PNG`); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
+
+test('social previews: every public page names a 1200 × 630 PNG card that exists; pages with a diagram use its card', () => {
+  const files = gen.generate(kb);
+  const pages = Object.entries(files).filter(([f]) => f.endsWith('.html'));
+  assert.ok(pages.length > 100);
+  for (const [f, html] of pages) {
+    const og = meta(html, /property="og:image" content="([^"]+)"/);
+    assert.ok(og && og.startsWith(`${gen.SITE}${gen.SOCIAL_DIR}`), `${f}: og:image`);
+    assert.deepEqual(pngSize(path.join(root, og.slice(gen.SITE.length))), [1200, 630], `${f}: card size`);
+    assert.ok(meta(html, /property="og:image:alt" content="([^"]+)"/), `${f}: og:image:alt`);
+    assert.match(html, /name="twitter:card" content="summary_large_image"/, f);
+    const ld = html.match(/"@type":"Article"[^]*?"image":"([^"]+)"/);
+    if (/"@type":"Article"/.test(html)) assert.equal(ld && ld[1], og, `${f}: Article image matches og:image`);
+  }
+  for (const a of kb.ARTICLES.filter((x) => x.status === 'verified')) {
+    const fig = a.sections.flatMap((s) => s.blocks).find((b) => b.type === 'figure');
+    if (!fig) continue;
+    const html = files[`knowledge/${a.id}/index.html`];
+    assert.ok(html.includes(`content="${gen.SITE}${gen.SOCIAL_DIR}${path.basename(fig.src, '.svg')}.png"`), `${a.id} uses its diagram card`);
+  }
+  const missing = { ...kb.ARTICLES[0], sections: [{ heading: 'X', blocks: [{ type: 'figure', src: '/assets/knowledge/no-card-yet.svg', alt: 'x'.repeat(50), caption: 'x' }] }] };
+  assert.throws(() => gen.socialImage(missing), /missing social card/);
+});
+
+test('mobile tables: a stacked table labels every data cell with its column; unknown layouts are refused', () => {
+  const stacked = kb.ARTICLES.flatMap((a) => a.sections.flatMap((s) => s.blocks.filter((b) => b.type === 'table' && b.layout === 'stack').map((b) => [a, b])));
+  assert.ok(stacked.length >= 2, 'the exemplar key tables stack on phones');
+  const files = gen.generate(kb, { includeGuide: false });
+  for (const [a, b] of stacked) {
+    const html = files[`knowledge/${a.id}/index.html`];
+    assert.ok(html.includes(`class="knowledge-table knowledge-table--stack" role="region" aria-label="${gen.escapeHtml(b.caption)}"`), a.id);
+    for (const c of b.columns.slice(1)) assert.ok(html.includes(`<td data-label="${gen.escapeHtml(c)}">`), `${a.id}: ${c}`);
+  }
+  assert.match(read('css/knowledge.css'), /@media \(max-width:40rem\)\{[^]*\.knowledge-table--stack td::before\{content:attr\(data-label\)/);
+  const bad = { ...stacked[0][0], sections: [{ heading: 'Bad', blocks: [{ type: 'table', caption: 'x', columns: ['a', 'b'], rows: [['1', '2']], layout: 'grid' }] }] };
+  assert.throws(() => gen.generate({ ...kb, ARTICLES: [...kb.ARTICLES.filter((x) => x.id !== bad.id), bad] }, { includeGuide: false }), /Unknown table layout/);
+});
+

@@ -2635,9 +2635,9 @@
       "published": "2026-11-28",
       "updated": "2026-12-27",
       "title": "How to avoid bubbles in rod thread finish",
-      "seoTitle": "How to Avoid Bubbles in Rod Thread Finish | K-Labs",
+      "seoTitle": "How to Avoid Bubbles in Rod Thread Finish | K-Labs Studio",
       "summary": "Warm the finish, measure exactly, stir slowly, pour onto foil and work a thin first coat into the thread and guide feet. Clear stragglers as your maker allows.",
-      "metaDescription": "Prevent bubbles in rod wrap finish: warm and measure accurately, mix slowly, pour onto foil, seal the wrap thinly and fill the guide foot. How to clear the few that remain.",
+      "metaDescription": "Prevent bubbles in rod wrap finish: warm and measure accurately, mix slowly, pour onto foil and seal the wrap thinly. How to clear the few that remain.",
       "aliases": [
         "How do I avoid bubbles in thread finish?",
         "avoid bubbles in thread finish",
@@ -2664,7 +2664,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Most bubbles are air stirred into the mix or trapped in the thread and under the guide feet. Warm the bottles until they are no longer cool, measure exactly, stir slowly with a smooth, round stirrer, pour the mix onto foil, and work a thin first coat into the thread and the gap under each foot. If a few bubbles still rise, Flex Coat and Mud Hole describe popping them with a brief pass of gentle heat under the turning rod. The flame must never touch the finish."
+              "text": "Bubbles are far easier to prevent than to remove. Nearly all of them start in one of two places, the mixing cup or the air trapped in the wrap, and both are controlled before the finish ever goes on the rod. Heat can clear the last few, but only within limits, and only where your finish maker allows it."
             },
             {
               "type": "p",
@@ -2683,7 +2683,7 @@
               "type": "steps",
               "items": [
                 "Warm both bottles until they are no longer cool to the touch. Flex Coat aims for about 80 °F (27 °C) before measuring, and warns that above 100 °F (38 °C) the reaction runs too fast.",
-                "Measure exactly. Flex Coat is mixed in equal parts; follow the ratio for your product. Flex Coat measures no less than 2 cc of each part with syringes, or 5 cc with graduated cups, and uses silicone-free syringes.",
+                "Measure exactly. Flex Coat is mixed in equal parts; follow the ratio for your product. Flex Coat’s Measuring and Mixing guide measures no less than 2 cc of each part with syringes, or 5 cc with graduated cups (its tips page asks for at least 10 cc in a cup), and uses silicone-free syringes.",
                 "Stir slowly and thoroughly with a smooth, round, non-porous stirrer until the mix is crystal clear. Do not use wooden sticks or paper cups.",
                 "Pour the mix onto a plate covered with aluminium foil. Flex Coat says this releases bubbles and extends the pot life."
               ]
@@ -2712,7 +2712,7 @@
             },
             {
               "type": "p",
-              "text": "Mud Hole’s article on heat and thread finish sets the limits. One pass of a second or two is enough. The finish should never become hot to the touch, smoke, or suddenly turn very thin, and once it starts to thicken it is best left alone. It advises against Bic-style lighters, which can leave soot, and against heat guns, which stir up dust. It calls propane torches too aggressive, especially for new builders, although an older Flex Coat tip mentions one. Follow your own finish maker’s instructions on whether heat is permitted."
+              "text": "Mud Hole’s article on heat and thread finish sets the limits. One pass of a second or two is enough. The finish should never become hot to the touch, smoke, or suddenly turn very thin, and once it starts to thicken it is best left alone. It recommends avoiding standard Bic-style lighters, which can produce soot and smoke, and warns that the moving air from a heat gun can stir up dust. It calls propane torches probably the least forgiving option, something new builders need to work up to, although an older Flex Coat tip names one. Follow your own finish maker’s instructions on whether heat is permitted."
             },
             {
               "type": "caution",
@@ -2816,9 +2816,9 @@
       "published": "2026-11-28",
       "updated": "2026-12-27",
       "title": "Fixing uneven wrap finish: sags, ridges, low spots, fisheyes",
-      "seoTitle": "Uneven Rod Wrap Finish: Causes and Fixes | K-Labs",
-      "summary": "Read the shape: a sag is too much finish, a ridge a thread end, a low spot too little, a fisheye contamination. Level, clean and recoat thinly.",
-      "metaDescription": "Sag, ridge, low spot, fisheye, tacky or cloudy finish on guide wraps: identify the fault by its shape, fix it wet or after cure, and stop it happening again.",
+      "seoTitle": "Uneven Rod Wrap Finish: Causes and Fixes | K-Labs Studio",
+      "summary": "Read the shape: a football or sag is too much finish, a ridge a thread end, a low spot too little, a fisheye contamination. Level, clean and recoat thinly.",
+      "metaDescription": "Sag, ridge, low spot, fisheye, tacky or cloudy finish on guide wraps: identify the fault by its shape, then fix it wet or after cure.",
       "aliases": [
         "How do I troubleshoot an uneven guide-wrap finish?",
         "troubleshoot an uneven guide-wrap finish",
@@ -2848,12 +2848,12 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Identify the fault by its shape and when it appeared, then fix it to suit. A sag or “football” means too much finish or the rod stopped turning too soon. A ridge is a thread end or fibre under the coat. A low spot means too little finish, and a fisheye means contamination. Most cured faults are fixed by levelling the high spot, cleaning and applying a thin fresh coat. A finish that never hardens is a mixing problem: ask the maker before coating over it."
+              "text": "Two observations narrow almost any finish fault to its cause: the shape of the surface, and when the fault appeared. Shape tells you whether you are dealing with too much finish, too little, something under the coat or something on the surface. Timing tells you whether to look at the mix, the application or the cure. Most cured faults can be levelled and recoated; a finish that never hardens is the exception, and needs the maker’s advice first."
             },
             {
               "type": "figure",
               "src": "/assets/knowledge/finish-fault-profiles.svg",
-              "alt": "Five side profiles of a finished guide wrap: an even coat with feathered edges, a heavy football-shaped sag, a ridge over a thread end, a thin low spot with thread texture showing, and a fisheye crater where finish has pulled back.",
+              "alt": "Five side profiles of a finished guide wrap: an even coat with feathered edges, a heavy football-shaped build-up, a ridge over a thread end, a thin low spot with thread texture showing, and a fisheye crater where finish has pulled back.",
               "caption": "Five common profiles, seen side-on through one wrap. Sight along the wrap under a single light to see which one you have.",
               "width": 720,
               "height": 430
@@ -2878,10 +2878,16 @@
               ],
               "rows": [
                 [
-                  "Sag or “football”",
-                  "Too much finish in one coat, or rotation stopped before it set",
-                  "Keep the rod turning; lift excess with a clean brush",
+                  "Football (heavy build-up)",
+                  "Too much finish in one coat",
+                  "Keep turning; lift excess with a clean brush",
                   "Level the bulge, then apply a thin coat"
+                ],
+                [
+                  "Sag to one side",
+                  "Rotation stopped before the finish set",
+                  "Resume turning straight away",
+                  "Level the low side’s ridge, then recoat thinly"
                 ],
                 [
                   "Ridge or bump",
@@ -2898,7 +2904,7 @@
                 [
                   "Fisheye or crater",
                   "Silicone or other contamination",
-                  "Stop brushing; it spreads contamination",
+                  "Little to gain; fix once cured",
                   "Abrade lightly, clean, recoat with clean tools"
                 ],
                 [
@@ -2931,11 +2937,12 @@
                   "Stop heating once it thickens",
                   "Level and recoat"
                 ]
-              ]
+              ],
+              "layout": "stack"
             },
             {
               "type": "p",
-              "text": "The causes come from Flex Coat’s rod wrapping finish tips and WEST SYSTEM’s epoxy problem solver, with the sag and reheating faults from Mud Hole’s article on heat and thread finish. WEST SYSTEM writes about epoxy generally, not rod finish, so treat its advice as background."
+              "text": "The causes come from Flex Coat’s rod wrapping finish tips and WEST SYSTEM’s epoxy problem solver, with the football, sag and reheating faults from Mud Hole’s article on heat and thread finish. WEST SYSTEM writes about epoxy generally, not rod finish, so treat its advice as background."
             }
           ]
         },
@@ -5656,9 +5663,9 @@
       "published": "2026-11-28",
       "updated": "2026-12-27",
       "title": "Essential tools for your first rod build, and what can wait",
-      "seoTitle": "Rod Building Tools for Beginners: What You Need | K-Labs",
+      "seoTitle": "Rod Building Tools for Beginners | K-Labs Studio",
       "summary": "A hand wrapper with thread tension, rule and caliper, blade, burnisher, hand reamer, epoxy, finish with clean mixing tools, and a way to keep the rod turning.",
-      "metaDescription": "The tools a first fishing rod build actually needs: blank supports and thread tension, measuring, cutting, gluing, finish mixing and a way to keep the rod turning.",
+      "metaDescription": "The tools a first fishing rod build needs: blank supports and thread tension, measuring, cutting, gluing, finish mixing and a way to keep the rod turning.",
       "aliases": [
         "What tools are essential for a beginner rod builder?",
         "what tools are essential for a beginner fishing rod builder",
@@ -5685,7 +5692,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "For a first build you need a way to support the blank with controlled thread tension (a hand wrapper), a rule and caliper, a sharp blade, a burnisher, a hand reamer for the grip, two-part rod-building epoxy and tip-top adhesive, thread finish with clean mixing tools, and a way to keep the rod turning while the finish sets. A power wrapper, a lathe and specialist jigs can wait."
+              "text": "A first build needs fewer tools than catalogues suggest. What matters is controlling the few things that decide the result: even thread tension, accurate measurements, clean mixing of adhesive and finish, and a rod that keeps turning while the finish sets. Buy for those, then add specialist tools once you know which builds you will repeat."
             },
             {
               "type": "table",
@@ -5750,8 +5757,24 @@
                   "Hold parts in place",
                   "Masking tape",
                   "Holds guides for dry fitting and testing"
+                ],
+                [
+                  "Prepare guide feet",
+                  "Fine file or abrasive",
+                  "Smooths and tapers feet so thread climbs on cleanly"
+                ],
+                [
+                  "Prepare the blank",
+                  "Fine abrasive paper",
+                  "Keys the blank where grips and the seat are bonded"
+                ],
+                [
+                  "Fit the tip-top",
+                  "Heat source for hot-melt tip-top adhesive",
+                  "Gentle heat only; keep it clear of the blank and finish"
                 ]
-              ]
+              ],
+              "layout": "stack"
             }
           ]
         },
@@ -5815,7 +5838,7 @@
             },
             {
               "type": "p",
-              "text": "Sources checked 27 December 2026. Products named are examples, not endorsements. K-Labs has no commercial relationship with Flex Coat or Mud Hole stated here."
+              "text": "Sources checked 27 December 2026. Products named are examples, not endorsements."
             }
           ]
         }
@@ -7696,9 +7719,9 @@
       "published": "2026-11-28",
       "updated": "2026-12-27",
       "title": "Guide ring material: SiC, Torzite, aluminium oxide or zirconia",
-      "seoTitle": "Guide Ring Material: SiC vs Torzite vs Alumina | K-Labs",
+      "seoTitle": "Guide Ring Material: SiC, Torzite or Alumina | K-Labs Studio",
       "summary": "Choose SiC or Fuji Torzite for braid and hard use. Torzite is thinner and lighter but dearer; aluminium oxide and zirconia suit mono on a budget.",
-      "metaDescription": "SiC or Torzite for braid and hard use; Torzite is thinner and lighter. Where aluminium oxide and zirconia fit, why ring size matters more, and how to check a ring.",
+      "metaDescription": "SiC or Torzite for braid and hard use; Torzite is thinner and lighter but dearer. Where alumina and zirconia fit, and why ring size matters more.",
       "aliases": [
         "How do I choose guide ring material?",
         "choose guide ring material",
@@ -7728,7 +7751,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "For braid and for rods that will be fished hard, choose silicon carbide (SiC) or Fuji Torzite: Fuji rates them its two hardest rings and the best at shedding heat. Torzite is thinner and lighter for the same size and costs more, so it earns its place most on small running guides near the tip. Aluminium oxide and zirconia inserts are a sound budget choice for mono and fluorocarbon. No ring material makes up for a ring that is cracked or too small for your knots."
+              "text": "Ring material is a trade between wear resistance, weight and cost. Fuji treats a hard-wearing ring as essential for braid, weight counts most on the small guides furthest from your hand, and the price gap between ring types is wide enough to spend selectively. Choose the ring after the guide’s size and frame, never instead of them."
             },
             {
               "type": "table",
@@ -7758,17 +7781,12 @@
                   "Mono or fluorocarbon, budget build",
                   "Aluminium oxide or zirconia",
                   "Hard ceramic at lower cost; less margin with braid"
-                ],
-                [
-                  "Heavy trolling",
-                  "Roller guides",
-                  "Batson’s ALPS range includes heavy roller guides with ball bearings"
                 ]
               ]
             },
             {
               "type": "p",
-              "text": "Choose the guide’s size and frame for its job first, then the ring. A ring material is a wear and weight decision. It does not fix a layout that chokes the line too early or a ring too small for the knot."
+              "text": "A ring material does not fix a layout that chokes the line too early or a ring too small for the knot. For heavy trolling, the usual answer is a different guide type rather than a different ring: Batson’s ALPS range, for example, includes heavy roller guides with ball bearings."
             }
           ]
         },
@@ -7803,7 +7821,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "These are the common alternatives to Fuji’s two premium rings. Batson’s ALPS range, for example, offers aluminium oxide rings (dark grey) and zirconia rings (gloss black, and PVD-coloured versions such as Ti Blue, Ti Chrome, Ti Gold and Chameleon). The colour is a finish. It tells you nothing about hardness."
+              "text": "These are the common alternatives to Fuji’s two premium rings. Fuji itself also lists an “O” ring on some stainless-frame guides; its product-code page names it without describing it, so check the specification sheet for the guide you are buying. Batson’s ALPS range, for example, offers aluminium oxide rings (dark grey) and zirconia rings (gloss black, and PVD-coloured versions such as Ti Blue, Ti Chrome, Ti Gold and Chameleon). The colour is a finish. It tells you nothing about hardness."
             },
             {
               "type": "p",
@@ -7838,7 +7856,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Illustrative only, not a K-Labs build record. A 2.1 m (7 ft) softbait spinning rod with PE braid and a fluorocarbon leader needs SiC or Torzite throughout, because braid is in contact with every ring. On a budget, SiC on stainless frames is the sound choice. Where light tip weight is the priority, keep SiC on the larger reduction guides and put Torzite on the running guides and tip-top, where the lighter ring matters most."
+              "text": "Illustrative only, not a K-Labs build record. A 2.1 m (7 ft) softbait spinning rod with PE braid and a fluorocarbon leader calls for SiC or Torzite throughout on Fuji’s guidance, because braid is in contact with every ring. On a budget, SiC on stainless frames is the sound choice. Where light tip weight is the priority, keep SiC on the larger reduction guides and put Torzite on the running guides and tip-top, where the lighter ring matters most."
             }
           ]
         },
@@ -8120,7 +8138,7 @@
       "published": "2026-11-28",
       "updated": "2026-12-27",
       "title": "Titanium or stainless guide frames: when titanium is worth it",
-      "seoTitle": "Titanium vs Stainless Rod Guide Frames | K-Labs",
+      "seoTitle": "Titanium vs Stainless Rod Guide Frames | K-Labs Studio",
       "summary": "Choose titanium where tip weight or corrosion matters. Fuji’s titanium weighs about 40% less than stainless; on heavy or well-rinsed rods, stainless is fine.",
       "metaDescription": "Titanium guide frames weigh about 40% less than stainless and resist corrosion. When they are worth the cost, where on the rod they matter, and what still needs rinsing.",
       "aliases": [
@@ -8136,7 +8154,7 @@
         "guides",
         "saltwater"
       ],
-      "source": "Fuji Kogyo: titanium frame (https://www.fujitackle.com/fujitackle/onlyone/titaniumframe/); product codes (https://www.fujitackle.com/fujitackle/productcode/); Titanium KB sheet (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_KB_titanium.pdf) | Batson Enterprises: ALPS rod components (https://batsonenterprises.com/alps-rod-components-tools) | OpenStax University Physics Vol. 1, 10.4 Moment of inertia (https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy). Checked 27 Dec 2026. Note for review: Fuji’s “63%/57%の軽さ” read as weight relative to stainless, consistent with metal densities.",
+      "source": "Fuji Kogyo: titanium frame (https://www.fujitackle.com/fujitackle/onlyone/titaniumframe/); product codes (https://www.fujitackle.com/fujitackle/productcode/); Titanium KB sheet (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_KB_titanium.pdf) | Batson Enterprises: ALPS rod components (https://batsonenterprises.com/alps-rod-components-tools) | OpenStax University Physics Vol. 1, 10.4 Moment of inertia (https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy). Checked 27 Dec 2026. | AZoM: titanium alloys physical properties (https://www.azom.com/article.aspx?ArticleID=1341) | AZoM: 304 stainless steel (https://www.azom.com/article.aspx?ArticleID=965). Fuji’s “63%/57%の軽さ” is stated without a basis; the density data shows the figures are weight ratios. Fuji’s 4× strength has no stated basis.",
       "related": [
         "how-do-i-choose-guide-ring-material",
         "how-do-i-compare-guide-sets-by-total-weight",
@@ -8149,11 +8167,11 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Choose titanium frames when weight near the tip or corrosion matters most: light lure and finesse rods, and saltwater rods that will not always be rinsed straight away. Fuji gives its titanium as 57–63% of the weight of stainless, so roughly 40% lighter, and equally corrosion resistant in both grades it uses. On heavy boat and surf rods, or rods that are washed after every trip, good stainless frames do the job for less."
+              "text": "The case for titanium rests on two things: less weight where weight matters, and freedom from rust where a rod may not be rinsed promptly. Both are real, but neither applies equally to every rod or every guide, so the useful question is where on the rod titanium earns its price."
             },
             {
               "type": "p",
-              "text": "Fuji describes titanium as lighter than stainless, resistant to rust, and its highest grade of frame material. It uses two grades, high-tensile titanium and pure titanium, chosen by model and size. Fuji gives high-tensile titanium as 63% and pure titanium as 57% of the weight of stainless. That makes a titanium frame roughly 40% lighter than the same frame in stainless. Fuji also quotes its high-tensile titanium at four times the strength of stainless, and says both grades share the same high corrosion resistance."
+              "text": "Fuji describes titanium as lighter than stainless, resistant to rust, and its highest grade of frame material. It uses two grades, high-tensile titanium and pure titanium, chosen by model and size. Fuji compares the two grades with stainless at 63% (high-tensile) and 57% (pure) for lightness. Titanium’s density, about 4.5 g/cm³ against about 8.0 for 304 stainless in AZoM’s materials data, shows these are weight ratios: a titanium frame weighs roughly 40% less than the same frame in stainless. Fuji also quotes its high-tensile titanium at four times the strength of stainless, without stating the basis of the comparison, and says both grades share the same high corrosion resistance."
             },
             {
               "type": "p",
@@ -8166,11 +8184,11 @@
           "blocks": [
             {
               "type": "p",
-              "text": "A gram near the tip does far more than a gram near the reel. How hard a rod is to swing, and how quickly its tip settles after a cast or a strike, depends on mass multiplied by the square of its distance from your hand. This is the moment of inertia, explained in OpenStax University Physics."
+              "text": "A gram near the tip does far more than a gram near the reel. How heavy a rod feels to swing depends on each mass multiplied by the square of its distance from your hand: its moment of inertia, explained in OpenStax University Physics. Separately, extra mass near the tip slows the tip’s recovery after a cast or strike, because the blank’s stiffness has more to move at the point where it is least stiff."
             },
             {
               "type": "p",
-              "text": "Illustrative example: on a 2.1 m rod held about 0.35 m from the butt, the tip-top is roughly 1.75 m from your hand and the butt guide roughly 0.5 m. A gram at the tip counts (1.75 ÷ 0.5)² = 12.25 times as much as a gram at the butt guide. Spend on titanium for the tip-top and running guides first. The large reduction guides close to the reel add the least."
+              "text": "Illustrative example: on a 2.1 m rod held about 0.35 m from the butt, the tip-top is roughly 1.75 m from your hand and the butt guide roughly 0.5 m. For swing weight, a gram at the tip counts (1.75 ÷ 0.5)² = 12.25 times as much as a gram at the butt guide. Spend on titanium for the tip-top and running guides first. The large reduction guides close to the reel add the least."
             }
           ]
         },
@@ -8247,6 +8265,14 @@
             {
               "type": "p",
               "text": "Fuji: titanium frames (Japanese)"
+            },
+            {
+              "type": "p",
+              "text": "AZoM: physical properties of titanium alloys"
+            },
+            {
+              "type": "p",
+              "text": "AZoM: properties of 304 stainless steel"
             },
             {
               "type": "p",
@@ -8517,9 +8543,9 @@
       "published": "2026-11-28",
       "updated": "2026-12-27",
       "title": "Where to place the stripper guide on a spinning rod",
-      "seoTitle": "Spinning Rod Stripper Guide Placement | K-Labs",
-      "summary": "Set it from the reel’s line path: slide the butt guide forward until its ring top meets the reel’s extended centre line, then tape and test-cast.",
-      "metaDescription": "Place a spinning rod’s first guide from the reel’s line path, not a fixed distance. Fuji’s KR and NGC methods step by step, a published cross-check, and how to test it.",
+      "seoTitle": "Spinning Rod Stripper Guide Placement | K-Labs Studio",
+      "summary": "Set it from the reel’s line path: slide the butt guide forward until the reel’s centre line, running through the ring, meets its inner edge nearest the blank.",
+      "metaDescription": "Place a spinning rod’s first guide from the reel’s line path, not a fixed distance: Fuji’s KR method step by step, NGC, braid, and a published cross-check.",
       "aliases": [
         "Where should the stripper guide sit on a spinning rod?",
         "the stripper guide sit on a spinning rod",
@@ -8548,15 +8574,15 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Set the first guide from the reel you will fish, not from a fixed distance. In Fuji’s KR Concept, extend the reel’s centre line forward and slide the tall butt guide out from the reel until the top of its ring just touches that line: that is the butt guide position. Then set the rest of the train from it, check the line path, and make gentle test casts with the guides taped before you wrap."
+              "text": "No single distance suits every spinning rod. The right position depends on the reel’s height and spool, the butt guide’s frame height and the line, so Fuji’s KR Concept finds it by sighting the reel’s line path with the reel fitted. The rest of the guide train is then set from the butt guide, and the whole layout is checked with the guides taped before anything is wrapped."
             },
             {
               "type": "p",
-              "text": "Line leaves a spinning spool in a widening spiral. Fuji notes that a spinning reel’s centre line slopes about 4° towards the rod, so the line path eventually meets the blank. The first guide has to gather that spiral without slapping or choking it too early. Its position depends on the reel’s height and spool, the guide’s frame height, and the line."
+              "text": "Line leaves a spinning spool in a widening spiral. Fuji notes that a spinning reel’s centre line slopes about 4° towards the rod, so the line path eventually meets the blank. The butt guide has to gather that spiral without slapping it against the blank or choking it too early."
             },
             {
               "type": "p",
-              "text": "Fuji is clear about the cost of getting it wrong. A butt guide too close to the reel can lose distance and cause tangles on the cast. Too far away and you can lose casting control, rod power and hook-setting power. A bigger reel sits its spool higher, so its line path meets the blank further forward and the first guide usually moves forward with it. See how reel size influences guide placement."
+              "text": "Fuji is clear about the cost of getting it wrong. A butt guide too close to the reel can lose distance and cause tangles on the cast. Too far away and you can lose casting control, rod power and hook-setting power. A bigger reel holds its spool further from the blank, so its centre line reaches the butt guide’s ring further forward and the guide usually moves forward with it. See how reel size influences guide placement."
             }
           ]
         },
@@ -8566,10 +8592,10 @@
             {
               "type": "figure",
               "src": "/assets/knowledge/kr-spinning-butt-guide.svg",
-              "alt": "Side view of a spinning rod with the reel fitted. A dashed line extends the reel’s centre line forward until it meets the blank. A tall butt guide, slid forward from the reel, stops where the top of its ring touches the line.",
-              "caption": "Slide the butt guide forward until the top of its ring meets the reel’s centre line. Schematic after Fuji’s 2023 reference guide specifications.",
+              "alt": "Side view of a spinning rod with the reel and guides hanging below the blank. A dashed line extends the reel’s centre line forward and upwards to meet the blank. It runs through the butt guide’s ring and touches the inside of the ring at the edge nearest the blank. An end-on inset shows the same contact point.",
+              "caption": "Slide the butt guide forward until the reel’s centre line, running through the ring, just touches the inside of the ring at its edge nearest the blank. Schematic after Fuji’s 2023 reference guide specifications (spinning KR, step 1, and its end-on detail).",
               "width": 720,
-              "height": 360
+              "height": 400
             },
             {
               "type": "steps",
@@ -8577,9 +8603,9 @@
                 "Fix the reel seat in its final position and fit the reel you will fish. Fuji makes the grip and reel seat the first step in its casting method because the reel-to-butt-guide distance matters most; the same applies here.",
                 "Choose the guide models and the total number of guides first, keeping line resistance as low as practical.",
                 "Extend the reel’s centre line straight forward until it meets the rod. A straightedge or taut thread held along the spool’s axis is a practical way to see it.",
-                "Hold the butt guide (the first choke guide) on the blank near the reel and slide it slowly towards the tip. Stop where the top of the ring just touches the centre line, and mark the position.",
-                "Fit the tip-top temporarily and set the belly guide roughly halfway between the butt guide and the tip-top.",
-                "Place the second and third choke guides on the straight line joining the ring centres of the first choke guide and the belly guide.",
+                "Hold the butt guide (the first choke guide) on the blank close to the reel and slide it slowly towards the tip. Close to the reel the centre line runs through the lower part of the ring, or below it. Stop where the line, still running through the ring, just touches the inside of the ring at its edge nearest the blank, and mark that position.",
+                "Fit the tip-top temporarily and set the belly guide roughly halfway between the butt guide and the tip-top. In Fuji’s KR layout the belly guide is the final choke point.",
+                "Place the second and third choke guides evenly along the straight line joining the ring centres of the first choke guide and the belly guide. Fuji notes that this line will not necessarily pass through their own ring centres.",
                 "Space the tip guides progressively closer together towards the tip-top. In KR layouts the tip guides and tip-top share one ring size.",
                 "Check the bend and the line angle. If anything looks unnatural, move the belly guide, then reset the second and third choke guides and the tip guides from it."
               ]
@@ -8595,16 +8621,16 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Fuji’s older New Guide Concept (NGC), aimed at nylon and fluorocarbon, treats the spiral as an isosceles triangle with the spool as its base. The choke guide forms the apex and sits near the point where the reel’s centre line crosses the rod. Guides on the reel side are sized to fit the triangle. Guides beyond the choke are as small and light as possible without adding line resistance. KR uses a taller butt guide and several choke guides to straighten the line sooner, which is why Fuji says its first-guide method differs from NGC’s."
+              "text": "Fuji’s older New Guide Concept (NGC) treats the spiral as an isosceles triangle with the spool as its base and the choke guide as its apex, placed near the point where the reel’s centre line crosses the rod. Guides on the reel side of that point are sized to fit the triangle; beyond it they are as small and light as possible without adding line resistance. Fuji gives two reasons the KR method differs: the KR butt guide is an ultra-high frame designed to avoid line slap, and the line enters at a steep angle, so the triangle method cannot be applied as it stands."
             }
           ]
         },
         {
-          "heading": "With braid (PE)",
+          "heading": "Braid (PE): Fuji’s note on moving guides closer",
           "blocks": [
             {
               "type": "p",
-              "text": "Fuji says PE’s lower resistance through the guides may allow guides closer to the reel on some rods, particularly rods that cast a reasonable weight and whose butt bends and recovers well. It sets conditions: keep the same number of guides at first and adjust the spacing, adding a guide at the tip only if needed. Move guides gradually, because shifting them towards the reel can upset the bend and risk breaking the rod. Distance may even drop. Fuji tells builders to tape the guides and make casting tests before fixing positions, at their own risk."
+              "text": "Fuji’s NGC instructions include a note for PE braid. Because PE passes through guides with less resistance, Fuji says the guides may sit closer to the reel than with nylon or fluorocarbon on some rods, particularly rods that cast a reasonable weight and whose butt bends and recovers well. It sets conditions: keep the same number of guides at first and adjust the spacing, adding a guide at the light tip only if needed; move guides gradually, because shifting them towards the reel can upset the bend and risk breaking the rod; and expect that distance may even fall. Before fixing the positions, Fuji tells builders to tape the guides and make casting tests, at their own risk."
             }
           ]
         },
@@ -8635,7 +8661,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Start with static guide testing: load the rod with line through the taped guides and check that the line follows the blank without touching it between guides. Then, if you choose to, make provisional test casts as Fuji recommends."
+              "text": "Start with static guide testing: load the rod with line through the taped guides and check that the line follows the blank without touching it between guides. If you then test-cast before wrapping, as Fuji instructs when moving guides closer for PE, keep within these limits."
             },
             {
               "type": "caution",
@@ -9410,6 +9436,8 @@
       ["Fuji: titanium KB guide sheet (PDF, Japanese)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_KB_titanium.pdf"],
       ["Batson Enterprises: ALPS rod components", "https://batsonenterprises.com/alps-rod-components-tools"],
       ["OpenStax: moment of inertia", "https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy"],
+      ["AZoM: physical properties of titanium alloys", "https://www.azom.com/article.aspx?ArticleID=1341"],
+      ["AZoM: properties of 304 stainless steel", "https://www.azom.com/article.aspx?ArticleID=965"],
     ],
     "where-should-the-stripper-guide-sit-on-a-spinning-rod":[
       ["how reel size influences guide placement", "/knowledge/how-does-reel-size-influence-spinning-guide-placement/"],
@@ -9598,7 +9626,7 @@
         }
         else if(block.type==='subheading')part.appendChild(el('h6','knowledge-article__subheading',block.text));
         else if(block.type==='table'){
-          const wrap=el('div','knowledge-table');
+          const wrap=el('div',block.layout==='stack'?'knowledge-table knowledge-table--stack':'knowledge-table');
           wrap.tabIndex=0;
           wrap.setAttribute('role','region');
           wrap.setAttribute('aria-label',block.caption);
@@ -9612,6 +9640,7 @@
                 const heading=tag==='thead'||i===0;
                 const cell=el(heading?'th':'td','',value);
                 if(heading)cell.scope=tag==='thead'?'col':'row';
+                else cell.dataset.label=block.columns[i]||'';
                 tr.appendChild(cell);
               });
               group.appendChild(tr);
