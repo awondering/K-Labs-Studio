@@ -115,7 +115,7 @@ test('static page: crawlable HTML with canonical, description, Article and Bread
   assert.match(html, /<meta name="robots" content="index, follow" \/>/);
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1);
   assert.equal((html.match(/<h2 class="knowledge-article__heading">/g) || []).length, article.sections.length + 1);
-  assert.doesNotMatch(html, /<script(?! type="application\/ld\+json")/, 'no script needed to read it');
+  assert.deepEqual(html.match(/<script[^>]*>/g), ['<script src="/js/appearance.js">', '<script>', '<script type="application/ld+json">'], 'only existing appearance, analytics and metadata scripts');
   const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   const [art, crumbs] = ld['@graph'];
   assert.equal(art['@type'], 'Article');
@@ -125,7 +125,7 @@ test('static page: crawlable HTML with canonical, description, Article and Bread
   assert.deepEqual(crumbs.itemListElement.map((i) => i.item), ['https://studio.klabs.co.nz/knowledge/', 'https://studio.klabs.co.nz/knowledge/category/faqs/', url]);
   for (const href of ['/knowledge/how-should-i-compare-component-cost-and-selling-price/', '/knowledge/what-information-should-i-collect-before-quoting-a-custom-rod/',
     '/knowledge/how-should-i-record-a-customer-deposit/', '/?demo']) assert.ok(html.includes(`href="${href}"`), href);
-  assert.ok(read('sitemap.xml').includes(`<loc>${url}</loc>\n    <lastmod>2026-11-29</lastmod>`));
+  assert.ok(read('sitemap.xml').includes(`<loc>${url}</loc>\n    <lastmod>2026-12-26</lastmod>`));
   assert.ok(read('knowledge/category/faqs/index.html').includes(`href="/knowledge/${ID}/"`));
   // The landing page lists only the latest articles. The FAQ category is the permanent browse path.
   assert.ok(read('knowledge/index.html').includes('href="/knowledge/category/faqs/"'));

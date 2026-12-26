@@ -94,7 +94,7 @@ const topbar = `  <header class="topbar">
     </a>
     <a class="knowledge-back-to-studio" href="/">Back to Studio</a>
   </header>`;
-const footer = `    <p class="knowledge-public__studio">Written by K-Labs for rod builders. <a href="/">K-Labs Studio</a> is our custom rod building suite: <a href="${INTRO_PAGE}">see what it does</a>.</p>`;
+const footer = `    <p class="knowledge-public__studio">Written by K-Labs for rod builders. <a href="/knowledge/#about-klabs">About Kevin and K-Labs</a>. <a href="/">K-Labs Studio</a> is our custom rod building suite: <a href="${INTRO_PAGE}">see what it does</a>.</p>`;
 function breadcrumbLd(trail) {
   return { '@type': 'BreadcrumbList', itemListElement: trail.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${SITE}${url}` })) };
 }
@@ -148,7 +148,7 @@ function articlePage(article, all, { CATEGORIES, readMinutes, articleParagraph }
     '@graph': [
       { '@type': 'Article', headline: article.title, description: article.summary, dateModified: article.updated,
         articleSection: category.title, mainEntityOfPage: `${SITE}${articleUrl(article)}`,
-        author: { '@type': 'Organization', name: 'K-Labs' }, publisher: { '@type': 'Organization', name: 'K-Labs' } },
+        author: { '@type': 'Organization', name: 'K-Labs', url: 'https://klabs.co.nz/' }, publisher: { '@type': 'Organization', name: 'K-Labs', url: 'https://klabs.co.nz/' } },
       breadcrumbLd(article.category === 'glossary'
         ? [['Knowledge Base', SECTION], [article.title, articleUrl(article)]]
         : [['Knowledge Base', SECTION], [category.title, categoryUrl(category)], [article.title, articleUrl(article)]]),
@@ -259,6 +259,13 @@ ${topics.map(({ c, n }) => categoryRow(c, n)).join('\n')}
       <div class="knowledge-list">
 ${latest.map((a) => articleRow(a, CATEGORIES, readMinutes)).join('\n')}
       </div>
+    </section>
+    <section class="knowledge-section knowledge-public__intro" id="about-klabs" aria-labelledby="about-klabs-heading">
+      <h2 class="knowledge-heading" id="about-klabs-heading">About K-Labs</h2>
+      <p>Kevin is the rod builder behind K-Labs in New Zealand and the creator of K-Labs Studio.</p>
+      <p>The Knowledge Base combines practical workshop experience with established rod-building techniques and manufacturer reference material. Studio was developed to simplify the planning, calculations and everyday tasks involved in building custom fishing rods.</p>
+      <p>K-Labs publishes these guides, with drafting and editing assistance from AI. Worked examples are illustrative unless identified as an actual build. Check manufacturer guidance and the physical rod before relying on a calculated layout.</p>
+      <p><a href="https://klabs.co.nz/">See the rods at K-Labs</a>.</p>
     </section>
 ${footer}
   </main>
