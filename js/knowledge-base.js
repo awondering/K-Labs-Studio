@@ -2817,7 +2817,7 @@
       "updated": "2026-12-27",
       "title": "Fixing uneven wrap finish: sags, ridges, low spots, fisheyes",
       "seoTitle": "Uneven Rod Wrap Finish: Causes and Fixes | K-Labs Studio",
-      "summary": "Read the shape: a football or sag is too much finish, a ridge a thread end, a low spot too little, a fisheye contamination. Level, clean and recoat thinly.",
+      "summary": "Read the shape: a football is too much finish, a ridge a thread end, a low spot too little, a fisheye contamination. Level, clean and recoat thinly.",
       "metaDescription": "Sag, ridge, low spot, fisheye, tacky or cloudy finish on guide wraps: identify the fault by its shape, then fix it wet or after cure.",
       "aliases": [
         "How do I troubleshoot an uneven guide-wrap finish?",
@@ -2887,7 +2887,7 @@
                   "Sag to one side",
                   "Rotation stopped before the finish set",
                   "Resume turning straight away",
-                  "Level the low side’s ridge, then recoat thinly"
+                  "Level the heavy side, then recoat thinly"
                 ],
                 [
                   "Ridge or bump",
@@ -7751,7 +7751,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Ring material is a trade between wear resistance, weight and cost. Fuji treats a hard-wearing ring as essential for braid, weight counts most on the small guides furthest from your hand, and the price gap between ring types is wide enough to spend selectively. Choose the ring after the guide’s size and frame, never instead of them."
+              "text": "Ring material is a trade between wear resistance, weight and cost. Fuji calls SiC essential for braid because it resists wear, weight counts most on the small guides furthest from your hand, and the price gap between ring types is wide enough to spend selectively. Choose the ring after the guide’s size and frame, never instead of them."
             },
             {
               "type": "table",
@@ -8140,7 +8140,7 @@
       "title": "Titanium or stainless guide frames: when titanium is worth it",
       "seoTitle": "Titanium vs Stainless Rod Guide Frames | K-Labs Studio",
       "summary": "Choose titanium where tip weight or corrosion matters. Fuji’s titanium weighs about 40% less than stainless; on heavy or well-rinsed rods, stainless is fine.",
-      "metaDescription": "Titanium guide frames weigh about 40% less than stainless and resist corrosion. When they are worth the cost, where on the rod they matter, and what still needs rinsing.",
+      "metaDescription": "Titanium guide frames weigh about 40% less than stainless and resist corrosion: when they are worth the cost, where they matter, and what still needs rinsing.",
       "aliases": [
         "Should I use titanium guide frames?",
         "use titanium guide frames",
@@ -8171,7 +8171,7 @@
             },
             {
               "type": "p",
-              "text": "Fuji describes titanium as lighter than stainless, resistant to rust, and its highest grade of frame material. It uses two grades, high-tensile titanium and pure titanium, chosen by model and size. Fuji compares the two grades with stainless at 63% (high-tensile) and 57% (pure) for lightness. Titanium’s density, about 4.5 g/cm³ against about 8.0 for 304 stainless in AZoM’s materials data, shows these are weight ratios: a titanium frame weighs roughly 40% less than the same frame in stainless. Fuji also quotes its high-tensile titanium at four times the strength of stainless, without stating the basis of the comparison, and says both grades share the same high corrosion resistance."
+              "text": "Fuji describes titanium as lighter than stainless, resistant to rust, and its highest grade of frame material. It uses two grades, high-tensile titanium and pure titanium, chosen by model and size. Fuji’s comparison with stainless gives 63% for high-tensile titanium and 57% for pure titanium, without saying what the percentages measure. Titanium’s density, about 4.5 g/cm³ against about 8.0 for 304 stainless in AZoM’s materials data, shows these are weight ratios: a titanium frame weighs roughly 40% less than the same frame in stainless. Fuji also quotes its high-tensile titanium at four times the strength of stainless, without stating the basis of the comparison, and says both grades share the same high corrosion resistance."
             },
             {
               "type": "p",
@@ -8559,7 +8559,7 @@
         "spinning",
         "kr concept"
       ],
-      "source": "Fuji Kogyo: Reference guide specifications 2023, spinning NGC and KR Concept setting (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf) | American Tackle: TiForged double-foot spinning guide kit spacing chart (https://www.americantackle.us/_files/ugd/8bdd64_871a674de70a463c885ee58f01551c87.pdf), via https://www.americantackle.us/guide-spacing. Checked 27 Dec 2026. Diagram: K-Labs schematic after Fuji’s method.",
+      "source": "Fuji Kogyo: Reference guide specifications 2023, spinning NGC and KR Concept setting (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf): p. 1 NGC text and PE note; p. 1 KR spinning butt-guide figure and its end-on ring inset (centre line touches the ring’s upper, blank-side inner edge); p. 2 KR steps 2–5 with the note that the choke line need not pass through each ring centre, and the size ≤12 downsizing example. Drawings read from the rendered PDF, not only extracted text | American Tackle: TiForged double-foot spinning guide kit spacing chart (https://www.americantackle.us/_files/ugd/8bdd64_871a674de70a463c885ee58f01551c87.pdf), via https://www.americantackle.us/guide-spacing. Checked 27 Dec 2026. Diagram: K-Labs schematic after Fuji’s method.",
       "related": [
         "what-is-the-kr-concept-guide-system",
         "what-is-a-choke-point-in-spinning-guide-layouts",
