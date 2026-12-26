@@ -2712,7 +2712,7 @@
             },
             {
               "type": "p",
-              "text": "Mud Hole’s article on heat and thread finish sets the limits. One pass of a second or two is enough. The finish should never become hot to the touch, smoke, or suddenly turn very thin, and once it starts to thicken it is best left alone. It recommends avoiding standard Bic-style lighters, which can produce soot and smoke, and warns that the moving air from a heat gun can stir up dust. It calls propane torches probably the least forgiving option, something new builders need to work up to, although an older Flex Coat tip names one. Follow your own finish maker’s instructions on whether heat is permitted."
+              "text": "Mud Hole’s article on heat and thread finish sets the limits. One pass of a second or two is enough. The finish should never become hot to the touch, smoke, or suddenly turn very thin, and once it starts to thicken it is best left alone. It recommends avoiding standard Bic-style lighters, which can produce soot and smoke, and warns that the moving air from a heat gun can stir up dust. It calls propane torches probably the least forgiving option, something new builders need to work up to, although a Flex Coat tip names one. Follow your own finish maker’s instructions on whether heat is permitted."
             },
             {
               "type": "caution",
@@ -2885,7 +2885,7 @@
                 ],
                 [
                   "Sag to one side",
-                  "Rotation stopped before the finish set",
+                  "Too much finish, or rotation stopped before it set",
                   "Resume turning straight away",
                   "Level the heavy side, then recoat thinly"
                 ],
@@ -7821,7 +7821,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "These are the common alternatives to Fuji’s two premium rings. Fuji itself also lists an “O” ring on some stainless-frame guides; its product-code page names it without describing it, so check the specification sheet for the guide you are buying. Batson’s ALPS range, for example, offers aluminium oxide rings (dark grey) and zirconia rings (gloss black, and PVD-coloured versions such as Ti Blue, Ti Chrome, Ti Gold and Chameleon). The colour is a finish. It tells you nothing about hardness."
+              "text": "These are the common alternatives to SiC and Torzite. Fuji’s own alternative is its “O” ring, fitted to some stainless-frame guides, which it describes as an improved alumina ring made lighter and with better line sliding. Batson’s ALPS range, for example, offers aluminium oxide rings (dark grey) and zirconia rings (gloss black, and PVD-coloured versions such as Ti Blue, Ti Chrome, Ti Gold and Chameleon). The colour is a finish. It tells you nothing about hardness."
             },
             {
               "type": "p",
@@ -8171,7 +8171,7 @@
             },
             {
               "type": "p",
-              "text": "Fuji describes titanium as lighter than stainless, resistant to rust, and its highest grade of frame material. It uses two grades, high-tensile titanium and pure titanium, chosen by model and size. Fuji’s comparison with stainless gives 63% for high-tensile titanium and 57% for pure titanium, without saying what the percentages measure. Titanium’s density, about 4.5 g/cm³ against about 8.0 for 304 stainless in AZoM’s materials data, shows these are weight ratios: a titanium frame weighs roughly 40% less than the same frame in stainless. Fuji also quotes its high-tensile titanium at four times the strength of stainless, without stating the basis of the comparison, and says both grades share the same high corrosion resistance."
+              "text": "Fuji describes titanium as lighter than stainless, resistant to rust, and its highest grade of frame material. It uses two grades, high-tensile titanium and pure titanium, chosen by model and size. Fuji gives the lightness of high-tensile and pure titanium as 63% and 57% compared with stainless, without saying whether that means a share of the weight or a reduction. Titanium’s density, about 4.5 g/cm³ against about 8.0 for 304 stainless in AZoM’s materials data, shows these are weight ratios: a titanium frame weighs roughly 40% less than the same frame in stainless. Fuji also quotes its high-tensile titanium at four times the strength of stainless, without stating the basis of the comparison, and says both grades share the same high corrosion resistance."
             },
             {
               "type": "p",
@@ -8582,7 +8582,7 @@
             },
             {
               "type": "p",
-              "text": "Fuji is clear about the cost of getting it wrong. A butt guide too close to the reel can lose distance and cause tangles on the cast. Too far away and you can lose casting control, rod power and hook-setting power. A bigger reel holds its spool further from the blank, so its centre line reaches the butt guide’s ring further forward and the guide usually moves forward with it. See how reel size influences guide placement."
+              "text": "Fuji is clear about the cost of getting it wrong. A butt guide too close to the reel can lose distance and cause tangles on the cast. Too far away and you can lose casting control, rod power and hook-setting power. By the same geometry, a bigger reel holds its spool further from the blank, so its centre line reaches the butt guide’s ring further forward and the guide usually moves forward with it. See how reel size influences guide placement."
             }
           ]
         },
@@ -8621,7 +8621,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Fuji’s older New Guide Concept (NGC) treats the spiral as an isosceles triangle with the spool as its base and the choke guide as its apex, placed near the point where the reel’s centre line crosses the rod. Guides on the reel side of that point are sized to fit the triangle; beyond it they are as small and light as possible without adding line resistance. Fuji gives two reasons the KR method differs: the KR butt guide is an ultra-high frame designed to avoid line slap, and the line enters at a steep angle, so the triangle method cannot be applied as it stands."
+              "text": "Fuji’s New Guide Concept (NGC) treats the spiral as an isosceles triangle with the spool as its base and the choke guide as its apex, placed near the point where the reel’s centre line crosses the rod. Guides on the reel side of that point are sized to fit the triangle; beyond it they are as small and light as possible without adding line resistance. Fuji gives two reasons the KR method differs: the KR butt guide is an ultra-high frame designed to avoid line slap, and the line enters at a steep angle, so the triangle method cannot be applied as it stands."
             }
           ]
         },
