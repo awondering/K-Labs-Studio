@@ -42,7 +42,7 @@
       "source": "Fuji MC announcement and medium- and heavy-duty SiC specifications, Fuji Tackle MC40 preview, Anglers Resource and Mud Hole model listings. See Sources and further reading.",
       "category": "product-updates",
       "status": "verified",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "published": "2026-12-26",
       "title": "Fuji MC Guides Explained: MC vs KW, HB, Sizes and the New MC40",
       "seoTitle": "Fuji MC Guides: MC vs KW, HB & MC40 | K-Labs Studio",
@@ -109,7 +109,7 @@
             },
             {
               "type": "p",
-              "text": "The frame has four support legs arranged over two mounting feet. Fuji says its MC medium-duty SiC design is approximately twice as strong as a comparable KWSG design at a similar weight, while the heavy-duty variant approaches HBSG strength at around half its weight."
+              "text": "The frame has four support legs arranged over two mounting feet. Fuji's medium-duty SiC specification sheet says the medium-duty guide is about twice as strong as a KWSG of the same weight. Its heavy-duty sheet says the heavy-duty guide matches HBSG strength at about half the weight. Fuji's March 2026 announcement makes the same comparison with conventional KW guides, and calls MC's strength comparable to HB boat-rod guides."
             },
             {
               "type": "p",
@@ -126,10 +126,6 @@
             {
               "type": "p",
               "text": "MC guide feet have a formed transition intended to help fine wrapping thread climb onto the foot. Fuji also adds surface texture and channels underneath the foot to improve bonding. It reports a 16% increase in pull-out strength in its own testing."
-            },
-            {
-              "type": "p",
-              "text": "Tape each foot to the blank and try a few turns of thread. If the thread bunches at the toe, check for a burr or a gap under the foot before filing. Grinding can damage the finish."
             }
           ]
         },
@@ -330,15 +326,11 @@
           "blocks": [
             {
               "type": "p",
-              "text": "On 17 December 2026, Fuji published a preview of the MC40 medium-duty guide on its official video channel."
+              "text": "On 18 December 2026 (New Zealand time), Fuji published a preview of the MC40 medium-duty guide on its official video channel."
             },
             {
               "type": "p",
-              "text": "On a surf rod, fit the intended reel and tape the first guide in place. Check where the line meets the frame during a cast. Try moving the guide before deciding you need a larger ring."
-            },
-            {
-              "type": "p",
-              "text": "As of 26 December 2026, the preview establishes that Fuji is showing an MC40 model. Final frame dimensions, ring combinations, release date, New Zealand availability and pricing have not been verified here. Do not order or specify a size 40 based on an assumed availability date."
+              "text": "As of 27 December 2026, the preview establishes that Fuji is showing an MC40 model. Final frame dimensions, ring combinations, release date, New Zealand availability and pricing have not been verified here. Do not order or specify a size 40 based on an assumed availability date."
             },
             {
               "type": "p",
@@ -351,7 +343,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Surfcasting: The medium-duty MC range is worth considering for a spinning surf rod when larger reduction guides and robust double-foot frames are appropriate. Its extended size range opens up more options for the first guides. Before replacing a KW-based surf layout, check the reel's spool diameter, reel-seat location and the actual MC frame heights. Cast-test the taped guides."
+              "text": "Surfcasting: The medium-duty MC range is worth considering for a spinning surf rod when larger reduction guides and robust double-foot frames are appropriate. Its extended size range opens up more options for the first guides. Before replacing a KW-based surf layout, check the reel's spool diameter, reel-seat location and the actual MC frame heights, then static-test the taped layout before wrapping."
             },
             {
               "type": "p",
@@ -394,7 +386,7 @@
                 "For spinning rods, check the spool geometry and plan the stripper and reduction train before arranging the running guides.",
                 "Calculate an initial distribution of running guides using the rod length, first guide position and intended stripper distance.",
                 "Tape the guides in place and inspect the line path under progressive static loading. Check that the fishing line stays clear of the blank and frame legs.",
-                "Cast-test where casting performance is relevant. Recheck leader-knot passage and adjust positions before wrapping and finishing."
+                "Recheck leader-knot passage and adjust positions before wrapping and finishing. Judge casting on the finished rod; if you test-cast taped guides first, keep within the limits on the stripper guide page."
               ]
             },
             {
@@ -470,10 +462,6 @@
             {
               "type": "p",
               "text": "Save the guide codes and the distance from the tip to each ring centre with your final layout. That gives you a starting point if you need to replace a damaged guide."
-            },
-            {
-              "type": "p",
-              "text": "Explore the free K-Labs Studio Knowledge Base."
             }
           ]
         },
@@ -498,7 +486,7 @@
             },
             {
               "type": "p",
-              "text": "Fuji: MC40 preview, 17 December 2026"
+              "text": "Fuji: MC40 preview, 18 December 2026 (NZ time)"
             },
             {
               "type": "p",
@@ -510,7 +498,7 @@
             },
             {
               "type": "p",
-              "text": "Product information checked 26 December 2026. Manufacturer performance claims are attributed to Fuji; local availability and independent field performance are not asserted."
+              "text": "Product information checked 27 December 2026. Manufacturer performance claims are attributed to Fuji; local availability and independent field performance are not asserted."
             }
           ]
         }
@@ -9540,12 +9528,11 @@
       ["K-Labs Studio Guide Spacing Calculator", "https://studio.klabs.co.nz/"],
       ["planning a spinning rod’s guide spacing", "/knowledge/how-do-i-determine-guide-spacing-on-a-spinning-rod/"],
       ["static guide testing", "/knowledge/what-is-static-guide-testing/"],
-      ["Explore the free K-Labs Studio Knowledge Base", "/knowledge/"],
       ["Fuji: MC design announcement, 13 March 2026", "https://www.fujitackle.com/news/worldwide/15100/"],
       ["Fuji: autumn product announcement, 16 July 2026", "https://www.fujitackle.com/news/info/15384/"],
       ["Fuji: MC medium-duty SiC technical specification", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2026/07/2026.6.24_2026AutumnNew_MC-MDS.pdf"],
       ["Fuji: MC heavy-duty SiC technical specification", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2026/06/2026.6.24_2026AutumnNew_MC-HDS.pdf"],
-      ["Fuji: MC40 preview, 17 December 2026", "https://www.youtube.com/watch?v=6Cj4zEwFJfg"],
+      ["Fuji: MC40 preview, 18 December 2026 (NZ time)", "https://www.youtube.com/watch?v=6Cj4zEwFJfg"],
       ["Anglers Resource: MC range and model options", "https://anglersresource.net/product/next-generation-tangle-free-guide/"],
       ["Mud Hole: listed MC ring, size and frame variants", "https://mudhole.com/products/fuji-mc-concept-guides"],
     ],
