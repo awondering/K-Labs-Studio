@@ -183,8 +183,39 @@ Further reading: [Thread tension](/knowledge/how-tight-should-rod-wrapping-threa
 1. Finish in a clean room or screened area. Keep oils, silicone, dust and lint away. Use a sample wrap to check thread colour, colour preserver and any decal coating. A finish sold for guide threads is made to flow over the wrap. A structural handle epoxy is a different product with different working properties.
 2. Choose finish-compatible, graduated measuring supplies. If using syringes, use the recommended type without lubricants that could contaminate the finish. Mark one for resin and one for hardener and keep them separate. Use a scale only for a product that provides a ratio by weight. Measure at eye level and stay within the minimum accurate batch size for the product and tools. Mix steadily in a clean, non-porous cup and work material off the sides and bottom as instructed. Avoid whipping air into the mix. Discard a batch with an uncertain ratio or unmixed streaks.
 3. Support the rod level and turn it slowly by hand while you apply a thin first coat. Give the thread time to wet. Look for dry pale stretches and work a small amount into the transitions at the guide feet and the narrow channels beside them. Use the brush tip to carry finish to a channel, giving displaced air somewhere to escape. An open gap from a badly wrapped foot calls for rewrapping rather than filling it with resin. Inspect the underside in reflected light. Lift off drips and heavy build-up with a clean brush while the finish is fluid.
-4. Rotate slowly while the finish can flow. Watch the first few turns for sagging. Remove an isolated surface bubble with a clean applicator. Stop if repeat fisheyes suggest contamination and follow the product’s repair procedure. Avoid flames, improvised heating and unapproved thinning. A second thin coat may help if thread texture remains proud, edge coverage is incomplete or the system calls for another coat. Recoat in the stated window or prepare the cured surface according to the finish system. A thick coat adds weight and may sag.
+4. Rotate slowly while the finish can flow. Watch the first few turns for sagging. Most surface bubbles burst on their own; lift a stubborn one with a clean applicator. Some finish makers describe releasing the last few with a brief pass of gentle heat under the turning rod. ProKöte, for example, flashes an alcohol burner near the finish and warns never to apply heat directly. Use heat only where your finish maker permits it, never let a flame touch the finish, and keep heat away from decals, solvents and open containers. See [avoiding bubbles](/knowledge/how-do-i-avoid-bubbles-in-thread-finish/) for the limits suppliers give. Stop if repeat fisheyes suggest contamination and follow the product’s repair procedure. Don’t thin the finish unless the maker approves it. A second thin coat may help if thread texture remains proud, edge coverage is incomplete or the system calls for another coat. Recoat in the stated window or prepare the cured surface according to the finish system. A thick coat adds weight and may sag.
 5. Keep the rod in the finish’s specified temperature range. **Rotation time** is how long it needs moving to stay even. **Handling time** is when the rod can be moved without marking the coating. **Full cure** is when the finish can take the intended service and load. Read and record these separately. A clean sample from the batch is handy for observing cure, but the product instructions control when to load or fish the rod.
+
+### Typical times from one maker's instructions
+
+These are ProKöte's published figures, as an example of what to look for on your own product's sheet. Other finishes differ, so check your product's label.
+
+| Stage | ProKöte (medium build) / ProKöte High Build |
+|---|---|
+| Best application temperature | 70–80 °F (about 21–27 °C) |
+| Working time at that temperature | About 30–45 minutes / about 20–30 minutes |
+| Gels (stops flowing) | 4–6 hours / 2–4 hours, depending on temperature |
+| Fully cured and ready for use | After a full 24 hours |
+| Second coat | After 24 hours, and not more than 5 days after the first |
+
+ProKöte requires the rod to turn on a dryer while it self-levels. Keep it turning at least until the finish has gelled.
+
+### Batch record
+
+Print or copy this for each batch. It makes a fault traceable to its batch, and tells you when the rod can be handled and fished.
+
+| Record | Write down |
+|---|---|
+| Date and rod or build ID | |
+| Finish product, formula and batch number | |
+| Ratio and amounts measured | |
+| Room temperature at mixing | |
+| Time mixed and time applied | |
+| Rotation stopped | |
+| Handling time reached | |
+| Full cure (per product label) | |
+| Coat number and recoat time | |
+| Faults seen and what was done | |
 
 ### Decals and rod identification
 
@@ -192,11 +223,11 @@ Decide where the label will read upright with the reel fitted, usually above the
 
 **Workshop tip.** Leave a labelled practice wrap made from the same mix nearby. It can show how the batch behaves without poking the finished rod. Use a reflection from a white card to pick out a dry patch at the underside of a foot. Keep the card outside the finish area so it cannot shed fibres into the coating.
 
-**Common mistakes.** Assuming all finishes use a 1:1 ratio, measuring tiny batches below the equipment’s accuracy, piling finish over a bubble or using a flame to chase defects.
+**Common mistakes.** Assuming all finishes use a 1:1 ratio, measuring tiny batches below the equipment’s accuracy, piling finish over a bubble, or using heat your finish maker does not permit.
 
 **Before you continue.** [ ] Wraps are covered and even. [ ] Guide alignment is still correct. [ ] Finish has reached the manufacturer’s full-use cure under the actual conditions. [ ] No soft, tacky or contaminated areas.
 
-Further reading: [Adhesive versus finish](/knowledge/what-is-the-difference-between-rod-building-epoxy-adhesive-and-thread-finish/) · [Bubbles](/knowledge/how-do-i-avoid-bubbles-in-thread-finish/) · [Fisheyes](/knowledge/what-causes-fisheyes-in-rod-finish/) · [Example manufacturer mixing guidance](https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing).
+Further reading: [Adhesive versus finish](/knowledge/what-is-the-difference-between-rod-building-epoxy-adhesive-and-thread-finish/) · [Bubbles](/knowledge/how-do-i-avoid-bubbles-in-thread-finish/) · [Fisheyes](/knowledge/what-causes-fisheyes-in-rod-finish/) · [Example manufacturer mixing guidance](https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing) · [ProKöte instructions (PDF)](https://cdn.shopify.com/s/files/1/0275/1342/1957/files/PROKOTE.pdf) · [ProKöte High Build instructions (PDF)](https://cdn.shopify.com/s/files/1/0275/1342/1957/files/PROKOTE-highbuild.pdf).
 
 ## 10. Inspect, test and care for the finished rod
 
