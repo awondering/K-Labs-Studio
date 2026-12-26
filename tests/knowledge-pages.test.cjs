@@ -415,7 +415,10 @@ test('Fuji MC has a single public route with contextual links, metadata and sear
   assert.equal(schema.datePublished, article.published ?? undefined);
   assert.equal(crumbs.itemListElement[1].name, 'Product & Technology Updates');
   assert.equal(files['sitemap.xml'].split('<loc>' + canonical + '</loc>').length, 2);
-  for (const page of ['', 'category/product-updates/', 'what-is-the-kr-concept-guide-system/',
+  // The landing page's "Latest articles" list is ordered by update date, so newer articles can move Fuji MC off it;
+  // the landing page must still reach it through its topic.
+  assert.ok(files['knowledge/index.html'].includes('href="/knowledge/category/product-updates/"'), 'landing links the Fuji MC topic');
+  for (const page of ['category/product-updates/', 'what-is-the-kr-concept-guide-system/',
     'how-do-i-determine-guide-spacing-on-a-spinning-rod/']) {
     assert.ok(files['knowledge/' + page + 'index.html'].includes('href="' + url + '"'), page);
   }
@@ -440,4 +443,22 @@ test('Fuji MC tables keep published dimensions separate from the MC40 preview', 
     [16,24.3,10.1,10.1,38.7], [20,32.5,12,12,49], [25,43.1,14,14,59.3], [30,55.6,16,16,72]
   ]);
   assert.match(read('css/knowledge.css'), /\.knowledge-table\{[^}]*overflow-x:auto/);
+});
+
+test('diagrams: K-Labs SVG figures render with alt text and caption, exist on disk, and other sources are refused', () => {
+  const figures = kb.ARTICLES.flatMap((a) => a.sections.flatMap((s) => s.blocks.filter((b) => b.type === 'figure').map((b) => [a, b])));
+  assert.ok(figures.length >= 2, 'the exemplar diagrams are published');
+  const files = gen.generate(kb, { includeGuide: false });
+  for (const [a, b] of figures) {
+    assert.match(b.src, gen.FIGURE_SRC, a.id);
+    assert.ok(fs.existsSync(path.join(__dirname, '..', b.src)), `${b.src} exists`);
+    assert.ok(b.alt && b.alt.length > 40 && b.caption, `${a.id}: figure has descriptive alt text and a caption`);
+    const html = files[`knowledge/${a.id}/index.html`];
+    assert.ok(html.includes(`<img src="${b.src}" alt="${gen.escapeHtml(b.alt)}"`), a.id);
+    assert.ok(html.includes(`<figcaption>${gen.escapeHtml(b.caption)}</figcaption>`), a.id);
+    const svg = fs.readFileSync(path.join(__dirname, '..', b.src), 'utf8');
+    assert.doesNotMatch(svg, /<script|on[a-z]+=|href="(?!#)/i, `${b.src} is a static drawing`);
+  }
+  const bad = { ...figures[0][0], sections: [{ heading: 'Bad', blocks: [{ type: 'figure', src: 'https://example.com/x.svg', alt: 'x', caption: 'x' }] }] };
+  assert.throws(() => gen.generate({ ...kb, ARTICLES: [...kb.ARTICLES.filter((x) => x.id !== bad.id), bad] }, { includeGuide: false }), /figure source/);
 });

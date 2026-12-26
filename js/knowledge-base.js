@@ -2632,50 +2632,125 @@
       "id": "how-do-i-avoid-bubbles-in-thread-finish",
       "category": "techniques",
       "status": "verified",
-      "updated": "2026-11-28",
-      "title": "Identifying bubbles in rod thread finish",
-      "summary": "Distinguish air already in the mix from bubbles that appear at a guide foot, then check the finish maker’s process for the source you saw.",
+      "published": "2026-11-28",
+      "updated": "2026-12-27",
+      "title": "How to avoid bubbles in rod thread finish",
+      "seoTitle": "How to Avoid Bubbles in Rod Thread Finish | K-Labs",
+      "summary": "Warm the finish, measure exactly, stir slowly, pour onto foil and work a thin first coat into the thread and guide feet. Clear stragglers as your maker allows.",
+      "metaDescription": "Prevent bubbles in rod wrap finish: warm and measure accurately, mix slowly, pour onto foil, seal the wrap thinly and fill the guide foot. How to clear the few that remain.",
       "aliases": [
         "How do I avoid bubbles in thread finish?",
         "avoid bubbles in thread finish",
-        "How to avoid bubbles in thread finish"
+        "How to avoid bubbles in thread finish",
+        "bubbles in rod epoxy",
+        "how to get bubbles out of rod finish",
+        "air bubbles rod wrap finish"
       ],
       "tags": [
         "adhesives",
         "finishing"
       ],
-      "source": "Flex Coat, Measuring and Mixing (https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing) | Flex Coat, Rod Wrapping Finish Tips (https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips)",
+      "source": "Flex Coat: Measuring and Mixing (https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing); Rod Wrapping Finish Tips (https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips) | Mud Hole: How do I get rid of bubbles in my finish (https://help.mudhole.com/en-US/how-do-i-get-rid-of-bubbles-in-my-finish-114449); Heat on thread finish (https://mudhole.com/blogs/tips-tricks/heat-on-thread-finish-smart-tool-or-recipe-for-failure). Checked 27 Dec 2026. Heat wording follows spec §5.3 default pending Kevin’s position (K4a).",
       "related": [
+        "how-do-i-troubleshoot-an-uneven-guide-wrap-finish",
         "why-does-thread-finish-turn-cloudy",
-        "what-causes-fisheyes-in-rod-finish",
-        "why-does-rod-finish-remain-tacky",
+        "what-causes-thread-tunnels-beside-guide-feet",
+        "how-much-epoxy-finish-should-i-use",
         "what-causes-finish-sagging-on-guide-wraps"
       ],
       "sections": [
         {
-          "heading": "Observe when they first appear",
+          "heading": "Where bubbles come from",
           "blocks": [
             {
               "type": "p",
-              "text": "Look at the mix before it goes on the rod. A cloud of small bubbles already in the cup points to a different stage from isolated bubbles that appear only near a foot after coating. Flex Coat documents both appearances."
+              "text": "Most bubbles are air stirred into the mix or trapped in the thread and under the guide feet. Warm the bottles until they are no longer cool, measure exactly, stir slowly with a smooth, round stirrer, pour the mix onto foil, and work a thin first coat into the thread and the gap under each foot. If a few bubbles still rise, Flex Coat and Mud Hole describe popping them with a brief pass of gentle heat under the turning rod. The flame must never touch the finish."
+            },
+            {
+              "type": "p",
+              "text": "There are two sources. The first is air stirred into the mix: Flex Coat warns against a frothy mixture, and says rapid mixing causes very small, milky bubbles. The second is air already in the wrap. Flex Coat describes the air pocket formed by the guide foot, the blank and the threads, and bubbles that surface at the base of guides. Mud Hole adds decorative wraps and thread tunnels as places where air hides and rises later."
+            },
+            {
+              "type": "p",
+              "text": "Cold finish is thick and holds bubbles. Flex Coat warms its bottles because the thinner, warmer finish releases the bubbles trapped during mixing."
             }
           ]
         },
         {
-          "heading": "Trace the mixing process",
+          "heading": "Mix without adding air",
           "blocks": [
             {
-              "type": "p",
-              "text": "Compare the tools and mixing motion with the instructions for the product. Flex Coat distinguishes thorough mixing from whipping in air. Record the cup, stirrer and when you first saw froth rather than assuming the blank caused it."
+              "type": "steps",
+              "items": [
+                "Warm both bottles until they are no longer cool to the touch. Flex Coat aims for about 80 °F (27 °C) before measuring, and warns that above 100 °F (38 °C) the reaction runs too fast.",
+                "Measure exactly. Flex Coat is mixed in equal parts; follow the ratio for your product. Flex Coat measures no less than 2 cc of each part with syringes, or 5 cc with graduated cups, and uses silicone-free syringes.",
+                "Stir slowly and thoroughly with a smooth, round, non-porous stirrer until the mix is crystal clear. Do not use wooden sticks or paper cups.",
+                "Pour the mix onto a plate covered with aluminium foil. Flex Coat says this releases bubbles and extends the pot life."
+              ]
             }
           ]
         },
         {
-          "heading": "Record the location on the rod",
+          "heading": "Apply it so the air can escape",
           "blocks": [
             {
               "type": "p",
-              "text": "If the mix looked clear but bubbles occurred at the base of one frame, note the affected guide and wrap edge. A photo of that location and a record of the product are better starting points for the maker than a picture of the whole rod alone."
+              "text": "Make the first coat thin and work it into the thread so it fills the gap under each guide foot. Flex Coat calls this the primer coat. It often thins it with acetone, never more than 1/15 of the mix, applied so thinly that the thread texture still shows. It then allows 24 hours before the next coat, or 6 to 8 hours if the primer was not thinned. Two coats usually finish the job; heavy surf and offshore rods may need a third."
+            },
+            {
+              "type": "p",
+              "text": "Brush as little as you can. Mud Hole suggests minimal brushing, or a spatula, to avoid working air in. Work in a room between about 18 and 32 °C (Flex Coat gives 65 to 90 °F), and keep the rod turning until the finish has set. For quantities, see how much epoxy finish to use."
+            }
+          ]
+        },
+        {
+          "heading": "Clearing the few that remain",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Some bubbles rise after application, especially at guide feet. Flex Coat’s tips allow popping them with low heat, flashing the wrap gently without overheating it. Mud Hole’s help article describes holding an alcohol lamp or butane lighter flame a few inches below the wrap and rotating the rod as you move the flame, without letting the flame touch the finish."
+            },
+            {
+              "type": "p",
+              "text": "Mud Hole’s article on heat and thread finish sets the limits. One pass of a second or two is enough. The finish should never become hot to the touch, smoke, or suddenly turn very thin, and once it starts to thicken it is best left alone. It advises against Bic-style lighters, which can leave soot, and against heat guns, which stir up dust. It calls propane torches too aggressive, especially for new builders, although an older Flex Coat tip mentions one. Follow your own finish maker’s instructions on whether heat is permitted."
+            },
+            {
+              "type": "caution",
+              "text": "Never use a flame near acetone, solvent-soaked rags or open finish containers. Keep the rod turning while heat is applied, never let the flame touch the finish, and keep heat away from decals and cork. If you are unsure, skip the heat: a few small bubbles are better than a scorched or rippled coat."
+            }
+          ]
+        },
+        {
+          "heading": "Bubbles that have already cured in",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Once the finish has cured, bubbles cannot be drawn out. Level the coat with a sharp blade or fine abrasive and apply a thin fresh coat; see troubleshooting uneven guide-wrap finish. Milky haze rather than distinct bubbles is a different fault; see why thread finish turns cloudy."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Flex Coat: measuring and mixing"
+            },
+            {
+              "type": "p",
+              "text": "Flex Coat: rod wrapping finish tips"
+            },
+            {
+              "type": "p",
+              "text": "Mud Hole: removing bubbles from finish"
+            },
+            {
+              "type": "p",
+              "text": "Mud Hole: heat on thread finish"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026. Temperatures are converted from Flex Coat’s Fahrenheit figures."
             }
           ]
         }
@@ -2738,50 +2813,208 @@
       "id": "how-do-i-troubleshoot-an-uneven-guide-wrap-finish",
       "category": "techniques",
       "status": "verified",
-      "updated": "2026-11-28",
-      "title": "Troubleshooting an uneven guide-wrap finish",
-      "summary": "Classify the fault by its shape, location and when it developed before deciding which part of the finishing process to review.",
+      "published": "2026-11-28",
+      "updated": "2026-12-27",
+      "title": "Fixing uneven wrap finish: sags, ridges, low spots, fisheyes",
+      "seoTitle": "Uneven Rod Wrap Finish: Causes and Fixes | K-Labs",
+      "summary": "Read the shape: a sag is too much finish, a ridge a thread end, a low spot too little, a fisheye contamination. Level, clean and recoat thinly.",
+      "metaDescription": "Sag, ridge, low spot, fisheye, tacky or cloudy finish on guide wraps: identify the fault by its shape, fix it wet or after cure, and stop it happening again.",
       "aliases": [
         "How do I troubleshoot an uneven guide-wrap finish?",
         "troubleshoot an uneven guide-wrap finish",
-        "How to troubleshoot an uneven guide-wrap finish"
+        "How to troubleshoot an uneven guide-wrap finish",
+        "how to fix lumpy rod finish",
+        "rod wrap finish problems",
+        "fix uneven epoxy on rod guides"
       ],
       "tags": [
         "adhesives",
-        "finishing"
+        "finishing",
+        "troubleshooting"
       ],
-      "source": "Flex Coat, Rod Wrapping Finish Tips (https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips) | Flex Coat, Measuring and Mixing (https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing) | WEST SYSTEM, Epoxy Problem Solver (https://www.westsystem.com/instruction/epoxy-problem-solver-faq/)",
+      "source": "Flex Coat: Measuring and Mixing (https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing); Rod Wrapping Finish Tips (https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips) | WEST SYSTEM: Epoxy Problem Solver (https://www.westsystem.com/instruction/epoxy-problem-solver-faq/) | Mud Hole: Heat on thread finish (https://mudhole.com/blogs/tips-tricks/heat-on-thread-finish-smart-tool-or-recipe-for-failure). Checked 27 Dec 2026. Diagram: K-Labs schematic.",
       "related": [
         "what-causes-finish-sagging-on-guide-wraps",
-        "why-does-rod-finish-remain-tacky",
         "what-causes-fisheyes-in-rod-finish",
-        "how-do-i-avoid-bubbles-in-thread-finish"
+        "why-does-rod-finish-remain-tacky",
+        "why-does-thread-finish-turn-cloudy",
+        "why-does-thread-finish-crack-near-a-guide-foot",
+        "how-do-i-avoid-bubbles-in-thread-finish",
+        "how-much-epoxy-finish-should-i-use"
       ],
       "sections": [
         {
-          "heading": "Describe the shape before calling it a cause",
+          "heading": "Identify the fault by its shape",
           "blocks": [
             {
               "type": "p",
-              "text": "Use side light and note whether there is a ridge over a thread end, a low spot in the coating, or a bead along one edge. A surface feature in one spot differs from a finish that remains tacky across several wraps."
+              "text": "Identify the fault by its shape and when it appeared, then fix it to suit. A sag or “football” means too much finish or the rod stopped turning too soon. A ridge is a thread end or fibre under the coat. A low spot means too little finish, and a fisheye means contamination. Most cured faults are fixed by levelling the high spot, cleaning and applying a thin fresh coat. A finish that never hardens is a mixing problem: ask the maker before coating over it."
+            },
+            {
+              "type": "figure",
+              "src": "/assets/knowledge/finish-fault-profiles.svg",
+              "alt": "Five side profiles of a finished guide wrap: an even coat with feathered edges, a heavy football-shaped sag, a ridge over a thread end, a thin low spot with thread texture showing, and a fisheye crater where finish has pulled back.",
+              "caption": "Five common profiles, seen side-on through one wrap. Sight along the wrap under a single light to see which one you have.",
+              "width": 720,
+              "height": 430
+            },
+            {
+              "type": "p",
+              "text": "Look along the wrap against a single light source and turn the rod slowly. The reflection shows the profile clearly: a straight, unbroken highlight on a good coat, and a bend, bump or gap where there is a fault."
             }
           ]
         },
         {
-          "heading": "Compare across the batch",
+          "heading": "Fault, cause and fix",
           "blocks": [
             {
+              "type": "table",
+              "caption": "Common finish faults. Follow your own finish maker’s instructions where they differ.",
+              "columns": [
+                "Fault",
+                "Likely cause",
+                "While still wet",
+                "After cure"
+              ],
+              "rows": [
+                [
+                  "Sag or “football”",
+                  "Too much finish in one coat, or rotation stopped before it set",
+                  "Keep the rod turning; lift excess with a clean brush",
+                  "Level the bulge, then apply a thin coat"
+                ],
+                [
+                  "Ridge or bump",
+                  "Thread tag, cut end or stand-up fibre under the finish",
+                  "Leave it; fix once cured",
+                  "Slice off the projection, then recoat (Flex Coat)"
+                ],
+                [
+                  "Low spot, thread texture showing",
+                  "Too little finish; thread absorbed it",
+                  "Apply the next coat as planned",
+                  "Recoat thinly once the last coat can be recoated"
+                ],
+                [
+                  "Fisheye or crater",
+                  "Silicone or other contamination",
+                  "Stop brushing; it spreads contamination",
+                  "Abrade lightly, clean, recoat with clean tools"
+                ],
+                [
+                  "Tacky or soft",
+                  "Wrong ratio or poor mixing; too cold",
+                  "Warm the room and allow extra time",
+                  "See “A finish that will not harden” below"
+                ],
+                [
+                  "Cloudy or milky",
+                  "Fine bubbles from fast mixing; moisture or humidity",
+                  "Nothing useful; let it cure",
+                  "Recoat if it is surface haze; see cloudy finish"
+                ],
+                [
+                  "Cracks at guide feet",
+                  "Colour preserver on guide wraps; unequal parts",
+                  "Not visible yet",
+                  "Remove and rewrap the affected wrap"
+                ],
+                [
+                  "Yellowing",
+                  "Lacquer-based colour preserver; poor mixing or unequal parts",
+                  "Not visible yet",
+                  "Cosmetic; change the process next time"
+                ],
+                [
+                  "Waves after reheating",
+                  "Heat applied to finish that had started to set",
+                  "Stop heating once it thickens",
+                  "Level and recoat"
+                ]
+              ]
+            },
+            {
               "type": "p",
-              "text": "Note which wraps were coated from the same mix. If the same mark appears at each foot, inspect the underlying wraps. If several different guides share a soft finish, compare the batch record and product conditions first."
+              "text": "The causes come from Flex Coat’s rod wrapping finish tips and WEST SYSTEM’s epoxy problem solver, with the sag and reheating faults from Mud Hole’s article on heat and thread finish. WEST SYSTEM writes about epoxy generally, not rod finish, so treat its advice as background."
             }
           ]
         },
         {
-          "heading": "Keep diagnosis and rework separate",
+          "heading": "Narrow it down: one wrap or every wrap?",
           "blocks": [
             {
               "type": "p",
-              "text": "Record product, coat sequence and when the problem appeared. Compare those details with the maker’s troubleshooting guidance before selecting a remedy. A ridge in a cured film and an incomplete cure should be referred to the maker as different problems."
+              "text": "A fault on one wrap points to that wrap: a thread end, a guide-foot gap, a fingerprint or a heavy load of finish in one place. The same fault on every wrap from one batch points to the batch: the ratio, the mixing, the temperature, or contaminated cups and stirrers."
+            },
+            {
+              "type": "p",
+              "text": "Timing narrows it further. Froth or milkiness in the cup is a mixing problem. A sag that forms while the rod turns means too much finish or rotation that stopped early. Cracks or yellowing that appear weeks later point to colour preserver, ratio or flexing at the guide foot. See why finish cracks near a guide foot."
+            }
+          ]
+        },
+        {
+          "heading": "A finish that will not harden",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Flex Coat attributes an uncured, sticky finish to unequal measuring and incomplete mixing, and advises recoating with a batch that is measured and mixed carefully. WEST SYSTEM adds that low temperature slows the cure, so allow extra time in cool weather before you judge it. It also advises against applying more epoxy over epoxy that is not curing."
+            },
+            {
+              "type": "p",
+              "text": "If the finish is still soft after the full cure time at a reasonable room temperature, ask your finish maker before coating over it. Flex Coat says its finish works best between 65 and 90 °F (about 18–32 °C). See why rod finish stays tacky."
+            }
+          ]
+        },
+        {
+          "heading": "Reworking a cured finish",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                "Let the finish cure fully. Soft finish tears instead of cutting cleanly.",
+                "Level high spots and projections with a sharp blade, taking thin cuts so you do not reach the thread, or with fine abrasive.",
+                "Clean away the dust with a lint-free cloth. Avoid cloths treated with fabric softener, which can leave silicone.",
+                "Apply a thin coat and keep the rod turning until it has set.",
+                "To remove a finish completely, cut or shave through it. Flex Coat notes that solvents will not remove cured finish."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Allow the recoat interval your finish needs. Flex Coat allows 24 hours after a primer coat thinned with acetone, and 6 to 8 hours after an unthinned one."
+            }
+          ]
+        },
+        {
+          "heading": "Prevent the next one",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Most finish faults start earlier in the job. Even thread tension and closed gaps make an even surface possible. Thin first coats soak in and seal the thread. A measured quantity of finish for each wrap avoids sags. See how much epoxy finish to use, how to avoid bubbles in thread finish, and what causes fisheyes for the details."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Flex Coat: measuring and mixing"
+            },
+            {
+              "type": "p",
+              "text": "Flex Coat: rod wrapping finish tips"
+            },
+            {
+              "type": "p",
+              "text": "WEST SYSTEM: epoxy problem solver"
+            },
+            {
+              "type": "p",
+              "text": "Mud Hole: heat on thread finish"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026. The diagram is a K-Labs schematic."
             }
           ]
         }
@@ -5418,52 +5651,171 @@
     },
     {
       "id": "what-tools-are-essential-for-a-beginner-rod-builder",
-      "category": "faqs",
+      "category": "techniques",
       "status": "verified",
-      "updated": "2026-11-28",
-      "title": "Essential tools for a first fishing rod build",
-      "summary": "Start with tools for measuring, dry fitting, supporting the blank and controlling thread, then match finishing supplies to the products you use.",
+      "published": "2026-11-28",
+      "updated": "2026-12-27",
+      "title": "Essential tools for your first rod build, and what can wait",
+      "seoTitle": "Rod Building Tools for Beginners: What You Need | K-Labs",
+      "summary": "A hand wrapper with thread tension, rule and caliper, blade, burnisher, hand reamer, epoxy, finish with clean mixing tools, and a way to keep the rod turning.",
+      "metaDescription": "The tools a first fishing rod build actually needs: blank supports and thread tension, measuring, cutting, gluing, finish mixing and a way to keep the rod turning.",
       "aliases": [
         "What tools are essential for a beginner rod builder?",
-        "what tools are essential for a beginner fishing rod builder"
+        "what tools are essential for a beginner fishing rod builder",
+        "rod building tools list",
+        "what do I need to build a fishing rod",
+        "beginner rod building kit"
       ],
       "tags": [
-        "maintenance",
         "workshop",
-        "practice"
+        "tools",
+        "beginners"
       ],
-      "source": "Fuji Kogyo, LG stainless tip-top specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_LG_stain.pdf) | Flex Coat, Hand Rod Wrapper (HW1) Instructions (https://flexcoat.com/blogs/rod-building-resources/hand-rod-wrapper-hw1-instructions) | Flex Coat, Rod Wrapping Finish Tips (https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips)",
+      "source": "Flex Coat: Hand Rod Wrapper HW1 instructions (https://flexcoat.com/blogs/rod-building-resources/hand-rod-wrapper-hw1-instructions; PDF https://cdn.shopify.com/s/files/1/0747/2686/7170/files/HW1Instructions2023.pdf); Measuring and Mixing (https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing); Rod Wrapping Finish Tips (https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips) | Mud Hole: bubbles help article (https://help.mudhole.com/en-US/how-do-i-get-rid-of-bubbles-in-my-finish-114449). Checked 27 Dec 2026. Category moved from FAQs to Techniques (spec §8); URL unchanged.",
       "related": [
         "how-should-i-organise-a-rod-building-bench",
-        "how-should-i-clean-saltwater-fishing-rods",
-        "how-do-i-inspect-a-custom-rod-before-a-fishing-trip",
-        "how-should-i-store-multi-piece-rods"
+        "what-is-the-difference-between-rod-building-epoxy-adhesive-and-thread-finish",
+        "how-to-practise-wrapping-a-rod-guide",
+        "how-tight-should-rod-wrapping-thread-be",
+        "how-do-i-measure-a-blank-s-diameter-accurately"
       ],
       "sections": [
         {
-          "heading": "Buy for the job on the bench",
+          "heading": "The first-build kit",
           "blocks": [
             {
               "type": "p",
-              "text": "Read the build sheet and list which dimensions you need to check, including fitting sizes for the handle and tip top. Include a suitable measuring rule and caliper. Lay out the component order before buying a second set of specialist tools."
+              "text": "For a first build you need a way to support the blank with controlled thread tension (a hand wrapper), a rule and caliper, a sharp blade, a burnisher, a hand reamer for the grip, two-part rod-building epoxy and tip-top adhesive, thread finish with clean mixing tools, and a way to keep the rod turning while the finish sets. A power wrapper, a lathe and specialist jigs can wait."
+            },
+            {
+              "type": "table",
+              "caption": "What a first build needs. Buy for the components and products you have chosen.",
+              "columns": [
+                "Job",
+                "Minimum tool",
+                "Notes"
+              ],
+              "rows": [
+                [
+                  "Support and wrap",
+                  "Hand wrapper: padded V supports and a thread tension device",
+                  "Steady, adjustable tension matters more than speed"
+                ],
+                [
+                  "Measure",
+                  "Steel rule or tape, and a vernier or digital caliper",
+                  "Blank diameters for the tip-top, reel seat and grips"
+                ],
+                [
+                  "Cut and trim",
+                  "Single-edge razor blade or scalpel",
+                  "Trims thread tags flush and levels cured finish"
+                ],
+                [
+                  "Burnish",
+                  "Smooth plastic or bone burnisher",
+                  "Closes small gaps between thread turns"
+                ],
+                [
+                  "Ream grips",
+                  "Hand reamer, or abrasive on a tapered rod",
+                  "Turn by hand and check the fit often"
+                ],
+                [
+                  "Glue",
+                  "Two-part rod-building epoxy; tip-top adhesive",
+                  "Adhesive and thread finish are different products"
+                ],
+                [
+                  "Mix finish",
+                  "Silicone-free syringes or graduated cups; round, non-porous stirrers; foil",
+                  "No wooden sticks, paper cups or pharmacy syringes"
+                ],
+                [
+                  "Apply finish",
+                  "Fine brush or a small spatula",
+                  "Minimal brushing keeps bubbles down"
+                ],
+                [
+                  "Keep it turning",
+                  "Low-speed rod dryer, or turning by hand",
+                  "Finish sags if it stops turning before it sets"
+                ],
+                [
+                  "Protect yourself",
+                  "Nitrile gloves, eye protection, ventilation",
+                  "Read the safety data sheet for each product"
+                ],
+                [
+                  "Hold parts in place",
+                  "Masking tape",
+                  "Holds guides for dry fitting and testing"
+                ]
+              ]
             }
           ]
         },
         {
-          "heading": "Set up a controlled hand wrap",
+          "heading": "Why these tools matter",
           "blocks": [
             {
               "type": "p",
-              "text": "Use supports that hold the blank while leaving the work area clear, a thread holder with controllable tension, and a way to see the guide feet and wraps under useful light. A hand wrapping system combines supports and thread control without requiring a power wrapper."
+              "text": "A hand wrapper is the core of the kit. Flex Coat’s HW1 is a typical example: V-shaped uprights lined with soft hook-and-loop strips to hold the blank, and two tension devices to control the thread. The tension device decides how even your wraps are, so choose one you can adjust in small steps. See how tight wrapping thread should be."
+            },
+            {
+              "type": "p",
+              "text": "Mixing tools affect the finish more than most beginners expect. Flex Coat warns that pharmacy syringes can contain silicone, which makes finish fisheye. It recommends round, non-porous stirrers over wooden sticks or paper cups. Its minimum batch is 2 cc of each part by syringe or 5 cc by graduated cup, so buy measuring tools that suit the quantities you will mix. Mud Hole suggests keeping brushing to a minimum, or using a spatula, to avoid bubbles."
+            },
+            {
+              "type": "p",
+              "text": "A caliper pays for itself on the first build. You need the blank diameter at the tip for the tip-top tube, and at the handle and seat positions for the reamer and arbors. See measuring a blank’s diameter accurately."
             }
           ]
         },
         {
-          "heading": "Read the product instructions before assembling the kit",
+          "heading": "What can wait",
           "blocks": [
             {
               "type": "p",
-              "text": "For each adhesive or finish you have already chosen, check its instructions and list the measuring, mixing and application supplies it specifies. A kit of tools and a bottle of finish are separate items unless the packing list says otherwise."
+              "text": "A power wrapper, a lathe for turning grips, specialist wrapping jigs and decorative-wrap tools are worth buying once you know which builds you will repeat. For a first rod, a hand wrapper with good tension and a reliable way to turn the finish do more for the result than any of them."
+            },
+            {
+              "type": "p",
+              "text": "Ream grips by hand on a first build. Hand reaming is slower but gives you the control to stop before the bore is too large. Do not improvise a powered reamer from a drill."
+            }
+          ]
+        },
+        {
+          "heading": "In the order you will use them",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The Complete Rod Building Guide follows the same sequence as the kit: preparation and dry fit, grip reamers, handle assembly, guide selection and placement, guide thread wrapping, and thread finish. Read the chapter before you buy for that stage. When the kit is together, practise wrapping a guide on a spare section first."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Flex Coat: Hand Rod Wrapper HW1 instructions"
+            },
+            {
+              "type": "p",
+              "text": "Flex Coat: measuring and mixing"
+            },
+            {
+              "type": "p",
+              "text": "Flex Coat: rod wrapping finish tips"
+            },
+            {
+              "type": "p",
+              "text": "Mud Hole: removing bubbles from finish"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026. Products named are examples, not endorsements. K-Labs has no commercial relationship with Flex Coat or Mud Hole stated here."
             }
           ]
         }
@@ -7341,40 +7693,189 @@
       "id": "how-do-i-choose-guide-ring-material",
       "category": "components",
       "status": "verified",
-      "updated": "2026-11-28",
-      "title": "Choosing rod guide ring material",
-      "summary": "Compare guide inserts within the frame and size you need, and check the actual opening against your line and leader before ordering.",
+      "published": "2026-11-28",
+      "updated": "2026-12-27",
+      "title": "Guide ring material: SiC, Torzite, aluminium oxide or zirconia",
+      "seoTitle": "Guide Ring Material: SiC vs Torzite vs Alumina | K-Labs",
+      "summary": "Choose SiC or Fuji Torzite for braid and hard use. Torzite is thinner and lighter but dearer; aluminium oxide and zirconia suit mono on a budget.",
+      "metaDescription": "SiC or Torzite for braid and hard use; Torzite is thinner and lighter. Where aluminium oxide and zirconia fit, why ring size matters more, and how to check a ring.",
       "aliases": [
         "How do I choose guide ring material?",
         "choose guide ring material",
-        "How to choose guide ring material"
+        "How to choose guide ring material",
+        "SiC vs Torzite",
+        "best guide rings for braid",
+        "aluminium oxide vs SiC guides",
+        "zirconia guide rings"
       ],
       "tags": [
         "components",
-        "materials"
+        "materials",
+        "guides",
+        "braid"
       ],
-      "source": "Fuji Kogyo, 2023 Reference Guide Specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf) | Fuji Kogyo, Titanium KB dimensional sheet (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_KB_titanium.pdf) | Fuji Kogyo, How to read product codes (https://www.fujitackle.com/fujitackle/productcode/) | Fuji Kogyo, Torzite ring geometry (https://www.fujitackle.com/fujitackle/onlyone/torzite/)",
+      "source": "Fuji Kogyo: SiC ring (https://www.fujitackle.com/fujitackle/onlyone/sic-ring/); TORZITE (https://www.fujitackle.com/fujitackle/onlyone/torzite/); Reference guide specifications 2023 (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf); Titanium KB sheet (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_KB_titanium.pdf) | Batson Enterprises: ALPS rod components (https://batsonenterprises.com/alps-rod-components-tools) | Kyocera: Vickers hardness (https://global.kyocera.com/prdct/fc/list/tokusei/koudo/index.html) and fracture toughness (https://global.kyocera.com/prdct/fc/material-property/property/fracture-toughness/index.html). Checked 27 Dec 2026.",
       "related": [
-        "how-do-i-select-a-tip-top-guide",
         "should-i-use-titanium-guide-frames",
-        "how-should-i-measure-guide-positions"
+        "how-do-i-select-guides-for-braid-and-leader-knots",
+        "what-does-guide-size-numbering-mean",
+        "can-i-replace-a-damaged-guide-ring",
+        "why-do-guides-crack-or-lose-inserts"
       ],
       "sections": [
         {
-          "heading": "Start with the layout",
+          "heading": "Which ring for which rod",
           "blocks": [
             {
               "type": "p",
-              "text": "Choose the guide’s job and required opening first. A tall reduction guide and a low running guide do different work. Picking the same insert material for both tells you nothing about whether either ring is in the right place."
+              "text": "For braid and for rods that will be fished hard, choose silicon carbide (SiC) or Fuji Torzite: Fuji rates them its two hardest rings and the best at shedding heat. Torzite is thinner and lighter for the same size and costs more, so it earns its place most on small running guides near the tip. Aluminium oxide and zirconia inserts are a sound budget choice for mono and fluorocarbon. No ring material makes up for a ring that is cracked or too small for your knots."
+            },
+            {
+              "type": "table",
+              "caption": "Starting points by use. Confirm the ring options offered for the exact guide model.",
+              "columns": [
+                "Use",
+                "Ring material",
+                "Why"
+              ],
+              "rows": [
+                [
+                  "Braid (PE) main line: softbait, jig and lure spinning",
+                  "SiC or Torzite",
+                  "Fuji says SiC is essential for PE because it resists wear"
+                ],
+                [
+                  "Light finesse rods; small guides near the tip",
+                  "Torzite, ideally on titanium frames",
+                  "Thinner, lighter ring with a larger bore for its size"
+                ],
+                [
+                  "Heavy surf and boat rods",
+                  "SiC",
+                  "Highest hardness and heat conduction in Fuji’s range"
+                ],
+                [
+                  "Mono or fluorocarbon, budget build",
+                  "Aluminium oxide or zirconia",
+                  "Hard ceramic at lower cost; less margin with braid"
+                ],
+                [
+                  "Heavy trolling",
+                  "Roller guides",
+                  "Batson’s ALPS range includes heavy roller guides with ball bearings"
+                ]
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Choose the guide’s size and frame for its job first, then the ring. A ring material is a wear and weight decision. It does not fix a layout that chokes the line too early or a ring too small for the knot."
             }
           ]
         },
         {
-          "heading": "Compare like for like",
+          "heading": "SiC: the hard-wearing default",
           "blocks": [
             {
               "type": "p",
-              "text": "List the frame model, nominal size and ring material separately. For example, Fuji’s titanium KB chart lists Torzite and SiC versions. Compare the exact guide you plan to fit and ask for the clear opening if the drawing gives only the outside diameter. The material name alone does not establish knot clearance."
+              "text": "Fuji describes silicon carbide as about 12 times the hardness of stainless steel and second only to diamond, with 5.7 times the heat conductivity of its improved hard ring. It also gives SiC as one third the weight of stainless steel and reports more than 20 times the line life in its own testing. Fuji says SiC is essential with PE line because it is hard to wear down."
+            },
+            {
+              "type": "p",
+              "text": "These are Fuji’s comparisons against its own reference materials, not independent tests. They still explain why SiC is the usual recommendation for braid."
+            }
+          ]
+        },
+        {
+          "heading": "Torzite: thinner, lighter and dearer",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Fuji introduced Torzite in 2013. It ranks Torzite second only to SiC in hardness and heat conduction, and makes the ring thinner than its SiC ring. Fuji gives the bore as about 15% larger than a J-type SiC ring. An R-type Torzite ring alone is about 40% lighter than a J-type SiC ring, and a complete titanium-framed R-type guide is about 10% lighter. Fuji also claims one fifth of SiC’s line friction and four times its line durability in its own tests."
+            },
+            {
+              "type": "p",
+              "text": "It costs more. On Fuji’s titanium KB guide sheet, the size 6 guide lists at ¥900 with a Torzite ring and ¥700 with SiC (Japanese suggested retail). The saving in weight matters most where the guide is furthest from your hand, so Torzite on the running guides and tip-top gives most of the benefit for the least money. Pair it with titanium guide frames if tip weight is the reason you are paying for it."
+            }
+          ]
+        },
+        {
+          "heading": "Aluminium oxide and zirconia",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "These are the common alternatives to Fuji’s two premium rings. Batson’s ALPS range, for example, offers aluminium oxide rings (dark grey) and zirconia rings (gloss black, and PVD-coloured versions such as Ti Blue, Ti Chrome, Ti Gold and Chameleon). The colour is a finish. It tells you nothing about hardness."
+            },
+            {
+              "type": "p",
+              "text": "As engineering ceramics, Kyocera’s published data puts its silicon carbide at about 23 GPa Vickers hardness, its 99% alumina at about 15 GPa and its zirconia at about 12 GPa. Zirconia’s strength is toughness: about 6 MPa·m½ against 3–4 for alumina and 2–3 for silicon carbide, so it resists cracking better. These figures are for Kyocera’s industrial grades, not any guide ring, but they explain the trade: both are hard ceramics that cope with mono and fluorocarbon, while SiC’s extra hardness gives more margin against braid wear."
+            }
+          ]
+        },
+        {
+          "heading": "Ring size matters more than material",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The bore decides whether your leader knot passes cleanly, so check knot clearance before you choose the material. See braid and leader knots for how to check clearance, and what guide size numbers mean for how sizes are labelled."
+            },
+            {
+              "type": "p",
+              "text": "Torzite’s larger bore lets you go down a size. Fuji says titanium SiC guides of size 12 and smaller can be one size smaller in titanium Torzite. In Fuji’s 2023 reference example for a 5 ft 6 in rod, the size 5 positions (KB5, LG5 and KT5) become size 4.5 in Torzite (KB4.5, KG4.5F and KT4.5), while the larger reduction guides stay the same. Pull your actual knot through the smaller ring before you commit."
+            }
+          ]
+        },
+        {
+          "heading": "Check every ring before fitting and after a knock",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A cracked or chipped ring cuts line, whatever it is made of. A common bench check is to draw a cotton bud or a piece of nylon stocking through the ring: fibres snag on a crack or chip that is hard to see. Do it before wrapping, and again after a rod has been knocked against a boat rail or dropped. If a ring is damaged, see replacing a damaged guide ring."
+            }
+          ]
+        },
+        {
+          "heading": "Example: a braid softbait rod",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Illustrative only, not a K-Labs build record. A 2.1 m (7 ft) softbait spinning rod with PE braid and a fluorocarbon leader needs SiC or Torzite throughout, because braid is in contact with every ring. On a budget, SiC on stainless frames is the sound choice. Where light tip weight is the priority, keep SiC on the larger reduction guides and put Torzite on the running guides and tip-top, where the lighter ring matters most."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Fuji: SiC ring (Japanese)"
+            },
+            {
+              "type": "p",
+              "text": "Fuji: TORZITE ring (Japanese)"
+            },
+            {
+              "type": "p",
+              "text": "Fuji: reference guide specifications, 2023 (PDF, Japanese)"
+            },
+            {
+              "type": "p",
+              "text": "Fuji: titanium KB guide sheet (PDF, Japanese)"
+            },
+            {
+              "type": "p",
+              "text": "Batson Enterprises: ALPS rod components"
+            },
+            {
+              "type": "p",
+              "text": "Kyocera: Vickers hardness of fine ceramics"
+            },
+            {
+              "type": "p",
+              "text": "Kyocera: fracture toughness of fine ceramics"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026. Performance figures are the manufacturers’ own. Prices and ranges change, so check current listings."
             }
           ]
         }
@@ -7616,39 +8117,156 @@
       "id": "should-i-use-titanium-guide-frames",
       "category": "components",
       "status": "verified",
-      "updated": "2026-11-28",
-      "title": "When to choose titanium rod guide frames",
-      "summary": "Compare titanium and steel frame options in the actual guide models and sizes you plan to put on the blank.",
+      "published": "2026-11-28",
+      "updated": "2026-12-27",
+      "title": "Titanium or stainless guide frames: when titanium is worth it",
+      "seoTitle": "Titanium vs Stainless Rod Guide Frames | K-Labs",
+      "summary": "Choose titanium where tip weight or corrosion matters. Fuji’s titanium weighs about 40% less than stainless; on heavy or well-rinsed rods, stainless is fine.",
+      "metaDescription": "Titanium guide frames weigh about 40% less than stainless and resist corrosion. When they are worth the cost, where on the rod they matter, and what still needs rinsing.",
       "aliases": [
         "Should I use titanium guide frames?",
-        "use titanium guide frames"
+        "use titanium guide frames",
+        "titanium vs stainless guides",
+        "are titanium guides worth it",
+        "titanium rod guides saltwater"
       ],
       "tags": [
         "components",
-        "materials"
+        "materials",
+        "guides",
+        "saltwater"
       ],
-      "source": "Fuji Kogyo, Titanium KB dimensional sheet (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_KB_titanium.pdf) | Fuji Kogyo, How to read product codes (https://www.fujitackle.com/fujitackle/productcode/) | OpenStax, University Physics Volume 1, Conditions for Static Equilibrium (https://openstax.org/books/university-physics-volume-1/pages/12-1-conditions-for-static-equilibrium)",
+      "source": "Fuji Kogyo: titanium frame (https://www.fujitackle.com/fujitackle/onlyone/titaniumframe/); product codes (https://www.fujitackle.com/fujitackle/productcode/); Titanium KB sheet (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_KB_titanium.pdf) | Batson Enterprises: ALPS rod components (https://batsonenterprises.com/alps-rod-components-tools) | OpenStax University Physics Vol. 1, 10.4 Moment of inertia (https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy). Checked 27 Dec 2026. Note for review: Fuji’s “63%/57%の軽さ” read as weight relative to stainless, consistent with metal densities.",
       "related": [
         "how-do-i-choose-guide-ring-material",
+        "how-do-i-compare-guide-sets-by-total-weight",
         "how-do-i-select-a-tip-top-guide",
-        "how-should-i-measure-guide-positions"
+        "how-should-i-clean-saltwater-fishing-rods"
       ],
       "sections": [
         {
-          "heading": "Separate frame and ring choices",
+          "heading": "What titanium gives you",
           "blocks": [
             {
               "type": "p",
-              "text": "Frame material is one line on the parts list and ring material is another. Fuji KB product tables, for example, list titanium frame options separately from ceramic ring options. Check the complete part number rather than inferring frame material from the insert name or finish colour."
+              "text": "Choose titanium frames when weight near the tip or corrosion matters most: light lure and finesse rods, and saltwater rods that will not always be rinsed straight away. Fuji gives its titanium as 57–63% of the weight of stainless, so roughly 40% lighter, and equally corrosion resistant in both grades it uses. On heavy boat and surf rods, or rods that are washed after every trip, good stainless frames do the job for less."
+            },
+            {
+              "type": "p",
+              "text": "Fuji describes titanium as lighter than stainless, resistant to rust, and its highest grade of frame material. It uses two grades, high-tensile titanium and pure titanium, chosen by model and size. Fuji gives high-tensile titanium as 63% and pure titanium as 57% of the weight of stainless. That makes a titanium frame roughly 40% lighter than the same frame in stainless. Fuji also quotes its high-tensile titanium at four times the strength of stainless, and says both grades share the same high corrosion resistance."
+            },
+            {
+              "type": "p",
+              "text": "Two limits are worth knowing. Fuji’s titanium tip-tops have a titanium frame but a stainless tube, so they still need care after fishing. The ring is a separate choice: a titanium frame can carry SiC, Torzite or another insert, so compare ring material on its own merits."
             }
           ]
         },
         {
-          "heading": "Compare complete sets",
+          "heading": "Where on the rod it matters",
           "blocks": [
             {
               "type": "p",
-              "text": "For a weight comparison, weigh or obtain the mass of each exact guide model, including the top. Keep the intended guide heights and openings on the same sheet so that a lighter set with a different layout is easy to spot. Record which parts are near the tip separately from the total so you can see where a substitution changes the build."
+              "text": "A gram near the tip does far more than a gram near the reel. How hard a rod is to swing, and how quickly its tip settles after a cast or a strike, depends on mass multiplied by the square of its distance from your hand. This is the moment of inertia, explained in OpenStax University Physics."
+            },
+            {
+              "type": "p",
+              "text": "Illustrative example: on a 2.1 m rod held about 0.35 m from the butt, the tip-top is roughly 1.75 m from your hand and the butt guide roughly 0.5 m. A gram at the tip counts (1.75 ÷ 0.5)² = 12.25 times as much as a gram at the butt guide. Spend on titanium for the tip-top and running guides first. The large reduction guides close to the reel add the least."
+            }
+          ]
+        },
+        {
+          "heading": "When to choose titanium, and when stainless is enough",
+          "blocks": [
+            {
+              "type": "table",
+              "caption": "A practical split. The exact saving depends on the models and sizes you compare.",
+              "columns": [
+                "Rod",
+                "Frames",
+                "Reason"
+              ],
+              "rows": [
+                [
+                  "Light lure, finesse and softbait rods",
+                  "Titanium, at least from the mid-section to the tip",
+                  "Tip weight is a large share of the rod’s feel"
+                ],
+                [
+                  "Saltwater rods that may go away wet",
+                  "Titanium",
+                  "Corrosion resistance; stainless can stain or pit if stored wet"
+                ],
+                [
+                  "Saltwater rods rinsed after every trip",
+                  "Either; stainless is good value",
+                  "Routine care removes most of the corrosion risk"
+                ],
+                [
+                  "Heavy surf, boat and jig rods",
+                  "Stainless, or titanium on the tip section only",
+                  "Guide weight is a small share of a heavy rod"
+                ],
+                [
+                  "Freshwater general use",
+                  "Stainless",
+                  "Little corrosion risk; budget goes further on the blank"
+                ]
+              ]
+            },
+            {
+              "type": "p",
+              "text": "If you want lightness without paying for titanium throughout, a mixed train is a reasonable compromise: stainless reduction guides and titanium running guides and tip-top. Keep the frame finish consistent so the rod looks deliberate."
+            }
+          ]
+        },
+        {
+          "heading": "Read the part number, not the colour",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Frame colour does not tell you the metal. Batson’s ALPS range lists titanium frames in series such as Titanium MXN and Titanium XN, and also lists “Ti Chrome PVD over SS316”, a titanium-coloured finish on a stainless frame. Check the frame material in the listing."
+            },
+            {
+              "type": "p",
+              "text": "Fuji marks its titanium frames in the part number. On Fuji’s titanium KB guide sheet, for example, the titanium versions are coded T-KBTG and T-KBSG. Compare the stainless and titanium versions of the same model and size, and use the published weight for each part. Comparing guide sets by total weight explains how to add up a full set."
+            }
+          ]
+        },
+        {
+          "heading": "Care still matters",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Titanium resists corrosion. It does not remove the need to rinse. Salt and grit still collect around rings, tip-top tubes, reel seats and wraps, so rinse a saltwater rod in fresh water after use. See cleaning saltwater rods."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Fuji: titanium frames (Japanese)"
+            },
+            {
+              "type": "p",
+              "text": "Fuji: how to read product codes (Japanese)"
+            },
+            {
+              "type": "p",
+              "text": "Fuji: titanium KB guide sheet (PDF, Japanese)"
+            },
+            {
+              "type": "p",
+              "text": "Batson Enterprises: ALPS rod components"
+            },
+            {
+              "type": "p",
+              "text": "OpenStax: moment of inertia"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026. Weight and strength figures are Fuji’s own."
             }
           ]
         }
@@ -7896,37 +8514,149 @@
       "id": "where-should-the-stripper-guide-sit-on-a-spinning-rod",
       "category": "techniques",
       "status": "verified",
-      "updated": "2026-11-28",
-      "title": "Placing the stripper on a spinning rod",
-      "summary": "Start stripper placement with the fitted reel and review the first guide as part of the whole reduction train.",
+      "published": "2026-11-28",
+      "updated": "2026-12-27",
+      "title": "Where to place the stripper guide on a spinning rod",
+      "seoTitle": "Spinning Rod Stripper Guide Placement | K-Labs",
+      "summary": "Set it from the reel’s line path: slide the butt guide forward until its ring top meets the reel’s extended centre line, then tape and test-cast.",
+      "metaDescription": "Place a spinning rod’s first guide from the reel’s line path, not a fixed distance. Fuji’s KR and NGC methods step by step, a published cross-check, and how to test it.",
       "aliases": [
         "Where should the stripper guide sit on a spinning rod?",
-        "the stripper guide sit on a spinning rod"
+        "the stripper guide sit on a spinning rod",
+        "spinning rod first guide distance",
+        "butt guide position spinning rod",
+        "how far should the first guide be from the reel"
       ],
       "tags": [
         "guides",
-        "spacing"
+        "spacing",
+        "spinning",
+        "kr concept"
       ],
-      "source": "Fuji Kogyo, 2023 Reference Guide Specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf) | K-Labs Studio, Guide Train Designer geometry (K-Labs Studio v295 source dfa17b0: js/guide-train.js:61,170–175,597–598; README.md:62)",
+      "source": "Fuji Kogyo: Reference guide specifications 2023, spinning NGC and KR Concept setting (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf) | American Tackle: TiForged double-foot spinning guide kit spacing chart (https://www.americantackle.us/_files/ugd/8bdd64_871a674de70a463c885ee58f01551c87.pdf), via https://www.americantackle.us/guide-spacing. Checked 27 Dec 2026. Diagram: K-Labs schematic after Fuji’s method.",
       "related": [
-        "how-should-i-measure-guide-positions"
+        "what-is-the-kr-concept-guide-system",
+        "what-is-a-choke-point-in-spinning-guide-layouts",
+        "how-does-reel-size-influence-spinning-guide-placement",
+        "what-is-static-guide-testing",
+        "how-should-i-measure-guide-positions",
+        "how-should-i-select-a-surf-rod-stripper-guide"
       ],
       "sections": [
         {
-          "heading": "Set the reel reference",
+          "heading": "Why the reel sets the position",
           "blocks": [
             {
               "type": "p",
-              "text": "Fit the intended reel before taking the first distance. Note the spool position and which face or point you measured from. A spacing figure copied from someone else’s bench needs its original reference and guide model to be useful."
+              "text": "Set the first guide from the reel you will fish, not from a fixed distance. In Fuji’s KR Concept, extend the reel’s centre line forward and slide the tall butt guide out from the reel until the top of its ring just touches that line: that is the butt guide position. Then set the rest of the train from it, check the line path, and make gentle test casts with the guides taped before you wrap."
+            },
+            {
+              "type": "p",
+              "text": "Line leaves a spinning spool in a widening spiral. Fuji notes that a spinning reel’s centre line slopes about 4° towards the rod, so the line path eventually meets the blank. The first guide has to gather that spiral without slapping or choking it too early. Its position depends on the reel’s height and spool, the guide’s frame height, and the line."
+            },
+            {
+              "type": "p",
+              "text": "Fuji is clear about the cost of getting it wrong. A butt guide too close to the reel can lose distance and cause tangles on the cast. Too far away and you can lose casting control, rod power and hook-setting power. A bigger reel sits its spool higher, so its line path meets the blank further forward and the first guide usually moves forward with it. See how reel size influences guide placement."
             }
           ]
         },
         {
-          "heading": "Compare position and height together",
+          "heading": "Fuji KR Concept, step by step",
+          "blocks": [
+            {
+              "type": "figure",
+              "src": "/assets/knowledge/kr-spinning-butt-guide.svg",
+              "alt": "Side view of a spinning rod with the reel fitted. A dashed line extends the reel’s centre line forward until it meets the blank. A tall butt guide, slid forward from the reel, stops where the top of its ring touches the line.",
+              "caption": "Slide the butt guide forward until the top of its ring meets the reel’s centre line. Schematic after Fuji’s 2023 reference guide specifications.",
+              "width": 720,
+              "height": 360
+            },
+            {
+              "type": "steps",
+              "items": [
+                "Fix the reel seat in its final position and fit the reel you will fish. Fuji makes the grip and reel seat the first step in its casting method because the reel-to-butt-guide distance matters most; the same applies here.",
+                "Choose the guide models and the total number of guides first, keeping line resistance as low as practical.",
+                "Extend the reel’s centre line straight forward until it meets the rod. A straightedge or taut thread held along the spool’s axis is a practical way to see it.",
+                "Hold the butt guide (the first choke guide) on the blank near the reel and slide it slowly towards the tip. Stop where the top of the ring just touches the centre line, and mark the position.",
+                "Fit the tip-top temporarily and set the belly guide roughly halfway between the butt guide and the tip-top.",
+                "Place the second and third choke guides on the straight line joining the ring centres of the first choke guide and the belly guide.",
+                "Space the tip guides progressively closer together towards the tip-top. In KR layouts the tip guides and tip-top share one ring size.",
+                "Check the bend and the line angle. If anything looks unnatural, move the belly guide, then reset the second and third choke guides and the tip guides from it."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Fuji warns that choking the line too quickly costs distance and causes cast tangles, so the choke guides must suit the lure, line and action. For the background, see the Fuji KR Concept and what a choke point is."
+            }
+          ]
+        },
+        {
+          "heading": "Fuji’s New Guide Concept",
           "blocks": [
             {
               "type": "p",
-              "text": "Try the first guide alongside the rest of the reduction group. Look through the side profile from the spool to the transition. If the line approach looks abrupt, compare the guide’s height with the reference layout before moving it. The same nominal ring label can appear on different frame heights."
+              "text": "Fuji’s older New Guide Concept (NGC), aimed at nylon and fluorocarbon, treats the spiral as an isosceles triangle with the spool as its base. The choke guide forms the apex and sits near the point where the reel’s centre line crosses the rod. Guides on the reel side are sized to fit the triangle. Guides beyond the choke are as small and light as possible without adding line resistance. KR uses a taller butt guide and several choke guides to straighten the line sooner, which is why Fuji says its first-guide method differs from NGC’s."
+            }
+          ]
+        },
+        {
+          "heading": "With braid (PE)",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Fuji says PE’s lower resistance through the guides may allow guides closer to the reel on some rods, particularly rods that cast a reasonable weight and whose butt bends and recovers well. It sets conditions: keep the same number of guides at first and adjust the spacing, adding a guide at the tip only if needed. Move guides gradually, because shifting them towards the reel can upset the bend and risk breaking the rod. Distance may even drop. Fuji tells builders to tape the guides and make casting tests before fixing positions, at their own risk."
+            }
+          ]
+        },
+        {
+          "heading": "A published cross-check",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Kit charts give a sanity check. American Tackle’s spacing chart for its TiForged double-foot spinning kit measures from the tip-top ring and assumes an up-locking reel seat. For a 7 ft rod with a 10 in rear grip, it puts the eighth guide, the one nearest the reel, 44 1/4 in from the tip-top ring. That is 84 − 44.25 = 39.75 in from the butt, or about 29.75 in (756 mm) ahead of the rear edge of the reel seat."
+            },
+            {
+              "type": "p",
+              "text": "That chart is for a conventional kit, not a KR layout with a high-frame butt guide, and American Tackle says it may need adjusting for your blank. Use it to catch a measuring mistake, not to override the line path."
+            }
+          ]
+        },
+        {
+          "heading": "Record the position",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Measure each ring centre from one datum and write down which one you used: the tip-top ring, as in American Tackle’s chart, or the butt. Record the reel model and spool size with the layout. A spacing copied without its datum, reel and guide model is not reproducible. See how to measure guide positions."
+            }
+          ]
+        },
+        {
+          "heading": "Test before you wrap",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Start with static guide testing: load the rod with line through the taped guides and check that the line follows the blank without touching it between guides. Then, if you choose to, make provisional test casts as Fuji recommends."
+            },
+            {
+              "type": "caution",
+              "text": "Test-cast only when the handle is fully cured, the tip-top is secured, every guide is taped firmly at both ends of each foot, and the casting weight is hookless and within the blank’s rating. Make gentle lobs, not full-power casts, in an open space clear of people and overhead power lines (carbon fibre conducts electricity), and wear eye protection. Stop as soon as any guide moves."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Fuji: reference guide specifications, 2023 (PDF, Japanese)"
+            },
+            {
+              "type": "p",
+              "text": "American Tackle: TiForged double-foot spinning kit spacing (PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026. The diagram is a K-Labs schematic of Fuji’s published method, not a Fuji drawing. K-Labs is not affiliated with Fuji or American Tackle."
             }
           ]
         }
@@ -8482,6 +9212,7 @@
     if(block.type==='table')return [block.caption,...block.columns,...block.rows.flat()].join(' ');
     if(block.type==='glossary')return block.items.map((item)=>`${item.term} ${item.definition}`).join(' ');
     if(block.type==='glossary-index')return block.items.map((item)=>item.letter).join(' ');
+    if(block.type==='figure')return [block.caption,block.alt].join(' ');
     return block.text||(block.items||[]).join(' ');
   }
   function articleBody(article){
@@ -8657,6 +9388,79 @@
   // Link the named primary guidance where readers need it to apply the article.
   // Inline links: each label is linked where it first appears in a paragraph of that article.
   const ARTICLE_LINKS=Object.freeze({
+    "how-do-i-choose-guide-ring-material":[
+      ["titanium guide frames", "/knowledge/should-i-use-titanium-guide-frames/"],
+      ["braid and leader knots", "/knowledge/how-do-i-select-guides-for-braid-and-leader-knots/"],
+      ["what guide size numbers mean", "/knowledge/what-does-guide-size-numbering-mean/"],
+      ["replacing a damaged guide ring", "/knowledge/can-i-replace-a-damaged-guide-ring/"],
+      ["Fuji: SiC ring (Japanese)", "https://www.fujitackle.com/fujitackle/onlyone/sic-ring/"],
+      ["Fuji: TORZITE ring (Japanese)", "https://www.fujitackle.com/fujitackle/onlyone/torzite/"],
+      ["Fuji: reference guide specifications, 2023 (PDF, Japanese)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
+      ["Fuji: titanium KB guide sheet (PDF, Japanese)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_KB_titanium.pdf"],
+      ["Batson Enterprises: ALPS rod components", "https://batsonenterprises.com/alps-rod-components-tools"],
+      ["Kyocera: Vickers hardness of fine ceramics", "https://global.kyocera.com/prdct/fc/list/tokusei/koudo/index.html"],
+      ["Kyocera: fracture toughness of fine ceramics", "https://global.kyocera.com/prdct/fc/material-property/property/fracture-toughness/index.html"],
+    ],
+    "should-i-use-titanium-guide-frames":[
+      ["OpenStax University Physics", "https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy"],
+      ["Comparing guide sets by total weight", "/knowledge/how-do-i-compare-guide-sets-by-total-weight/"],
+      ["cleaning saltwater rods", "/knowledge/how-should-i-clean-saltwater-fishing-rods/"],
+      ["Fuji: titanium frames (Japanese)", "https://www.fujitackle.com/fujitackle/onlyone/titaniumframe/"],
+      ["Fuji: how to read product codes (Japanese)", "https://www.fujitackle.com/fujitackle/productcode/"],
+      ["Fuji: titanium KB guide sheet (PDF, Japanese)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_KB_titanium.pdf"],
+      ["Batson Enterprises: ALPS rod components", "https://batsonenterprises.com/alps-rod-components-tools"],
+      ["OpenStax: moment of inertia", "https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy"],
+    ],
+    "where-should-the-stripper-guide-sit-on-a-spinning-rod":[
+      ["how reel size influences guide placement", "/knowledge/how-does-reel-size-influence-spinning-guide-placement/"],
+      ["Fuji KR Concept", "/knowledge/what-is-the-kr-concept-guide-system/"],
+      ["what a choke point is", "/knowledge/what-is-a-choke-point-in-spinning-guide-layouts/"],
+      ["how to measure guide positions", "/knowledge/how-should-i-measure-guide-positions/"],
+      ["static guide testing", "/knowledge/what-is-static-guide-testing/"],
+      ["Fuji: reference guide specifications, 2023 (PDF, Japanese)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
+      ["American Tackle: TiForged double-foot spinning kit spacing (PDF)", "https://www.americantackle.us/_files/ugd/8bdd64_871a674de70a463c885ee58f01551c87.pdf"],
+    ],
+    "how-do-i-troubleshoot-an-uneven-guide-wrap-finish":[
+      ["Flex Coat’s rod wrapping finish tips", "https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips"],
+      ["WEST SYSTEM’s epoxy problem solver", "https://www.westsystem.com/instruction/epoxy-problem-solver-faq/"],
+      ["Mud Hole’s article on heat and thread finish", "https://mudhole.com/blogs/tips-tricks/heat-on-thread-finish-smart-tool-or-recipe-for-failure"],
+      ["why finish cracks near a guide foot", "/knowledge/why-does-thread-finish-crack-near-a-guide-foot/"],
+      ["why rod finish stays tacky", "/knowledge/why-does-rod-finish-remain-tacky/"],
+      ["how much epoxy finish to use", "/knowledge/how-much-epoxy-finish-should-i-use/"],
+      ["how to avoid bubbles in thread finish", "/knowledge/how-do-i-avoid-bubbles-in-thread-finish/"],
+      ["what causes fisheyes", "/knowledge/what-causes-fisheyes-in-rod-finish/"],
+      ["Flex Coat: measuring and mixing", "https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing"],
+      ["Flex Coat: rod wrapping finish tips", "https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips"],
+      ["WEST SYSTEM: epoxy problem solver", "https://www.westsystem.com/instruction/epoxy-problem-solver-faq/"],
+      ["Mud Hole: heat on thread finish", "https://mudhole.com/blogs/tips-tricks/heat-on-thread-finish-smart-tool-or-recipe-for-failure"],
+    ],
+    "what-tools-are-essential-for-a-beginner-rod-builder":[
+      ["how tight wrapping thread should be", "/knowledge/how-tight-should-rod-wrapping-thread-be/"],
+      ["measuring a blank’s diameter accurately", "/knowledge/how-do-i-measure-a-blank-s-diameter-accurately/"],
+      ["The Complete Rod Building Guide", "/knowledge/complete-rod-building-guide/"],
+      ["preparation and dry fit", "/knowledge/complete-rod-building-guide/preparation-and-dry-fit/"],
+      ["grip reamers", "/knowledge/complete-rod-building-guide/grip-reamers/"],
+      ["handle assembly", "/knowledge/complete-rod-building-guide/handle-assembly/"],
+      ["guide selection and placement", "/knowledge/complete-rod-building-guide/guide-selection-and-placement/"],
+      ["guide thread wrapping", "/knowledge/complete-rod-building-guide/guide-thread-wrapping/"],
+      ["thread finish", "/knowledge/complete-rod-building-guide/thread-finish/"],
+      ["practise wrapping a guide", "/knowledge/how-to-practise-wrapping-a-rod-guide/"],
+      ["Flex Coat: Hand Rod Wrapper HW1 instructions", "https://flexcoat.com/blogs/rod-building-resources/hand-rod-wrapper-hw1-instructions"],
+      ["Flex Coat: measuring and mixing", "https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing"],
+      ["Flex Coat: rod wrapping finish tips", "https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips"],
+      ["Mud Hole: removing bubbles from finish", "https://help.mudhole.com/en-US/how-do-i-get-rid-of-bubbles-in-my-finish-114449"],
+    ],
+    "how-do-i-avoid-bubbles-in-thread-finish":[
+      ["how much epoxy finish to use", "/knowledge/how-much-epoxy-finish-should-i-use/"],
+      ["Mud Hole’s help article", "https://help.mudhole.com/en-US/how-do-i-get-rid-of-bubbles-in-my-finish-114449"],
+      ["Mud Hole’s article on heat and thread finish", "https://mudhole.com/blogs/tips-tricks/heat-on-thread-finish-smart-tool-or-recipe-for-failure"],
+      ["troubleshooting uneven guide-wrap finish", "/knowledge/how-do-i-troubleshoot-an-uneven-guide-wrap-finish/"],
+      ["why thread finish turns cloudy", "/knowledge/why-does-thread-finish-turn-cloudy/"],
+      ["Flex Coat: measuring and mixing", "https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing"],
+      ["Flex Coat: rod wrapping finish tips", "https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips"],
+      ["Mud Hole: removing bubbles from finish", "https://help.mudhole.com/en-US/how-do-i-get-rid-of-bubbles-in-my-finish-114449"],
+      ["Mud Hole: heat on thread finish", "https://mudhole.com/blogs/tips-tricks/heat-on-thread-finish-smart-tool-or-recipe-for-failure"],
+    ],
     "fuji-mc-guides":[
       ["selecting and placing guides", "/knowledge/complete-rod-building-guide/guide-selection-and-placement/"],
       ["Fuji KR Concept", "/knowledge/what-is-the-kr-concept-guide-system/"],
@@ -8816,6 +9620,20 @@
           }
           wrap.appendChild(table);
           part.appendChild(wrap);
+        }
+        else if(block.type==='figure'){
+          if(!/^\/assets\/knowledge\/[a-z0-9-]+\.svg$/.test(block.src||''))continue;
+          const figure=el('figure','knowledge-figure');
+          const img=el('img');
+          img.src=block.src;
+          img.alt=block.alt||'';
+          img.width=Number(block.width)||720;
+          img.height=Number(block.height)||360;
+          img.loading='lazy';
+          img.decoding='async';
+          figure.appendChild(img);
+          figure.appendChild(el('figcaption','',block.caption));
+          part.appendChild(figure);
         }
         else if(block.type==='caution'){
           const caution=el('p','knowledge-article__caution');

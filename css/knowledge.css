@@ -44,6 +44,9 @@
 .knowledge-glossary__entry{overflow-wrap:anywhere}
 .knowledge-article__list,.knowledge-article__steps{margin:0;padding-left:22px;display:grid;gap:var(--ds-space-3)}
 .knowledge-article__steps li::marker{color:var(--titanium);font-variant-numeric:tabular-nums}
+.knowledge-figure{margin:0;display:grid;gap:var(--ds-space-3);min-width:0}
+.knowledge-figure img{display:block;width:100%;height:auto;border-radius:var(--ds-radius-sm)}
+.knowledge-figure figcaption{font-size:13px;line-height:1.5;color:var(--titanium)}
 .knowledge-article__caution{padding:var(--ds-space-4) var(--ds-space-5) var(--ds-space-4) var(--ds-space-6);border-left:2px solid var(--kl-red-base);
   border-radius:0 var(--ds-radius-md) var(--ds-radius-md) 0;background:rgba(var(--kl-red-rgb),.08)}
 /* Only the open Workshop reader expands the otherwise phone-width app shell. */

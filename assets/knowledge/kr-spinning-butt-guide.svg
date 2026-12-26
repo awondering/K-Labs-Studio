@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-label="Fuji KR Concept butt guide position on a spinning rod">
+<title>Fuji KR Concept: finding the butt guide position on a spinning rod</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#29333b"/></marker></defs>
+<rect width="720" height="360" fill="#f1f2f3" rx="12"/>
+<g font-family="system-ui,sans-serif" fill="#29333b">
+<text x="360" y="36" font-size="24" text-anchor="middle">Finding the butt guide position (Fuji KR Concept)</text>
+<path d="M30 256L690 264L690 270L30 280Z" fill="#53636d" stroke="#29333b" stroke-width="2"/>
+<rect x="66" y="248" width="98" height="40" rx="5" fill="#29333b"/>
+<rect x="95" y="240" width="44" height="8" rx="2" fill="#29333b"/>
+<path d="M117 240L117 186" stroke="#29333b" stroke-width="7" fill="none"/>
+<rect x="76" y="136" width="46" height="50" rx="12" fill="#8c979e" stroke="#29333b" stroke-width="2"/>
+<rect x="120" y="128" width="42" height="64" rx="6" fill="#c9cfd3" stroke="#29333b" stroke-width="2"/>
+<text x="119" y="114" font-size="17" text-anchor="middle">Reel fitted</text>
+<path d="M141 160L680 264" stroke="#982e40" stroke-width="2.5" stroke-dasharray="9 6" fill="none"/>
+<text x="560" y="214" font-size="17" text-anchor="middle" transform="rotate(10.9 560 214)">Reel centre line, extended</text>
+<g opacity="0.45" stroke-dasharray="5 4"><ellipse cx="262" cy="224" rx="9" ry="20" fill="none" stroke="#29333b" stroke-width="3"/><path d="M232 259L254 241M292 259L270 241M220 259L236 259M288 259L304 259" stroke="#29333b" stroke-width="3" fill="none"/></g>
+<ellipse cx="360" cy="224" rx="9" ry="20" fill="none" stroke="#29333b" stroke-width="3"/>
+<path d="M330 260L352 241M390 260L368 241M318 260L334 260M386 260L402 260" stroke="#29333b" stroke-width="3" fill="none"/>
+<circle cx="360" cy="202.5" r="5" fill="#982e40"/>
+<path d="M360 108L360 192" stroke="#29333b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="360" y="78" font-size="17" text-anchor="middle">Top of the ring just touches the line:</text>
+<text x="360" y="98" font-size="17" text-anchor="middle">this is the butt guide (first choke) position</text>
+<path d="M262 313L346 313" stroke="#29333b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="356" y="318" font-size="17">Slide the taped guide towards the tip</text>
+<circle cx="680" cy="264" r="4" fill="#982e40"/>
+<text x="690" y="294" font-size="15" text-anchor="end">Line meets the blank</text>
+<text x="30" y="346" font-size="13" fill="#53636d">Schematic, not to scale; angle exaggerated. Fuji gives about 4° for a spinning reel’s centre line.</text>
+</g></svg>

@@ -60,6 +60,8 @@ const APP_SHELL_ASSETS=[
 	'js/app.js',
 	'assets/logo.svg',
 	'assets/rod-carbon.svg',
+	'assets/knowledge/kr-spinning-butt-guide.svg',
+	'assets/knowledge/finish-fault-profiles.svg',
 	'assets/icons/icon-180.png',
 	'assets/icons/icon-192.png',
 	'assets/icons/icon-512.png',

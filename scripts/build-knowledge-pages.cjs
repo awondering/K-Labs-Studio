@@ -48,6 +48,8 @@ function demoInvitation(article) {
 `;
 }
 
+// Diagrams are K-Labs SVG files served as images (no script runs in an <img>), never inline markup from article data.
+const FIGURE_SRC = /^\/assets\/knowledge\/[a-z0-9-]+\.svg$/;
 const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const articleUrl = (article) => `${SECTION}${article.id}/`;
 const categoryUrl = (category) => `${SECTION}category/${category.id}/`;
@@ -144,6 +146,13 @@ ${rows.join('\n')}
             </tbody>
           </table>
         </div>`;
+  }
+  if (b.type === 'figure') {
+    if (!FIGURE_SRC.test(b.src || '')) throw new Error(`${articleId}: figure source must be a K-Labs diagram under /assets/knowledge/: ${b.src}`);
+    return `        <figure class="knowledge-figure">
+          <img src="${escapeHtml(b.src)}" alt="${escapeHtml(b.alt)}" width="${Number(b.width) || 720}" height="${Number(b.height) || 360}" loading="lazy" decoding="async" />
+          <figcaption>${escapeHtml(b.caption)}</figcaption>
+        </figure>`;
   }
   if (b.type === 'caution') return `        <p class="knowledge-article__caution"><strong>Caution. </strong>${escapeHtml(b.text)}</p>`;
   if (b.type === 'glossary-index') return `        <nav class="knowledge-glossary-index" aria-label="Glossary letters">${b.items.map((item) => `<a href="#${escapeHtml(item.id)}">${escapeHtml(item.letter)}</a>`).join('')}</nav>`;
@@ -365,7 +374,7 @@ function write(root, files) {
   }
 }
 
-module.exports = { SITE, SECTION, MANIFEST, generate, write, escapeHtml, humanDate, DEMO_LINKS, WORKSHOP_DEMO_CHAPTERS, demoUrl };
+module.exports = { FIGURE_SRC, SITE, SECTION, MANIFEST, generate, write, escapeHtml, humanDate, DEMO_LINKS, WORKSHOP_DEMO_CHAPTERS, demoUrl };
 
 if (require.main === module) {
   const root = path.join(__dirname, '..');
