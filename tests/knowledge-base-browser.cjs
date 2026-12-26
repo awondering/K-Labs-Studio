@@ -54,7 +54,7 @@ async function run(browser, base, db, { tag, width, mobile }) {
   }), KB);
   await p.waitForFunction((KB) => /^2 articles$/.test(document.querySelector(`${KB} [data-knowledge-category="repairs"] .knowledge-row__detail`)?.textContent || ''), KB);
   ck(tag, 'local review: drafts from the git-ignored local file appear (Repairs: 2 articles)', true);
-  ck(tag, 'home: tool list hidden, search shown, five categories', home.list && home.search && home.categories.join('|') === 'FAQs|Techniques|Troubleshooting|Component Selection|Repairs', home);
+  ck(tag, 'home: tool list hidden, search shown, six categories', home.list && home.search && home.categories.join('|') === 'FAQs|Techniques|Troubleshooting|Component Selection|Repairs|Product & Technology Updates', home);
   ck(tag, 'home: uses Studio\'s existing search field and Workshop row styles', home.sameSearchStyle && home.sameRowStyle, home);
   let l = await layout(p, mobile);
   ck(tag, `home: ${mobile ? 'touch targets >= 44 px, ' : ''}no sideways scroll`, !l.small.length && l.overflow <= 0, l);

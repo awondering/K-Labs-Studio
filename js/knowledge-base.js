@@ -28,13 +28,494 @@
     {id:'components',title:'Component Selection',meta:'Choosing guides, seats, grips and blanks.',
       intro:'How to choose rod guides, reel seats, grips and blanks for the way a rod will be fished.'},
     {id:'repairs',title:'Repairs',meta:'Assess, dismantle and rebuild safely.',
-      intro:'Fishing rod repairs: assessing damage, taking parts off safely and rebuilding without harming the blank.'}
+      intro:'Fishing rod repairs: assessing damage, taking parts off safely and rebuilding without harming the blank.'},
+    {id:'product-updates',title:'Product & Technology Updates',meta:'New components and what they mean at the bench.',
+      intro:'Practical comparisons, dimensions and fitting advice for new rod-building components and technologies.'}
   ]);
 
   // VERIFIED articles only. This file ships with the website, so it never holds a draft: unverified articles live in
   // the private draft store and reach Studio only on this computer, through the git-ignored local review file (below).
   // An article is added here only after technical review, with status 'verified'.
   const ARTICLES=Object.freeze([
+    {
+      "id": "fuji-mc-guides",
+      "source": "Fuji MC announcement and medium- and heavy-duty SiC specifications, Fuji Tackle MC40 preview, Anglers Resource and Mud Hole model listings. See Sources and further reading.",
+      "category": "product-updates",
+      "status": "verified",
+      "updated": "2026-12-26",
+      "published": "2026-12-26",
+      "title": "Fuji MC Guides Explained: MC vs KW, HB, Sizes and the New MC40",
+      "seoTitle": "Fuji MC Guides: MC vs KW, HB & MC40 | K-Labs Studio",
+      "summary": "Compare Fuji MC, KW and HB frames, check the dimensions for sizes 8 to 30 and see what Fuji has shown so far about the medium-duty MC40.",
+      "metaDescription": "Compare Fuji MC, KW and HB guides, check MC guide dimensions and ring options, and discover what the new MC40 means for custom rod builders.",
+      "aliases": [
+        "Fuji MC40",
+        "MC vs KW",
+        "MC vs HB",
+        "MC guide size chart",
+        "MCSG dimensions",
+        "Fuji MC medium duty vs heavy duty"
+      ],
+      "tags": [
+        "Fuji",
+        "MC guides",
+        "SiC",
+        "MC40",
+        "guide spacing",
+        "rod building"
+      ],
+      "related": [
+        "how-do-i-choose-guide-ring-material",
+        "how-do-i-determine-guide-spacing-on-a-spinning-rod",
+        "what-is-static-guide-testing",
+        "what-is-the-kr-concept-guide-system"
+      ],
+      "sections": [
+        {
+          "heading": "How the MC frame differs",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Fuji's MC guides are a new family of double-foot fishing rod guides designed to combine the strength required for demanding saltwater fishing with a relatively compact frame and improved line-tangle release. Revealed in 2026, the MC design is particularly relevant to builders who currently use Fuji KW or HB guides on surf, jigging, boat and heavier spinning rods."
+            },
+            {
+              "type": "p",
+              "text": "Fuji has redesigned the guide frame and the feet themselves. Its vertical four-leg frame is intended to release line tangles whether the guide is fitted in the usual or reversed orientation, while the shorter frame length reduces the amount of blank occupied by the guide."
+            },
+            {
+              "type": "p",
+              "text": "Fuji offers medium-duty and heavy-duty MC frames. Its December 2026 MC40 preview shows the medium-duty version."
+            }
+          ]
+        },
+        {
+          "heading": "What is new about the Fuji MC guide?",
+          "blocks": [
+            {
+              "type": "subheading",
+              "text": "An upright frame designed to release tangles in both directions"
+            },
+            {
+              "type": "p",
+              "text": "Fuji's established K-series guides use a swept frame to help line loops shed from the guide. The MC ring stands upright. Fuji shaped its supports to let a loop slip off in either direction."
+            },
+            {
+              "type": "p",
+              "text": "That is potentially useful on casting and spinning rods, and particularly on layouts where a reversed guide would otherwise require a compromise in guide choice. It does not mean wind knots or wrapping around a guide can never occur; line handling, braid condition, leader connection and guide placement still matter."
+            },
+            {
+              "type": "subheading",
+              "text": "Greater rigidity without unnecessarily heavy frames"
+            },
+            {
+              "type": "p",
+              "text": "The frame has four support legs arranged over two mounting feet. Fuji says its MC medium-duty SiC design is approximately twice as strong as a comparable KWSG design at a similar weight, while the heavy-duty variant approaches HBSG strength at around half its weight."
+            },
+            {
+              "type": "p",
+              "text": "These are Fuji's published comparisons, not independent strength tests by K-Labs. They should not be interpreted as a guarantee that every MC guide or completed fishing rod will withstand twice the load."
+            },
+            {
+              "type": "p",
+              "text": "If weight matters, weigh the complete set of guides for each layout. A comparison between two stripper guides tells you little about the weight out near the tip."
+            },
+            {
+              "type": "subheading",
+              "text": "A redesigned guide foot"
+            },
+            {
+              "type": "p",
+              "text": "MC guide feet have a formed transition intended to help fine wrapping thread climb onto the foot. Fuji also adds surface texture and channels underneath the foot to improve bonding. It reports a 16% increase in pull-out strength in its own testing."
+            },
+            {
+              "type": "p",
+              "text": "Tape each foot to the blank and try a few turns of thread. If the thread bunches at the toe, check for a burr or a gap under the foot before filing. Grinding can damage the finish."
+            }
+          ]
+        },
+        {
+          "heading": "Fuji MC vs KW vs HB: which guide should you choose?",
+          "blocks": [
+            {
+              "type": "table",
+              "caption": "Guide families and applications",
+              "columns": [
+                "Guide family",
+                "Intended role",
+                "What to consider on a custom build"
+              ],
+              "rows": [
+                [
+                  "Fuji KW",
+                  "Established double-foot K-series design for many spinning, casting and saltwater applications",
+                  "A proven choice with a familiar guide geometry and a broad range of existing layouts."
+                ],
+                [
+                  "Fuji MC medium duty",
+                  "Newer alternative to KW for light through medium-heavy applications",
+                  "Consider the shorter frame, upright ring, orientation-independent tangle-release design and guide-foot construction."
+                ],
+                [
+                  "Fuji MC heavy duty",
+                  "Newer alternative to HB for medium-heavy through heavy applications",
+                  "Consider for offshore builds that need substantial frame strength and a heavier ceramic ring."
+                ],
+                [
+                  "Fuji HB",
+                  "Established heavy-duty offshore and boat guide family",
+                  "Remains a sensible option where a builder wants a known, proven component and its established layout."
+                ]
+              ]
+            },
+            {
+              "type": "p",
+              "text": "When selecting and placing guides, check the fit on your blank. The ring size, frame height, ceramic thickness, total weight and footprint must suit the rod being built. Swapping frames solely on the basis of a matching ring number can change the line path."
+            },
+            {
+              "type": "p",
+              "text": "On an ultralight or finesse spinning rod, a compact single-foot reduction and running guide system can still be more appropriate than a double-foot MC guide train. Likewise, the Fuji KR Concept uses purpose-selected reduction guide heights; MC guides should not be treated as direct substitutes for KL-H reduction guides without checking the geometry."
+            }
+          ]
+        },
+        {
+          "heading": "Fuji MC medium duty vs heavy duty",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Fuji expanded the MC range in its July 2026 autumn product announcement."
+            },
+            {
+              "type": "table",
+              "caption": "Medium- and heavy-duty SiC specifications",
+              "columns": [
+                "Feature",
+                "MC medium duty",
+                "MC heavy duty"
+              ],
+              "rows": [
+                [
+                  "Intended power range",
+                  "Light to medium-heavy",
+                  "Medium-heavy to heavy"
+                ],
+                [
+                  "Manufacturer's traditional comparison",
+                  "KW",
+                  "HB"
+                ],
+                [
+                  "Ceramic configuration in Fuji's SiC specification sheets",
+                  "Lighter S-type SiC rings",
+                  "Heavier LH/H-type SiC rings"
+                ],
+                [
+                  "Sizes in those published sheets",
+                  "8, 10, 12, 16, 20, 25, 30",
+                  "8, 10, 12, 16, 20, 25"
+                ],
+                [
+                  "Fuji's suggested tip family",
+                  "MN top",
+                  "HN top"
+                ]
+              ]
+            },
+            {
+              "type": "p",
+              "text": "The medium-duty range is the natural starting point for many builders comparing MC with conventional double-foot guides. Move to heavy duty where the intended fishing, blank power and ring durability requirements justify it — not simply because the rod carries a heavy line rating."
+            },
+            {
+              "type": "p",
+              "text": "The tip-top recommendations are starting points. Match the actual tip-tube bore, ring opening, line path and leader connection to the blank and intended guide train."
+            },
+            {
+              "type": "subheading",
+              "text": "What ring options are available?"
+            },
+            {
+              "type": "p",
+              "text": "MC stainless-frame models are listed with ceramic options including Alconite, silicon nitride II (SiN II), SiC and slim SiC in distributor catalogues. Finish, size and ceramic availability vary by individual model and market; check the exact part number before ordering."
+            },
+            {
+              "type": "p",
+              "text": "SiC and SiN II are different ceramic materials. Choose the frame and guide ring material separately. A nominal size 8 guide with a thicker ceramic insert can offer a different clear opening from another size 8 guide with a slimmer ring."
+            },
+            {
+              "type": "p",
+              "text": "For saltwater builds using heavy leaders, confirm the actual inside diameter with the leader knot in mind. Do not assume there is sufficient clearance just because the catalogue ring size looks right."
+            }
+          ]
+        },
+        {
+          "heading": "Fuji MC guide size chart",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Fuji's July 2026 medium-duty SiC technical sheet provides the following nominal frame dimensions. The heavy-duty SiC sheet lists matching frame dimensions for sizes 8–25, but the ceramic profiles differ."
+            },
+            {
+              "type": "table",
+              "caption": "Fuji MC frame dimensions in millimetres",
+              "columns": [
+                "Ring size",
+                "Height H (mm)",
+                "Foot L1 (mm)",
+                "Foot L2 (mm)",
+                "Length L (mm)"
+              ],
+              "rows": [
+                [
+                  "8",
+                  "13.4",
+                  "5.7",
+                  "5.7",
+                  "22.2"
+                ],
+                [
+                  "10",
+                  "16.2",
+                  "7.2",
+                  "7.2",
+                  "27.4"
+                ],
+                [
+                  "12",
+                  "19.4",
+                  "8.6",
+                  "8.6",
+                  "32.2"
+                ],
+                [
+                  "16",
+                  "24.3",
+                  "10.1",
+                  "10.1",
+                  "38.7"
+                ],
+                [
+                  "20",
+                  "32.5",
+                  "12.0",
+                  "12.0",
+                  "49.0"
+                ],
+                [
+                  "25",
+                  "43.1",
+                  "14.0",
+                  "14.0",
+                  "59.3"
+                ],
+                [
+                  "30",
+                  "55.6",
+                  "16.0",
+                  "16.0",
+                  "72.0"
+                ]
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Source: Fuji's official MC medium-duty SiC specification sheet. Dimensions are guide specifications, not recommended spacing intervals. The height is Fuji's published H dimension, not necessarily the centreline of the ceramic opening. Confirm the actual part and measure the ring centre when designing a reduction train."
+            },
+            {
+              "type": "p",
+              "text": "Size 30 in the table refers to the medium-duty series. Fuji's July 2026 heavy-duty SiC sheet stops at size 25. A new MC40 has since been previewed, but its final dimensions are not included in this table."
+            }
+          ]
+        },
+        {
+          "heading": "New Fuji MC40 guide: December 2026 preview",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "On 17 December 2026, Fuji published a preview of the MC40 medium-duty guide on its official video channel."
+            },
+            {
+              "type": "p",
+              "text": "On a surf rod, fit the intended reel and tape the first guide in place. Check where the line meets the frame during a cast. Try moving the guide before deciding you need a larger ring."
+            },
+            {
+              "type": "p",
+              "text": "As of 26 December 2026, the preview establishes that Fuji is showing an MC40 model. Final frame dimensions, ring combinations, release date, New Zealand availability and pricing have not been verified here. Do not order or specify a size 40 based on an assumed availability date."
+            },
+            {
+              "type": "p",
+              "text": "Watch Fuji's official MC40 preview."
+            }
+          ]
+        },
+        {
+          "heading": "Where MC guides may make sense on New Zealand fishing rods",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Surfcasting: The medium-duty MC range is worth considering for a spinning surf rod when larger reduction guides and robust double-foot frames are appropriate. Its extended size range opens up more options for the first guides. Before replacing a KW-based surf layout, check the reel's spool diameter, reel-seat location and the actual MC frame heights. Cast-test the taped guides."
+            },
+            {
+              "type": "p",
+              "text": "Mechanical jigging and boat fishing: The heavy-duty series is especially relevant where guides need to cope with repeated high loads and a robust ring profile. Load the blank progressively and follow its natural bend; the guide family alone does not determine the rod's safe working load."
+            },
+            {
+              "type": "p",
+              "text": "Kingfish stickbait and popper rods: A strong, compact guide family is attractive for a heavier casting build with a substantial leader. Focus on leader-knot clearance, line flow and frame clearance during deflection, not just guide strength figures."
+            },
+            {
+              "type": "p",
+              "text": "Softbait rods: MC is not a default choice for a light softbait rod. Depending on blank power, braid, reel and leader, a lightweight KR-style layout may suit the rod better. Consider MC where the actual application calls for a stronger double-foot frame."
+            },
+            {
+              "type": "p",
+              "text": "Spiral-wrapped rods: MC's orientation-independent tangle-release design makes it worth examining for demanding casting layouts, but it does not eliminate the need to plan transition guides, angular positions and line clearance under load."
+            },
+            {
+              "type": "p",
+              "text": "These are application-based suggestions, not claims of K-Labs field testing or a promise that MC will outperform existing guides on any particular rod."
+            }
+          ]
+        },
+        {
+          "heading": "How to space Fuji MC guides on a custom rod",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "There is no universal MC guide spacing chart that is correct for every blank and reel. Even when two rods are the same length, their action, guide train, reel position and intended use can be quite different."
+            },
+            {
+              "type": "p",
+              "text": "If replacing KW or HB guides with MC, start with a documented layout rather than copying the existing measurements unquestioningly:"
+            },
+            {
+              "type": "steps",
+              "items": [
+                "Identify the rod's blank power, action, fishing purpose, line and leader.",
+                "Select the ring and frame types and confirm the actual frame heights and clear ring openings.",
+                "For spinning rods, check the spool geometry and plan the stripper and reduction train before arranging the running guides.",
+                "Calculate an initial distribution of running guides using the rod length, first guide position and intended stripper distance.",
+                "Tape the guides in place and inspect the line path under progressive static loading. Check that the fishing line stays clear of the blank and frame legs.",
+                "Cast-test where casting performance is relevant. Recheck leader-knot passage and adjust positions before wrapping and finishing."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "The K-Labs Studio Guide Spacing Calculator can establish and compare starting positions, including conventional and spiral layouts. Final guide positions must still be established on the physical blank. Use it as a starting point, not as a Fuji specification."
+            },
+            {
+              "type": "p",
+              "text": "For a worked layout, see planning a spinning rod’s guide spacing. Then use static guide testing to check where the line runs as the blank bends."
+            }
+          ]
+        },
+        {
+          "heading": "Frequently asked questions",
+          "blocks": [
+            {
+              "type": "subheading",
+              "text": "Are Fuji MC guides better than KW guides?"
+            },
+            {
+              "type": "p",
+              "text": "MC uses a different frame and foot design, with Fuji claiming improved tangle release and greater strength at similar weight for its medium-duty SiC variant. Whether it is better for your application depends on the rod, guide geometry, blank, reel, budget and availability. KW remains a legitimate option."
+            },
+            {
+              "type": "subheading",
+              "text": "Are Fuji MC guides suitable for braid?"
+            },
+            {
+              "type": "p",
+              "text": "Yes. Choose the ceramic type and actual ring opening to accommodate the braid, leader and connection knot. Inspect the line path and guide surfaces before permanently fitting the train."
+            },
+            {
+              "type": "subheading",
+              "text": "Are Fuji MC guides titanium?"
+            },
+            {
+              "type": "p",
+              "text": "The 2026 MC specification sheets discussed here specify stainless-steel frames. Do not assume a dark finish or premium ring means titanium. Check the exact part number for any subsequent versions."
+            },
+            {
+              "type": "subheading",
+              "text": "Can I replace KW guides with MC guides without changing spacing?"
+            },
+            {
+              "type": "p",
+              "text": "Not automatically. The guide's frame dimensions and line path may differ, even with the same nominal ring size. Tape the new guides to the blank, reassess the reduction train and static-test before final installation."
+            },
+            {
+              "type": "subheading",
+              "text": "Is Fuji MC40 available in New Zealand?"
+            },
+            {
+              "type": "p",
+              "text": "Fuji previewed MC40 in December 2026. A confirmed New Zealand release date, price and local stock were not established by our research. Obtain a current quotation from your supplier before committing to a build."
+            },
+            {
+              "type": "subheading",
+              "text": "What is the difference between medium-duty and heavy-duty MC guides?"
+            },
+            {
+              "type": "p",
+              "text": "The medium-duty series targets KW-type applications with a lighter ring configuration. The heavy-duty series combines the MC frame with heavier ceramic profiles for more demanding applications, as an alternative to HB."
+            }
+          ]
+        },
+        {
+          "heading": "K-Labs perspective",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "To compare a KW or HB with an MC, tape each guide in turn at the same mark on the blank. Measure the foot length and ring centre, then check the line path under load with each guide. Keep the layout that suits the blank, reel and line."
+            },
+            {
+              "type": "p",
+              "text": "Save the guide codes and the distance from the tip to each ring centre with your final layout. That gives you a starting point if you need to replace a damaged guide."
+            },
+            {
+              "type": "p",
+              "text": "Explore the free K-Labs Studio Knowledge Base."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Fuji: MC design announcement, 13 March 2026"
+            },
+            {
+              "type": "p",
+              "text": "Fuji: autumn product announcement, 16 July 2026"
+            },
+            {
+              "type": "p",
+              "text": "Fuji: MC medium-duty SiC technical specification"
+            },
+            {
+              "type": "p",
+              "text": "Fuji: MC heavy-duty SiC technical specification"
+            },
+            {
+              "type": "p",
+              "text": "Fuji: MC40 preview, 17 December 2026"
+            },
+            {
+              "type": "p",
+              "text": "Anglers Resource: MC range and model options"
+            },
+            {
+              "type": "p",
+              "text": "Mud Hole: listed MC ring, size and frame variants"
+            },
+            {
+              "type": "p",
+              "text": "Product information checked 26 December 2026. Manufacturer performance claims are attributed to Fuji; local availability and independent field performance are not asserted."
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "rod-building-glossary",
       "source": "Owner-supplied K-Labs Rod Building Glossary, preserved with definitions unchanged.",
@@ -4193,7 +4674,11 @@
             },
             {
               "type": "p",
-              "text": "Keeping both the stations and gaps on the build sheet makes it much easier to compare two taped layouts. Take a photograph of the dry-fitted train with the reel fitted, and record the blank, guide model and line used. Do not rely on the numbers alone: compare the line path under a controlled bend and check for clearance. See the complete guide to guide selection and placement for the full bench procedure."
+              "text": "Record both the stations and the gaps so you can reproduce either layout. Photograph the line path under the same controlled bend each time, using the same reel and line. The complete guide to guide selection and placement covers the bench procedure."
+            },
+            {
+              "type": "p",
+              "text": "When changing frames, use the Fuji MC size chart to check the footprint, then measure the ring centre on the fitted guide."
             }
           ]
         }
@@ -5101,7 +5586,7 @@
             },
             {
               "type": "p",
-              "text": "Print the template at actual size and measure its calibration mark before cutting. If the printed mark is wrong, correct the printer scaling first; do not change the rod measurements to compensate. See checking a printed wrap template for the step-by-step check."
+              "text": "Print the template at actual size and measure its calibration mark before cutting. If the printed mark is wrong, correct the printer scaling first; do not change the rod measurements to compensate. The instructions for checking a printed wrap template show where to measure."
             }
           ]
         }
@@ -7398,6 +7883,10 @@
             {
               "type": "p",
               "text": "A reel change, different frame height or bulkier leader knot is a reason to revisit the train. A drawn layout cannot establish an optimum casting setup by itself."
+            },
+            {
+              "type": "p",
+              "text": "If you are considering a double-foot stripper, compare Fuji MC and KW frames before transferring a KL-H layout."
             }
           ]
         }
@@ -7836,7 +8325,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "The figures below are illustrative, not K-Labs price lists or customer records. Suppose the $328 spinning build gains a $35 hardware upgrade and another hour of bench time. At the original $650 price, direct cost becomes $363 and return falls to $287 over 10 hours: $28.70 per hour before overheads. Keeping the original $322 return would require $685, but that still pays less per hour than the original build. A revised quote needs to account for both the parts and the extra work."
+              "text": "The figures below are illustrative, not K-Labs price lists or customer records. Suppose the $328 spinning build gains a $35 hardware upgrade and another hour of bench time. At the original $650 price, direct cost becomes $363 and return falls to $287 over 10 hours: $28.70 per hour before overheads. Keeping the original $322 return would require $685, but that still pays less per hour than the original build. To keep the same hourly return as the nine-hour build, the revised quote would be $363 + ($322 ÷ 9 × 10), or $720.78."
             },
             {
               "type": "p",
@@ -7990,6 +8479,7 @@
     return normalise(query).split(' ').filter((t)=>t.length>0);
   }
   function blockSearchText(block){
+    if(block.type==='table')return [block.caption,...block.columns,...block.rows.flat()].join(' ');
     if(block.type==='glossary')return block.items.map((item)=>`${item.term} ${item.definition}`).join(' ');
     if(block.type==='glossary-index')return block.items.map((item)=>item.letter).join(' ');
     return block.text||(block.items||[]).join(' ');
@@ -8167,6 +8657,24 @@
   // Link the named primary guidance where readers need it to apply the article.
   // Inline links: each label is linked where it first appears in a paragraph of that article.
   const ARTICLE_LINKS=Object.freeze({
+    "fuji-mc-guides":[
+      ["selecting and placing guides", "/knowledge/complete-rod-building-guide/guide-selection-and-placement/"],
+      ["Fuji KR Concept", "/knowledge/what-is-the-kr-concept-guide-system/"],
+      ["guide ring material", "/knowledge/how-do-i-choose-guide-ring-material/"],
+      ["Fuji's official MC medium-duty SiC specification sheet", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2026/07/2026.6.24_2026AutumnNew_MC-MDS.pdf"],
+      ["Watch Fuji's official MC40 preview", "https://www.youtube.com/watch?v=6Cj4zEwFJfg"],
+      ["K-Labs Studio Guide Spacing Calculator", "https://studio.klabs.co.nz/"],
+      ["planning a spinning rod’s guide spacing", "/knowledge/how-do-i-determine-guide-spacing-on-a-spinning-rod/"],
+      ["static guide testing", "/knowledge/what-is-static-guide-testing/"],
+      ["Explore the free K-Labs Studio Knowledge Base", "/knowledge/"],
+      ["Fuji: MC design announcement, 13 March 2026", "https://www.fujitackle.com/news/worldwide/15100/"],
+      ["Fuji: autumn product announcement, 16 July 2026", "https://www.fujitackle.com/news/info/15384/"],
+      ["Fuji: MC medium-duty SiC technical specification", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2026/07/2026.6.24_2026AutumnNew_MC-MDS.pdf"],
+      ["Fuji: MC heavy-duty SiC technical specification", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2026/06/2026.6.24_2026AutumnNew_MC-HDS.pdf"],
+      ["Fuji: MC40 preview, 17 December 2026", "https://www.youtube.com/watch?v=6Cj4zEwFJfg"],
+      ["Anglers Resource: MC range and model options", "https://anglersresource.net/product/next-generation-tangle-free-guide/"],
+      ["Mud Hole: listed MC ring, size and frame variants", "https://mudhole.com/products/fuji-mc-concept-guides"],
+    ],
     'how-to-remove-dents-from-eva-fishing-rod-grips': [['complete rod-building guide','/knowledge/complete-rod-building-guide/final-inspection-and-testing/'], ['supplier guidance on grip compression','https://help.mudhole.com/en-US/choosing-the-right-grip-material-5014503'], ['documented builder steam trial','https://tomozoufreedom.com/post-1610/']],
     'keeping-glue-where-it-belongs-on-a-rod-handle': [['complete rod-building guide','/knowledge/complete-rod-building-guide/handle-assembly/']],
     'how-to-practise-wrapping-a-rod-guide': [['complete rod-building guide','/knowledge/complete-rod-building-guide/guide-thread-wrapping/']],
@@ -8177,9 +8685,13 @@
     'how-do-i-choose-a-rod-blank-for-a-particular-lure':[
       ['K-Labs jighead weight guide','https://klabs.co.nz/softbait-rod-jighead-weight-nz/'],
     ],
-    'what-is-the-kr-concept-guide-system': [['Fuji guide layout reference','https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf']],
+    'what-is-the-kr-concept-guide-system':[
+      ['Fuji MC and KW frames','/knowledge/fuji-mc-guides/'],
+      ['Fuji guide layout reference','https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf'],
+    ],
     'how-do-i-use-a-grip-wrap-calculator': [['checking a printed wrap template','/knowledge/how-do-i-verify-a-printed-wrap-template-is-to-scale/']],
     'how-do-i-determine-guide-spacing-on-a-spinning-rod':[
+      ['Fuji MC size chart','/knowledge/fuji-mc-guides/'],
       ['complete guide to guide selection and placement','/knowledge/complete-rod-building-guide/guide-selection-and-placement/'],
       ['K-Labs softbait guide layout','https://klabs.co.nz/softbait-guide-layout-nz/'],
       ['K-Labs guide spacing overview','https://klabs.co.nz/fishing-rod-guide-spacing-nz/'],
@@ -8279,6 +8791,31 @@
             }else paragraph.appendChild(document.createTextNode(text));
           }
           part.appendChild(paragraph);
+        }
+        else if(block.type==='subheading')part.appendChild(el('h6','knowledge-article__subheading',block.text));
+        else if(block.type==='table'){
+          const wrap=el('div','knowledge-table');
+          wrap.tabIndex=0;
+          wrap.setAttribute('role','region');
+          wrap.setAttribute('aria-label',block.caption);
+          const table=el('table');
+          table.appendChild(el('caption','',block.caption));
+          for(const [tag,rows] of [['thead',[block.columns]],['tbody',block.rows]]){
+            const group=el(tag);
+            for(const row of rows){
+              const tr=el('tr');
+              row.forEach((value,i)=>{
+                const heading=tag==='thead'||i===0;
+                const cell=el(heading?'th':'td','',value);
+                if(heading)cell.scope=tag==='thead'?'col':'row';
+                tr.appendChild(cell);
+              });
+              group.appendChild(tr);
+            }
+            table.appendChild(group);
+          }
+          wrap.appendChild(table);
+          part.appendChild(wrap);
         }
         else if(block.type==='caution'){
           const caution=el('p','knowledge-article__caution');

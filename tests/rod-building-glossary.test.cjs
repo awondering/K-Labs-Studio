@@ -33,7 +33,7 @@ test('the existing Studio Knowledge Base search finds glossary terms',()=>{
 });
 
 test('glossary has its own first card in public and Workshop Knowledge Base, not under Techniques or Latest Articles',()=>{
-  assert.deepEqual(kb.CATEGORIES.map((category)=>category.title),['FAQs','Techniques','Troubleshooting','Component Selection','Repairs']);
+  assert.deepEqual(kb.CATEGORIES.map((category)=>category.title),['FAQs','Techniques','Troubleshooting','Component Selection','Repairs','Product & Technology Updates']);
   assert.equal(glossary.category,'glossary');
   assert.equal(kb.ARTICLES.filter((article)=>article.category==='glossary').length,1);
 
@@ -41,7 +41,7 @@ test('glossary has its own first card in public and Workshop Knowledge Base, not
   const landing=files['knowledge/index.html'];
   const browse=landing.slice(landing.indexOf('aria-label="Browse the Knowledge Base"'),landing.indexOf('aria-labelledby="knowledge-latest"'));
   const cardTitles=[...browse.matchAll(/class="workshop-tool-launch__title knowledge-row__title">([^<]+)<\/h3>/g)].map((match)=>match[1]);
-  assert.deepEqual(cardTitles,['Rod Building Glossary',...kb.CATEGORIES.map((category)=>category.title)]);
+  assert.deepEqual(cardTitles,['Rod Building Glossary',...kb.CATEGORIES.map((category)=>pages.escapeHtml(category.title))]);
   assert.match(browse,/An A–Z reference to rod building terminology\./);
   assert.match(browse,/1 article · 287 terms/);
   assert.doesNotMatch(files['knowledge/category/techniques/index.html'],/href="\/knowledge\/rod-building-glossary\/"/);

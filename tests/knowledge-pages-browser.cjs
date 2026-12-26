@@ -190,10 +190,20 @@ async function runReal(browser, base, { tag, width, mobile }) {
       title: document.title, description: document.querySelector('meta[name=description]')?.content,
       draft: !!document.querySelector('.knowledge-status, .knowledge-article__draft'),
     }));
-    const every = a.sections.every((s) => text.toUpperCase().includes(s.heading.toUpperCase()) && s.blocks.every((b) => (b.items || [b.text]).every((t) => text.includes(t))));
+    const every = a.sections.every((s) => text.toUpperCase().includes(s.heading.toUpperCase()) && s.blocks.every((b) => {
+      const values = b.type === 'table' ? [b.caption, ...b.columns, ...b.rows.flat()] : b.items || [b.text];
+      return values.every((t) => text.includes(t));
+    }));
+    if (a.id === 'fuji-mc-guides') {
+      const tables = await p.$$eval('.knowledge-table', (regions) => regions.map((region) => {
+        region.scrollLeft = region.scrollWidth;
+        return region.scrollLeft + region.clientWidth >= region.scrollWidth - 1;
+      }));
+      ck(tag, 'MC comparison tables fit or scroll independently', tables.length === 3 && tables.every(Boolean) && m.overflow <= 0, tables);
+    }
     ck(tag, `REAL ${a.id} (no JS): title, summary and every section, step and example readable`, m.h1 === a.title && text.includes(a.summary) && every, { h1: m.h1 });
     ck(tag, 'REAL: canonical, indexable, unique title and description, no draft label', meta.canonical === `https://studio.klabs.co.nz${url}` && meta.robots === 'index, follow'
-      && meta.title === `${a.title} | K-Labs Studio` && meta.description === a.summary && !meta.draft, meta);
+      && meta.title === (a.seoTitle || `${a.title} | K-Labs Studio`) && meta.description === (a.metaDescription || a.summary) && !meta.draft, meta);
     ck(tag, `REAL: Studio styles, reading text >= 15 px, ${mobile ? '44 px touch targets, ' : ''}no sideways scroll`, m.themed && m.fontSize >= 15 && !m.small.length && m.overflow <= 0, m);
     await shot(p, `article-${a.id}`);
     const status = [];

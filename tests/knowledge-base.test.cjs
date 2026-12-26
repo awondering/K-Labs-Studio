@@ -11,8 +11,8 @@ const root = path.join(__dirname, '..');
 const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
 const ids = (results) => results.map((r) => r.article.id);
 
-test('five categories in the agreed order, each with a public intro', () => {
-  assert.deepEqual(kb.CATEGORIES.map((c) => c.title), ['FAQs', 'Techniques', 'Troubleshooting', 'Component Selection', 'Repairs']);
+test('six categories in the agreed order, each with a public intro', () => {
+  assert.deepEqual(kb.CATEGORIES.map((c) => c.title), ['FAQs', 'Techniques', 'Troubleshooting', 'Component Selection', 'Repairs', 'Product & Technology Updates']);
   for (const c of kb.CATEGORIES) assert.ok(c.meta && c.intro, c.id);
 });
 
