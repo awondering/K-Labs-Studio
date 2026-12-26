@@ -24,7 +24,7 @@ const extras = [
 const figures = {
   'blank-and-components': [['winding-check', 'Two dimensions matter. Match the check bore to the blank and its outer edge to the grip shoulder.']],
   'preparation-and-dry-fit': [['component-layout', 'Lay out the physical order first, then check which end each part must enter from.']],
-  'grip-reamers': [['tapered-reamer', 'Use an even spiral on sound tapered stock. The drill-driven cutaway shows the plain shank bonded on the centreline.']],
+  'grip-reamers': [['tapered-reamer', 'Wind the abrasive in an even spiral on sound tapered stock, and leave the large end bare as a handhold. Home-made reamers are for hand use only.']],
   'reel-seat-arbors': [['arbor-seals', 'Illustrative 110 mm seat with four 15 mm bands, 10 mm clear gaps and both ends sealed completely around the blank.']],
   'guide-thread-wrapping': [
     ['starting-a-wrap', 'Trap the start tag under adjacent turns, trim it and climb the prepared foot.'],
