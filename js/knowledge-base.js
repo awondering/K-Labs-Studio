@@ -84,7 +84,7 @@
             },
             {
               "type": "p",
-              "text": "MC comes in medium-duty and heavy-duty versions. In December 2026 Fuji also previewed its larger MC40, an interesting development for builders working with larger spinning reels."
+              "text": "Fuji offers medium-duty and heavy-duty MC frames. Its December 2026 MC40 preview shows the medium-duty version."
             }
           ]
         },
@@ -117,7 +117,7 @@
             },
             {
               "type": "p",
-              "text": "The practical attraction for a rod builder is the prospect of retaining frame rigidity without having to move immediately to a larger, heavier traditional offshore guide."
+              "text": "If weight matters, weigh the complete set of guides for each layout. A comparison between two stripper guides tells you little about the weight out near the tip."
             },
             {
               "type": "subheading",
@@ -129,7 +129,7 @@
             },
             {
               "type": "p",
-              "text": "This is more relevant than it might sound. Aggressive filing or grinding to prepare a conventional stainless guide foot risks damaging its finish. A smoother factory-shaped foot can reduce the amount of preparation needed. Always inspect each guide for burrs and a stable fit on the actual blank; a formed foot is not an excuse to skip inspection."
+              "text": "Tape each foot to the blank and try a few turns of thread. If the thread bunches at the toe, check for a burr or a gap under the foot before filing. Grinding can damage the finish."
             }
           ]
         },
@@ -334,7 +334,7 @@
             },
             {
               "type": "p",
-              "text": "For builders using larger spinning reels, especially on surfcasting rods, the prospect of a size 40 option is significant. A larger first guide may suit some larger-diameter spool and line paths when the frame height and guide position work with the reel geometry. Check whether the line clears the frame with your reel fitted before deciding to go up a size."
+              "text": "On a surf rod, fit the intended reel and tape the first guide in place. Check where the line meets the frame during a cast. Try moving the guide before deciding you need a larger ring."
             },
             {
               "type": "p",
@@ -469,7 +469,7 @@
             },
             {
               "type": "p",
-              "text": "K-Labs Studio is designed to make layout planning and workshop calculations more repeatable, while leaving the final component choices and physical testing where they belong: with the rod builder."
+              "text": "Save the guide codes and the distance from the tip to each ring centre with your final layout. That gives you a starting point if you need to replace a damaged guide."
             },
             {
               "type": "p",
@@ -4674,7 +4674,7 @@
             },
             {
               "type": "p",
-              "text": "Keeping both the stations and gaps on the build sheet makes it much easier to compare two taped layouts. Take a photograph of the dry-fitted train with the reel fitted, and record the blank, guide model and line used. Do not rely on the numbers alone: compare the line path under a controlled bend and check for clearance. See the complete guide to guide selection and placement for the full bench procedure."
+              "text": "Record both the stations and the gaps so you can reproduce either layout. Photograph the line path under the same controlled bend each time, using the same reel and line. The complete guide to guide selection and placement covers the bench procedure."
             },
             {
               "type": "p",
@@ -5586,7 +5586,7 @@
             },
             {
               "type": "p",
-              "text": "Print the template at actual size and measure its calibration mark before cutting. If the printed mark is wrong, correct the printer scaling first; do not change the rod measurements to compensate. See checking a printed wrap template for the step-by-step check."
+              "text": "Print the template at actual size and measure its calibration mark before cutting. If the printed mark is wrong, correct the printer scaling first; do not change the rod measurements to compensate. The instructions for checking a printed wrap template show where to measure."
             }
           ]
         }
@@ -8325,7 +8325,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "The figures below are illustrative, not K-Labs price lists or customer records. Suppose the $328 spinning build gains a $35 hardware upgrade and another hour of bench time. At the original $650 price, direct cost becomes $363 and return falls to $287 over 10 hours: $28.70 per hour before overheads. Keeping the original $322 return would require $685, but that still pays less per hour than the original build. A revised quote needs to account for both the parts and the extra work."
+              "text": "The figures below are illustrative, not K-Labs price lists or customer records. Suppose the $328 spinning build gains a $35 hardware upgrade and another hour of bench time. At the original $650 price, direct cost becomes $363 and return falls to $287 over 10 hours: $28.70 per hour before overheads. Keeping the original $322 return would require $685, but that still pays less per hour than the original build. To keep the same hourly return as the nine-hour build, the revised quote would be $363 + ($322 ÷ 9 × 10), or $720.78."
             },
             {
               "type": "p",
