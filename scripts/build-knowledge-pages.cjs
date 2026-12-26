@@ -129,6 +129,22 @@ function block(b, articleId, articleParagraph) {
       : escapeHtml(text)).join('');
     return `        <p>${text}</p>`;
   }
+  if (b.type === 'subheading') return `        <h3 class="knowledge-article__subheading">${escapeHtml(b.text)}</h3>`;
+  if (b.type === 'table') {
+    const caption = escapeHtml(b.caption);
+    const headers = b.columns.map((c) => `<th scope="col">${escapeHtml(c)}</th>`).join('');
+    const rows = b.rows.map(([label, ...cells]) =>
+      `              <tr><th scope="row">${escapeHtml(label)}</th>${cells.map((c) => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`);
+    return `        <div class="knowledge-table" role="region" aria-label="${caption}" tabindex="0">
+          <table>
+            <caption>${caption}</caption>
+            <thead><tr>${headers}</tr></thead>
+            <tbody>
+${rows.join('\n')}
+            </tbody>
+          </table>
+        </div>`;
+  }
   if (b.type === 'caution') return `        <p class="knowledge-article__caution"><strong>Caution. </strong>${escapeHtml(b.text)}</p>`;
   if (b.type === 'glossary-index') return `        <nav class="knowledge-glossary-index" aria-label="Glossary letters">${b.items.map((item) => `<a href="#${escapeHtml(item.id)}">${escapeHtml(item.letter)}</a>`).join('')}</nav>`;
   if (b.type === 'glossary') return `        <div class="knowledge-glossary">\n${b.items.map((item) => `          <p class="knowledge-glossary__entry"><strong>${escapeHtml(item.term)}</strong> — ${escapeHtml(item.definition)}</p>`).join('\n')}\n        </div>`;
@@ -142,11 +158,13 @@ function articlePage(article, all, { CATEGORIES, readMinutes, articleParagraph }
     || (article.id === 'rod-building-glossary' && article.category === 'glossary' ? { id: 'glossary', title: 'Glossary' } : null);
   if (!category) throw new Error(`${article.id}: unknown article category`);
   const related = (article.related || []).map((id) => all.find((a) => a.id === id)).filter(Boolean);
-  const title = `${article.title} | K-Labs Studio`;
+  const description = article.metaDescription || article.summary;
+  const title = article.seoTitle || `${article.title} | K-Labs Studio`;
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'Article', headline: article.title, description: article.summary, dateModified: article.updated,
+      { '@type': 'Article', headline: article.title, description, dateModified: article.updated,
+        ...(article.published ? { datePublished: article.published } : {}),
         articleSection: category.title, mainEntityOfPage: `${SITE}${articleUrl(article)}`,
         author: { '@type': 'Organization', name: 'K-Labs', url: 'https://klabs.co.nz/' }, publisher: { '@type': 'Organization', name: 'K-Labs', url: 'https://klabs.co.nz/' } },
       breadcrumbLd(article.category === 'glossary'
@@ -154,7 +172,7 @@ function articlePage(article, all, { CATEGORIES, readMinutes, articleParagraph }
         : [['Knowledge Base', SECTION], [category.title, categoryUrl(category)], [article.title, articleUrl(article)]]),
     ],
   };
-  return `${head({ title, description: article.summary, canonical: articleUrl(article), type: 'article' })}
+  return `${head({ title, description, canonical: articleUrl(article), type: 'article' })}
 ${jsonLd(ld)}
 </head>
 <body class="knowledge-public">
@@ -307,6 +325,8 @@ function generate(kb, { includeGuide = true } = {}) {
   for (const a of articles) {
     if (!slug.test(a.id) || ids.has(a.id) || RESERVED.has(a.id)) throw new Error(`Invalid, reserved or duplicate article id: ${a.id}`);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(a.updated || '')) throw new Error(`${a.id}: updated must be YYYY-MM-DD`);
+    if (a.published != null && (!/^\d{4}-\d{2}-\d{2}$/.test(a.published) || a.published > a.updated))
+      throw new Error(`${a.id}: publication date must not follow the modification date`);
     const standaloneGlossary = a.id === 'rod-building-glossary' && a.category === 'glossary';
     if (!kb.CATEGORIES.some((c) => c.id === a.category) && !standaloneGlossary) throw new Error(`${a.id}: unknown category`);
     ids.add(a.id);

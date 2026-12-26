@@ -392,3 +392,52 @@ test('five focused article updates retain examples and cite the relevant worksho
   assert.equal(560 - 400, 160);
   assert.equal(Math.round(Math.PI * 25 * 12), 942);
 });
+
+test('Fuji MC has a single public route with contextual links, metadata and searchable content', () => {
+  const slug = 'fuji-mc-guides';
+  const url = '/knowledge/' + slug + '/';
+  const files = gen.generate(kb);
+  const html = files[url.slice(1) + 'index.html'];
+  const article = kb.ARTICLES.find(a => a.id === slug);
+  const canonical = gen.SITE + url;
+  const [schema, crumbs] = JSON.parse(meta(html, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/))['@graph'];
+  assert.equal((html.match(/<h1\b/g) || []).length, 1);
+  assert.equal((html.match(/rel="canonical"/g) || []).length, 1);
+  assert.equal(meta(html, /rel="canonical" href="([^"]+)"/), canonical);
+  assert.equal(meta(html, /<title>(.*?)<\/title>/), gen.escapeHtml(article.seoTitle));
+  assert.equal(meta(html, /name="description" content="([^"]+)"/), gen.escapeHtml(article.metaDescription));
+  assert.equal(meta(html, /property="og:url" content="([^"]+)"/), canonical);
+  assert.match(html, /name="robots" content="index, follow"/);
+  assert.equal(schema.headline, article.title);
+  assert.equal(schema.description, article.metaDescription);
+  assert.equal(schema.mainEntityOfPage, canonical);
+  assert.equal(schema.dateModified, article.updated);
+  assert.equal(schema.datePublished, article.published ?? undefined);
+  assert.equal(crumbs.itemListElement[1].name, 'Product & Technology Updates');
+  assert.equal(files['sitemap.xml'].split('<loc>' + canonical + '</loc>').length, 2);
+  for (const page of ['', 'category/product-updates/', 'what-is-the-kr-concept-guide-system/',
+    'how-do-i-determine-guide-spacing-on-a-spinning-rod/']) {
+    assert.ok(files['knowledge/' + page + 'index.html'].includes('href="' + url + '"'), page);
+  }
+  for (const query of ['MC40', 'MC vs KW', 'Fuji MC guide size chart']) assert.equal(kb.search(query)[0].article.id, slug);
+  assert.ok(textOf(html).split(/\s+/).length > 1300);
+  for (const source of ['2026AutumnNew_MC-MDS.pdf','2026AutumnNew_MC-HDS.pdf','6Cj4zEwFJfg',
+    'www.fujitackle.com/news/worldwide/15100/', 'www.fujitackle.com/news/info/15384/']) {
+    assert.ok(html.includes(source + '"'), source);
+  }
+  const released = gen.generate({ ...kb, ARTICLES: [{...article, published: article.updated}] }, { includeGuide: false });
+  assert.ok(released['knowledge/fuji-mc-guides/index.html'].includes('"datePublished":"' + article.updated + '"'));
+});
+
+test('Fuji MC tables keep published dimensions separate from the MC40 preview', () => {
+  const html = read('knowledge/fuji-mc-guides/index.html');
+  const tables = [...html.matchAll(/<table>([\s\S]*?)<\/table>/g)];
+  assert.equal(tables.length, 3);
+  assert.equal((html.match(/class="knowledge-table" role="region"[^>]*tabindex="0"/g) || []).length, 3);
+  const rows = [...tables[2][1].matchAll(/<tr><th scope="row">([\s\S]*?)<\/tr>/g)];
+  assert.deepEqual(rows.map(row => row[1].replace(/<[^>]+>/g, ' ').trim().split(/\s+/).map(Number)), [
+    [8,13.4,5.7,5.7,22.2], [10,16.2,7.2,7.2,27.4], [12,19.4,8.6,8.6,32.2],
+    [16,24.3,10.1,10.1,38.7], [20,32.5,12,12,49], [25,43.1,14,14,59.3], [30,55.6,16,16,72]
+  ]);
+  assert.match(read('css/knowledge.css'), /\.knowledge-table\{[^}]*overflow-x:auto/);
+});
