@@ -502,3 +502,22 @@ test('mobile tables: a stacked table labels every data cell with its column; unk
   assert.throws(() => gen.generate({ ...kb, ARTICLES: [...kb.ARTICLES.filter((x) => x.id !== bad.id), bad] }, { includeGuide: false }), /Unknown table layout/);
 });
 
+
+test('glossary: linked terms point at existing Knowledge Base pages, other links are refused, and every term is in the DefinedTermSet', () => {
+  const g = kb.ARTICLES.find((a) => a.id === 'rod-building-glossary');
+  const items = g.sections.flatMap((s) => s.blocks).filter((b) => b.type === 'glossary').flatMap((b) => b.items);
+  const linked = items.filter((i) => i.href);
+  assert.ok(linked.length >= 40, 'key terms link to the page that explains them');
+  const files = gen.generate(kb);
+  for (const i of linked) {
+    assert.match(i.href, gen.GLOSSARY_HREF, i.term);
+    assert.ok(files[`${i.href.slice(1)}index.html`], `${i.term}: ${i.href} is a generated page`);
+  }
+  const html = files['knowledge/rod-building-glossary/index.html'];
+  const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
+  const set = ld['@graph'].find((n) => n['@type'] === 'DefinedTermSet');
+  assert.equal(set.hasDefinedTerm.length, items.length);
+  assert.equal(set.hasDefinedTerm.filter((d) => d.url).length, linked.length);
+  const bad = { ...g, sections: [{ heading: 'X', blocks: [{ type: 'glossary', items: [{ term: 'X', definition: 'Y', href: 'https://example.com/' }] }] }] };
+  assert.throws(() => gen.generate({ ...kb, ARTICLES: [...kb.ARTICLES.filter((x) => x.id !== g.id), bad] }, { includeGuide: false }), /glossary link/);
+});

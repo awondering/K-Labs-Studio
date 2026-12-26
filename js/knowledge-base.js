@@ -518,10 +518,10 @@
     },
     {
       "id": "rod-building-glossary",
-      "source": "Owner-supplied K-Labs Rod Building Glossary, preserved with definitions unchanged.",
+      "source": "Owner-supplied K-Labs Rod Building Glossary. Corrected 27 December 2026: up-locking and down-locking reel seats; Fuji KB, KL, KT and KW entries from Fuji’s 2023 reference guide specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf); ERN and DBI from the Common Cents System definitions (https://www.common-cents.info/); duplicate K-Series and KR entries cross-referenced.",
       "category": "glossary",
       "status": "verified",
-      "updated": "2026-12-08",
+      "updated": "2026-12-27",
       "title": "Rod Building Glossary",
       "summary": "An A–Z reference to terminology used in custom fishing rod building and its components.",
       "aliases": [
@@ -661,7 +661,8 @@
               "items": [
                 {
                   "term": "Action",
-                  "definition": "Describes where and how a rod bends under load."
+                  "definition": "Describes where and how a rod bends under load.",
+                  "href": "/knowledge/what-is-the-difference-between-rod-power-and-action/"
                 },
                 {
                   "term": "Action Angle (AA)",
@@ -689,7 +690,8 @@
                 },
                 {
                   "term": "Arbor",
-                  "definition": "A sleeve or spacer used to fit a reel seat onto a rod blank."
+                  "definition": "A sleeve or spacer used to fit a reel seat onto a rod blank.",
+                  "href": "/knowledge/what-are-reel-seat-arbors-and-why-are-they-used/"
                 },
                 {
                   "term": "Assembly",
@@ -720,7 +722,8 @@
                 },
                 {
                   "term": "Balance Point",
-                  "definition": "The point at which a rod or assembled outfit balances."
+                  "definition": "The point at which a rod or assembled outfit balances.",
+                  "href": "/knowledge/how-do-i-check-rod-balance-before-bonding-grips/"
                 },
                 {
                   "term": "Belly",
@@ -756,7 +759,8 @@
                 },
                 {
                   "term": "Braided Line",
-                  "definition": "Fishing line made from multiple interwoven fibres."
+                  "definition": "Fishing line made from multiple interwoven fibres.",
+                  "href": "/knowledge/how-do-i-select-guides-for-braid-and-leader-knots/"
                 },
                 {
                   "term": "Build Specification",
@@ -768,7 +772,8 @@
                 },
                 {
                   "term": "Butt Cap",
-                  "definition": "A protective fitting attached to the end of the handle."
+                  "definition": "A protective fitting attached to the end of the handle.",
+                  "href": "/knowledge/how-do-i-choose-a-butt-cap/"
                 },
                 {
                   "term": "Butt Diameter",
@@ -776,7 +781,8 @@
                 },
                 {
                   "term": "Butt Guide",
-                  "definition": "The guide nearest the reel, also called the stripper guide."
+                  "definition": "The guide nearest the reel, also called the stripper guide.",
+                  "href": "/knowledge/where-should-the-stripper-guide-sit-on-a-spinning-rod/"
                 },
                 {
                   "term": "Butt Joint",
@@ -811,7 +817,8 @@
                 },
                 {
                   "term": "Casting Weight",
-                  "definition": "The recommended weight range of lures or casting loads."
+                  "definition": "The recommended weight range of lures or casting loads.",
+                  "href": "/knowledge/what-does-a-rod-s-casting-weight-rating-tell-me/"
                 },
                 {
                   "term": "CCS",
@@ -827,11 +834,13 @@
                 },
                 {
                   "term": "Choke Guide",
-                  "definition": "The guide marking the transition from reduction guides to running guides."
+                  "definition": "The guide marking the transition from reduction guides to running guides.",
+                  "href": "/knowledge/what-is-a-choke-point-in-spinning-guide-layouts/"
                 },
                 {
                   "term": "Choke Point",
-                  "definition": "The position where a spinning rod's line-reduction system ends."
+                  "definition": "The position where a spinning rod's line-reduction system ends.",
+                  "href": "/knowledge/what-is-a-choke-point-in-spinning-guide-layouts/"
                 },
                 {
                   "term": "Clear Coat",
@@ -847,7 +856,8 @@
                 },
                 {
                   "term": "Colour Preserver",
-                  "definition": "A treatment used to help wrapping thread retain its original colour."
+                  "definition": "A treatment used to help wrapping thread retain its original colour.",
+                  "href": "/knowledge/complete-rod-building-guide/thread-finish/"
                 },
                 {
                   "term": "Common Cents Frequency (CCF)",
@@ -871,7 +881,8 @@
                 },
                 {
                   "term": "Cork",
-                  "definition": "A natural material commonly used for rod grips."
+                  "definition": "A natural material commonly used for rod grips.",
+                  "href": "/knowledge/how-do-i-choose-between-cork-and-eva-grips/"
                 },
                 {
                   "term": "Cork Composite",
@@ -883,7 +894,8 @@
                 },
                 {
                   "term": "Cross Wrap",
-                  "definition": "A decorative thread pattern formed by crossing threads around the blank."
+                  "definition": "A decorative thread pattern formed by crossing threads around the blank.",
+                  "href": "/knowledge/diamond-cross-wrap-layout/"
                 },
                 {
                   "term": "Cure Time",
@@ -914,7 +926,7 @@
                 },
                 {
                   "term": "Defined Bending Index (DBI)",
-                  "definition": "A Common Cents System designation combining rod power and action measurements."
+                  "definition": "The Common Cents System listing that combines a rod's ERN (power) and Action Angle (action) for quick comparison."
                 },
                 {
                   "term": "Deflection",
@@ -934,15 +946,17 @@
                 },
                 {
                   "term": "Diamond Wrap",
-                  "definition": "A decorative thread pattern forming diamond shapes."
+                  "definition": "A decorative thread pattern forming diamond shapes.",
+                  "href": "/knowledge/diamond-cross-wrap-layout/"
                 },
                 {
                   "term": "Double-Foot Guide",
-                  "definition": "A guide with two attachment feet."
+                  "definition": "A guide with two attachment feet.",
+                  "href": "/knowledge/what-is-the-difference-between-single-foot-and-double-foot-guides/"
                 },
                 {
                   "term": "Downlocking Reel Seat",
-                  "definition": "A reel seat whose locking mechanism tightens towards the rod butt."
+                  "definition": "A reel seat whose locking nut and moving hood sit at the butt end of the seat. The reel foot goes into the fixed hood at the tip end first. Compare up-locking."
                 },
                 {
                   "term": "DPS Reel Seat",
@@ -950,7 +964,8 @@
                 },
                 {
                   "term": "Dry Fit",
-                  "definition": "Assembling components temporarily before applying adhesive."
+                  "definition": "Assembling components temporarily before applying adhesive.",
+                  "href": "/knowledge/complete-rod-building-guide/preparation-and-dry-fit/"
                 },
                 {
                   "term": "Drying Motor",
@@ -973,7 +988,7 @@
               "items": [
                 {
                   "term": "Effective Rod Number (ERN)",
-                  "definition": "A Common Cents System value describing a rod's measured intrinsic power."
+                  "definition": "A Common Cents System number for a rod's power: the higher the number, the greater the power."
                 },
                 {
                   "term": "Elastic Recovery",
@@ -981,19 +996,23 @@
                 },
                 {
                   "term": "Epoxy Adhesive",
-                  "definition": "A two-part bonding material used to secure rod components."
+                  "definition": "A two-part bonding material used to secure rod components.",
+                  "href": "/knowledge/what-is-the-difference-between-rod-building-epoxy-adhesive-and-thread-finish/"
                 },
                 {
                   "term": "Epoxy Finish",
-                  "definition": "A protective coating commonly applied over thread wraps."
+                  "definition": "A protective coating commonly applied over thread wraps.",
+                  "href": "/knowledge/what-is-the-difference-between-rod-building-epoxy-adhesive-and-thread-finish/"
                 },
                 {
                   "term": "EVA",
-                  "definition": "Ethylene-vinyl acetate foam, widely used for rod grips."
+                  "definition": "Ethylene-vinyl acetate foam, widely used for rod grips.",
+                  "href": "/knowledge/how-do-i-choose-between-cork-and-eva-grips/"
                 },
                 {
                   "term": "Exposed Blank Reel Seat",
-                  "definition": "A reel seat allowing part of the blank to remain exposed."
+                  "definition": "A reel seat allowing part of the blank to remain exposed.",
+                  "href": "/knowledge/should-i-use-an-exposed-blank-reel-seat/"
                 },
                 {
                   "term": "Extension Butt",
@@ -1020,7 +1039,8 @@
                 },
                 {
                   "term": "Ferrule",
-                  "definition": "The joint connecting sections of a multi-piece rod."
+                  "definition": "The joint connecting sections of a multi-piece rod.",
+                  "href": "/knowledge/why-does-a-ferrule-joint-loosen-during-fishing/"
                 },
                 {
                   "term": "Ferrule Fit",
@@ -1032,7 +1052,8 @@
                 },
                 {
                   "term": "Fibreglass",
-                  "definition": "Glass-fibre reinforcement used to manufacture rod blanks."
+                  "definition": "Glass-fibre reinforcement used to manufacture rod blanks.",
+                  "href": "/knowledge/what-is-the-difference-between-graphite-and-fibreglass-blanks/"
                 },
                 {
                   "term": "Fighting Butt",
@@ -1076,7 +1097,8 @@
                 },
                 {
                   "term": "Fuji KR Concept",
-                  "definition": "A guide-train system using high-frame reduction guides and smaller running guides."
+                  "definition": "A guide-train system using high-frame reduction guides and smaller running guides.",
+                  "href": "/knowledge/what-is-the-kr-concept-guide-system/"
                 }
               ]
             }
@@ -1107,7 +1129,8 @@
                 },
                 {
                   "term": "Graphite",
-                  "definition": "A common trade description for carbon-fibre rod blank materials."
+                  "definition": "A common trade description for carbon-fibre rod blank materials.",
+                  "href": "/knowledge/what-is-the-difference-between-graphite-and-fibreglass-blanks/"
                 },
                 {
                   "term": "Grip",
@@ -1135,7 +1158,8 @@
                 },
                 {
                   "term": "Guide Alignment",
-                  "definition": "Positioning guides along the intended line path."
+                  "definition": "Positioning guides along the intended line path.",
+                  "href": "/knowledge/how-do-i-check-whether-a-guide-train-is-aligned/"
                 },
                 {
                   "term": "Guide Foot",
@@ -1155,19 +1179,23 @@
                 },
                 {
                   "term": "Guide Ring",
-                  "definition": "The opening through which fishing line passes."
+                  "definition": "The opening through which fishing line passes.",
+                  "href": "/knowledge/how-do-i-choose-guide-ring-material/"
                 },
                 {
                   "term": "Guide Size",
-                  "definition": "A manufacturer's size designation for a guide or its ring."
+                  "definition": "A manufacturer's size designation for a guide or its ring.",
+                  "href": "/knowledge/what-does-guide-size-numbering-mean/"
                 },
                 {
                   "term": "Guide Spacing",
-                  "definition": "The distances between guides along a rod."
+                  "definition": "The distances between guides along a rod.",
+                  "href": "/knowledge/how-do-i-determine-guide-spacing-on-a-spinning-rod/"
                 },
                 {
                   "term": "Guide Train",
-                  "definition": "The complete arrangement of guides along a fishing rod."
+                  "definition": "The complete arrangement of guides along a fishing rod.",
+                  "href": "/knowledge/what-is-the-difference-between-spinning-and-casting-guide-trains/"
                 },
                 {
                   "term": "Guide Wrap",
@@ -1210,7 +1238,8 @@
                 },
                 {
                   "term": "Hook Keeper",
-                  "definition": "A small fitting used to secure a hook or lure when the rod is not in use."
+                  "definition": "A small fitting used to secure a hook or lure when the rod is not in use.",
+                  "href": "/knowledge/how-do-i-select-a-hook-keeper/"
                 },
                 {
                   "term": "Hook Keeper Wrap",
@@ -1303,27 +1332,27 @@
               "items": [
                 {
                   "term": "K-Series Guide",
-                  "definition": "A Fuji guide design family incorporating anti-tangle frame geometry."
+                  "definition": "See Fuji K-Series."
                 },
                 {
                   "term": "KB Guide",
-                  "definition": "A Fuji K-Series guide with a reinforced frame, often used in higher-load positions."
+                  "definition": "A Fuji K-Series guide. In Fuji's 2023 spinning examples it follows the large reduction guides, with KG, LG and KT guides towards the tip."
                 },
                 {
                   "term": "KL Guide",
-                  "definition": "A Fuji K-Series guide commonly used in spinning rod reduction systems."
+                  "definition": "A Fuji K-Series guide. Fuji's 2023 spinning examples use KL guides for the largest reduction guides nearest the reel."
                 },
                 {
                   "term": "KR Guide Train",
-                  "definition": "A guide layout based on Fuji's KR Concept."
+                  "definition": "See Fuji KR Concept."
                 },
                 {
                   "term": "KT Guide",
-                  "definition": "A compact Fuji K-Series guide commonly used as a running guide."
+                  "definition": "A compact Fuji K-Series guide. Fuji's 2023 spinning examples place KT guides nearest the tip."
                 },
                 {
                   "term": "KW Guide",
-                  "definition": "A Fuji double-foot K-Series guide."
+                  "definition": "A Fuji K-Series guide. Fuji's 2023 baitcasting example uses a KW as the butt guide."
                 }
               ]
             }
@@ -1483,7 +1512,8 @@
               "items": [
                 {
                   "term": "Offset Guide",
-                  "definition": "A guide positioned away from the blank's normal guide centreline."
+                  "definition": "A guide positioned away from the blank's normal guide centreline.",
+                  "href": "/knowledge/what-is-an-offset-stripper-guide/"
                 },
                 {
                   "term": "One-Piece Rod",
@@ -1554,7 +1584,8 @@
                 },
                 {
                   "term": "Power",
-                  "definition": "The relative force required to bend a rod."
+                  "definition": "The relative force required to bend a rod.",
+                  "href": "/knowledge/what-is-the-difference-between-rod-power-and-action/"
                 },
                 {
                   "term": "Power Rating",
@@ -1608,7 +1639,8 @@
               "items": [
                 {
                   "term": "Reaming",
-                  "definition": "Enlarging the internal bore of a component to achieve the required fit."
+                  "definition": "Enlarging the internal bore of a component to achieve the required fit.",
+                  "href": "/knowledge/complete-rod-building-guide/grip-reamers/"
                 },
                 {
                   "term": "Rear Grip",
@@ -1616,11 +1648,13 @@
                 },
                 {
                   "term": "Recovery",
-                  "definition": "The return of a bent rod towards its original position."
+                  "definition": "The return of a bent rod towards its original position.",
+                  "href": "/knowledge/what-does-blank-recovery-speed-mean/"
                 },
                 {
                   "term": "Reduction Guide",
-                  "definition": "A guide used to progressively control line coming from a spinning reel."
+                  "definition": "A guide used to progressively control line coming from a spinning reel.",
+                  "href": "/knowledge/what-is-the-difference-between-reduction-guides-and-running-guides/"
                 },
                 {
                   "term": "Reduction Train",
@@ -1632,7 +1666,8 @@
                 },
                 {
                   "term": "Reel Seat",
-                  "definition": "The fitting that attaches a reel securely to a fishing rod."
+                  "definition": "The fitting that attaches a reel securely to a fishing rod.",
+                  "href": "/knowledge/how-do-i-choose-the-correct-reel-seat-size/"
                 },
                 {
                   "term": "Reel Seat Hood",
@@ -1680,7 +1715,8 @@
                 },
                 {
                   "term": "Rod Power",
-                  "definition": "A classification of a rod's resistance to bending."
+                  "definition": "A classification of a rod's resistance to bending.",
+                  "href": "/knowledge/what-is-the-difference-between-rod-power-and-action/"
                 },
                 {
                   "term": "Rod Tip",
@@ -1688,7 +1724,8 @@
                 },
                 {
                   "term": "Running Guide",
-                  "definition": "A smaller guide positioned after the reduction system or along the tip section."
+                  "definition": "A smaller guide positioned after the reduction system or along the tip section.",
+                  "href": "/knowledge/what-is-the-difference-between-reduction-guides-and-running-guides/"
                 },
                 {
                   "term": "Running Train",
@@ -1739,11 +1776,13 @@
                 },
                 {
                   "term": "SiC",
-                  "definition": "Silicon carbide, a hard ceramic used for guide rings."
+                  "definition": "Silicon carbide, a hard ceramic used for guide rings.",
+                  "href": "/knowledge/how-do-i-choose-guide-ring-material/"
                 },
                 {
                   "term": "Single-Foot Guide",
-                  "definition": "A guide secured to the blank by one attachment foot."
+                  "definition": "A guide secured to the blank by one attachment foot.",
+                  "href": "/knowledge/what-is-the-difference-between-single-foot-and-double-foot-guides/"
                 },
                 {
                   "term": "Sleeve",
@@ -1763,7 +1802,8 @@
                 },
                 {
                   "term": "Spine",
-                  "definition": "A preferred bending tendency that can be detected in some rod blanks."
+                  "definition": "A preferred bending tendency that can be detected in some rod blanks.",
+                  "href": "/knowledge/should-guides-follow-the-blank-s-spine/"
                 },
                 {
                   "term": "Spine Finding",
@@ -1775,15 +1815,18 @@
                 },
                 {
                   "term": "Spiral Guide Layout",
-                  "definition": "A casting rod guide arrangement that transitions from above to below the blank."
+                  "definition": "A casting rod guide arrangement that transitions from above to below the blank.",
+                  "href": "/knowledge/what-is-a-spiral-wrapped-casting-rod/"
                 },
                 {
                   "term": "Spiral Wrap",
-                  "definition": "A guide layout that rotates the line path around a casting rod blank."
+                  "definition": "A guide layout that rotates the line path around a casting rod blank.",
+                  "href": "/knowledge/what-is-a-spiral-wrapped-casting-rod/"
                 },
                 {
                   "term": "Split Grip",
-                  "definition": "A handle with separated grip sections and an exposed area between them."
+                  "definition": "A handle with separated grip sections and an exposed area between them.",
+                  "href": "/knowledge/how-do-i-plan-a-split-grip-layout/"
                 },
                 {
                   "term": "Static Load Test",
@@ -1791,7 +1834,8 @@
                 },
                 {
                   "term": "Static Testing",
-                  "definition": "Assessing a rod's bending behaviour without casting it."
+                  "definition": "Assessing a rod's bending behaviour without casting it.",
+                  "href": "/knowledge/what-is-static-guide-testing/"
                 },
                 {
                   "term": "Stiffness",
@@ -1799,7 +1843,8 @@
                 },
                 {
                   "term": "Stripper Guide",
-                  "definition": "The first guide nearest the reel."
+                  "definition": "The first guide nearest the reel.",
+                  "href": "/knowledge/where-should-the-stripper-guide-sit-on-a-spinning-rod/"
                 },
                 {
                   "term": "Structural Wrap",
@@ -1858,11 +1903,13 @@
                 },
                 {
                   "term": "Thread Tension",
-                  "definition": "The pulling force applied to wrapping thread."
+                  "definition": "The pulling force applied to wrapping thread.",
+                  "href": "/knowledge/how-tight-should-rod-wrapping-thread-be/"
                 },
                 {
                   "term": "Thread Tunnel",
-                  "definition": "An unwanted gap beneath wrapping thread, often near a guide foot."
+                  "definition": "An unwanted gap beneath wrapping thread, often near a guide foot.",
+                  "href": "/knowledge/what-causes-thread-tunnels-beside-guide-feet/"
                 },
                 {
                   "term": "Tip Diameter",
@@ -1878,7 +1925,8 @@
                 },
                 {
                   "term": "Tip-Top",
-                  "definition": "The guide fitted at the very end of a rod."
+                  "definition": "The guide fitted at the very end of a rod.",
+                  "href": "/knowledge/how-do-i-select-a-tip-top-guide/"
                 },
                 {
                   "term": "Tip-Top Tube",
@@ -1886,7 +1934,8 @@
                 },
                 {
                   "term": "Titanium Frame",
-                  "definition": "A guide frame manufactured from titanium."
+                  "definition": "A guide frame manufactured from titanium.",
+                  "href": "/knowledge/should-i-use-titanium-guide-frames/"
                 },
                 {
                   "term": "Tolerance",
@@ -1894,7 +1943,8 @@
                 },
                 {
                   "term": "Torzite",
-                  "definition": "A Fuji ceramic material used in premium guide rings."
+                  "definition": "A Fuji ceramic material used in premium guide rings.",
+                  "href": "/knowledge/how-do-i-choose-guide-ring-material/"
                 },
                 {
                   "term": "Trigger Grip",
@@ -1941,7 +1991,7 @@
                 },
                 {
                   "term": "Up-Locking Reel Seat",
-                  "definition": "A reel seat whose locking mechanism tightens towards the rod tip."
+                  "definition": "A reel seat whose locking nut and moving hood sit at the tip end of the seat. The reel foot goes into the fixed hood at the butt end first. Compare down-locking."
                 },
                 {
                   "term": "UV Resistance",
@@ -1999,7 +2049,8 @@
                 },
                 {
                   "term": "Winding Check",
-                  "definition": "A trim fitting used where a grip meets the rod blank."
+                  "definition": "A trim fitting used where a grip meets the rod blank.",
+                  "href": "/knowledge/what-is-a-winding-check/"
                 },
                 {
                   "term": "Winding Check Diameter",
@@ -2019,7 +2070,8 @@
                 },
                 {
                   "term": "Wrap Finish",
-                  "definition": "A protective coating applied over thread wrapping."
+                  "definition": "A protective coating applied over thread wrapping.",
+                  "href": "/knowledge/complete-rod-building-guide/thread-finish/"
                 },
                 {
                   "term": "Wrap Pattern",
@@ -8154,7 +8206,7 @@
         "guides",
         "saltwater"
       ],
-      "source": "Fuji Kogyo: titanium frame (https://www.fujitackle.com/fujitackle/onlyone/titaniumframe/); product codes (https://www.fujitackle.com/fujitackle/productcode/); Titanium KB sheet (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_KB_titanium.pdf) | Batson Enterprises: ALPS rod components (https://batsonenterprises.com/alps-rod-components-tools) | OpenStax University Physics Vol. 1, 10.4 Moment of inertia (https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy). Checked 27 Dec 2026. | AZoM: titanium alloys physical properties (https://www.azom.com/article.aspx?ArticleID=1341) | AZoM: 304 stainless steel (https://www.azom.com/article.aspx?ArticleID=965). Fuji’s “63%/57%の軽さ” is stated without a basis; the density data shows the figures are weight ratios. Fuji’s 4× strength has no stated basis.",
+      "source": "Fuji Kogyo: titanium frame (https://www.fujitackle.com/fujitackle/onlyone/titaniumframe/); product codes (https://www.fujitackle.com/fujitackle/productcode/); Titanium KB sheet (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_KB_titanium.pdf) | Batson Enterprises: ALPS rod components (https://batsonenterprises.com/alps-rod-components-tools) | OpenStax University Physics Vol. 1, 10.4 Moment of inertia (https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy). Checked 27 Dec 2026. | Fuji’s materials table (specific gravity, tensile and yield strength, hardness) is an image on the product-code page (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/01/8c4d1091065241ce9958af35f1b16a22-1024x342.png): 比重 5.03 / 4.51 / 7.93 gives the 63% and 57%. Fuji’s 4× strength matches none of the tabulated ratios; its basis is unstated.",
       "related": [
         "how-do-i-choose-guide-ring-material",
         "how-do-i-compare-guide-sets-by-total-weight",
@@ -8171,7 +8223,7 @@
             },
             {
               "type": "p",
-              "text": "Fuji describes titanium as lighter than stainless, resistant to rust, and its highest grade of frame material. It uses two grades, high-tensile titanium and pure titanium, chosen by model and size. Fuji gives the lightness of high-tensile and pure titanium as 63% and 57% compared with stainless, without saying whether that means a share of the weight or a reduction. Titanium’s density, about 4.5 g/cm³ against about 8.0 for 304 stainless in AZoM’s materials data, shows these are weight ratios: a titanium frame weighs roughly 40% less than the same frame in stainless. Fuji also quotes its high-tensile titanium at four times the strength of stainless, without stating the basis of the comparison, and says both grades share the same high corrosion resistance."
+              "text": "Fuji describes titanium as lighter than stainless, resistant to rust, and its highest grade of frame material. It uses two grades, high-tensile titanium and pure titanium, chosen by model and size. Fuji gives the lightness of high-tensile and pure titanium as 63% and 57% compared with stainless. Its own materials table, on its product-code page, explains the figures: specific gravities of 5.03 for high-tensile titanium, 4.51 for pure titanium and 7.93 for stainless, so the same frame weighs 63% or 57% as much in titanium, roughly 40% less. Fuji also quotes its high-tensile titanium at four times the strength of stainless without stating the basis; its table gives about 2.8 times the tensile strength (1,474.9 against 519.4 MPa) and about 7 times the yield strength. Fuji says both grades share the same high corrosion resistance."
             },
             {
               "type": "p",
@@ -8265,14 +8317,6 @@
             {
               "type": "p",
               "text": "Fuji: titanium frames (Japanese)"
-            },
-            {
-              "type": "p",
-              "text": "AZoM: physical properties of titanium alloys"
-            },
-            {
-              "type": "p",
-              "text": "AZoM: properties of 304 stainless steel"
             },
             {
               "type": "p",
@@ -9436,8 +9480,6 @@
       ["Fuji: titanium KB guide sheet (PDF, Japanese)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_KB_titanium.pdf"],
       ["Batson Enterprises: ALPS rod components", "https://batsonenterprises.com/alps-rod-components-tools"],
       ["OpenStax: moment of inertia", "https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy"],
-      ["AZoM: physical properties of titanium alloys", "https://www.azom.com/article.aspx?ArticleID=1341"],
-      ["AZoM: properties of 304 stainless steel", "https://www.azom.com/article.aspx?ArticleID=965"],
     ],
     "where-should-the-stripper-guide-sit-on-a-spinning-rod":[
       ["how reel size influences guide placement", "/knowledge/how-does-reel-size-influence-spinning-guide-placement/"],
@@ -9682,7 +9724,13 @@
           const list=el('div','knowledge-glossary');
           for(const item of block.items){
             const entry=el('p','knowledge-glossary__entry');
-            entry.appendChild(el('strong','',item.term));
+            const term=el('strong','',item.href?'':item.term);
+            if(item.href&&/^\/knowledge\/[a-z0-9-]+\/(?:[a-z0-9-]+\/)?$/.test(item.href)){
+              const link=el('a','knowledge-article__citation',item.term);
+              link.href=item.href;
+              term.appendChild(link);
+            }else if(item.href)term.textContent=item.term;
+            entry.appendChild(term);
             entry.appendChild(document.createTextNode(` — ${item.definition}`));
             list.appendChild(entry);
           }

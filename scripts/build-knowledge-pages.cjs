@@ -50,6 +50,8 @@ function demoInvitation(article) {
 
 // Diagrams are K-Labs SVG files served as images (no script runs in an <img>), never inline markup from article data.
 const FIGURE_SRC = /^\/assets\/knowledge\/[a-z0-9-]+\.svg$/;
+// A glossary term may link to the Knowledge Base page that explains it (an article or a guide chapter).
+const GLOSSARY_HREF = /^\/knowledge\/[a-z0-9-]+\/(?:[a-z0-9-]+\/)?$/;
 const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const articleUrl = (article) => `${SECTION}${article.id}/`;
 const categoryUrl = (category) => `${SECTION}category/${category.id}/`;
@@ -76,6 +78,8 @@ function socialImage(article) {
   if (!fs.existsSync(path.join(__dirname, '..', src))) throw new Error(`${article.id}: missing social card ${src}`);
   return { src, alt: fig.alt };
 }
+
+const glossaryItems = (article) => (article.sections || []).flatMap((s) => s.blocks || []).filter((b) => b.type === 'glossary').flatMap((b) => b.items || []);
 
 function head({ title, description, canonical, type, image = DEFAULT_SOCIAL }) {
   return `<!doctype html>
@@ -177,7 +181,11 @@ ${rows.join('\n')}
   }
   if (b.type === 'caution') return `        <p class="knowledge-article__caution"><strong>Caution. </strong>${escapeHtml(b.text)}</p>`;
   if (b.type === 'glossary-index') return `        <nav class="knowledge-glossary-index" aria-label="Glossary letters">${b.items.map((item) => `<a href="#${escapeHtml(item.id)}">${escapeHtml(item.letter)}</a>`).join('')}</nav>`;
-  if (b.type === 'glossary') return `        <div class="knowledge-glossary">\n${b.items.map((item) => `          <p class="knowledge-glossary__entry"><strong>${escapeHtml(item.term)}</strong> — ${escapeHtml(item.definition)}</p>`).join('\n')}\n        </div>`;
+  if (b.type === 'glossary') return `        <div class="knowledge-glossary">\n${b.items.map((item) => {
+    if (item.href !== undefined && !GLOSSARY_HREF.test(item.href)) throw new Error(`${articleId}: glossary link must be a Knowledge Base page: ${item.href}`);
+    const term = item.href ? `<a class="knowledge-article__citation" href="${escapeHtml(item.href)}">${escapeHtml(item.term)}</a>` : escapeHtml(item.term);
+    return `          <p class="knowledge-glossary__entry"><strong>${term}</strong> — ${escapeHtml(item.definition)}</p>`;
+  }).join('\n')}\n        </div>`;
   const tag = b.type === 'steps' ? 'ol' : 'ul';
   const cls = b.type === 'steps' ? 'knowledge-article__steps' : 'knowledge-article__list';
   return `        <${tag} class="${cls}">\n${b.items.map((i) => `          <li>${escapeHtml(i)}</li>`).join('\n')}\n        </${tag}>`;
@@ -198,6 +206,8 @@ function articlePage(article, all, { CATEGORIES, readMinutes, articleParagraph }
         ...(article.published ? { datePublished: article.published } : {}),
         articleSection: category.title, mainEntityOfPage: `${SITE}${articleUrl(article)}`,
         author: { '@type': 'Organization', name: 'K-Labs', url: 'https://klabs.co.nz/' }, publisher: { '@type': 'Organization', name: 'K-Labs', url: 'https://klabs.co.nz/' } },
+      ...(glossaryItems(article).length ? [{ '@type': 'DefinedTermSet', '@id': `${SITE}${articleUrl(article)}#terms`, name: article.title, url: `${SITE}${articleUrl(article)}`,
+        hasDefinedTerm: glossaryItems(article).map((i) => ({ '@type': 'DefinedTerm', name: i.term, description: i.definition, ...(i.href ? { url: `${SITE}${i.href}` } : {}) })) }] : []),
       breadcrumbLd(article.category === 'glossary'
         ? [['Knowledge Base', SECTION], [article.title, articleUrl(article)]]
         : [['Knowledge Base', SECTION], [category.title, categoryUrl(category)], [article.title, articleUrl(article)]]),
@@ -396,7 +406,7 @@ function write(root, files) {
   }
 }
 
-module.exports = { FIGURE_SRC, SOCIAL_DIR, DEFAULT_SOCIAL, socialImage, SITE, SECTION, MANIFEST, generate, write, escapeHtml, humanDate, DEMO_LINKS, WORKSHOP_DEMO_CHAPTERS, demoUrl };
+module.exports = { FIGURE_SRC, GLOSSARY_HREF, SOCIAL_DIR, DEFAULT_SOCIAL, socialImage, SITE, SECTION, MANIFEST, generate, write, escapeHtml, humanDate, DEMO_LINKS, WORKSHOP_DEMO_CHAPTERS, demoUrl };
 
 if (require.main === module) {
   const root = path.join(__dirname, '..');
