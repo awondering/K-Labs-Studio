@@ -43,7 +43,7 @@
       "category": "product-updates",
       "status": "verified",
       "updated": "2026-12-26",
-      "published": null,
+      "published": "2026-12-26",
       "title": "Fuji MC Guides Explained: MC vs KW, HB, Sizes and the New MC40",
       "seoTitle": "Fuji MC Guides: MC vs KW, HB & MC40 | K-Labs Studio",
       "summary": "Compare Fuji MC, KW and HB frames, check the dimensions for sizes 8 to 30 and see what Fuji has shown so far about the medium-duty MC40.",
