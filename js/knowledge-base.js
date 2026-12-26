@@ -4123,7 +4123,7 @@
       "id": "how-do-i-determine-guide-spacing-on-a-spinning-rod",
       "category": "techniques",
       "status": "verified",
-      "updated": "2026-12-02",
+      "updated": "2026-12-26",
       "title": "Planning a spinning rod’s guide spacing",
       "summary": "Start from the spool and reduction system, then lay out the transition and running section as separate parts of the same guide train.",
       "aliases": [
@@ -4139,7 +4139,9 @@
       "related": [
         "how-do-i-determine-guide-spacing-on-a-casting-rod",
         "what-is-the-kr-concept-guide-system",
-        "where-should-the-stripper-guide-sit-on-a-spinning-rod"
+        "where-should-the-stripper-guide-sit-on-a-spinning-rod",
+        "what-is-static-guide-testing",
+        "how-should-i-measure-guide-positions"
       ],
       "sections": [
         {
@@ -4179,6 +4181,19 @@
             {
               "type": "p",
               "text": "Keep a record of the reel, leader knot and guide sizes alongside the final stations. See the K-Labs softbait guide layout and K-Labs guide spacing overview for the fishing and layout context."
+            }
+          ]
+        },
+        {
+          "heading": "A spacing record you can use again",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "For an illustrative set of four guide stations measured from the tip, write down 120, 245, 390 and 560 mm. The gaps are 120 mm from tip to first guide, then 125, 145 and 170 mm. Those are example measurements, not a recommended guide train. If guide three moves to 400 mm, the two neighbouring gaps become 155 and 160 mm; the other stations stay put."
+            },
+            {
+              "type": "p",
+              "text": "Keeping both the stations and gaps on the build sheet makes it much easier to compare two taped layouts. Take a photograph of the dry-fitted train with the reel fitted, and record the blank, guide model and line used. Do not rely on the numbers alone: compare the line path under a controlled bend and check for clearance. See the complete guide to guide selection and placement for the full bench procedure."
             }
           ]
         }
@@ -4240,7 +4255,7 @@
       "id": "what-is-a-spiral-wrapped-casting-rod",
       "category": "techniques",
       "status": "verified",
-      "updated": "2026-12-02",
+      "updated": "2026-12-26",
       "title": "What a spiral-wrapped casting rod is",
       "summary": "The reel stays above the blank while the line path moves around it and continues through guides underneath toward the tip.",
       "aliases": [
@@ -4258,7 +4273,8 @@
         "can-spiral-wrapping-reduce-rod-twist-under-load",
         "what-guides-work-for-a-spiral-wrapped-rod",
         "how-do-i-choose-left-or-right-spiral-orientation",
-        "what-is-an-offset-stripper-guide"
+        "what-is-an-offset-stripper-guide",
+        "why-does-line-touch-the-blank-in-a-spiral-layout"
       ],
       "sections": [
         {
@@ -4298,6 +4314,23 @@
             {
               "type": "p",
               "text": "Record the transition direction and finished guide angles from a stated reference. Check the wrapped-side clearance in the customer’s holder or rack. The K-Labs acid-wrap jig rod article discusses the fishing trade-offs."
+            }
+          ]
+        },
+        {
+          "heading": "Write down the clock positions",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Use the reel side as 0° and the underside as 180°. State whether the rotation is viewed from butt to tip or tip to butt, so left and right cannot be confused. For an illustrative progressive transition, four successive stations might face 0°, 60°, 120° and 180°. These are orientation examples, not prescribed positions or angles for a particular rod."
+            },
+            {
+              "type": "p",
+              "text": "On a simple spiral the side guide serves a different purpose: it keeps the line from rubbing against the blank as it passes from the entry guide towards the underside. Compare that route with the gradual layout before choosing. Tom Kirkman’s Simple Spiral reference explains the original method."
+            },
+            {
+              "type": "p",
+              "text": "With the reel fitted, inspect the line at each transition guide under a controlled bend. If the line contacts the blank, do not simply add an arbitrary amount of rotation; check the guide position, ring height and clearance with the neighbouring guides first. Record the chosen direction, station and rotation of every guide."
             }
           ]
         }
@@ -5007,7 +5040,7 @@
       "id": "how-do-i-use-a-grip-wrap-calculator",
       "category": "techniques",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-26",
       "title": "Using Studio’s Grip Wrap Calculator",
       "summary": "Enter the straight or tapered grip dimensions, cover width and trimming allowance to estimate material for a continuous spiral wrap.",
       "aliases": [
@@ -5024,7 +5057,8 @@
       "related": [
         "how-should-i-measure-a-tapered-grip",
         "how-do-i-convert-circumference-to-diameter",
-        "how-do-i-measure-a-blank-s-diameter-accurately"
+        "how-do-i-measure-a-blank-s-diameter-accurately",
+        "how-do-i-verify-a-printed-wrap-template-is-to-scale"
       ],
       "sections": [
         {
@@ -5051,6 +5085,23 @@
             {
               "type": "p",
               "text": "The calculator assumes turns meet without a gap or overlap. If your layout deliberately leaves a gap or overlaps the previous turn, treat this output as a different layout. If you use Print Cut Template, select actual size and check the printed calibration line."
+            }
+          ]
+        },
+        {
+          "heading": "Check the estimate against the grip",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "For a simple example, a straight 25 mm diameter grip covered over 120 mm with 10 mm wide tape has a circumference of about 78.5 mm. An axial-width approximation gives roughly 12 turns, or 942 mm before allowing for the helical path, trimming and material behaviour. It is a useful rough check, not the calculator’s exact output."
+            },
+            {
+              "type": "p",
+              "text": "If the grip tapers, measure both ends of the actual covered section rather than just the widest part. Measure the tape or cord itself, too. Dry-wrap a short section of the same material and check how it sits: compression, stretching, overlaps and gaps change how much material the job consumes."
+            },
+            {
+              "type": "p",
+              "text": "Print the template at actual size and measure its calibration mark before cutting. If the printed mark is wrong, correct the printer scaling first; do not change the rod measurements to compensate. See checking a printed wrap template for the step-by-step check."
             }
           ]
         }
@@ -7291,7 +7342,7 @@
       "id": "what-is-the-kr-concept-guide-system",
       "category": "techniques",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-26",
       "title": "What the Fuji KR Concept guide system does",
       "summary": "Understand Fuji’s rapid-choke spinning layout, the roles of KL-H, KB and KT guides, and where to start a dry layout.",
       "aliases": [
@@ -7305,7 +7356,9 @@
       "source": "Fuji Kogyo, 2023 Reference Guide Specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf) | Fuji Kogyo, Area spinning guide specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/05_ariarod_spinning.pdf) | Fuji Kogyo, Titanium KB dimensional sheet (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_KB_titanium.pdf)",
       "related": [
         "where-should-the-stripper-guide-sit-on-a-spinning-rod",
-        "how-should-i-measure-guide-positions"
+        "how-should-i-measure-guide-positions",
+        "what-is-static-guide-testing",
+        "what-is-a-choke-point-in-spinning-guide-layouts"
       ],
       "sections": [
         {
@@ -7323,6 +7376,28 @@
             {
               "type": "p",
               "text": "Choose a Fuji reference for the actual rod and line setup. Dry fit the reduction group with the intended reel in its seat, then check the transition and running section as separate steps. The KR method is a named guide system with its own components and layout assumptions."
+            }
+          ]
+        },
+        {
+          "heading": "Work through the reduction train on the bench",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A size number alone is not a layout. For a light spinning build, compare the selected guide models, ring sizes and frame heights with the fitted reel. Start with the appropriate Fuji guide layout reference and use its dimensions as a proposal, not a substitute for checking the rod."
+            },
+            {
+              "type": "list",
+              "items": [
+                "Fit the intended reel and mark the reference point used by the chart. Record the blank length and the reel seat position.",
+                "Temporarily fit the reduction group and belly guide before laying out the running guides. Check the line path through all the rings, not just through the first one.",
+                "Thread the actual braid and leader knot through the guides. Inspect the line path under a controlled bend and check knot passage before committing to wrapping.",
+                "Record each guide model and its final distance from the tip. Keep the chart dimensions separate from the positions you settle on."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "A reel change, different frame height or bulkier leader knot is a reason to revisit the train. A drawn layout cannot establish an optimum casting setup by itself."
             }
           ]
         }
@@ -7620,7 +7695,7 @@
       "id": "how-to-price-a-custom-fishing-rod",
       "category": "faqs",
       "status": "verified",
-      "updated": "2026-11-29",
+      "updated": "2026-12-26",
       "title": "How to Price a Custom Fishing Rod — Costs, Labour & Your Return",
       "summary": "Price a custom rod from its parts list: count every component, set a selling price, then check Your Return and what it pays you per hour.",
       "aliases": [
@@ -7753,6 +7828,19 @@
             {
               "type": "p",
               "text": "If you are registered for a sales tax such as GST, it is added on top of your price and passed on; it is never part of Your Return. If you are not registered, you do not charge it. Whether you need to register depends on where you are and what you earn, so check your own tax authority's rules rather than guessing."
+            }
+          ]
+        },
+        {
+          "heading": "Check the change before you approve it",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The figures below are illustrative, not K-Labs price lists or customer records. Suppose the $328 spinning build gains a $35 hardware upgrade and another hour of bench time. At the original $650 price, direct cost becomes $363 and return falls to $287 over 10 hours: $28.70 per hour before overheads. Keeping the original $322 return would require $685, but that still pays less per hour than the original build. A revised quote needs to account for both the parts and the extra work."
+            },
+            {
+              "type": "p",
+              "text": "Put the original and revised specifications side by side before ordering. Confirm the new price with the customer and keep the agreed version."
             }
           ]
         },
@@ -8089,7 +8177,10 @@
     'how-do-i-choose-a-rod-blank-for-a-particular-lure':[
       ['K-Labs jighead weight guide','https://klabs.co.nz/softbait-rod-jighead-weight-nz/'],
     ],
+    'what-is-the-kr-concept-guide-system': [['Fuji guide layout reference','https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf']],
+    'how-do-i-use-a-grip-wrap-calculator': [['checking a printed wrap template','/knowledge/how-do-i-verify-a-printed-wrap-template-is-to-scale/']],
     'how-do-i-determine-guide-spacing-on-a-spinning-rod':[
+      ['complete guide to guide selection and placement','/knowledge/complete-rod-building-guide/guide-selection-and-placement/'],
       ['K-Labs softbait guide layout','https://klabs.co.nz/softbait-guide-layout-nz/'],
       ['K-Labs guide spacing overview','https://klabs.co.nz/fishing-rod-guide-spacing-nz/'],
     ],
@@ -8103,6 +8194,7 @@
       ['K-Labs glass and carbon surf rod comparison','https://klabs.co.nz/glass-vs-carbon-surf-rods-the-real-difference-isnt-what-most-people-think/'],
     ],
     'what-is-a-spiral-wrapped-casting-rod':[
+      ['Tom Kirkman’s Simple Spiral reference','https://www.rodmakermagazine.com/wp-content/uploads/2025/06/simplespiral.pdf'],
       ['K-Labs acid-wrap jig rod article','https://klabs.co.nz/acid-wrap-jig-rods-the-pros-cons-and-why-theyre-still-around/'],
     ],
     'how-do-i-choose-between-cork-and-eva-grips':[

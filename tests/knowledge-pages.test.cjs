@@ -134,8 +134,9 @@ test('internal links resolve: every href and src points at a generated page or a
     if (!f.endsWith('.html')) continue;
     for (const [, url] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
       count++;
+      if (url === 'https://klabs.co.nz/') continue;
       assert.match(url, /^(\/|https:\/\/studio\.klabs\.co\.nz\/)/, `${f}: ${url} is not a site path`);
-      assert.ok(exists(url), `${f}: ${url} does not resolve`);
+      assert.ok(exists(url.split('#')[0]), `${f}: ${url} does not resolve`);
     }
   }
   assert.ok(count > 15);
@@ -355,4 +356,39 @@ test('flagship guide is public, sequential and links to its three searchable wor
   assert.match(example, /illustrative/);
   assert.match(example, /rear seat shoulder at 170 mm/);
   assert.match(example, /both grips meet the seat squarely with no exposed gap/);
+});
+
+test('public profile is reachable, with transparent editorial attribution and a link to K-Labs', () => {
+  const files = gen.generate(kb);
+  const index = files['knowledge/index.html'];
+  assert.match(index, /id="about-klabs"/);
+  assert.match(index, /Kevin is the rod builder behind K-Labs/);
+  assert.match(index, /drafting and editing assistance from AI/);
+  assert.match(index, /href="https:\/\/klabs\.co\.nz\/">See the rods at K-Labs/);
+  for (const a of kb.ARTICLES) {
+    const html = files[`knowledge/${a.id}/index.html`];
+    assert.match(html, /href="\/knowledge\/#about-klabs"/);
+    const data = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    assert.deepEqual(data['@graph'][0].author, { '@type': 'Organization', name: 'K-Labs', url: 'https://klabs.co.nz/' });
+  }
+});
+
+test('five focused article updates retain examples and cite the relevant workshop references', () => {
+  const files = gen.generate(kb);
+  const cases = {
+    'how-to-price-a-custom-fishing-rod': ['Check the change before you approve it', '$28.70', 'illustrative'],
+    'what-is-the-kr-concept-guide-system': ['Work through the reduction train on the bench', 'https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf'],
+    'how-do-i-determine-guide-spacing-on-a-spinning-rod': ['A spacing record you can use again', '155 and 160 mm', '/knowledge/complete-rod-building-guide/guide-selection-and-placement/'],
+    'what-is-a-spiral-wrapped-casting-rod': ['Write down the clock positions', 'orientation examples', 'https://www.rodmakermagazine.com/wp-content/uploads/2025/06/simplespiral.pdf'],
+    'how-do-i-use-a-grip-wrap-calculator': ['Check the estimate against the grip', '942 mm', '/knowledge/how-do-i-verify-a-printed-wrap-template-is-to-scale/'],
+  };
+  for (const [id, expected] of Object.entries(cases)) {
+    const article = kb.ARTICLES.find(a => a.id === id);
+    assert.equal(article.updated, '2026-12-26');
+    for (const text of expected) assert.ok(files[`knowledge/${id}/index.html`].includes(text), id + ': ' + text);
+  }
+  assert.equal((650 - 328 - 35) / 10, 28.7);
+  assert.equal(400 - 245, 155);
+  assert.equal(560 - 400, 160);
+  assert.equal(Math.round(Math.PI * 25 * 12), 942);
 });
