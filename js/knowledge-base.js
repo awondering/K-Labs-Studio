@@ -2955,50 +2955,103 @@
       "id": "diamond-cross-wrap-layout",
       "category": "techniques",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Planning a diamond wrap in Thread Design Studio",
-      "summary": "Use the digital diamond layout to identify reference lines and crossing marks, and verify the printed scale before using a physical sample.",
+      "seoTitle": "Diamond Wrap Layout: How to Plan and Mark One | K-Labs Studio",
+      "summary": "Threads spiral up and back to cross on two lines of marks, with bands each side of every X. Plan the marks, then lay the bands pass by pass.",
+      "metaDescription": "How a diamond cross wrap works, how to lay out the reference lines and crossing marks, how bands are built up, and how Thread Design Studio plans one for you.",
       "aliases": [
-        "How to lay out a diamond cross wrap",
-        "How do I plan a diamond cross wrap",
-        "plan a diamond cross wrap",
-        "How to plan a diamond cross wrap"
+        "Diamond cross wrap layout",
+        "how to do a diamond wrap",
+        "diamond wrap rod",
+        "cross wrap layout",
+        "butt wrap diamond pattern"
       ],
       "tags": [
-        "techniques"
+        "thread",
+        "decorative wraps",
+        "studio"
       ],
-      "source": "K-Labs Studio, Diamond layout and marking-guide implementation (K-Labs Studio: thread-studio/METHOD.md, thread-studio/src/crosswrap.js:65,156,267, thread-studio/src/tests-cross.js)",
+      "source": "Rod Builders glossary: cross wrap, diamond wrap, chevron (https://rodbuilding.org/glossary) | Mud Hole: CRB butt wrap alignment tool (https://mudhole.com/products/crb-butt-wrap-alignment-tool). Checked 27 Dec 2026. K-Labs Thread Design Studio method notes. Not bench tested.",
       "related": [
-        "how-do-i-verify-a-printed-wrap-template-is-to-scale",
         "why-do-decorative-wraps-wander-off-alignment",
-        "why-do-thread-wraps-have-gaps",
-        "how-tight-should-rod-wrapping-thread-be"
+        "how-do-i-verify-a-printed-wrap-template-is-to-scale",
+        "how-tight-should-rod-wrapping-thread-be",
+        "why-do-thread-wraps-have-gaps"
       ],
       "sections": [
         {
-          "heading": "Set up a digital layout",
+          "heading": "What a diamond wrap is",
           "blocks": [
             {
               "type": "p",
-              "text": "Open the diamond design and enter the measured diameter at the area you plan to cover. Treat crossing spacing as a design input. In Studio’s base cylindrical model, the two reference lines are opposite one another. One set of marks falls half a spacing between the marks on the other line."
+              "text": "A cross wrap is made of threads that spiral along the blank in one direction and back in the other, crossing to form an X at each intersection. The Rod Builders glossary describes a diamond wrap as a cross wrap with threads added to each side of the pattern, so the X widens into boxes. A chevron adds every thread to the same side instead."
             }
           ]
         },
         {
-          "heading": "Read the marked plan",
+          "heading": "Layout",
           "blocks": [
             {
+              "type": "list",
+              "items": [
+                "Two reference lines along the blank, exactly opposite each other: one at 0°, one at 180°. Wrapping a strip of tape once round the blank and halving it is a common way to find them.",
+                "Crossing marks along each line at an even spacing. The marks on the second line sit halfway between those on the first.",
+                "Each thread runs up the blank in a spiral that passes through every mark, turns at the end, and comes back the other way, crossing the first at the marks.",
+                "An underwrap of plain thread first, if you want a solid background."
+              ]
+            },
+            {
               "type": "p",
-              "text": "Use the marking guide and preview together to identify the start and which line each crossing belongs to. Check the printed scale before transferring the marks. The workshop view identifies the order of modelled passes and which direction the thread follows."
+              "text": "Builders report spacings from about the blank’s diameter up to an X every inch; there is no single correct figure. Closer spacing makes smaller, steeper diamonds."
             }
           ]
         },
         {
-          "heading": "Keep the evidence with the design",
+          "heading": "Building up the bands",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                "Lay the centre thread up and back through the marks.",
+                "Add threads one pass at a time, each touching the last, alternately to each side of the centre, until the main band is as wide as you want.",
+                "Add outline threads in a contrasting colour each side.",
+                "Finish with plain bands at each end to lock the thread ends, then coat the whole wrap."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Each colour can be one continuous thread, so the number of tie-ins and tie-offs stays small. Keep the tension even on every pass; uneven tension is a common reason crossings wander, covered in why decorative wraps drift off alignment."
+            }
+          ]
+        },
+        {
+          "heading": "Planning one in Thread Design Studio",
           "blocks": [
             {
               "type": "p",
-              "text": "The digital crossing positions and continuity of the thread paths are checked by the engine tests. The modelled thread sequence and any suggested starting spacing still need confirmation on a sample for your materials. Keep the printed plan and record changes made on the sample separately."
+              "text": "Thread Design Studio, in the Studio app’s Workshop, plans a diamond wrap from the measured diameter and your chosen spacing. It shows the rod preview, numbered workshop steps, an unrolled path diagram and a printable marking guide, all from the same thread plan. Its reference lines are labelled A (0°) and C (180°). The default spacing equal to the diameter, the band counts and the thread allowances are labelled experimental: the designs have not been bench tested, so wrap a sample on scrap before the rod."
+            },
+            {
+              "type": "p",
+              "text": "Check a printed marking guide is to scale before you mark the blank; see how to verify a printed wrap template is to scale. To try the Workshop without an account, open the demonstration."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Rod Builders glossary: cross wrap, diamond wrap, chevron"
+            },
+            {
+              "type": "p",
+              "text": "Mud Hole: CRB butt wrap alignment tool"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026. Thread Design Studio designs are not bench tested."
             }
           ]
         }
@@ -3136,50 +3189,121 @@
       "id": "how-do-i-prevent-guide-feet-showing-through-thread-wraps",
       "category": "techniques",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Why a guide foot shows through a thread wrap",
-      "summary": "Distinguish a visible silhouette beneath translucent thread from exposed metal or a ridge where the wrap crosses the guide foot.",
+      "seoTitle": "Stop Guide Feet Showing Through Rod Wraps | K-Labs Studio",
+      "summary": "Light or translucent thread goes see-through under finish. Use a darker or opaque thread, colour preserver on non-structural wraps only, or an underwrap.",
+      "metaDescription": "How to stop guide feet showing through thread wraps: thread colour and opacity, colour preserver and its limits, underwraps, and a sample-first method.",
       "aliases": [
         "How do I prevent guide feet showing through thread wraps?",
-        "prevent guide feet showing through thread wraps",
-        "How to prevent guide feet showing through thread wraps"
+        "guide feet showing through thread",
+        "see-through thread wraps",
+        "thread transparent after epoxy",
+        "guide foot visible under wrap"
       ],
       "tags": [
         "thread",
         "wraps",
-        "decoration"
+        "finishing"
       ],
-      "source": "Fuji Kogyo, EZ thread technical sheet (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2022/11/2022_ez_01.pdf)",
+      "source": "Fuji: EZ thread (Japanese, PDF) (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2022/11/2022_ez_01.pdf) | Flex Coat: measuring and mixing (https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing) | Mud Hole: epoxy finish mixing, applying and curing (https://help.mudhole.com/en-US/epoxy-finish-5014516). Checked 27 Dec 2026.",
       "related": [
-        "what-causes-thread-tunnels-beside-guide-feet",
         "why-do-thread-wraps-have-gaps",
-        "how-tight-should-rod-wrapping-thread-be"
+        "what-causes-thread-tunnels-beside-guide-feet",
+        "how-tight-should-rod-wrapping-thread-be",
+        "why-does-thread-finish-crack-near-a-guide-foot"
       ],
       "sections": [
         {
-          "heading": "Look from two directions",
+          "heading": "See-through, or a real gap?",
           "blocks": [
             {
               "type": "p",
-              "text": "View the wrap straight on for a change in colour, then from the side for a raised line or lifted turns. A visible silhouette under a continuous thread layer is a different observation from a gap that exposes metal."
+              "text": "Thread finish soaks into the thread and makes it partly transparent, especially light colours. A guide foot then shows as a silver outline under a continuous wrap. That is an appearance issue, not a fault. A line of bare metal, or turns standing up along the foot edge, is a wrapping fault; see why thread wraps have gaps."
             }
           ]
         },
         {
-          "heading": "Check the chosen thread and finish",
+          "heading": "Ways to hide the foot",
           "blocks": [
             {
+              "type": "table",
+              "caption": "Options and their trade-offs",
+              "columns": [
+                "Option",
+                "Effect",
+                "Limits"
+              ],
+              "rows": [
+                [
+                  "Darker thread",
+                  "Dark colours hide the foot best under finish",
+                  "Changes the look of the rod"
+                ],
+                [
+                  "Opaque thread",
+                  "Stays solid under finish",
+                  "Choose a thread sold as non-transparent"
+                ],
+                [
+                  "Underwrap",
+                  "A wrap of thread on the blank under the guide foot hides the foot and the blank",
+                  "Adds height and a little weight"
+                ],
+                [
+                  "Colour preserver",
+                  "Seals the thread so finish does not darken or clear it",
+                  "Flex Coat does not use it on guide wraps: it stops the finish soaking in"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
               "type": "p",
-              "text": "Compare a sample using the intended thread and background. Fuji, for example, offers opaque and transparent EZ thread variants. A visible silhouette under a continuous wrap can be an appearance choice rather than evidence of exposed metal."
+              "text": "Fuji sells its EZ thread in two types for this reason: a non-transparent type in black, red, blue, green and brown, and a transparent type in clear, red, blue, green and grey. Other thread makers offer similar choices, often described as no-colour-preserver (NCP) threads that keep their colour under finish."
+            },
+            {
+              "type": "p",
+              "text": "Mud Hole recommends colour preserver on metallic and NCP threads to stop the finish changing their look. Flex Coat, by contrast, does not use preserver on the wraps that hold guides, because the bond between finish and thread holds the guide. On structural guide wraps, choose a thread that looks right without preserver."
             }
           ]
         },
         {
-          "heading": "Isolate the point where coverage changes",
+          "heading": "Test on a sample first",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                "Tape a spare guide to a scrap of blank or dowel of a similar colour to the rod.",
+                "Wrap it with the thread you plan to use, as you would on the rod.",
+                "Coat it with the same finish, and let it cure.",
+                "Look at it in daylight and under a lamp. If the foot shows more than you want, try a darker or opaque thread, or an underwrap."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Thread tension and the shape of the wrap over the foot also matter; see how tight rod wrapping thread should be."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
           "blocks": [
             {
               "type": "p",
-              "text": "If the problem is raised thread or a gap, mark the part of the foot where it starts. Review the dry wrap and compare how the turns meet at the transition. The manufacturer’s wrap instructions for the chosen thread and frame guide that assessment."
+              "text": "Fuji: EZ thread (Japanese, PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Flex Coat: measuring and mixing"
+            },
+            {
+              "type": "p",
+              "text": "Mud Hole: epoxy finish mixing, applying and curing"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -4002,49 +4126,100 @@
       "id": "what-causes-fisheyes-in-rod-finish",
       "category": "techniques",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "What causes fisheyes in rod wrap finish",
-      "summary": "A fisheye is a spot where the coating pulls away from the surface. Investigate the local surface and the tools that touched the mix.",
+      "seoTitle": "Fisheyes in Rod Finish: Causes and Fixes | K-Labs Studio",
+      "summary": "Contamination, most often silicone, makes wet finish pull away from a spot. Prevent it with clean tools and hands; fix it by abrading, cleaning and recoating.",
+      "metaDescription": "What causes fisheyes and craters in epoxy rod finish: silicone from syringes, line, sprays and cloths, how to prevent it, and how to repair an affected coat.",
       "aliases": [
         "What causes fisheyes in rod finish?",
-        "what causes fisheyes in fishing rod finish"
+        "fisheyes in epoxy finish",
+        "rod finish separating from wraps",
+        "craters in rod finish",
+        "silicone contamination rod finish"
       ],
       "tags": [
-        "adhesives",
-        "finishing"
+        "finishing",
+        "troubleshooting"
       ],
-      "source": "WEST SYSTEM, Epoxy Problem Solver (https://www.westsystem.com/instruction/epoxy-problem-solver-faq/) | Flex Coat, Rod Wrapping Finish Tips (https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips) | WEST SYSTEM, Surface Preparation (https://www.westsystem.com/instruction/epoxy-basics/surface-preparation/)",
+      "source": "Flex Coat: rod wrapping finish tips (https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips) | WEST SYSTEM: epoxy problem solver (https://www.westsystem.com/instruction/epoxy-problem-solver-faq/) | WEST SYSTEM: surface preparation (https://www.westsystem.com/instruction/epoxy-basics/surface-preparation/). Checked 27 Dec 2026.",
       "related": [
-        "how-do-i-avoid-bubbles-in-thread-finish",
         "how-do-i-troubleshoot-an-uneven-guide-wrap-finish",
-        "why-does-rod-finish-remain-tacky",
-        "what-causes-finish-sagging-on-guide-wraps"
+        "how-do-i-avoid-bubbles-in-thread-finish",
+        "why-does-thread-finish-turn-cloudy",
+        "how-should-i-organise-a-rod-building-bench"
       ],
       "sections": [
         {
-          "heading": "Look for retreating coating",
+          "heading": "What a fisheye is",
           "blocks": [
             {
               "type": "p",
-              "text": "A fisheye leaves a small area with reduced coverage as the wet coating draws away. An air bubble can also leave a round-looking mark. Recording what the coating did while wet makes the two observations easier to distinguish."
+              "text": "A fisheye is a small crater where wet finish has pulled back from a spot on the wrap or blank, leaving it thinly covered or bare. It happens because the finish cannot wet a contaminated surface. A bubble that bursts can leave a similar round mark, but a fisheye forms as the finish draws away, often with a raised rim."
             }
           ]
         },
         {
-          "heading": "Trace what touched the affected area",
+          "heading": "Where the contamination comes from",
           "blocks": [
             {
               "type": "p",
-              "text": "Flex Coat identifies silicone contamination as a cause for its finish. Record whether the defect is confined to a spot, repeated on several wraps or appears on a test sample from the same cup. Review which tools, surfaces or handling steps those areas shared."
+              "text": "Flex Coat names silicone as the usual culprit: any source, such as medical syringes from a pharmacy or silicone on monofilament line, can make finish fisheye or separate from the blank and wraps. WEST SYSTEM adds fingerprints, exhaust fumes and cloths treated with fabric softener."
+            },
+            {
+              "type": "list",
+              "items": [
+                "Syringes, cups or stirrers not made for epoxy finish",
+                "Line dressing, reel oil or lubricant sprays used near the bench",
+                "Fabric softener on rags or work clothes",
+                "Hand cream and fingerprints on the wraps",
+                "Silicone-based sprays used anywhere in the workshop"
+              ]
             }
           ]
         },
         {
-          "heading": "Check the finish maker before rework",
+          "heading": "Preventing fisheyes",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                "Keep silicone sprays, lubricants and line dressings away from the finishing area.",
+                "Use syringes, cups and stirrers sold for rod finish; Flex Coat says its syringes contain no silicone.",
+                "Wear clean nitrile gloves, or wash your hands, before touching wraps that will be coated.",
+                "Wipe the blank and wraps only with the cleaner your finish maker recommends, and let it evaporate fully.",
+                "Use clean, lint-free cloths that have never been washed with fabric softener."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Repairing an affected coat",
           "blocks": [
             {
               "type": "p",
-              "text": "Use the product’s surface and equipment guidance to plan the next sample. Compare results before deciding whether the same problem is likely on the rod. A clean-looking surface alone is not evidence of compatibility with another cleaner or coating."
+              "text": "Adding more wet finish over a fisheye usually pulls away in the same place. Let the coat cure fully, lightly abrade the wrap so the next coat has something to key into, clean it as your finish maker recommends, and recoat thinly with fresh tools. Track down the source before you do, or the next coat will fisheye too. Other faults are compared in the uneven wrap finish troubleshooting page, and bench layout in how to organise a rod-building bench."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Flex Coat: rod wrapping finish tips"
+            },
+            {
+              "type": "p",
+              "text": "WEST SYSTEM: epoxy problem solver"
+            },
+            {
+              "type": "p",
+              "text": "WEST SYSTEM: surface preparation"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026. WEST SYSTEM writes about epoxy generally, not rod finish; treat it as background."
             }
           ]
         }
@@ -4178,49 +4353,122 @@
       "id": "why-do-thread-wraps-have-gaps",
       "category": "techniques",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Why fishing rod thread wraps develop gaps",
-      "summary": "Find where adjacent turns first separate, then compare thread feed and placement before changing thread or adding finish.",
+      "seoTitle": "Gaps in Rod Thread Wraps: Causes and Fixes | K-Labs Studio",
+      "summary": "Uneven tension, thread laid at an angle, or turns jumping the step at a guide foot. Fix them before finishing: back up and relay, or burnish the turns closed.",
+      "metaDescription": "Why gaps appear between turns in rod guide wraps, how to close them before finish goes on, and how thread type, tension and foot preparation prevent them.",
       "aliases": [
         "Why do thread wraps have gaps?",
-        "thread wraps have gaps"
+        "gaps in thread wraps",
+        "rod wrap gaps between threads",
+        "how to close gaps in guide wraps",
+        "thread wrap spacing uneven"
       ],
       "tags": [
         "thread",
         "wraps",
-        "decoration"
+        "troubleshooting"
       ],
-      "source": "Fuji Kogyo, EZ thread technical sheet (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2022/11/2022_ez_01.pdf) | Fuji Kogyo, Hand rod wrapper specification (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_rodbuilding_03.pdf)",
+      "source": "Fuji: EZ thread (Japanese, PDF) (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2022/11/2022_ez_01.pdf) | Flex Coat: measuring and mixing (https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing). Checked 27 Dec 2026. K-Labs complete guide, ch. 8.",
       "related": [
         "how-tight-should-rod-wrapping-thread-be",
         "what-causes-thread-tunnels-beside-guide-feet",
-        "how-do-i-prevent-guide-feet-showing-through-thread-wraps"
+        "how-do-i-prevent-guide-feet-showing-through-thread-wraps",
+        "how-to-practise-wrapping-a-rod-guide"
       ],
       "sections": [
         {
-          "heading": "Inspect the turns before coating",
+          "heading": "Find the gap before you finish",
           "blocks": [
             {
               "type": "p",
-              "text": "Locate the first gap and note whether the separation is in the middle of a plain wrap or where the surface changes at a foot. A repeatable location gives you a better starting point than a description of the whole wrap as loose."
+              "text": "A gap that goes under finish stays there for good, and finish will not fill it neatly. Every gap is easiest to fix while the thread is dry, so look along each wrap in good light, from both sides, before mixing any finish. Where the first gap sits tells you most about its cause."
+            },
+            {
+              "type": "table",
+              "caption": "Where gaps appear and why",
+              "columns": [
+                "Where",
+                "Usual cause",
+                "Fix while dry"
+              ],
+              "rows": [
+                [
+                  "Scattered along a plain wrap",
+                  "Tension changed, or the thread fed at an angle",
+                  "Burnish the turns together; relay if they will not close"
+                ],
+                [
+                  "Where the wrap climbs the guide foot",
+                  "Turns jumped the step at the foot toe",
+                  "Back up and relay; file a smoother ramp first"
+                ],
+                [
+                  "At the start of the wrap",
+                  "Turns shifted before the tag end was trapped",
+                  "Relay the start with turns tight against each other"
+                ],
+                [
+                  "Near the finish of the wrap",
+                  "Tension dropped while pulling the end through",
+                  "Burnish, or relay the last few turns"
+                ]
+              ],
+              "layout": "stack"
             }
           ]
         },
         {
-          "heading": "Check feed and the supports",
+          "heading": "Closing a gap",
           "blocks": [
             {
+              "type": "steps",
+              "items": [
+                "Stop wrapping as soon as you see a gap, and back the thread off to the turn before it.",
+                "Relay the turns tight against the previous ones, keeping the thread square to the blank.",
+                "For small gaps in a finished wrap, push the turns together with a burnisher or the back of a fingernail, working from the gap towards the end you can move.",
+                "If turns will not stay closed, the tension is too low or the thread is sliding; unwind and rewrap that section."
+              ]
+            },
+            {
               "type": "p",
-              "text": "See whether the spool feeds at the same tension when you repeat the wrap on a sample. Check that the rod is supported in the same position. Fuji’s thread notes recognise that slip and turn placement are affected by the thread used, while the wrapper controls the way it feeds."
+              "text": "A smooth burnisher, such as a plastic pen barrel, closes gaps without fraying the thread. Do not burnish so hard that the blank is marked."
             }
           ]
         },
         {
-          "heading": "Record the change that helped",
+          "heading": "Preventing gaps",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Keep the tension steady through the whole wrap.",
+                "Lead each new turn against the last with the thread at right angles to the blank.",
+                "File the guide foot toe into a smooth ramp so the thread climbs it rather than jumping it.",
+                "Choose a thread that suits you. Fuji says conventional thread slips, so it has to be wound up the foot with no gaps, while its EZ thread flattens into a band and resists slipping, so turns can be laid over each other to fill gaps."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Tension is covered in how tight rod wrapping thread should be. Open channels running along the side of a guide foot are a different fault; see what causes thread tunnels beside guide feet. For drills to make the hand movements steady, see how to practise wrapping a rod guide."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
           "blocks": [
             {
               "type": "p",
-              "text": "Compare the sample after changing one setting. If steady feed closes gaps on the plain section but the problem returns at a frame edge, log those as separate findings. That avoids changing the wrap recipe for portions that already sit evenly."
+              "text": "Fuji: EZ thread (Japanese, PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Flex Coat: measuring and mixing"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -4284,50 +4532,145 @@
       "id": "why-does-rod-finish-remain-tacky",
       "category": "techniques",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Why rod thread finish can remain tacky",
-      "summary": "Compare the exact product, measuring and mixing record, and elapsed cure conditions before assuming a tacky wrap needs another coat.",
+      "seoTitle": "Why Is My Rod Finish Still Tacky? Causes and Fix | K-Labs Studio",
+      "summary": "Almost always an unequal ratio, incomplete mixing or a cold room. Warmth helps a slow cure; a mis-measured batch needs a fresh, measured coat or removal.",
+      "metaDescription": "Why epoxy rod finish stays sticky: ratio, mixing and temperature, how to tell a slow cure from a failed one, and when to recoat or remove, per the maker.",
       "aliases": [
         "Why does rod finish remain tacky?",
-        "rod finish remain tacky",
-        "fishing rod finish remain tacky"
+        "rod finish still sticky",
+        "epoxy finish not curing",
+        "tacky guide wraps",
+        "how to fix sticky rod finish"
       ],
       "tags": [
-        "adhesives",
-        "finishing"
+        "finishing",
+        "troubleshooting",
+        "curing"
       ],
-      "source": "WEST SYSTEM, Epoxy Problem Solver (https://www.westsystem.com/instruction/epoxy-problem-solver-faq/) | Flex Coat, Rod Wrapping Finish Tips (https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips)",
+      "source": "Flex Coat: rod wrapping finish tips (https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips) | Flex Coat: measuring and mixing (https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing) | Mud Hole: epoxy finish mixing, applying and curing (https://help.mudhole.com/en-US/epoxy-finish-5014516) | ProKöte instructions (PDF) (https://cdn.shopify.com/s/files/1/0275/1342/1957/files/PROKOTE.pdf) | WEST SYSTEM: epoxy problem solver (https://www.westsystem.com/instruction/epoxy-problem-solver-faq/). Checked 27 Dec 2026.",
       "related": [
         "how-long-should-i-wait-before-using-a-newly-finished-rod",
+        "how-much-epoxy-finish-should-i-use",
         "why-does-thread-finish-turn-cloudy",
-        "what-causes-fisheyes-in-rod-finish",
-        "how-do-i-avoid-bubbles-in-thread-finish"
+        "how-do-i-troubleshoot-an-uneven-guide-wrap-finish"
       ],
       "sections": [
         {
-          "heading": "Separate time from a batch problem",
+          "heading": "Slow cure or failed cure?",
           "blocks": [
             {
               "type": "p",
-              "text": "Check how long the coat has been in the recorded conditions and compare that with the product instructions. If several wraps from one mix remain tacky while wraps from another mix have cured, retain the batch distinction."
+              "text": "Two-part finish hardens by a chemical reaction between equal parts of resin and hardener. If the parts are unequal or not fully mixed, some of the finish has nothing to react with and stays soft however long you wait. If they are right but the room is cold, the reaction is only slow. Telling which you have decides the fix."
+            },
+            {
+              "type": "table",
+              "caption": "Telling the cause",
+              "columns": [
+                "Sign",
+                "Likely cause",
+                "Next step"
+              ],
+              "rows": [
+                [
+                  "Every wrap from one batch is tacky; another batch cured",
+                  "Ratio or mixing in that batch",
+                  "Recoat or remove, below"
+                ],
+                [
+                  "Everything tacky, and the room was cold",
+                  "Slow cure",
+                  "Warm the room and wait"
+                ],
+                [
+                  "Soft patches or streaks within one wrap",
+                  "Incomplete mixing",
+                  "Remove and recoat"
+                ],
+                [
+                  "The foil sample is hard, but the wraps are tacky",
+                  "Contamination on the wraps",
+                  "Clean, abrade and recoat"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
+              "type": "p",
+              "text": "Flex Coat and Mud Hole both name unequal measurement and poor mixing; Mud Hole adds temperature. Check the leftover finish on the mixing foil: if it is hard, the batch was sound."
             }
           ]
         },
         {
-          "heading": "Check the resin and hardener record",
+          "heading": "If the room was cold",
           "blocks": [
             {
               "type": "p",
-              "text": "Flex Coat names measurement errors and incomplete mixing as possible reasons for its finish staying sticky. Compare the resin, hardener and measuring method with its instructions. If the quantities were not recorded, list that as missing information rather than diagnosing the ratio from touch alone."
+              "text": "WEST SYSTEM notes that low temperature slows the cure. ProKöte gives its best range as 70–80 °F (about 21–27 °C) and Flex Coat 65–90 °F (about 18–32 °C). Move the rod, still turning if the finish is soft enough to sag, into a warm space and give it another day before judging it."
             }
           ]
         },
         {
-          "heading": "Use a product-specific disposition",
+          "heading": "If the batch was wrong",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Slightly sticky: Flex Coat says a well-mixed coat over a slightly sticky finish should cure the problem. Measure carefully and mix thoroughly.",
+                "Soft or gummy: WEST SYSTEM advises against putting more epoxy over epoxy that is not curing. Remove the soft finish, and the thread if it has soaked in, then rewrap and recoat.",
+                "If you are unsure which you have, ask your finish maker before coating over it, with the product, batch and conditions."
+              ]
+            },
+            {
+              "type": "caution",
+              "text": "Uncured epoxy is a skin sensitiser. Wear gloves when handling or removing soft finish, and follow the maker’s safety data sheet."
+            }
+          ]
+        },
+        {
+          "heading": "Preventing it",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Measure both parts exactly, with syringes or graduated cups, and never less than the maker’s minimum.",
+                "Mix slowly and thoroughly, scraping the sides and bottom of the cup, until the mix is completely clear.",
+                "Warm the finish and the room before you start."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Quantities are covered in how much rod wrap finish to mix, and cure times in how long to wait before fishing a newly finished rod."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
           "blocks": [
             {
               "type": "p",
-              "text": "Different manufacturers give different rework instructions for different degrees of incomplete cure. Contact the finish maker with the batch and condition details before choosing how to deal with the coating. The same symptom across products does not establish the same remedy."
+              "text": "Flex Coat: rod wrapping finish tips"
+            },
+            {
+              "type": "p",
+              "text": "Flex Coat: measuring and mixing"
+            },
+            {
+              "type": "p",
+              "text": "Mud Hole: epoxy finish mixing, applying and curing"
+            },
+            {
+              "type": "p",
+              "text": "ProKöte instructions (PDF)"
+            },
+            {
+              "type": "p",
+              "text": "WEST SYSTEM: epoxy problem solver"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -4337,48 +4680,124 @@
       "id": "why-does-thread-finish-turn-cloudy",
       "category": "techniques",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Why clear thread finish can look cloudy",
-      "summary": "Note whether cloudiness appears in the mixing cup or only on the rod, then compare the condition with the coating maker’s guidance.",
+      "seoTitle": "Why Rod Finish Goes Cloudy or Milky | K-Labs Studio",
+      "summary": "In the cup, cloudiness is a normal stage of mixing. On the rod it is usually fine bubbles from fast mixing, or moisture from humidity or condensation.",
+      "metaDescription": "Why epoxy rod finish turns cloudy or milky: mixing stages, fine bubbles, humidity and condensation, amine blush, and how to prevent and fix each.",
       "aliases": [
         "Why does thread finish turn cloudy?",
-        "thread finish turn cloudy"
+        "cloudy rod finish",
+        "milky epoxy finish on rod wraps",
+        "rod finish hazy",
+        "amine blush rod finish"
       ],
       "tags": [
-        "adhesives",
-        "finishing"
+        "finishing",
+        "troubleshooting"
       ],
-      "source": "Flex Coat, Measuring and Mixing (https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing) | WEST SYSTEM, Epoxy Problem Solver (https://www.westsystem.com/instruction/epoxy-problem-solver-faq/)",
+      "source": "Flex Coat: measuring and mixing (https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing) | Flex Coat: rod wrapping finish tips (https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips) | WEST SYSTEM: epoxy problem solver (https://www.westsystem.com/instruction/epoxy-problem-solver-faq/) | WEST SYSTEM: surface preparation (https://www.westsystem.com/instruction/epoxy-basics/surface-preparation/). Checked 27 Dec 2026.",
       "related": [
         "how-do-i-avoid-bubbles-in-thread-finish",
         "why-does-rod-finish-remain-tacky",
+        "how-do-i-troubleshoot-an-uneven-guide-wrap-finish",
         "what-causes-fisheyes-in-rod-finish"
       ],
       "sections": [
         {
-          "heading": "Locate the haze in the process",
+          "heading": "When the cloudiness appeared",
           "blocks": [
             {
               "type": "p",
-              "text": "Flex Coat describes appearance changes while its finish is being mixed. That transient appearance is different from a haze that persists in a coating after the maker’s mix procedure or appears later on the rod. Record which stage you saw."
+              "text": "Cloudy finish has different causes depending on when you first see it. Cloudiness in the mixing cup is usually a normal stage. Cloudiness that stays after mixing, or appears on the rod as the finish cures, has a cause worth finding before the next coat."
+            },
+            {
+              "type": "table",
+              "caption": "Causes of cloudy finish",
+              "columns": [
+                "When",
+                "Cause",
+                "What to do"
+              ],
+              "rows": [
+                [
+                  "While mixing",
+                  "Normal: Flex Coat says its finish goes marbled, then cloudy, then marbled, then clear",
+                  "Keep mixing slowly, scraping the cup, until it is crystal clear"
+                ],
+                [
+                  "Stays milky after mixing",
+                  "Very small bubbles from mixing too fast, or from paper cups and wooden sticks",
+                  "Mix slowly in a clear, non-porous cup with a smooth stirrer"
+                ],
+                [
+                  "Haze appears as it cures",
+                  "Moisture from humidity or condensation reacting with the hardener",
+                  "Cure in a warm, dry room; recoat once cured if the haze is on the surface"
+                ],
+                [
+                  "Waxy, greasy film after cure",
+                  "Amine blush, a by-product of some epoxies in damp conditions",
+                  "Wash off with water before recoating, as WEST SYSTEM advises"
+                ],
+                [
+                  "Streaks that will not clear",
+                  "Incomplete mixing",
+                  "Remove and recoat with a fully mixed batch"
+                ]
+              ],
+              "layout": "stack"
             }
           ]
         },
         {
-          "heading": "Describe the pattern in the film",
+          "heading": "Moisture and temperature",
           "blocks": [
             {
               "type": "p",
-              "text": "Note whether the area is a uniform haze, a collection of fine bubbles or a patch that follows one wrap. WEST SYSTEM lists condensation and entrained air for some clear epoxy coatings. Treat those as examples of mechanisms rather than proof that one explains a particular rod finish."
+              "text": "WEST SYSTEM explains, for clear epoxy coatings generally, that moisture from condensation or very humid conditions reacts with components of the uncured hardener and turns a clear coat cloudy. Condensation is most likely when a cold rod is brought into a warm room, or when the workshop cools overnight. Let the rod and the finish reach room temperature before coating, and keep the curing space warm and dry. Flex Coat likes its finish at about 80 °F (about 27 °C) before measuring, and says it works best between 65 and 90 °F."
             }
           ]
         },
         {
-          "heading": "Record the surroundings and the mix",
+          "heading": "Fixing a cloudy coat",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Surface haze or blush: once cured, wash with water, dry, lightly abrade and recoat thinly.",
+                "Fine bubbles through the coat: they will not clear. Level and recoat if they spoil the look; prevent them next time.",
+                "Cloudiness with tackiness: treat it as a cure problem first."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "For a tacky coat, see why rod finish stays tacky. Bubble prevention is covered in how to avoid bubbles in thread finish, and the full fault list in the uneven wrap finish troubleshooting page."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
           "blocks": [
             {
               "type": "p",
-              "text": "Keep the product, application time, conditions and observations for the same batch together. If the manufacturer is assessing the haze, include whether a sample from that mix behaved the same way. Leave the cause open when those observations do not distinguish it."
+              "text": "Flex Coat: measuring and mixing"
+            },
+            {
+              "type": "p",
+              "text": "Flex Coat: rod wrapping finish tips"
+            },
+            {
+              "type": "p",
+              "text": "WEST SYSTEM: epoxy problem solver"
+            },
+            {
+              "type": "p",
+              "text": "WEST SYSTEM: surface preparation"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026. WEST SYSTEM writes about epoxy generally, not rod finish; treat it as background."
             }
           ]
         }
@@ -5042,46 +5461,138 @@
       "id": "what-is-the-difference-between-rod-building-epoxy-adhesive-and-thread-finish",
       "category": "techniques",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Rod-building epoxy adhesive and thread finish",
-      "summary": "Match the epoxy to the job on its label: bonding handle components or coating thread wraps after they have been laid.",
+      "seoTitle": "Rod Building Epoxy Glue vs Thread Finish | K-Labs Studio",
+      "summary": "Glue is thick and gap-filling, made to bond the handle and seat. Finish is thin, clear and self-levelling, made to coat thread. Do not swap them.",
+      "metaDescription": "The difference between rod-building epoxy glue and thread finish: what each is made for, why they cannot be swapped, quick-set epoxy risks, and a wrong-product example.",
       "aliases": [
         "What is the difference between rod-building epoxy adhesive and thread finish?",
-        "rod-building epoxy adhesive and thread finish"
+        "epoxy glue vs rod finish",
+        "can I use rod finish as glue",
+        "five minute epoxy for reel seat",
+        "which epoxy for rod building"
       ],
       "tags": [
         "adhesives",
         "finishing"
       ],
-      "source": "Flex Coat, Rod Builders Epoxy Glue (https://flexcoat.com/products/rod-builders-epoxy-glue) | Flex Coat, Rod Wrapping Finish (https://flexcoat.com/products/flex-coat-rod-wrapping-finish)",
+      "source": "Flex Coat: rod builders epoxy glue (https://flexcoat.com/products/rod-builders-epoxy-glue) | Flex Coat: rod wrapping finish (https://flexcoat.com/products/flex-coat-rod-wrapping-finish) | Flex Coat: rod wrapping finish tips (https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips) | Mud Hole: epoxy finish mixing, applying and curing (https://help.mudhole.com/en-US/epoxy-finish-5014516). Checked 27 Dec 2026.",
       "related": [
-        "what-tools-are-essential-for-a-beginner-rod-builder"
+        "how-long-should-i-wait-before-using-a-newly-finished-rod",
+        "how-do-i-prevent-a-reel-seat-from-rotating",
+        "how-much-epoxy-finish-should-i-use",
+        "keeping-glue-where-it-belongs-on-a-rod-handle"
       ],
       "sections": [
         {
-          "heading": "Start with the intended application",
+          "heading": "Two jobs, two products",
           "blocks": [
             {
               "type": "p",
-              "text": "Assembly adhesive is sold to bond parts in the handle assembly or other listed joints. Thread finish is made to coat the wraps. Flex Coat publishes separate products for those jobs, even though both are sold as epoxies."
+              "text": "Both are two-part epoxies, but they are formulated for opposite jobs. An assembly adhesive has to fill the gaps between a blank, arbors and a seat or grip, and hold them against twisting and pulling loads. A thread finish has to flow into the thread, level itself into a smooth clear coat, stay flexible as the blank bends, and stay clear in sunlight. Flex Coat sells separate products for each."
+            },
+            {
+              "type": "table",
+              "caption": "Assembly adhesive and thread finish compared",
+              "columns": [
+                "",
+                "Assembly adhesive (rod-building epoxy glue)",
+                "Thread finish"
+              ],
+              "rows": [
+                [
+                  "Job",
+                  "Bond handle parts, seats, ferrules and butt caps",
+                  "Coat and seal thread wraps"
+                ],
+                [
+                  "Consistency",
+                  "Thick, gap-filling, stays where you put it",
+                  "Thin, self-levelling, soaks into thread"
+                ],
+                [
+                  "Working time",
+                  "Shorter; Flex Coat’s glue: 20 minutes pot life",
+                  "Longer; ProKöte: 30–45 minutes at room temperature"
+                ],
+                [
+                  "Cure",
+                  "Flex Coat’s glue: full strength in 2 hours",
+                  "Most need a full 24 hours"
+                ],
+                [
+                  "Appearance",
+                  "Not made to be seen",
+                  "Clear, glossy, often with UV protection"
+                ],
+                [
+                  "Flexibility",
+                  "Made for strength in the joint",
+                  "Flex Coat puts its flexible component in the hardener"
+                ]
+              ],
+              "layout": "stack"
             }
           ]
         },
         {
-          "heading": "Record the formula with the job",
+          "heading": "Why not swap them",
           "blocks": [
             {
-              "type": "p",
-              "text": "Write down the exact product before setting up the bench. A finish maker may offer different film builds within the same family. Flex Coat has separate High and Lite Build finishes. That distinction applies within its wrap coating range and does not make either a substitute for the assembly glue."
+              "type": "list",
+              "items": [
+                "Finish used as glue runs out of the joint, leaves voids and gives a weaker bond under twisting load: a common start to a reel seat that turns.",
+                "Glue used as finish will not level or soak into the thread properly, and is likely to cure lumpy and less clear.",
+                "Quick-set epoxies give only a few minutes to position a part. Use one only where the component maker allows it, and check the product is sold for that job."
+              ]
             }
           ]
         },
         {
-          "heading": "Match instructions to the container",
+          "heading": "A wrong-product example",
           "blocks": [
             {
               "type": "p",
-              "text": "Find the current instructions for the exact product and application. Keep the two product names separate on the build record. If a customer asks what was used on a grip and on the guides, the records should identify both products independently."
+              "text": "Illustrative example: a builder runs out of glue and bonds a reel seat with leftover thread finish. It looks fine when dry, but finish is thin and self-levelling, so much of it drains out of the gap before it gels. After a few trips the seat turns on the blank. The fix is to remove the seat and refit it with assembly adhesive; see how to stop a reel seat rotating."
+            }
+          ]
+        },
+        {
+          "heading": "Keep the record straight",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Write down both products, with batch numbers, on the build record. Flex Coat also makes more than one finish build, such as High Build and Lite Build; record which one you used. Cure times for each are in how long to wait before fishing a newly finished rod, and keeping glue off the handle in keeping glue where it belongs on a rod handle."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Flex Coat: rod builders epoxy glue"
+            },
+            {
+              "type": "p",
+              "text": "Flex Coat: rod wrapping finish"
+            },
+            {
+              "type": "p",
+              "text": "Flex Coat: rod wrapping finish tips"
+            },
+            {
+              "type": "p",
+              "text": "Mud Hole: epoxy finish mixing, applying and curing"
+            },
+            {
+              "type": "p",
+              "text": "ProKöte instructions (PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026. Products named are examples, not endorsements."
             }
           ]
         }
@@ -5181,48 +5692,123 @@
       "id": "why-do-decorative-wraps-wander-off-alignment",
       "category": "techniques",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Why decorative rod wraps drift off alignment",
-      "summary": "Check the axial reference marks, starting station and pass direction before treating a crossing that wanders as a thread-spacing problem.",
+      "seoTitle": "Why Diamond and Cross Wraps Go Out of Line | K-Labs Studio",
+      "summary": "A constant offset means the start or the marks were wrong; drift that grows means spacing, tension or taper. Check the first crossing, then the marks.",
+      "metaDescription": "Why diamond and cross wraps drift out of alignment: constant offset vs growing drift, bad marks, taper and tension, and how to find and correct the cause.",
       "aliases": [
         "Why do decorative wraps wander off alignment?",
-        "decorative wraps wander off alignment"
+        "diamond wrap out of line",
+        "cross wrap crossings not lining up",
+        "butt wrap alignment",
+        "decorative wrap drift"
       ],
       "tags": [
         "thread",
-        "wraps",
-        "decoration"
+        "decorative wraps",
+        "troubleshooting"
       ],
-      "source": "K-Labs, Thread Design Studio digital diamond (K-Labs Studio: thread-studio/METHOD.md, thread-studio/src/crosswrap.js:65,156,267 and tests-cross.js)",
+      "source": "Rod Builders glossary: cross wrap, diamond wrap, chevron (https://rodbuilding.org/glossary) | Mud Hole: CRB butt wrap alignment tool (https://mudhole.com/products/crb-butt-wrap-alignment-tool). Checked 27 Dec 2026. K-Labs Thread Design Studio method notes.",
       "related": [
         "diamond-cross-wrap-layout",
-        "how-do-i-verify-a-printed-wrap-template-is-to-scale"
+        "how-do-i-verify-a-printed-wrap-template-is-to-scale",
+        "how-tight-should-rod-wrapping-thread-be",
+        "why-do-thread-wraps-have-gaps"
       ],
       "sections": [
         {
-          "heading": "Find the first crossing that moved",
+          "heading": "Two kinds of misalignment",
           "blocks": [
             {
               "type": "p",
-              "text": "Compare the first misplaced crossing with its reference mark. If crossings are already offset at the first pass, look at the start station and line identity. A change that begins later is easier to isolate when you can name the first mark and pass where it appears."
+              "text": "A diamond or cross wrap is built from threads that spiral up and back along the blank, crossing on a set of marks. When the crossings miss the marks, look at how they miss. A constant offset, the same at every crossing, means something was wrong from the start. Drift that grows along the wrap means something is accumulating, turn by turn."
+            },
+            {
+              "type": "table",
+              "caption": "Reading the misalignment",
+              "columns": [
+                "Pattern",
+                "Usual cause",
+                "Check"
+              ],
+              "rows": [
+                [
+                  "Every crossing offset by the same amount",
+                  "Started from the wrong mark or on the wrong line",
+                  "The start position and which line it is on"
+                ],
+                [
+                  "Offset that grows towards one end",
+                  "Spacing marks not evenly spaced, or a template not to scale",
+                  "Measure the marks; check the template scale"
+                ],
+                [
+                  "Crossings narrow towards the tip",
+                  "The blank tapers, so each turn covers less distance round it",
+                  "Expect it on a long wrap; keep wraps short or adjust the marks"
+                ],
+                [
+                  "Crossings wander irregularly",
+                  "Tension changing, or thread slipping at the turn-arounds",
+                  "Tension and the turn-around tape"
+                ],
+                [
+                  "One side of the diamond wider than the other",
+                  "Reference lines not exactly opposite each other",
+                  "Re-measure the two lines round the blank"
+                ]
+              ],
+              "layout": "stack"
             }
           ]
         },
         {
-          "heading": "Check the reference lines as a pair",
+          "heading": "Check the reference lines",
           "blocks": [
             {
               "type": "p",
-              "text": "Studio’s base diamond uses opposite A and C reference lines with staggered axial marks. Make sure you are reading the correct column before comparing a crossing with the marking guide. Other patterns can use different mark arrangements."
+              "text": "Most diamond layouts use two reference lines along the blank, exactly opposite each other, with marks on one line falling halfway between the marks on the other. In Thread Design Studio these are labelled line A, at 0°, and line C, at 180°. If the lines are not exactly opposite, every crossing on one side will be displaced. A common way to find them is to wrap a strip of tape once round the blank, measure it, and mark the halfway point."
+            },
+            {
+              "type": "p",
+              "text": "Tools exist for this job. Mud Hole sells the CRB butt wrap alignment tool for aligning wrap crosses on any axis."
             }
           ]
         },
         {
-          "heading": "Keep the digital and physical checks distinct",
+          "heading": "Fixing it",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                "Find the first crossing that misses its mark. Everything before it is sound.",
+                "If the first crossing of the wrap misses, unwind to the start and check the start mark and line.",
+                "If the miss begins part-way, measure the marks there; one may have been placed wrongly.",
+                "Check that the thread tension is the same for every pass and that the thread is not slipping where it turns round.",
+                "Rewrap from the last good crossing, holding the thread on each mark as it crosses."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "If you print a template, check it is to scale before you mark the blank; see how to verify a printed wrap template is to scale. The diamond wrap layout page explains the layout itself."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
           "blocks": [
             {
               "type": "p",
-              "text": "Print template marks as intended by the tool and verify scale before transferring them. The digital geometry and crossing positions are tested in Studio. A physical sample lets you see whether the marks and the actual thread pass agree on your blank."
+              "text": "Rod Builders glossary: cross wrap, diamond wrap, chevron"
+            },
+            {
+              "type": "p",
+              "text": "Mud Hole: CRB butt wrap alignment tool"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -11989,6 +12575,67 @@
   // Link the named primary guidance where readers need it to apply the article.
   // Inline links: each label is linked where it first appears in a paragraph of that article.
   const ARTICLE_LINKS=Object.freeze({
+    "why-do-thread-wraps-have-gaps":[
+      ["how tight rod wrapping thread should be", "/knowledge/how-tight-should-rod-wrapping-thread-be/"],
+      ["what causes thread tunnels beside guide feet", "/knowledge/what-causes-thread-tunnels-beside-guide-feet/"],
+      ["how to practise wrapping a rod guide", "/knowledge/how-to-practise-wrapping-a-rod-guide/"],
+      ["Fuji: EZ thread (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2022/11/2022_ez_01.pdf"],
+      ["Flex Coat: measuring and mixing", "https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing"],
+    ],
+    "why-do-decorative-wraps-wander-off-alignment":[
+      ["CRB butt wrap alignment tool", "https://mudhole.com/products/crb-butt-wrap-alignment-tool"],
+      ["how to verify a printed wrap template is to scale", "/knowledge/how-do-i-verify-a-printed-wrap-template-is-to-scale/"],
+      ["The diamond wrap layout page", "/knowledge/diamond-cross-wrap-layout/"],
+      ["Rod Builders glossary: cross wrap, diamond wrap, chevron", "https://rodbuilding.org/glossary"],
+    ],
+    "why-does-thread-finish-turn-cloudy":[
+      ["why rod finish stays tacky", "/knowledge/why-does-rod-finish-remain-tacky/"],
+      ["how to avoid bubbles in thread finish", "/knowledge/how-do-i-avoid-bubbles-in-thread-finish/"],
+      ["uneven wrap finish troubleshooting page", "/knowledge/how-do-i-troubleshoot-an-uneven-guide-wrap-finish/"],
+      ["Flex Coat: measuring and mixing", "https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing"],
+      ["Flex Coat: rod wrapping finish tips", "https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips"],
+      ["WEST SYSTEM: epoxy problem solver", "https://www.westsystem.com/instruction/epoxy-problem-solver-faq/"],
+      ["WEST SYSTEM: surface preparation", "https://www.westsystem.com/instruction/epoxy-basics/surface-preparation/"],
+    ],
+    "why-does-rod-finish-remain-tacky":[
+      ["how much rod wrap finish to mix", "/knowledge/how-much-epoxy-finish-should-i-use/"],
+      ["how long to wait before fishing a newly finished rod", "/knowledge/how-long-should-i-wait-before-using-a-newly-finished-rod/"],
+      ["Flex Coat: rod wrapping finish tips", "https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips"],
+      ["Flex Coat: measuring and mixing", "https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing"],
+      ["Mud Hole: epoxy finish mixing, applying and curing", "https://help.mudhole.com/en-US/epoxy-finish-5014516"],
+      ["ProKöte instructions (PDF)", "https://cdn.shopify.com/s/files/1/0275/1342/1957/files/PROKOTE.pdf"],
+      ["WEST SYSTEM: epoxy problem solver", "https://www.westsystem.com/instruction/epoxy-problem-solver-faq/"],
+    ],
+    "how-do-i-prevent-guide-feet-showing-through-thread-wraps":[
+      ["why thread wraps have gaps", "/knowledge/why-do-thread-wraps-have-gaps/"],
+      ["how tight rod wrapping thread should be", "/knowledge/how-tight-should-rod-wrapping-thread-be/"],
+      ["Fuji: EZ thread (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2022/11/2022_ez_01.pdf"],
+      ["Flex Coat: measuring and mixing", "https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing"],
+      ["Mud Hole: epoxy finish mixing, applying and curing", "https://help.mudhole.com/en-US/epoxy-finish-5014516"],
+    ],
+    "what-causes-fisheyes-in-rod-finish":[
+      ["uneven wrap finish troubleshooting page", "/knowledge/how-do-i-troubleshoot-an-uneven-guide-wrap-finish/"],
+      ["how to organise a rod-building bench", "/knowledge/how-should-i-organise-a-rod-building-bench/"],
+      ["Flex Coat: rod wrapping finish tips", "https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips"],
+      ["WEST SYSTEM: epoxy problem solver", "https://www.westsystem.com/instruction/epoxy-problem-solver-faq/"],
+      ["WEST SYSTEM: surface preparation", "https://www.westsystem.com/instruction/epoxy-basics/surface-preparation/"],
+    ],
+    "what-is-the-difference-between-rod-building-epoxy-adhesive-and-thread-finish":[
+      ["how to stop a reel seat rotating", "/knowledge/how-do-i-prevent-a-reel-seat-from-rotating/"],
+      ["how long to wait before fishing a newly finished rod", "/knowledge/how-long-should-i-wait-before-using-a-newly-finished-rod/"],
+      ["keeping glue where it belongs on a rod handle", "/knowledge/keeping-glue-where-it-belongs-on-a-rod-handle/"],
+      ["Flex Coat: rod builders epoxy glue", "https://flexcoat.com/products/rod-builders-epoxy-glue"],
+      ["Flex Coat: rod wrapping finish", "https://flexcoat.com/products/flex-coat-rod-wrapping-finish"],
+      ["Flex Coat: rod wrapping finish tips", "https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips"],
+      ["Mud Hole: epoxy finish mixing, applying and curing", "https://help.mudhole.com/en-US/epoxy-finish-5014516"],
+      ["ProKöte instructions (PDF)", "https://cdn.shopify.com/s/files/1/0275/1342/1957/files/PROKOTE.pdf"],
+    ],
+    "diamond-cross-wrap-layout":[
+      ["Rod Builders glossary", "https://rodbuilding.org/glossary"],
+      ["why decorative wraps drift off alignment", "/knowledge/why-do-decorative-wraps-wander-off-alignment/"],
+      ["how to verify a printed wrap template is to scale", "/knowledge/how-do-i-verify-a-printed-wrap-template-is-to-scale/"],
+      ["open the demonstration", "/?demo"],
+    ],
     "what-maintenance-should-customers-perform-on-custom-rods":[
       ["how to clean saltwater fishing rods", "/knowledge/how-should-i-clean-saltwater-fishing-rods/"],
       ["how to inspect a custom rod before a fishing trip", "/knowledge/how-do-i-inspect-a-custom-rod-before-a-fishing-trip/"],
