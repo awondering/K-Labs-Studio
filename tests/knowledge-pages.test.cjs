@@ -551,3 +551,20 @@ test('guide pages carry dated Article data, a visible author and date, sized fig
   assert.ok(worked.includes('illustrative') && worked.includes('no K-Labs build or test has been completed'));
   assert.ok(files['knowledge/complete-rod-building-guide/final-inspection-and-testing/index.html'].includes('href="/knowledge/complete-rod-building-guide/worksheet/"'));
 });
+
+test('glossary term links: each resolves to a term anchor, links once per page, at most three per article', () => {
+  const files = gen.generate(kb);
+  const glossary = files['knowledge/rod-building-glossary/index.html'];
+  const anchors = new Set([...glossary.matchAll(/id="(term-[a-z0-9-]+)"/g)].map((m) => m[1]));
+  assert.ok(anchors.size > 250, 'every glossary entry has an anchor');
+  let pages = 0;
+  for (const a of kb.ARTICLES) {
+    const html = files[`knowledge/${a.id}/index.html`];
+    const terms = [...html.matchAll(/href="\/knowledge\/rod-building-glossary\/#(term-[a-z0-9-]+)"/g)].map((m) => m[1]);
+    for (const t of terms) assert.ok(anchors.has(t), `${a.id}: #${t}`);
+    assert.equal(new Set(terms).size, terms.length, `${a.id}: a term links once`);
+    assert.ok(terms.length <= 3, `${a.id}: ${terms.length} term links`);
+    if (terms.length) pages++;
+  }
+  assert.ok(pages >= 40, `${pages} articles link the glossary`);
+});
