@@ -108,10 +108,11 @@
       <section class="knowledge-article__section">
         <h2 class="knowledge-article__heading">Edge cases</h2>
         <ul class="knowledge-article__list">
-          <li>Price equal to cost: both are 0%.</li>
+          <li>Price equal to cost: profit is zero, so both are 0%.</li>
           <li>Price below cost: both are negative, a loss.</li>
-          <li>Margin can approach but never reach 100%, because profit is always less than the price. Markup has no upper limit.</li>
-          <li>A free item has no margin: dividing by a zero price is undefined.</li>
+          <li>Zero cost, positive price: margin is exactly 100%; markup cannot be calculated, because it divides by a zero cost.</li>
+          <li>With any positive cost, margin stays below 100%. Markup has no upper limit.</li>
+          <li>Zero price: margin cannot be calculated, because it divides by a zero price.</li>
         </ul>
       </section>
       <section class="knowledge-article__section">
