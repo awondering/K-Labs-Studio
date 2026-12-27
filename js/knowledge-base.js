@@ -2354,52 +2354,116 @@
       "id": "how-do-i-prevent-a-reel-seat-from-rotating",
       "category": "components",
       "status": "verified",
-      "updated": "2026-11-28",
-      "title": "Planning a reel seat that stays aligned",
-      "summary": "Check the fit at every seat support, mark the intended orientation and record the assembly product and its documented cure stage.",
+      "updated": "2026-12-27",
+      "title": "How to stop a reel seat rotating",
+      "seoTitle": "How to Stop a Reel Seat Rotating on the Blank | K-Labs Studio",
+      "summary": "Bond the seat to the blank, not to the tape: fitted arbors, bare-blank gaps for the epoxy, structural rod-building epoxy and a full seal at each end.",
+      "metaDescription": "How to stop a reel seat turning on the blank: why seats rotate, how to fit arbors with bare-blank bond areas, the right epoxy, end seals, and what to do if one moves.",
       "aliases": [
         "How do I prevent a reel seat from rotating?",
         "prevent a reel seat from rotating",
-        "How to prevent a reel seat from rotating"
+        "reel seat spinning on blank",
+        "reel seat turns on rod",
+        "loose reel seat"
       ],
       "tags": [
-        "reel",
-        "seats",
-        "grip",
-        "layout"
+        "reel seats",
+        "handles",
+        "adhesives"
       ],
-      "source": "Fuji Kogyo, DPS seat specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_DPS.pdf) | Flex Coat, Cork Ring Clamp and handle assembly instructions (https://flexcoat.com/wp-content/uploads/CorkRingClamp2023.pdf) | Flex Coat, Rod Builders Epoxy Glue (https://flexcoat.com/products/rod-builders-epoxy-glue)",
+      "source": "K-Labs complete guide, ch. 5 (arbors and seals) | Flex Coat: rod builders epoxy glue | Fuji: DPS reel seat specifications (PDF). Checked 27 Dec 2026.",
       "related": [
         "why-does-my-reel-loosen-in-the-seat",
         "what-are-reel-seat-arbors-and-why-are-they-used",
         "how-do-i-choose-the-correct-reel-seat-size",
-        "how-do-i-measure-reel-seat-position"
+        "can-i-reuse-a-reel-seat-after-removal"
       ],
       "sections": [
         {
-          "heading": "Check the complete dry assembly",
+          "heading": "Why seats rotate",
           "blocks": [
             {
               "type": "p",
-              "text": "Fit the seat, the intended reel and any supports called for by the seat design. Compare the seat bore and blank diameter at the actual mounting station. Use the specifications for the exact model. A dry seat that rocks on its supports needs its fit reviewed before bonding."
+              "text": "A seat stays put when epoxy joins its bore to the blank. It turns when that bond is weak or missing. The causes are almost always in the assembly, and almost all of them are preventable."
+            },
+            {
+              "type": "table",
+              "caption": "Causes of a rotating reel seat",
+              "columns": [
+                "Cause",
+                "Prevention"
+              ],
+              "rows": [
+                [
+                  "A full sleeve of tape, with no bare blank for the epoxy to grip",
+                  "Use separate tape bands with bare blank between them"
+                ],
+                [
+                  "Arbors that are loose or rock in the bore",
+                  "Build each band until the seat slides on snugly, and dry-fit it"
+                ],
+                [
+                  "Voids: epoxy did not reach all the way round",
+                  "Coat the blank and bore fully, and turn the seat on as you slide it"
+                ],
+                [
+                  "Wrong adhesive, such as a quick-set or a thin finish",
+                  "Use a structural rod-building epoxy made for handles and seats"
+                ],
+                [
+                  "Unsealed ends, letting water in along the blank",
+                  "Complete a full epoxy seal round each end of the seat"
+                ]
+              ],
+              "layout": "stack"
             }
           ]
         },
         {
-          "heading": "Give the seat a visible alignment reference",
+          "heading": "Fitting a seat that stays put",
           "blocks": [
             {
+              "type": "steps",
+              "items": [
+                "Measure the seat bore and the blank at each planned support position.",
+                "Build tape bands or fit commercial arbors at those positions, leaving stretches of bare blank between them for the epoxy to join the blank to the seat bore directly.",
+                "Dry-fit the seat with the reel. It should slide on without force and not rock.",
+                "Mark the alignment of the seat with the guides and the spine you have chosen.",
+                "Mix the epoxy as its maker specifies. Flex Coat’s rod builders epoxy glue, for example, gives 20 minutes’ pot life and full strength in 2 hours.",
+                "Coat the blank and bands, slide the seat on with a slight turning motion, and align it to your mark.",
+                "Make a full ring of epoxy at each end of the seat, and check all the way round in good light for gaps.",
+                "Hold the seat straight and leave it undisturbed until the epoxy has cured as its maker states."
+              ]
+            },
+            {
               "type": "p",
-              "text": "With the reel sitting in the planned orientation, mark a reference you can check again after removing the reel. Record the seat station and support arrangement. Flex Coat’s handle instructions treat seat location and shimming as separate checks in the assembly."
+              "text": "The complete guide’s reel seat chapter covers this with dimensions, end seals and inspection, and what reel seat arbors are explains their job."
             }
           ]
         },
         {
-          "heading": "Keep the cure record with the fit record",
+          "heading": "If a seat has already turned",
           "blocks": [
             {
               "type": "p",
-              "text": "Use the component and adhesive maker’s assembly instructions for the selected combination. Record the product and its documented service-ready stage as well as the seat position. If the seat body later turns with both hoods, the builder can compare the movement with this original assembly record."
+              "text": "A seat that turns with the reel locked in it has lost its bond, and the joint can admit water. It will not be fixed by running thin glue into the ends. The repair is to remove the seat and refit it properly, or replace it; see whether a reel seat can be reused after removal. If the reel moves in a seat that is itself firm, that is a different fault, covered in why a reel loosens in the seat."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Flex Coat: rod builders epoxy glue"
+            },
+            {
+              "type": "p",
+              "text": "Fuji: DPS reel seat specifications (PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -2409,49 +2473,149 @@
       "id": "can-i-reuse-a-reel-seat-after-removal",
       "category": "repairs",
       "status": "verified",
-      "updated": "2026-11-28",
-      "title": "Assessing a removed reel seat for possible reuse",
-      "summary": "Identify the seat, inspect its accessible parts and compare its dimensions with the proposed build before asking whether it can be reused.",
+      "updated": "2026-12-27",
+      "title": "Can a reel seat be reused after removal?",
+      "seoTitle": "Can You Reuse a Reel Seat After Removing It? | K-Labs Studio",
+      "summary": "Sometimes, if it came off undamaged and fits the new build. Most seats are bonded for good, so reject any cracked, distorted or heat-damaged seat.",
+      "metaDescription": "Whether a removed reel seat can be reused: why removal often damages it, what to inspect, how to decide reuse, hold or reject, and when a new seat is cheaper.",
       "aliases": [
         "Can I reuse a reel seat after removal?",
-        "reuse a reel seat after removal"
+        "reuse a reel seat after removal",
+        "remove a reel seat",
+        "salvage a reel seat",
+        "reuse old reel seat"
       ],
       "tags": [
         "repairs",
-        "fault",
-        "diagnosis"
+        "reel seats",
+        "handles"
       ],
-      "source": "Fuji Kogyo, DPS seat specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_DPS.pdf) | CTS Fishing, Rod Repairs & Warranty Support (https://ctsfishing.com/repairs/)",
+      "source": "Fuji: DPS reel seat specifications (PDF) | K-Labs complete guide, ch. 5 (arbors and seals) and ch. 6 (handle assembly). Checked 27 Dec 2026.",
       "related": [
         "how-do-i-prevent-a-reel-seat-from-rotating",
         "how-do-i-choose-the-correct-reel-seat-size",
-        "can-i-replace-a-damaged-guide-ring"
+        "what-are-reel-seat-arbors-and-why-are-they-used"
       ],
       "sections": [
         {
-          "heading": "Confirm what came off the rod",
+          "heading": "The short answer",
           "blocks": [
             {
               "type": "p",
-              "text": "Record the seat model if legible and look at the barrel, hoods and threads with the part off the rod. Note what you can see and where it is. A split in the barrel is a different observation from a damaged hood or a nut that does not travel smoothly."
+              "text": "A reel seat is bonded to the blank with structural epoxy and is not designed to come off. If it does come off in one piece, it can sometimes be reused, but the removal itself is the usual cause of damage. Decide whether the seat is worth saving before you start, because the method that saves the blank and the method that saves the seat are often different."
             }
           ]
         },
         {
-          "heading": "Compare the part with the proposed build",
+          "heading": "How seats come off, and what each method risks",
           "blocks": [
             {
+              "type": "table",
+              "caption": "Removal approaches",
+              "columns": [
+                "Approach",
+                "Risk to the seat",
+                "Risk to the blank"
+              ],
+              "rows": [
+                [
+                  "Cut the seat away",
+                  "Seat is lost",
+                  "Low if you cut only the seat and stop short of the blank"
+                ],
+                [
+                  "Heat to soften the epoxy",
+                  "Plastic and graphite seats can soften, distort or crack",
+                  "Heat can damage the blank’s resin and finish"
+                ],
+                [
+                  "Drive it off after the bond is broken",
+                  "Hoods and threads can bend",
+                  "The blank can be crushed or split"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
               "type": "p",
-              "text": "Use the manufacturer drawing to compare the bore, length and hardware with what the new build requires. Residue can make part of the bore hard to measure, so keep that measurement open if you cannot reach the relevant surface. Dry-fit the intended reel if the part can be checked as it stands."
+              "text": "If the blank is the valuable part, cutting the old seat away is usually the safest choice. If you do use heat, check the seat maker’s and the adhesive maker’s guidance first. Keep heat gentle and brief, and stop if the seat starts to soften or discolour. Never use a flame on a graphite or plastic seat."
             }
           ]
         },
         {
-          "heading": "Document the reuse decision",
+          "heading": "Reuse, hold or reject",
+          "blocks": [
+            {
+              "type": "table",
+              "caption": "Inspecting a removed seat",
+              "columns": [
+                "Check",
+                "Reuse if",
+                "Reject if"
+              ],
+              "rows": [
+                [
+                  "Barrel",
+                  "No cracks, whitening or distortion",
+                  "Any crack, or the barrel is out of round"
+                ],
+                [
+                  "Hoods",
+                  "Both hoods hold the reel foot firmly",
+                  "A hood is bent, cracked or loose"
+                ],
+                [
+                  "Threads and nut",
+                  "The nut runs the full length smoothly by hand",
+                  "Threads are stripped, cross-threaded or melted"
+                ],
+                [
+                  "Bore",
+                  "Old epoxy and arbor can be removed back to a clean bore",
+                  "Residue cannot be removed without damaging the bore"
+                ],
+                [
+                  "Fit to the new build",
+                  "The bore, length and reel foot match the new blank and reel",
+                  "The seat does not suit the new blank or reel"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
+              "type": "p",
+              "text": "If you cannot see or measure the bore because of residue, hold the decision until it is clean. Compare the measured bore and length with the seat maker’s drawing, such as Fuji’s DPS specifications, and dry-fit the reel. A seat that fits only after force, or that rocks on its new arbors, is not a reuse candidate."
+            }
+          ]
+        },
+        {
+          "heading": "When a new seat is the better choice",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "The seat was heated, and you cannot be sure the barrel is undamaged.",
+                "Cleaning the bore will take longer than the seat is worth.",
+                "The new blank needs a different bore or length.",
+                "The rod is going to a customer, and you cannot confirm the seat’s history."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Fitting a seat to a new build, with arbors and full end seals, is covered in the complete guide’s reel seat chapter and handle assembly chapter. For sizing, see choosing the correct reel seat size."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
           "blocks": [
             {
               "type": "p",
-              "text": "Matching dimensions establish fit only. If the removal history or the condition of the part is uncertain, ask the component maker or repairer whether it is suitable for reuse. Quote a replacement separately if the original cannot be assessed."
+              "text": "Fuji: DPS reel seat specifications (PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -2514,50 +2678,140 @@
       "id": "why-does-a-rod-bend-unevenly",
       "category": "troubleshooting",
       "status": "verified",
-      "updated": "2026-11-28",
-      "title": "Why a fishing rod can bend unevenly",
-      "summary": "Compare the observed curve with the intended action and recorded guide layout. A local change needs its own observation and assessment.",
+      "updated": "2026-12-27",
+      "title": "Why a fishing rod bends unevenly",
+      "seoTitle": "Why Does My Rod Bend Unevenly? Causes and Checks | K-Labs Studio",
+      "summary": "Usually it is the blank’s designed action or a ferrule’s stiffer overlap. A sudden kink or flat spot that was not there before can be damage: stop and check.",
+      "metaDescription": "Why a rod bends unevenly: designed action, ferrule overlap, guide spacing and damage, how to tell them apart with a static check, and when to stop using it.",
       "aliases": [
         "Why does a rod bend unevenly?",
         "a rod bend unevenly",
-        "a fishing rod bend unevenly"
+        "rod has a flat spot when bent",
+        "rod bends wrong",
+        "rod kink under load"
       ],
       "tags": [
         "troubleshooting",
-        "performance"
+        "performance",
+        "blanks"
       ],
-      "source": "Shimano Canada, Shimano FAQ (https://fishshopcanada.shimano.com/pages/shimano-faq) | Fuji Kogyo, 2023 reference guide specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf) | Tom Kirkman, hosted by North Fork Composites, Rod Failure (https://northforkcomposites.com/wp-content/uploads/2019/10/Rod_Break_Article.pdf)",
+      "source": "K-Labs complete guide, ch. 3 (blank inspection) and ch. 7 (static check) | Fuji: 2023 reference guide specifications | Scott Fly Rods: care and maintenance | Orvis. Checked 27 Dec 2026.",
       "related": [
         "what-is-the-difference-between-rod-power-and-action",
         "what-is-static-guide-testing",
-        "why-does-my-rod-cast-poorly-despite-premium-components",
-        "what-causes-line-slap-during-a-cast"
+        "why-does-a-ferrule-joint-loosen-during-fishing",
+        "why-does-my-rod-cast-poorly-despite-premium-components"
       ],
       "sections": [
         {
-          "heading": "Name what you observed",
+          "heading": "Four causes that look alike",
           "blocks": [
             {
               "type": "p",
-              "text": "Some action profiles concentrate more bend near the top, and some spread it farther down the blank. Identify whether the observation is a broad bend profile or a local change at one station. Record the rod and section instead of concluding from the word uneven alone."
+              "text": "“Uneven” can mean four quite different things, and only one of them is a fault in the blank. Decide which you are seeing before you change anything."
+            },
+            {
+              "type": "table",
+              "caption": "Causes of an uneven-looking bend",
+              "columns": [
+                "Cause",
+                "What you see",
+                "Normal?"
+              ],
+              "rows": [
+                [
+                  "Designed action",
+                  "A fast rod bends mostly near the tip; a slow rod bends well into the butt",
+                  "Yes; it is the blank’s taper"
+                ],
+                [
+                  "Ferrule overlap",
+                  "A slightly straighter section at the joint of a multi-piece rod",
+                  "Usually; the overlap is two walls thick"
+                ],
+                [
+                  "Wide guide spacing",
+                  "The line, not the blank, cuts straight across a span; the curve looks flat there",
+                  "No; a layout fault, fixed by moving or adding guides"
+                ],
+                [
+                  "Damage",
+                  "A sudden kink, flat or sharp angle at one point, new since the rod was last used",
+                  "No; stop using the rod"
+                ]
+              ],
+              "layout": "stack"
             }
           ]
         },
         {
-          "heading": "Compare against the same setup",
+          "heading": "Designed action and ferrules",
           "blocks": [
             {
               "type": "p",
-              "text": "Use the original layout or check record for that rod, including joint positions, guide stations and the conditions of the observation. Fuji describes looking at the bend and line path together. If a guide or joint differs from the previous record, note the difference before assigning a cause."
+              "text": "A blank’s action describes where it bends. A fast-action blank is stiff in the butt and bends mainly in the tip third; a moderate or slow blank spreads the bend down the rod. Both look uneven next to each other, and both are correct for what they were designed to do. See power and action for the terms."
+            },
+            {
+              "type": "p",
+              "text": "Where two sections join, the overlap is stiffer than the blank either side, so a multi-piece rod may show a slightly straighter section at each joint. If the change is sharp, or the joint shows a gap or movement, check that the ferrule is fully seated and aligned; a ferrule that has backed out under load is a common cause of breakage, as Orvis and Scott both warn."
             }
           ]
         },
         {
-          "heading": "Record a new or unexplained change separately",
+          "heading": "Guide spacing",
           "blocks": [
             {
               "type": "p",
-              "text": "A change observed after an impact is a separate question about condition. Preserve the photos and the history for an assessment. A comparison of the bend is useful information for the maker, not a finding about the condition of the blank wall."
+              "text": "Guides do not change how the blank bends, but they change how the line follows it. Where a span is too long, the line runs straight across it and the bend looks flattened. Fuji’s procedure ends with this exact check: thread line through, bend the rod, and if the spacing looks unnatural or the line touches the blank, adjust the spacing and test again, adding a tip-section guide if needed."
+            }
+          ]
+        },
+        {
+          "heading": "Telling them apart",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                "Fit the reel, thread the line through all the guides and tie it off past the tip.",
+                "Load the rod gradually through the line, never by lifting a weight with the tip, and look at the blank and the line separately.",
+                "If the line is straight but the blank curves smoothly under it, the fault is guide spacing.",
+                "If the blank itself changes curve at one point, note whether that point is a ferrule.",
+                "Compare with a photograph of the rod under the same load when new, if you have one.",
+                "Sight along the unloaded blank while turning it; look and feel for any mark, crack or soft spot at the point of change."
+              ]
+            },
+            {
+              "type": "caution",
+              "text": "Stop using the rod if the blank shows a crack, a crushed or flattened spot, exposed or lifted fibres, or a soft or crunching feel when flexed gently by hand. Do not load it to find out. A damaged blank can fail suddenly, so have it assessed by the blank maker or a repairer."
+            },
+            {
+              "type": "p",
+              "text": "Fuji’s static check method is described in what static guide testing checks. Under the CTS warranty, for example, impact and overload damage are excluded, so record any knock or high load you know of when you send a blank for assessment."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Fuji: reference guide specifications 2023 (Japanese, PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Orvis: how not to break your fly rod"
+            },
+            {
+              "type": "p",
+              "text": "Scott Fly Rods: care and maintenance (via Flyfish Europe)"
+            },
+            {
+              "type": "p",
+              "text": "CTS Fishing: rod repairs and warranty support"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -4236,48 +4490,131 @@
       "id": "can-i-replace-a-damaged-guide-ring",
       "category": "repairs",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Can a damaged rod guide insert be replaced?",
-      "summary": "Identify the guide frame and insert, then check whether the maker services that insert or supplies a complete guide assembly.",
+      "seoTitle": "Can You Replace a Rod Guide Insert? Guide Repair | K-Labs Studio",
+      "summary": "Not practically for most modern guides: replace the whole guide with the same model and rewrap it. A tip-top is simpler, as it is glued on, not wrapped.",
+      "metaDescription": "Whether a damaged rod guide insert can be replaced: why the whole guide is the usual repair, matching the replacement, and how to remove and rewrap one guide.",
       "aliases": [
         "Can I replace a damaged guide ring?",
-        "replace a damaged guide ring"
+        "replace a damaged guide ring",
+        "replace guide insert",
+        "fix broken rod guide",
+        "replace one rod guide"
       ],
       "tags": [
         "repairs",
-        "fault",
-        "diagnosis"
+        "guides",
+        "wraps"
       ],
-      "source": "Fuji Kogyo, How to read product codes (https://www.fujitackle.com/fujitackle/productcode/) | Fuji Kogyo, Company history (https://www.fujitackle.com/en/company/history/) | Fuji Kogyo, LG tip-top specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_LG_stain.pdf)",
+      "source": "Shimano Canada FAQ | Fuji: how to read product codes | Flex Coat: rod wrapping finish tips (tip 13) | Mud Hole: removing guides, replacing a tip-top. Checked 27 Dec 2026.",
       "related": [
         "why-do-guides-crack-or-lose-inserts",
-        "what-does-guide-size-numbering-mean"
+        "what-does-guide-size-numbering-mean",
+        "how-tight-should-rod-wrapping-thread-be",
+        "why-does-thread-finish-crack-near-a-guide-foot"
       ],
       "sections": [
         {
-          "heading": "Identify the frame as well as the ring",
+          "heading": "Replace the guide, not the ring",
           "blocks": [
             {
               "type": "p",
-              "text": "Photograph the guide from the side and front, and record its position. Check the guide model and the part of the assembly that is damaged. Fuji identifies ring material and frame as separate product attributes. The nominal ring number alone does not establish an insert fit."
+              "text": "A modern guide ring is bonded into its frame during manufacture, and the two are sold as one part. Swapping just the ring is not a practical repair for most builders, and makers generally supply a whole guide instead. Shimano, for example, does not repair guides in house; for a few series it sends a replacement guide for the rod to be repaired locally. Fitting a new guide of the same model keeps the ring size, frame height and foot the same as the rest of the rod."
             }
           ]
         },
         {
-          "heading": "Ask what the maker supplies",
+          "heading": "What to replace",
           "blocks": [
             {
+              "type": "table",
+              "caption": "Damage and the usual repair",
+              "columns": [
+                "Damage",
+                "Repair"
+              ],
+              "rows": [
+                [
+                  "Running or stripper guide: chipped, cracked or missing ring",
+                  "Remove and replace the whole guide"
+                ],
+                [
+                  "Bent frame",
+                  "Replace the guide; do not bend it back"
+                ],
+                [
+                  "Tip-top ring damaged or missing",
+                  "Replace the tip-top; it is glued on, not wrapped"
+                ],
+                [
+                  "Wrap or finish damaged, guide sound",
+                  "Rewrap the existing guide"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
               "type": "p",
-              "text": "Check the maker or repairer for an approved insert service for the exact frame. Fuji’s own guide history illustrates designs in which the ring and the surrounding frame were engineered together. If there is no documented insert service for the model, quote the complete compatible guide as the replacement option."
+              "text": "Identify the guide before ordering. Fuji’s product codes encode the frame type, frame material, ring material and ring size, and its how-to-read page explains each letter. Measure the ring and the foot length if there is no code, and order the same model. Guide size numbering is explained in what guide size numbers mean."
             }
           ]
         },
         {
-          "heading": "Keep the quote specific",
+          "heading": "Removing and rewrapping one guide",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                "Photograph the guide and measure its position from the tip-top so the new guide goes back in exactly the same place.",
+                "Shave the finish and thread away along the foot with a sharp blade held at a low angle, cutting towards the guide foot rather than into the blank. Flex Coat recommends shaving or planing through the finish; solvents will not remove cured finish.",
+                "Lift the guide off, then unwind or peel any remaining thread and underwrap, and scrape remaining finish off at a low angle without cutting into the blank.",
+                "Check the blank where the guide sat for any cut or crack. If there is one, stop and have it assessed.",
+                "Tape the new guide in place, check its alignment with the guides either side, and wrap it with matching thread.",
+                "Finish the wrap with a measured batch and blend it to the neighbouring wraps."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Mud Hole describes softening the finish with a quick pass of a lighter before cutting. If you do this, keep the flame moving and brief, and keep it off the bare blank; shaving alone is the safer starting point. Thread tension and a cracked finish at the foot are covered in how tight rod wrapping thread should be and why thread finish cracks near a guide foot."
+            }
+          ]
+        },
+        {
+          "heading": "Replacing a tip-top",
           "blocks": [
             {
               "type": "p",
-              "text": "Record whether the quote is for an insert service or the whole guide. For a complete guide, compare the frame footprint, height and line opening with what is on the rod. If the required part is a tip top, record the tube fit separately."
+              "text": "A tip-top is fixed with a hot-melt adhesive, so it can be removed with gentle heat under the tube and pulled straight off, as Mud Hole advises; it says never twist it off. Measure the tube size (in 64ths of an inch) and the ring size, and buy a tip-top of the right style. The blank tip must go all the way into the new tube, and the ring must be aligned with the running guides before the adhesive sets."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Shimano Canada: FAQ (guide repairs)"
+            },
+            {
+              "type": "p",
+              "text": "Fuji: how to read product codes"
+            },
+            {
+              "type": "p",
+              "text": "Flex Coat: rod wrapping finish tips"
+            },
+            {
+              "type": "p",
+              "text": "Mud Hole: removing saltwater rod guides"
+            },
+            {
+              "type": "p",
+              "text": "Mud Hole: replacing a tip-top"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -4287,49 +4624,131 @@
       "id": "why-does-a-ferrule-joint-loosen-during-fishing",
       "category": "repairs",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Why a fishing rod ferrule works loose",
-      "summary": "Compare the joint’s alignment and engagement with its normal seated condition, and use the rod maker’s guidance for the exact joint style.",
+      "seoTitle": "Why Rod Ferrules Come Loose When Fishing | K-Labs Studio",
+      "summary": "Usually the joint was never fully seated, or dirt stopped it seating, and casting then works it loose. Clean it, seat it firmly and check it often.",
+      "metaDescription": "Why rod ferrules work loose while fishing, how to seat and check them, when a gap is normal, and the signs of a worn or cracked ferrule that needs repair.",
       "aliases": [
         "Why does a ferrule joint loosen during fishing?",
-        "a ferrule joint loosen during fishing"
+        "a ferrule joint loosen during fishing",
+        "rod sections keep coming apart",
+        "loose rod ferrule",
+        "ferrule keeps twisting"
       ],
       "tags": [
         "repairs",
-        "fault",
-        "diagnosis"
+        "ferrules",
+        "care"
       ],
-      "source": "Orvis, How Not to Break Your Fly Rod (https://news.orvis.com/fly-fishing/classic-pro-tips-how-not-to-break-your-fly-rod) | Scott Fly Rods via Flyfish Europe, Scott care and maintenance (https://flyfisheurope.com/flyfisheurope/care-and-maintenance/2785)",
+      "source": "Scott Fly Rods: care and maintenance | Orvis: how not to break your fly rod | K-Labs complete guide, ch. 10. Checked 27 Dec 2026.",
       "related": [
         "how-should-i-store-multi-piece-rods",
         "how-do-i-inspect-a-custom-rod-before-a-fishing-trip",
-        "can-i-replace-a-damaged-guide-ring"
+        "why-does-a-rod-bend-unevenly"
       ],
       "sections": [
         {
-          "heading": "Look for change at the joint",
+          "heading": "Why it matters",
           "blocks": [
             {
               "type": "p",
-              "text": "A ferrule can lose engagement or alignment during use. Compare it with how that particular rod sits when assembled as the maker describes. Orvis identifies reduced overlap as a consequence of a joint backing out."
+              "text": "A ferrule holds two sections together by friction over a short overlap. As it backs out, Orvis explains, less and less material joins the sections while the rod flexes, until the joint can crack the female end or snap the male. A loose ferrule is one of the commonest causes of a rod breaking in use, so it is worth finding the reason rather than just pushing it back together."
             }
           ]
         },
         {
-          "heading": "Allow for intentional gaps",
+          "heading": "Common causes",
           "blocks": [
             {
-              "type": "p",
-              "text": "Some internal ferrules show a gap in their seated position. Scott documents this for its internal ferrules. Compare the joint with the instructions for its design rather than using the appearance of another rod as the reference."
+              "type": "table",
+              "caption": "Why ferrules work loose",
+              "columns": [
+                "Cause",
+                "Sign",
+                "Fix"
+              ],
+              "rows": [
+                [
+                  "Not fully seated",
+                  "Joint moves or twists after a few casts",
+                  "Seat it firmly, as below, and check it during the day"
+                ],
+                [
+                  "Dirt or grit in the joint",
+                  "Joint feels gritty or stops short",
+                  "Clean both surfaces and dry them before assembly"
+                ],
+                [
+                  "Heavy or repeated casting",
+                  "Joint loosens during spey, roll or heavy-line casts",
+                  "Check it more often; Scott specifically advises this"
+                ],
+                [
+                  "Wear",
+                  "Joint seats further each season, or slips however hard it is pushed",
+                  "Have the blank maker assess it"
+                ],
+                [
+                  "Crack in the female end",
+                  "A split, a click, or a joint that never feels firm",
+                  "Stop using the rod; have it assessed"
+                ]
+              ],
+              "layout": "stack"
             }
           ]
         },
         {
-          "heading": "Describe a recurring change to the maker",
+          "heading": "Seating a ferrule properly",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                "Wipe both parts of the joint clean and dry. Grit makes a joint feel tight before it is fully home.",
+                "Hold the sections close to the joint, not by the guides.",
+                "Start with the guides a little out of line, then push the sections together firmly with a twisting motion until they are aligned and tightly seated, as Scott describes.",
+                "Check the guides are aligned and the joint is tight.",
+                "Take it apart the same way: pull and twist with your hands close to the joint, never by the guides."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Some internal (spigot) ferrules are designed to leave a gap when seated. Scott gives 1/8 to 1/2 in (about 3 to 13 mm) for its internal ferrules, to allow for flex and wear. Do not try to close a designed gap by force; follow the instructions for your rod. Use ferrule wax only if the rod maker recommends it for that ferrule."
+            }
+          ]
+        },
+        {
+          "heading": "Check it while you fish",
           "blocks": [
             {
               "type": "p",
-              "text": "If the same section repeatedly moves, record which joint, whether it turned or moved axially, and what the seated condition looked like at the start. The record gives the maker more to assess than a description of a visible gap alone."
+              "text": "Check each joint every so often while you fish, and reseat it if it has moved. If a joint keeps coming loose after cleaning and proper seating, record which joint, whether it twisted or pulled out, and how far, and send that with the rod to the blank maker. Orvis also warns against leaving a rod in a hot car, which can damage the blank, glue and cork. A joint stuck after heat should be left to cool before you pull it apart, with your hands close to the joint."
+            },
+            {
+              "type": "caution",
+              "text": "If the female end of a ferrule shows a split, or the joint makes a click under load, stop using the rod. Do not tape over it and keep fishing."
+            },
+            {
+              "type": "p",
+              "text": "Storing a multi-piece rod and checking it before a trip are covered in how to store multi-piece rods and how to inspect a custom rod before a fishing trip."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Scott Fly Rods: care and maintenance (via Flyfish Europe)"
+            },
+            {
+              "type": "p",
+              "text": "Orvis: how not to break your fly rod"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -4801,49 +5220,131 @@
       "id": "why-do-guides-crack-or-lose-inserts",
       "category": "troubleshooting",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Why rod guide rings crack or come loose",
-      "summary": "Inspect the insert and surrounding frame separately and record any known impact before attributing the failure to a material or design.",
+      "seoTitle": "Why Rod Guide Inserts Crack or Fall Out | K-Labs Studio",
+      "summary": "Most cracked or lost guide rings come from a knock: car doors, rod racks, sinkers or a lure hitting the guide. Check every ring, then replace the damaged guide.",
+      "metaDescription": "Why fishing rod guide inserts crack, chip or fall out, how to find a damaged ring before it cuts your line, and why the usual repair is a whole new guide.",
       "aliases": [
         "Why do guides crack or lose inserts?",
-        "guides crack or lose inserts"
+        "guides crack or lose inserts",
+        "cracked guide insert",
+        "guide insert fell out",
+        "chipped rod guide ring"
       ],
       "tags": [
         "troubleshooting",
-        "performance"
+        "guides",
+        "repairs"
       ],
-      "source": "Fuji Kogyo, How to read product codes (https://www.fujitackle.com/fujitackle/productcode/) | Fuji Kogyo, Company history (https://www.fujitackle.com/en/company/history/)",
+      "source": "Scott Fly Rods: care and maintenance | Shimano Canada FAQ | Fuji: how to read product codes | K-Labs complete guide, ch. 10 (final inspection). Checked 27 Dec 2026.",
       "related": [
         "can-i-replace-a-damaged-guide-ring",
         "how-do-i-diagnose-an-unexplained-line-break",
-        "why-does-my-rod-cast-poorly-despite-premium-components",
-        "what-causes-line-slap-during-a-cast"
+        "why-does-thread-finish-crack-near-a-guide-foot",
+        "how-do-i-inspect-a-custom-rod-before-a-fishing-trip"
       ],
       "sections": [
         {
-          "heading": "Identify what changed",
+          "heading": "The usual cause is impact",
           "blocks": [
             {
               "type": "p",
-              "text": "Look at the insert edge and the surrounding frame under good light. A missing piece of ceramic, an empty frame and a frame bent against the blank are different observations. Photograph the guide from both sides before comparing it with a replacement."
+              "text": "Guide rings are ceramic or similar hard materials held in a metal frame. They are very smooth and hard, but brittle, so a sharp knock can crack, chip or dislodge one even when the frame looks fine. Scott lists car doors, windows, ceiling fans and pets among the most common causes of broken rods, and warns against hitting the rod with sinkers, weighted flies or rocks. The same knocks damage guides."
+            },
+            {
+              "type": "table",
+              "caption": "Guide damage and what it usually means",
+              "columns": [
+                "What you find",
+                "Likely cause",
+                "Action"
+              ],
+              "rows": [
+                [
+                  "Chip on the ring face",
+                  "Impact from a lure, sinker or hard surface",
+                  "Stop using the guide; replace it"
+                ],
+                [
+                  "Hairline crack",
+                  "Impact, or a frame bent and straightened",
+                  "Replace the guide"
+                ],
+                [
+                  "Ring missing, frame intact",
+                  "Impact, or the ring’s bond to the frame failed",
+                  "Replace the guide"
+                ],
+                [
+                  "Frame bent, ring intact",
+                  "Rod stepped on, trapped or knocked",
+                  "Replace; bending it back can crack the ring"
+                ],
+                [
+                  "Groove in the ring or frame",
+                  "Wear, usually from braid over a damaged or soft ring",
+                  "Replace, and check the line"
+                ]
+              ],
+              "layout": "stack"
             }
           ]
         },
         {
-          "heading": "Treat impact as a possibility to document",
+          "heading": "Finding a damaged ring",
           "blocks": [
             {
+              "type": "steps",
+              "items": [
+                "Look at every ring, including the tip-top, under good light and with a magnifier, turning the rod so you see the inside face from both sides.",
+                "Draw a cotton bud gently through each ring. Fibres that catch point to a chip or crack at the surface.",
+                "Pull a length of fine line, or a strand of nylon stocking, through each ring at an angle and feel for any catch.",
+                "Press each ring gently with a fingertip; a ring that moves in its frame has lost its bond.",
+                "Check the line for abrasion or a white, frayed section, which often appears just past a damaged guide."
+              ]
+            },
+            {
               "type": "p",
-              "text": "Ask whether the rod or guide was struck or trapped. Fuji’s historical guide designs illustrate the importance of impact protection and insert retention. Those design features explain what to look at, but they cannot tell you how a particular ring failed from a photo alone."
+              "text": "These checks find damage that breaks the surface. They do not reliably find a fine crack that has not opened yet, so a guide that took a known hard knock is worth replacing even if it passes. Unexplained line breaks are covered in how to diagnose an unexplained line break."
+            },
+            {
+              "type": "caution",
+              "text": "Stop fishing a rod with a damaged guide. A chipped ring can cut braid and nylon quickly, and a guide that fails under load can let the line contact the blank."
             }
           ]
         },
         {
-          "heading": "Keep the component identification",
+          "heading": "Repair or replace",
           "blocks": [
             {
               "type": "p",
-              "text": "Record the guide’s location and the frame and ring model where known. If the guide must be assessed or quoted, pass on the photos and any known contact event. Keep what you found separate from the customer’s account of when it happened."
+              "text": "For most modern guides the practical repair is a new guide of the same model, wrapped on in place of the old one. The ring and frame are made as one assembly; Shimano, for example, does not repair guides in house, and on a few series it sends a replacement guide for local fitting. Fuji’s product codes identify the frame, ring material and size separately, which is what you need to order the right replacement. Can a damaged guide ring be replaced explains the decision and the steps."
+            },
+            {
+              "type": "p",
+              "text": "If a ring cracked without any knock, keep the guide and the rod details. Several guides failing on one rod with no known impact is worth raising with the rod or guide supplier."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Scott Fly Rods: care and maintenance (via Flyfish Europe)"
+            },
+            {
+              "type": "p",
+              "text": "Shimano Canada: FAQ (guide repairs)"
+            },
+            {
+              "type": "p",
+              "text": "Fuji: how to read product codes"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -10416,6 +10917,51 @@
   // Link the named primary guidance where readers need it to apply the article.
   // Inline links: each label is linked where it first appears in a paragraph of that article.
   const ARTICLE_LINKS=Object.freeze({
+    "why-does-a-rod-bend-unevenly":[
+      ["power and action", "/knowledge/what-is-the-difference-between-rod-power-and-action/"],
+      ["what static guide testing checks", "/knowledge/what-is-static-guide-testing/"],
+      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
+      ["Orvis: how not to break your fly rod", "https://news.orvis.com/fly-fishing/classic-pro-tips-how-not-to-break-your-fly-rod"],
+      ["Scott Fly Rods: care and maintenance (via Flyfish Europe)", "https://flyfisheurope.com/flyfisheurope/care-and-maintenance/2785"],
+      ["CTS Fishing: rod repairs and warranty support", "https://ctsfishing.com/repairs/"],
+    ],
+    "why-do-guides-crack-or-lose-inserts":[
+      ["how to diagnose an unexplained line break", "/knowledge/how-do-i-diagnose-an-unexplained-line-break/"],
+      ["Can a damaged guide ring be replaced", "/knowledge/can-i-replace-a-damaged-guide-ring/"],
+      ["Scott Fly Rods: care and maintenance (via Flyfish Europe)", "https://flyfisheurope.com/flyfisheurope/care-and-maintenance/2785"],
+      ["Shimano Canada: FAQ (guide repairs)", "https://fishshopcanada.shimano.com/pages/shimano-faq"],
+      ["Fuji: how to read product codes", "https://www.fujitackle.com/fujitackle/productcode/"],
+    ],
+    "why-does-a-ferrule-joint-loosen-during-fishing":[
+      ["how to store multi-piece rods", "/knowledge/how-should-i-store-multi-piece-rods/"],
+      ["how to inspect a custom rod before a fishing trip", "/knowledge/how-do-i-inspect-a-custom-rod-before-a-fishing-trip/"],
+      ["Scott Fly Rods: care and maintenance (via Flyfish Europe)", "https://flyfisheurope.com/flyfisheurope/care-and-maintenance/2785"],
+      ["Orvis: how not to break your fly rod", "https://news.orvis.com/fly-fishing/classic-pro-tips-how-not-to-break-your-fly-rod"],
+    ],
+    "can-i-replace-a-damaged-guide-ring":[
+      ["what guide size numbers mean", "/knowledge/what-does-guide-size-numbering-mean/"],
+      ["how tight rod wrapping thread should be", "/knowledge/how-tight-should-rod-wrapping-thread-be/"],
+      ["why thread finish cracks near a guide foot", "/knowledge/why-does-thread-finish-crack-near-a-guide-foot/"],
+      ["Shimano Canada: FAQ (guide repairs)", "https://fishshopcanada.shimano.com/pages/shimano-faq"],
+      ["Fuji: how to read product codes", "https://www.fujitackle.com/fujitackle/productcode/"],
+      ["Flex Coat: rod wrapping finish tips", "https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips"],
+      ["Mud Hole: removing saltwater rod guides", "https://mudhole.com/blogs/tips-tricks/5-steps-to-remove-saltwater-fishing-rod-guides"],
+      ["Mud Hole: replacing a tip-top", "https://mudhole.com/blogs/tips-tricks/6-simple-steps-to-replace-a-tip-top"],
+    ],
+    "can-i-reuse-a-reel-seat-after-removal":[
+      ["complete guide’s reel seat chapter", "/knowledge/complete-rod-building-guide/reel-seat-arbors/"],
+      ["handle assembly chapter", "/knowledge/complete-rod-building-guide/handle-assembly/"],
+      ["choosing the correct reel seat size", "/knowledge/how-do-i-choose-the-correct-reel-seat-size/"],
+      ["Fuji: DPS reel seat specifications (PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_DPS.pdf"],
+    ],
+    "how-do-i-prevent-a-reel-seat-from-rotating":[
+      ["complete guide’s reel seat chapter", "/knowledge/complete-rod-building-guide/reel-seat-arbors/"],
+      ["what reel seat arbors are", "/knowledge/what-are-reel-seat-arbors-and-why-are-they-used/"],
+      ["whether a reel seat can be reused after removal", "/knowledge/can-i-reuse-a-reel-seat-after-removal/"],
+      ["why a reel loosens in the seat", "/knowledge/why-does-my-reel-loosen-in-the-seat/"],
+      ["Flex Coat: rod builders epoxy glue", "https://flexcoat.com/products/rod-builders-epoxy-glue"],
+      ["Fuji: DPS reel seat specifications (PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_DPS.pdf"],
+    ],
     "how-should-i-select-a-surf-rod-stripper-guide":[
       ["The stripper guide page", "/knowledge/where-should-the-stripper-guide-sit-on-a-spinning-rod/"],
       ["how to select guides for braid and leader knots", "/knowledge/how-do-i-select-guides-for-braid-and-leader-knots/"],
