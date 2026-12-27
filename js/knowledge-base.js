@@ -8422,7 +8422,7 @@
       "id": "why-does-my-rod-feel-tip-heavy",
       "category": "troubleshooting",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Why a fishing rod feels tip-heavy",
       "summary": "Tip heaviness is the turning effect of the outfit’s weight ahead of the hand. Compare balance in the position the angler actually uses.",
       "aliases": [
@@ -8466,14 +8466,57 @@
               "text": "A heavier reel or a rearward addition can shift the balance, depending on its location relative to the hand. It also adds overall weight. Compare both the tip-down feel and the heft of the whole outfit when deciding which result suits the intended use."
             }
           ]
+        },
+        {
+          "heading": "Remedies, and how much each does",
+          "blocks": [
+            {
+              "type": "table",
+              "caption": "Ways to reduce tip-heaviness",
+              "columns": [
+                "Remedy",
+                "Effect",
+                "Cost"
+              ],
+              "rows": [
+                [
+                  "Weight at the rear of the handle",
+                  "Moves the balance back",
+                  "Adds overall weight"
+                ],
+                [
+                  "A heavier reel",
+                  "Moves the balance back, because the reel sits near the hand",
+                  "Adds weight; the reel must still suit the rod"
+                ],
+                [
+                  "Moving the seat back",
+                  "Moves the reel and hand together; changes reach",
+                  "Only possible before the handle is glued"
+                ],
+                [
+                  "Lighter tip-side guides",
+                  "Removes weight where it has most leverage",
+                  "Only on a new build or a re-guide"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
+              "type": "p",
+              "text": "Leverage is why the last remedy is so effective. With illustrative figures: removing 2 g of guides 1.8 m in front of the hand reduces the turning effect by 2 × 1,800 = 3,600 g·mm. Cancelling the same turning effect with a weight 450 mm behind the hand needs 3,600 ÷ 450 = 8 g. Two grams off the tip does the work of eight grams at the end of the handle, and makes the outfit lighter rather than heavier. The method is in checking rod balance during a handle dry fit."
+            }
+          ]
         }
-      ]
+      ],
+      "seoTitle": "Why Does My Rod Feel Tip-Heavy? Causes and Fixes | K-Labs Studio",
+      "metaDescription": "Why a fishing rod feels tip-heavy and how to fix it: butt weight, reel choice, seat position or lighter tip-side guides, with a worked balance comparison."
     },
     {
       "id": "why-does-my-rod-s-handle-feel-uncomfortable",
       "category": "troubleshooting",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Diagnosing an uncomfortable fishing rod handle",
       "summary": "Identify where the handle interferes with your usual grip or stroke, then compare the relevant dimension with a comfortable rod.",
       "aliases": [
@@ -8484,7 +8527,7 @@
         "troubleshooting",
         "performance"
       ],
-      "source": "St. Croix Rod, Mojo Musky model specifications (https://stcroixrods.com/collections/musky-pike/products/mojo-musky)",
+      "source": "St. Croix Rod, Mojo Musky model specifications (https://stcroixrods.com/collections/musky-pike/products/mojo-musky) | American Tackle: TiForged double-foot spinning kit spacing, with rear-grip lengths (PDF) (https://www.americantackle.us/_files/ugd/8bdd64_871a674de70a463c885ee58f01551c87.pdf). Checked 27 Dec 2026.",
       "related": [
         "why-does-my-rod-feel-tip-heavy",
         "how-do-i-measure-reel-seat-position"
@@ -8516,8 +8559,63 @@
               "text": "Describe the position and motion you want to preserve. For example, say that the butt runs into your forearm during a tip-down stroke while the front grip feels right. The builder can then dry fit a different rear length and keep the successful part of the handle as the reference."
             }
           ]
+        },
+        {
+          "heading": "Starting dimensions",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A handle that fits one angler can be wrong for another, but published charts give starting points. American Tackle’s spacing charts assume these butt-to-seat lengths:"
+            },
+            {
+              "type": "table",
+              "caption": "Rear-grip lengths assumed in American Tackle’s spinning charts",
+              "columns": [
+                "Rod length",
+                "Butt to rear of seat"
+              ],
+              "rows": [
+                [
+                  "6 ft 6 in",
+                  "8 in (203 mm)"
+                ],
+                [
+                  "7 ft 0 in",
+                  "10 in (254 mm)"
+                ],
+                [
+                  "7 ft 6 in",
+                  "11 in (279 mm)"
+                ],
+                [
+                  "8 ft 0 in",
+                  "12 in (305 mm)"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
+              "type": "p",
+              "text": "If the butt catches a sleeve or forearm on a tip-down stroke, the rear grip is likely too long for that use; if the rod levers out of the hand when fighting a fish, it may be too short. Compare with a rod that feels right, measured as in measuring reel seat position on a rod blank."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "American Tackle: TiForged double-foot spinning kit spacing, with rear-grip lengths (PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
+            }
+          ]
         }
-      ]
+      ],
+      "seoTitle": "Why Does My Rod Handle Feel Uncomfortable? | K-Labs Studio",
+      "metaDescription": "Diagnosing an uncomfortable rod handle: where it presses, comparing with a rod that fits, typical rear-grip lengths as starting points, and briefing the builder."
     },
     {
       "id": "how-do-i-check-rod-balance-before-bonding-grips",
@@ -8840,7 +8938,7 @@
       "id": "how-should-i-store-spare-rod-building-components",
       "category": "components",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Organising spare rod-building components",
       "summary": "Store loose parts under their model and dimensions so an exact replacement can be identified when a job returns to the bench.",
       "aliases": [
@@ -8886,8 +8984,56 @@
               "text": "When a job is done, check the component list before returning unused parts. Put an unidentified spare in its own compartment until measured and identified. That preserves the meaning of the bin labels for the next order."
             }
           ]
+        },
+        {
+          "heading": "Storage conditions",
+          "blocks": [
+            {
+              "type": "table",
+              "caption": "Storage conditions by material",
+              "columns": [
+                "Material",
+                "Store",
+                "Why"
+              ],
+              "rows": [
+                [
+                  "Thread",
+                  "In closed drawers or boxes, out of sunlight",
+                  "Light fades thread colours over time"
+                ],
+                [
+                  "Epoxy adhesives and finishes",
+                  "Sealed, at room temperature, with the purchase date written on",
+                  "Both have a maker’s shelf life, and cold can thicken or crystallise resin"
+                ],
+                [
+                  "Cork",
+                  "Dry and airy, not sealed in plastic while damp",
+                  "Cork stored damp can grow mould"
+                ],
+                [
+                  "EVA and foam",
+                  "Flat, away from heat and weight",
+                  "Pressure leaves dents"
+                ],
+                [
+                  "Guides and tip-tops",
+                  "In labelled compartments by model and size",
+                  "Small parts are easy to mix up"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
+              "type": "p",
+              "text": "Check the finish or adhesive maker’s stated shelf life and storage temperature on the label, and use older stock first. Before a job, read why rod finish can stay tacky: old or cold material is a common cause."
+            }
+          ]
         }
-      ]
+      ],
+      "seoTitle": "Storing Rod Building Components and Supplies | K-Labs Studio",
+      "metaDescription": "How to store spare rod-building parts: labelling guides and tip-tops, keeping thread out of sunlight, epoxy and finish shelf life, and cork in dry, airy storage."
     },
     {
       "id": "how-do-i-inspect-a-custom-rod-before-a-fishing-trip",
@@ -9908,7 +10054,7 @@
       "id": "what-is-the-difference-between-rod-power-and-action",
       "category": "components",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "What rod power and action describe",
       "summary": "Power describes resistance to bending. Action describes where the bend develops, so keep both labels when comparing blank models.",
       "aliases": [
@@ -9921,7 +10067,7 @@
         "rod",
         "design"
       ],
-      "source": "Lamiglas, Rod Education (https://www.lamiglas.com/pages/rod-education) | St. Croix Rod, Mojo Musky model specifications (https://stcroixrods.com/collections/musky-pike/products/mojo-musky)",
+      "source": "Lamiglas, Rod Education (https://www.lamiglas.com/pages/rod-education) | St. Croix Rod, Mojo Musky model specifications (https://stcroixrods.com/collections/musky-pike/products/mojo-musky) | Common Cents System: process (PDF) (https://common-cents.info/wp-content/uploads/2024/07/CCS-Process.pdf) | Batson: Rainshadow blank CCS data (https://batsonenterprises.com/rainshadow-rod-blank-ccs-data). Checked 27 Dec 2026.",
       "related": [
         "how-do-i-choose-a-rod-blank-for-a-particular-lure"
       ],
@@ -9952,8 +10098,77 @@
               "text": "If a customer asks for a medium rod, establish which rod family they have in mind and ask what sort of bend they like. Keep the requested action separate on the order sheet so that a change of blank model does not quietly change both choices."
             }
           ]
+        },
+        {
+          "heading": "Same power, different action",
+          "blocks": [
+            {
+              "type": "table",
+              "caption": "Two blanks of the same power, illustrative",
+              "columns": [
+                "",
+                "Blank 1",
+                "Blank 2"
+              ],
+              "rows": [
+                [
+                  "Power",
+                  "Medium",
+                  "Medium"
+                ],
+                [
+                  "Action",
+                  "Fast",
+                  "Moderate"
+                ],
+                [
+                  "Under the same load",
+                  "Bends mostly in the tip third",
+                  "Bends into the middle third"
+                ],
+                [
+                  "Suits",
+                  "Single-hook softbaits, firm hooksets",
+                  "Treble-hook lures, lobbed baits"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
+              "type": "p",
+              "text": "Both need about the same load to bend them; they bend in different places. The shapes are shown in comparing fast and moderate rod blanks."
+            }
+          ]
+        },
+        {
+          "heading": "Measuring power",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Power labels are not standard between makers. The Common Cents System, developed by Dr William Hanneman and used mostly for fly rods, measures power by counting the coins needed to deflect the tip by a third of the rod’s length, and converts that count to an Effective Rod Number. Batson publishes CCS data for its Rainshadow blanks. For most spinning and casting blanks, read the maker’s lure and line ratings instead; see reading a rod’s casting-weight rating."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Common Cents System: process (PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Batson: Rainshadow blank CCS data"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
+            }
+          ]
         }
-      ]
+      ],
+      "seoTitle": "Rod Power vs Action Explained | K-Labs Studio",
+      "metaDescription": "Rod power vs action: what each describes, a two-blank comparison of same power and different action, and the Common Cents System used to measure power."
     },
     {
       "id": "what-is-the-difference-between-single-foot-and-double-foot-guides",
@@ -10996,7 +11211,7 @@
       "id": "how-should-i-store-multi-piece-rods",
       "category": "faqs",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Storing a multi-piece fishing rod",
       "summary": "Dry the separated rod sections and use a sleeve and case that accommodate the longest section without crowding the tip.",
       "aliases": [
@@ -11009,7 +11224,7 @@
         "workshop",
         "practice"
       ],
-      "source": "ONE&ONE, Pack Rod Product Care (https://www.oneandonefishing.com/pages/pack-rod-product-care) | Orvis, Extending the Life of Your Fly Fishing Equipment (https://www.orvis.co.uk/blogs/explore-orvis/fly-fishing-gear-maintenance-extending-the-life-of-your-equipment)",
+      "source": "ONE&ONE, Pack Rod Product Care (https://www.oneandonefishing.com/pages/pack-rod-product-care) | Orvis, Extending the Life of Your Fly Fishing Equipment (https://www.orvis.co.uk/blogs/explore-orvis/fly-fishing-gear-maintenance-extending-the-life-of-your-equipment) | Orvis: extending the life of your fly fishing equipment (https://www.orvis.co.uk/blogs/explore-orvis/fly-fishing-gear-maintenance-extending-the-life-of-your-equipment) | ONE&ONE: pack rod product care (https://www.oneandonefishing.com/pages/pack-rod-product-care). Checked 27 Dec 2026.",
       "related": [
         "how-should-i-clean-saltwater-fishing-rods",
         "how-does-the-number-of-blank-sections-affect-a-rod"
@@ -11041,8 +11256,45 @@
               "text": "Keep the packed rod in a dry place away from direct sun and where the case will stay clear of other gear. Before the next trip, confirm every section is there and inspect the joints and guides while the rod is out of the sleeve."
             }
           ]
+        },
+        {
+          "heading": "Racks, heat and joins",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Rigged rods are best kept upright in a rack, or flat and fully supported, so no section stays bent under its own weight or a reel’s.",
+                "Do not leave rods in a hot car or in direct sun for long; Orvis warns that heat can damage synthetic materials.",
+                "Dry a wet sleeve open and separately before the rod goes back in; a damp rod should never be stored in a sealed sleeve or tube.",
+                "Store sections apart and clean. ONE&ONE recommends keeping ferrule surfaces clean and dry, and applying ferrule wax only to a clean, dry join."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Joins that loosen in use are covered in why a ferrule joint loosens during fishing, and cleaning after salt water in cleaning a fishing rod after saltwater use."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Orvis: extending the life of your fly fishing equipment"
+            },
+            {
+              "type": "p",
+              "text": "ONE&ONE: pack rod product care"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
+            }
+          ]
         }
-      ]
+      ],
+      "seoTitle": "How to Store Multi-Piece Fishing Rods | K-Labs Studio",
+      "metaDescription": "How to store a multi-piece fishing rod: drying sections and sleeves, racks, heat in cars, protecting the joins, and checks before the next trip."
     },
     {
       "id": "what-information-should-i-collect-before-quoting-a-custom-rod",
@@ -11890,9 +12142,9 @@
       "id": "how-do-i-compare-guide-sets-by-total-weight",
       "category": "components",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Comparing rod guide sets by total weight",
-      "summary": "Weigh the complete guides and tip top for each candidate layout, and record where the pieces that account for the difference sit.",
+      "summary": "Weigh each set, but look at where the weight sits: grams near the tip matter more than the total, because they move furthest and fastest.",
       "aliases": [
         "How do I compare guide sets by total weight?",
         "compare guide sets by total weight",
@@ -11919,6 +12171,46 @@
           ]
         },
         {
+          "heading": "Weight near the tip matters most",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The tip moves furthest and fastest on every cast and every flick of the rod, so a gram there does more than a gram near the reel. It slows recovery and makes the rod feel heavier in the hand. Two sets with the same total can therefore fish quite differently."
+            },
+            {
+              "type": "table",
+              "caption": "Two guide sets with the same total weight, illustrative figures",
+              "columns": [
+                "",
+                "Set A",
+                "Set B"
+              ],
+              "rows": [
+                [
+                  "Butt and reduction guides",
+                  "3.0 g",
+                  "1.8 g"
+                ],
+                [
+                  "Running guides and tip-top, tip side",
+                  "2.0 g",
+                  "3.2 g"
+                ],
+                [
+                  "Total",
+                  "5.0 g",
+                  "5.0 g"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
+              "type": "p",
+              "text": "Set A puts its weight near the reel and keeps the tip light; set B does the opposite. On the scales they tie; on the rod, set A will feel lighter and the tip will settle sooner. Record the tip-side subtotal as well as the total. Recovery is explained in what blank recovery speed describes."
+            }
+          ]
+        },
+        {
           "heading": "Keep the positions beside the weights",
           "blocks": [
             {
@@ -11936,13 +12228,15 @@
             }
           ]
         }
-      ]
+      ],
+      "seoTitle": "Comparing Rod Guide Sets by Weight | K-Labs Studio",
+      "metaDescription": "Why the weight of guides near the tip matters more than a set’s total, with two sets of equal total weight compared, and how to weigh and record a guide set."
     },
     {
       "id": "how-do-i-measure-reel-seat-position",
       "category": "components",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Measuring reel seat position on a rod blank",
       "summary": "Use the finished butt and a named seat edge as your measurement references so the same handle layout can be fitted again.",
       "aliases": [
@@ -11956,7 +12250,7 @@
         "grip",
         "layout"
       ],
-      "source": "Flex Coat, Cork Ring Clamp and handle assembly instructions (https://flexcoat.com/wp-content/uploads/CorkRingClamp2023.pdf) | K-Labs, Studio Build Details and Guide Setup (K-Labs Studio: index.html:719,987; js/ui.js:17105) | Fuji Kogyo, BRC and BRC-GC butt caps (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2022/10/2022_BRC_BRC-GC.pdf)",
+      "source": "Flex Coat, Cork Ring Clamp and handle assembly instructions (https://flexcoat.com/wp-content/uploads/CorkRingClamp2023.pdf) | K-Labs, Studio Build Details and Guide Setup (K-Labs Studio: index.html:719,987; js/ui.js:17105) | Fuji Kogyo, BRC and BRC-GC butt caps (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2022/10/2022_BRC_BRC-GC.pdf) | American Tackle: TiForged double-foot spinning kit spacing, with rear-grip lengths (PDF) (https://www.americantackle.us/_files/ugd/8bdd64_871a674de70a463c885ee58f01551c87.pdf). Checked 27 Dec 2026.",
       "related": [
         "how-do-i-choose-the-correct-reel-seat-size",
         "should-i-use-an-exposed-blank-reel-seat",
@@ -11983,6 +12277,23 @@
           ]
         },
         {
+          "heading": "Starting lengths and butt caps",
+          "blocks": [
+            {
+              "type": "figure",
+              "src": "/assets/knowledge/reel-seat-position.svg",
+              "alt": "Two handles with the same rear grip. With an 18 mm butt cap the butt-to-seat dimension is 254 mm; with a 40 mm cap it is 276 mm.",
+              "caption": "The butt cap is part of the dimension. Copy a measurement with a different cap and the seat moves.",
+              "width": 720,
+              "height": 300
+            },
+            {
+              "type": "p",
+              "text": "American Tackle’s charts assume a rear grip of 10 in (254 mm) for a 7 ft spinning or casting rod, rising to 12 in (305 mm) at 8 ft; treat these as starting points. If you copy a dimension from an angler’s favourite rod, note its butt cap. A longer cap or a fighting butt on the new rod adds its extra projection to the dimension, and the reel ends up further from the butt than intended unless you shorten the grip to match."
+            }
+          ]
+        },
+        {
           "heading": "Recheck before setting guide positions",
           "blocks": [
             {
@@ -11990,8 +12301,23 @@
               "text": "Check the distance with the butt hardware and the seat in their finished dry-fit positions. In Studio Build Details, enter the distance from the butt and choose the corresponding rear, centre or front reference. Recheck the datum when either end of the measurement changes."
             }
           ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "American Tackle: TiForged double-foot spinning kit spacing, with rear-grip lengths (PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
+            }
+          ]
         }
-      ]
+      ],
+      "seoTitle": "How to Measure Reel Seat Position on a Rod | K-Labs Studio",
+      "metaDescription": "How to measure reel seat position: butt to a named seat edge, typical lengths by rod length as starting points, and how a different butt cap changes a copied dimension."
     },
     {
       "id": "how-do-i-plan-a-split-grip-layout",
@@ -15598,6 +15924,31 @@
   // Link the named primary guidance where readers need it to apply the article.
   // Inline links: each label is linked where it first appears in a paragraph of that article.
   const ARTICLE_LINKS=Object.freeze({
+    "how-should-i-store-multi-piece-rods":[
+      ["why a ferrule joint loosens during fishing", "/knowledge/why-does-a-ferrule-joint-loosen-during-fishing/"],
+      ["cleaning a fishing rod after saltwater use", "/knowledge/how-should-i-clean-saltwater-fishing-rods/"],
+    ],
+    "how-should-i-store-spare-rod-building-components":[
+      ["why rod finish can stay tacky", "/knowledge/why-does-rod-finish-remain-tacky/"],
+    ],
+    "how-do-i-compare-guide-sets-by-total-weight":[
+      ["what blank recovery speed describes", "/knowledge/what-does-blank-recovery-speed-mean/"],
+    ],
+    "what-is-the-difference-between-rod-power-and-action":[
+      ["comparing fast and moderate rod blanks", "/knowledge/how-do-i-compare-fast-and-moderate-action-blanks/"],
+      ["reading a rod’s casting-weight rating", "/knowledge/what-does-a-rod-s-casting-weight-rating-tell-me/"],
+      ["Batson publishes CCS data", "https://batsonenterprises.com/rainshadow-rod-blank-ccs-data"],
+      ["Common Cents System", "https://common-cents.info/wp-content/uploads/2024/07/CCS-Process.pdf"],
+    ],
+    "why-does-my-rod-feel-tip-heavy":[
+      ["checking rod balance during a handle dry fit", "/knowledge/how-do-i-check-rod-balance-before-bonding-grips/"],
+    ],
+    "why-does-my-rod-s-handle-feel-uncomfortable":[
+      ["measuring reel seat position on a rod blank", "/knowledge/how-do-i-measure-reel-seat-position/"],
+    ],
+    "how-do-i-measure-reel-seat-position":[
+
+    ],
     "how-should-i-list-components-used-in-a-refurbishment":[
       ["documenting a repair before starting", "/knowledge/how-do-i-document-a-repair-before-starting/"],
       ["how to quote a rod repair", "/knowledge/how-do-i-quote-a-rod-repair/"],
