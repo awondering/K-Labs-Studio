@@ -90,7 +90,7 @@ Further reading: [Power and action](/knowledge/what-is-the-difference-between-ro
 
 ### Measure in place
 
-1. Mount the actual reel in the loose seat. Hold and position the mock-up as you would fish. Check hand position, reach to reel controls and butt clearance. Mark a reference point such as the seat’s front edge and measure from a recorded starting point, usually the butt.
+1. Mount the actual reel in the loose seat. Hold and position the mock-up as you would fish. Check hand position, reach to reel controls and butt clearance, and that the hood still has travel left with the reel locked. Mark a reference point such as the seat’s front edge and measure from a recorded starting point, usually the butt.
 2. Measure the blank at each component’s actual front and rear positions, and at the individual positions of checks, trim rings, arbors and cap. Close the calipers gently and check a second axis if the section looks oval. Record millimetres or inches consistently. A single butt-diameter figure cannot describe a taper.
 
 ### Dry-fit everything
@@ -101,7 +101,7 @@ Further reading: [Power and action](/knowledge/what-is-the-difference-between-ro
 
 ### Example assembly card
 
-This card uses the illustrative parts from the [worked first build](/knowledge/complete-rod-building-guide/worked-example/). Locations are measured from the bare blank butt.
+This card uses the illustrative parts from the [worked first build](/knowledge/complete-rod-building-guide/worked-example/). Locations are measured from the bare blank butt. The rear grip entering from the butt at stage 2 assumes a straight butt section and a straight-bore grip, as in that example; with a tapered butt, plan the rear grip's route again.
 
 | Part | Location (mm from butt) | Facing | Entry end and stage |
 |---|---|---|---|
