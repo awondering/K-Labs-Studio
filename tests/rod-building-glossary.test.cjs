@@ -65,9 +65,12 @@ test('the public static page is indexable, includes all terms and provides worki
   assert.match(page,/<nav class="knowledge-glossary-index" aria-label="Glossary letters">/);
   assert.match(page,/href="#glossary-a">A<\/a>/);
   assert.match(page,/href="#glossary-z">Z<\/a>/);
-  for(const {term,definition} of terms){
-    assert.ok(page.includes(`<strong>${pages.escapeHtml(term)}</strong> — ${pages.escapeHtml(definition)}`),term);
+  // A term that has its own explanation links to it (remediation spec §7.2); the rest are plain.
+  for(const {term,definition,href} of terms){
+    const shown=href?`<a class="knowledge-article__citation" href="${pages.escapeHtml(href)}">${pages.escapeHtml(term)}</a>`:pages.escapeHtml(term);
+    assert.ok(page.includes(`<strong>${shown}</strong> — ${pages.escapeHtml(definition)}`),term);
   }
+  assert.ok(terms.filter((item)=>item.href).length>0,'some terms link to their explanation');
   assert.ok(letters.every((letter)=>page.includes(`id="glossary-${letter.toLowerCase()}"`)));
   assert.ok(output['knowledge/index.html'].includes(`/knowledge/${id}/`));
   assert.ok(!output['knowledge/category/techniques/index.html'].includes(`/knowledge/${id}/`));

@@ -2241,7 +2241,7 @@
       "status": "verified",
       "updated": "2026-12-27",
       "title": "Keeping glue where it belongs on a rod handle",
-      "summary": "Coat the bore and blank, not only the final mark, so glue is not pushed ahead of the grip. Seal both seat ends, and clean up without wiping the seal.",
+      "summary": "Coat the bore and blank, not only the final mark, so glue is not pushed ahead of the grip. Seal both reel seat ends without leaving gaps.",
       "aliases": [
         "grip epoxy coverage",
         "reel seat glue gaps"
@@ -2321,7 +2321,12 @@
       ],
       "seoTitle": "Gluing Rod Grips and Reel Seats Without a Mess | K-Labs Studio",
       "metaDescription": "How to glue rod grips and reel seats cleanly: coating the bore and blank, why glue only at the mark starves the joint, seat band spacing, seals and clean-up.",
-      "published": "2026-12-06"
+      "published": "2026-12-06",
+      "tags": [
+        "reel seat",
+        "epoxy",
+        "handle"
+      ]
     },
     {
       "id": "how-to-practise-wrapping-a-rod-guide",
@@ -3353,7 +3358,8 @@
       "tags": [
         "thread",
         "decorative wraps",
-        "studio"
+        "studio",
+        "diamond wrap"
       ],
       "source": "Rod Builders glossary: cross wrap, diamond wrap, chevron (https://rodbuilding.org/glossary) | Mud Hole: CRB butt wrap alignment tool (https://mudhole.com/products/crb-butt-wrap-alignment-tool). Checked 27 Dec 2026. K-Labs Thread Design Studio method notes. Not bench tested.",
       "related": [
@@ -11765,7 +11771,7 @@
       "status": "verified",
       "updated": "2026-12-27",
       "title": "Storing a multi-piece fishing rod",
-      "summary": "Dry the separated rod sections and use a sleeve and case that accommodate the longest section without crowding the tip.",
+      "summary": "Store multi-piece rods with the sections dry and apart, in a sleeve and case long enough for the longest section without crowding the tip.",
       "aliases": [
         "How should I store multi-piece rods?",
         "store multi-piece rods",
@@ -17272,6 +17278,16 @@
       ["what reel-seat arbors do", "/knowledge/what-are-reel-seat-arbors-and-why-are-they-used/"],
       ["winding check", "/knowledge/rod-building-glossary/#term-winding-check"],
     ],
+    "diamond-cross-wrap-layout":[
+      ["Rod Builders glossary", "https://rodbuilding.org/glossary"],
+      ["why decorative wraps drift off alignment", "/knowledge/why-do-decorative-wraps-wander-off-alignment/"],
+      ["how to verify a printed wrap template is to scale", "/knowledge/how-do-i-verify-a-printed-wrap-template-is-to-scale/"],
+      ["open the demonstration", "/?demo"],
+    ],
+    "how-should-i-store-multi-piece-rods":[
+      ["why a ferrule joint loosens during fishing", "/knowledge/why-does-a-ferrule-joint-loosen-during-fishing/"],
+      ["cleaning a fishing rod after saltwater use", "/knowledge/how-should-i-clean-saltwater-fishing-rods/"],
+    ],
     "comparing-solid-and-tubular-carbon-blanks":[
       ["choosing a tip-top guide", "/knowledge/how-do-i-select-a-tip-top-guide/"],
       ["what blank recovery speed describes", "/knowledge/what-does-blank-recovery-speed-mean/"],
@@ -17954,12 +17970,6 @@
       ["choosing the correct reel seat size", "/knowledge/how-do-i-choose-the-correct-reel-seat-size/"],
       ["Fuji: DPS reel seat specifications (PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_DPS.pdf"],
     ],
-    "diamond-cross-wrap-layout":[
-      ["Rod Builders glossary", "https://rodbuilding.org/glossary"],
-      ["why decorative wraps drift off alignment", "/knowledge/why-do-decorative-wraps-wander-off-alignment/"],
-      ["how to verify a printed wrap template is to scale", "/knowledge/how-do-i-verify-a-printed-wrap-template-is-to-scale/"],
-      ["open the demonstration", "/?demo"],
-    ],
     "what-causes-finish-sagging-on-guide-wraps":[
       ["The finish fault page", "/knowledge/how-do-i-troubleshoot-an-uneven-guide-wrap-finish/"],
       ["how much rod wrap finish to mix", "/knowledge/how-much-epoxy-finish-should-i-use/"],
@@ -18131,10 +18141,6 @@
       ["preparing a customer invoice for a custom rod", "/knowledge/how-should-i-prepare-a-customer-facing-invoice/"],
       ["Business.govt.nz: how to prepare a quote", "https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-a-quote"],
       ["Business.govt.nz: how to prepare an invoice", "https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-an-invoice"],
-    ],
-    "how-should-i-store-multi-piece-rods":[
-      ["why a ferrule joint loosens during fishing", "/knowledge/why-does-a-ferrule-joint-loosen-during-fishing/"],
-      ["cleaning a fishing rod after saltwater use", "/knowledge/how-should-i-clean-saltwater-fishing-rods/"],
     ],
     "what-information-should-i-collect-before-quoting-a-custom-rod":[
       ["Business.govt.nz suggests", "https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-a-quote"],

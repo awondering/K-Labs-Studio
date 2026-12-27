@@ -100,3 +100,13 @@ test('Demo Mode loads the Knowledge Base (it is not excluded)', () => {
 test('renders text only: no innerHTML in the module', () => {
   assert.doesNotMatch(read('js/knowledge-base.js'), /innerHTML|insertAdjacentHTML|outerHTML/);
 });
+
+test('offline reading: every diagram in a published article is in the service worker precache', () => {
+  const sw = read('service-worker.js');
+  const figures = new Set(kb.ARTICLES.flatMap((a) => a.sections.flatMap((s) => s.blocks)).filter((b) => b.type === 'figure').map((b) => b.src));
+  assert.ok(figures.size >= 10);
+  for (const src of figures) {
+    assert.ok(sw.includes(`'${src.slice(1)}'`), `${src} is precached for the in-app reader`);
+    assert.ok(fs.existsSync(path.join(__dirname, '..', src.slice(1))), `${src} exists`);
+  }
+});
