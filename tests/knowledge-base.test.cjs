@@ -110,3 +110,15 @@ test('offline reading: every diagram in a published article is in the service wo
     assert.ok(fs.existsSync(path.join(__dirname, '..', src.slice(1))), `${src} exists`);
   }
 });
+
+test('search: every published alias ranks its own article first (Codex final-audit sweep, 27 Dec 2026)', () => {
+  const misses = [];
+  for (const a of kb.ARTICLES) for (const q of a.aliases || []) {
+    const top = kb.search(q)[0];
+    if (!top || top.article.id !== a.id) misses.push(`${q} -> ${top ? top.article.id : '(none)'} (wanted ${a.id})`);
+  }
+  assert.deepEqual(misses, []);
+  // Two intents the audit named explicitly.
+  assert.equal(kb.search('guide spacing test')[0].article.id, 'what-is-static-guide-testing');
+  assert.equal(kb.search('glue control')[0].article.id, 'keeping-glue-where-it-belongs-on-a-rod-handle');
+});
