@@ -21,7 +21,7 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 const RESERVED = new Set(['category', rodGuide.GUIDE.split('/')[2]]);
 // Q48: the hand-written public introduction to Studio (not generated); listed in the sitemap and linked from every page.
 const INTRO_PAGE = '/rod-building-software/';
-const INTRO_UPDATED = '2026-11-29';
+const INTRO_UPDATED = '2026-12-27';
 // Q50: on the public pages only (not Studio's in-app reader), articles about a Workshop tool link to the chapter of the
 // existing Workshop demonstration that shows it. /?demo&tour=workshop&chapter=N is the demonstration's own chapter
 // address (js/demo-director.js: requestedTour/requestedChapter); it plays that chapter without the introduction.
