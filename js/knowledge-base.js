@@ -2297,7 +2297,7 @@
             },
             {
               "type": "p",
-              "text": "A narrow tape mask outside the bond line can catch drips, if it is lifted before the epoxy sets. A trim ring or winding check is a finish over a sealed joint; it is not a substitute for the epoxy seal."
+              "text": "A narrow tape mask outside the bond line can catch drips, if it is lifted before the epoxy sets. A trim ring or winding check is a finish over a sealed joint; it is not a substitute for the epoxy seal. Tape bands are one arbor system among several; where the seat maker supplies an arbor, follow its instructions. Keep glue out of any drain or vent path the handle is designed to have."
             },
             {
               "type": "p",
@@ -5966,9 +5966,9 @@
               "items": [
                 "Wipe both parts of the joint clean and dry. Grit makes a joint feel tight before it is fully home.",
                 "Hold the sections close to the joint, not by the guides.",
-                "Start with the guides a little out of line, then push the sections together firmly with a twisting motion until they are aligned and tightly seated, as Scott describes.",
+                "Follow your rod maker’s instructions for that joint. Scott, for its rods, describes starting with the guides a little out of line, then pushing the sections together firmly with a twisting motion until they are aligned and tightly seated; where a maker says to push straight, do that instead.",
                 "Check the guides are aligned and the joint is tight.",
-                "Take it apart the same way: pull and twist with your hands close to the joint, never by the guides."
+                "Take it apart the way the maker describes, with your hands close to the joint, never by the guides; twist only if the maker’s method includes it."
               ]
             },
             {
@@ -7396,7 +7396,7 @@
                 ],
                 [
                   "Fix",
-                  "Move guide 6 to 1,915 mm, then recheck the spans to guides 5 and 7 in a static check"
+                  "Move guide 6 to 1,915 mm, leaving about 37 mm of bare blank before the join in this example, then recheck the spans to guides 5 and 7 in a static check. The room needed depends on the joint and how you grip it; 37 mm is not a standard"
                 ]
               ],
               "layout": "stack"
@@ -8031,7 +8031,7 @@
       "status": "verified",
       "updated": "2026-12-27",
       "title": "Can spiral wrapping reduce rod twist under load?",
-      "summary": "Yes. Guides on top let the line’s pull roll the rod over; a spiral moves the running guides underneath, where the same pull holds the rod steady.",
+      "summary": "Usually, yes. With guides on top a pull can roll the rod over; a spiral moves the running guides underneath, where a downward pull tends to hold it upright.",
       "aliases": [
         "Can spiral wrapping reduce rod twist under load?",
         "can spiral wrapping reduce fishing rod twist under load"
@@ -11299,7 +11299,7 @@
                 "Run water over every guide and the tip-top, and through the reel seat threads with the nut wound back.",
                 "Separate multi-piece rods and rinse each join; do not force a gritty join apart or together.",
                 "Wipe the rod with a soft cloth. Orvis suggests mild soap and a soft cloth for a periodic deeper clean, paying attention to guides and joins.",
-                "Let every section dry fully before it goes into a bag or tube. ONE&ONE says to dry all sections thoroughly before storage, and to wax a join only once it is clean and completely dry."
+                "Let every section dry fully before it goes into a bag or tube. ONE&ONE says to dry all sections thoroughly before storage, and to wax a join only once it is clean and completely dry. Use wax only where your rod maker recommends it for that joint."
               ]
             }
           ]
@@ -11334,7 +11334,7 @@
             {
               "type": "list",
               "items": [
-                "Run a cotton bud through the rings: a snag means a cracked or chipped ring.",
+                "Run a cotton bud through the rings. A snag is a reason to inspect that ring closely under a magnifier: it can be a chip or crack, or a burr or salt crust.",
                 "Look for rust or white salt deposits on guide frames, the seat and its hoods.",
                 "Check the reel seat nut still turns freely."
               ]
@@ -11408,11 +11408,11 @@
           "blocks": [
             {
               "type": "p",
-              "text": "A rod is posted in a rigid tube, and the tube’s length decides the price. At 27 December 2026, NZ Post’s published parcel limits are 25 kg, 1.5 m in length and 0.125 m³ in volume, with an oversize surcharge of $30.00 plus GST on parcels that exceed them. NZ Post also says it may not pick up items over its limits."
+              "text": "A rod is posted in a rigid tube, and the tube’s length decides the price. At 27 December 2026, NZ Post’s published parcel limits for domestic sending are 25 kg, 1.5 m in length and 0.125 m³ in volume, with an oversize surcharge of $30.00 plus GST on parcels that exceed them. The surcharge is not a promise that an oversize item will be accepted: NZ Post also says it may not pick up items over its limits. International sending has its own rules."
             },
             {
               "type": "table",
-              "caption": "Packed length against NZ Post’s 1.5 m limit, approximate",
+              "caption": "Packed length against NZ Post’s 1.5 m limit, illustrative and approximate",
               "columns": [
                 "Rod",
                 "Packed tube",
@@ -11917,7 +11917,7 @@
                 "Rigged rods are best kept upright in a rack, or flat and fully supported, so no section stays bent under its own weight or a reel’s.",
                 "Do not leave rods in a hot car or in direct sun for long; Orvis warns that heat can damage synthetic materials.",
                 "Dry a wet sleeve open and separately before the rod goes back in; a damp rod should never be stored in a sealed sleeve or tube.",
-                "Store sections apart and clean. ONE&ONE recommends keeping ferrule surfaces clean and dry, and applying ferrule wax only to a clean, dry join."
+                "Store sections apart and clean. ONE&ONE recommends keeping ferrule surfaces clean and dry, and applying ferrule wax only to a clean, dry join. Not every joint should be waxed; follow the rod maker’s advice for that model."
               ]
             },
             {
@@ -12141,7 +12141,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "The accepted quote lists a size 6 running guide. The model is out of stock, and the customer agrees by email to the same frame in size 7. The quote stays as accepted. The agreed change is recorded against it with the date and the customer’s approval. The completed build record lists the size 7 guide that was fitted. Anyone reading the three later can see what was planned, what was agreed and what was built."
+              "text": "The accepted quote lists a size 6 running guide. The model is out of stock, and the customer agrees by email to the same frame in size 7. The quote stays as accepted. The agreed change is recorded against it with the date and the customer’s approval. Because the size changed, the line path, knot clearance and frame fit through that guide are checked again before the rod is signed off. The completed build record lists the size 7 guide that was fitted. Anyone reading the three later can see what was planned, what was agreed and what was built."
             },
             {
               "type": "p",
@@ -16464,7 +16464,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Rounding before converting adds error. 300 mm rounded to 11.8 in converts back to 299.72 mm, 0.28 mm short. Keep the figure you measured and convert from that, rounding only the result."
+              "text": "Rounding before converting adds error. 300 mm rounded to 11.8 in converts back to 299.72 mm, 0.28 mm short. Keep the figure you measured and convert from that, rounding only the result. Keep the unrounded datum and positions on the build sheet until you mark the blank, so rounding is applied once, at the end."
             }
           ]
         },
@@ -16656,7 +16656,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Scale = measured width ÷ stated circumference × 100. A template stating 37.7 mm that measures 35.8 mm is approximately 95% of actual size. Reprint with scaling turned off rather than correcting by hand."
+              "text": "Scale = measured width ÷ stated circumference × 100. A template stating 37.7 mm that measures 35.8 mm is approximately 95% of actual size. Do not mark or wrap from a print that fails the check. Reprint with scaling turned off rather than correcting by hand, and check the new print the same way."
             }
           ]
         },
@@ -16665,7 +16665,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "The Grip Wrap cut template is a different print. It shows the cut shape for the tape ends, not one circumference of the grip, so its width cannot be checked against the circumference. Instead it carries a 50 mm check line marked “measure this after printing”. If that line does not measure 50 mm, fix the printer scaling and print again."
+              "text": "The Grip Wrap cut template is a different print. It shows the cut shape for the tape ends, not one circumference of the grip, so its width cannot be checked against the circumference. Instead it carries a 50 mm check line marked “measure this after printing”. If that line does not measure 50 mm, set that print aside, fix the printer scaling and print again before cutting any tape."
             },
             {
               "type": "p",
@@ -17407,6 +17407,60 @@
   // Link the named primary guidance where readers need it to apply the article.
   // Inline links: each label is linked where it first appears in a paragraph of that article.
   const ARTICLE_LINKS=Object.freeze({
+    "keeping-glue-where-it-belongs-on-a-rod-handle":[
+      ["complete rod-building guide", "/knowledge/complete-rod-building-guide/handle-assembly/"],
+      ["what reel-seat arbors do", "/knowledge/what-are-reel-seat-arbors-and-why-are-they-used/"],
+      ["winding check", "/knowledge/rod-building-glossary/#term-winding-check"],
+    ],
+    "why-does-a-ferrule-joint-loosen-during-fishing":[
+      ["how to store multi-piece rods", "/knowledge/how-should-i-store-multi-piece-rods/"],
+      ["how to inspect a custom rod before a fishing trip", "/knowledge/how-do-i-inspect-a-custom-rod-before-a-fishing-trip/"],
+      ["Scott Fly Rods: care and maintenance (via Flyfish Europe)", "https://flyfisheurope.com/flyfisheurope/care-and-maintenance/2785"],
+      ["Orvis: how not to break your fly rod", "https://news.orvis.com/fly-fishing/classic-pro-tips-how-not-to-break-your-fly-rod"],
+    ],
+    "how-do-i-approach-guide-spacing-for-a-multi-piece-surf-rod":[
+      ["K-Labs surf guide count discussion", "https://klabs.co.nz/surf-rod-guide-count-spacing/"],
+      ["K-Labs progressive spacing guide", "https://klabs.co.nz/progressive-guide-spacing-explained/"],
+      ["ferrule", "/knowledge/rod-building-glossary/#term-ferrule"],
+    ],
+    "can-spiral-wrapping-reduce-rod-twist-under-load":[
+      ["his Simple Spiral", "https://www.rodmakermagazine.com/wp-content/uploads/2025/06/simplespiral.pdf"],
+      ["spiral wrap", "/knowledge/rod-building-glossary/#term-spiral-wrap"],
+      ["spine", "/knowledge/rod-building-glossary/#term-spine"],
+    ],
+    "how-should-i-clean-saltwater-fishing-rods":[
+      ["why guides crack or lose inserts", "/knowledge/why-do-guides-crack-or-lose-inserts/"],
+      ["choosing cork or EVA grips", "/knowledge/how-do-i-choose-between-cork-and-eva-grips/"],
+      ["how to store multi-piece rods", "/knowledge/how-should-i-store-multi-piece-rods/"],
+      ["what maintenance customers should perform on custom rods", "/knowledge/what-maintenance-should-customers-perform-on-custom-rods/"],
+      ["Orvis: extending the life of your fly fishing equipment", "https://www.orvis.co.uk/blogs/explore-orvis/fly-fishing-gear-maintenance-extending-the-life-of-your-equipment"],
+      ["ONE&ONE: pack rod product care", "https://www.oneandonefishing.com/pages/pack-rod-product-care"],
+      ["Shimano Canada: FAQ, rod action and reel rinsing", "https://fishshopcanada.shimano.com/pages/shimano-faq"],
+      ["chapter 10 of the complete guide", "/knowledge/complete-rod-building-guide/final-inspection-and-testing/"],
+    ],
+    "how-should-i-store-multi-piece-rods":[
+      ["why a ferrule joint loosens during fishing", "/knowledge/why-does-a-ferrule-joint-loosen-during-fishing/"],
+      ["cleaning a fishing rod after saltwater use", "/knowledge/how-should-i-clean-saltwater-fishing-rods/"],
+    ],
+    "what-is-the-difference-between-a-quote-and-a-completed-build-record":[
+      ["what a rod build confirmation should include", "/knowledge/what-should-a-rod-build-confirmation-include/"],
+      ["what to include on a rod specification sheet", "/knowledge/what-should-be-included-in-a-rod-specification-sheet/"],
+      ["Business.govt.nz describes", "https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-a-quote"],
+      ["running guide", "/knowledge/rod-building-glossary/#term-running-guide"],
+    ],
+    "how-should-i-record-measurements-in-millimetres-and-inches":[
+
+    ],
+    "how-do-i-verify-a-printed-wrap-template-is-to-scale":[
+      ["Studio demonstration", "/?demo"],
+    ],
+    "how-should-i-handle-delivery-charges-on-a-custom-rod":[
+      ["choosing between one-piece and multi-piece rods", "/knowledge/how-does-the-number-of-blank-sections-affect-a-rod/"],
+      ["how to price a custom fishing rod", "/knowledge/how-to-price-a-custom-fishing-rod/"],
+      ["what to collect before quoting a custom rod", "/knowledge/what-information-should-i-collect-before-quoting-a-custom-rod/"],
+      ["published parcel limits", "https://www.nzpost.co.nz/business/shipping-in-nz/oversize-surcharge"],
+      ["NZ Post: complying with our sending standards", "https://www.nzpost.co.nz/business/shipping-in-nz/sending-standards"],
+    ],
     "diamond-cross-wrap-layout":[
       ["Rod Builders glossary", "https://rodbuilding.org/glossary"],
       ["why decorative wraps drift off alignment", "/knowledge/why-do-decorative-wraps-wander-off-alignment/"],
@@ -17526,23 +17580,6 @@
       ["documenting a repair before starting", "/knowledge/how-do-i-document-a-repair-before-starting/"],
       ["when to replace a rod part instead of repairing it", "/knowledge/when-is-replacement-better-than-repair/"],
     ],
-    "how-should-i-clean-saltwater-fishing-rods":[
-      ["why guides crack or lose inserts", "/knowledge/why-do-guides-crack-or-lose-inserts/"],
-      ["choosing cork or EVA grips", "/knowledge/how-do-i-choose-between-cork-and-eva-grips/"],
-      ["how to store multi-piece rods", "/knowledge/how-should-i-store-multi-piece-rods/"],
-      ["what maintenance customers should perform on custom rods", "/knowledge/what-maintenance-should-customers-perform-on-custom-rods/"],
-      ["Orvis: extending the life of your fly fishing equipment", "https://www.orvis.co.uk/blogs/explore-orvis/fly-fishing-gear-maintenance-extending-the-life-of-your-equipment"],
-      ["ONE&ONE: pack rod product care", "https://www.oneandonefishing.com/pages/pack-rod-product-care"],
-      ["Shimano Canada: FAQ, rod action and reel rinsing", "https://fishshopcanada.shimano.com/pages/shimano-faq"],
-      ["chapter 10 of the complete guide", "/knowledge/complete-rod-building-guide/final-inspection-and-testing/"],
-    ],
-    "how-should-i-handle-delivery-charges-on-a-custom-rod":[
-      ["choosing between one-piece and multi-piece rods", "/knowledge/how-does-the-number-of-blank-sections-affect-a-rod/"],
-      ["how to price a custom fishing rod", "/knowledge/how-to-price-a-custom-fishing-rod/"],
-      ["what to collect before quoting a custom rod", "/knowledge/what-information-should-i-collect-before-quoting-a-custom-rod/"],
-      ["published parcel limits", "https://www.nzpost.co.nz/business/shipping-in-nz/oversize-surcharge"],
-      ["NZ Post: complying with our sending standards", "https://www.nzpost.co.nz/business/shipping-in-nz/sending-standards"],
-    ],
     "how-should-i-measure-a-tapered-grip":[
       ["how to use a grip wrap calculator", "/knowledge/how-do-i-use-a-grip-wrap-calculator/"],
       ["converting circumference to diameter", "/knowledge/how-do-i-convert-circumference-to-diameter/"],
@@ -17584,11 +17621,6 @@
       ["What to ask before quoting a custom rod", "/knowledge/what-information-should-i-collect-before-quoting-a-custom-rod/"],
       ["Recording a customer deposit on a rod build", "/knowledge/how-should-i-record-a-customer-deposit/"],
       ["Open the demonstration", "/?demo"],
-    ],
-    "keeping-glue-where-it-belongs-on-a-rod-handle":[
-      ["complete rod-building guide", "/knowledge/complete-rod-building-guide/handle-assembly/"],
-      ["what reel-seat arbors do", "/knowledge/what-are-reel-seat-arbors-and-why-are-they-used/"],
-      ["winding check", "/knowledge/rod-building-glossary/#term-winding-check"],
     ],
     "how-do-i-troubleshoot-an-uneven-guide-wrap-finish":[
       ["Flex Coat’s rod wrapping finish tips", "https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips"],
@@ -18265,20 +18297,6 @@
       ["Fuji: DPS spinning pipe seat specifications (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_DPS.pdf"],
       ["chapter 6 of the complete guide", "/knowledge/complete-rod-building-guide/handle-assembly/"],
     ],
-    "how-should-i-store-multi-piece-rods":[
-      ["why a ferrule joint loosens during fishing", "/knowledge/why-does-a-ferrule-joint-loosen-during-fishing/"],
-      ["cleaning a fishing rod after saltwater use", "/knowledge/how-should-i-clean-saltwater-fishing-rods/"],
-    ],
-    "how-do-i-approach-guide-spacing-for-a-multi-piece-surf-rod":[
-      ["K-Labs surf guide count discussion", "https://klabs.co.nz/surf-rod-guide-count-spacing/"],
-      ["K-Labs progressive spacing guide", "https://klabs.co.nz/progressive-guide-spacing-explained/"],
-      ["ferrule", "/knowledge/rod-building-glossary/#term-ferrule"],
-    ],
-    "can-spiral-wrapping-reduce-rod-twist-under-load":[
-      ["his Simple Spiral", "https://www.rodmakermagazine.com/wp-content/uploads/2025/06/simplespiral.pdf"],
-      ["spiral wrap", "/knowledge/rod-building-glossary/#term-spiral-wrap"],
-      ["spine", "/knowledge/rod-building-glossary/#term-spine"],
-    ],
     "how-do-i-determine-guide-spacing-on-a-spinning-rod":[
       ["What the KR concept guide system is", "/knowledge/what-is-the-kr-concept-guide-system/"],
       ["how reel size affects spinning guide placement", "/knowledge/how-does-reel-size-influence-spinning-guide-placement/"],
@@ -18304,12 +18322,6 @@
     "how-do-i-document-a-repair-before-starting":[
       ["estimating time for a rod repair", "/knowledge/how-do-i-estimate-time-for-a-rod-repair/"],
       ["how to quote a rod repair", "/knowledge/how-do-i-quote-a-rod-repair/"],
-      ["running guide", "/knowledge/rod-building-glossary/#term-running-guide"],
-    ],
-    "what-is-the-difference-between-a-quote-and-a-completed-build-record":[
-      ["what a rod build confirmation should include", "/knowledge/what-should-a-rod-build-confirmation-include/"],
-      ["what to include on a rod specification sheet", "/knowledge/what-should-be-included-in-a-rod-specification-sheet/"],
-      ["Business.govt.nz describes", "https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-a-quote"],
       ["running guide", "/knowledge/rod-building-glossary/#term-running-guide"],
     ],
     "how-do-i-choose-the-correct-reel-seat-size":[
@@ -18343,20 +18355,8 @@
       ["complete rod-building guide", "/knowledge/complete-rod-building-guide/guide-thread-wrapping/"],
       ["chapter 8 of the complete guide", "/knowledge/complete-rod-building-guide/guide-thread-wrapping/"],
     ],
-    "why-does-a-ferrule-joint-loosen-during-fishing":[
-      ["how to store multi-piece rods", "/knowledge/how-should-i-store-multi-piece-rods/"],
-      ["how to inspect a custom rod before a fishing trip", "/knowledge/how-do-i-inspect-a-custom-rod-before-a-fishing-trip/"],
-      ["Scott Fly Rods: care and maintenance (via Flyfish Europe)", "https://flyfisheurope.com/flyfisheurope/care-and-maintenance/2785"],
-      ["Orvis: how not to break your fly rod", "https://news.orvis.com/fly-fishing/classic-pro-tips-how-not-to-break-your-fly-rod"],
-    ],
     "how-do-i-use-a-grip-wrap-calculator":[
       ["checking a printed wrap template", "/knowledge/how-do-i-verify-a-printed-wrap-template-is-to-scale/"],
-    ],
-    "how-should-i-record-measurements-in-millimetres-and-inches":[
-
-    ],
-    "how-do-i-verify-a-printed-wrap-template-is-to-scale":[
-      ["Studio demonstration", "/?demo"],
     ],
 
   });
