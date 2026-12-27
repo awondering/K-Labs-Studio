@@ -377,7 +377,7 @@ function generate(kb, { includeGuide = true } = {}) {
   const files = { 'sitemap.xml': sitemap(visible, kb.CATEGORIES, guide) };
   if (visible.length) {
     files['knowledge/index.html'] = indexPage(visible, kb, guide);
-    if (guide) Object.assign(files, rodGuide.renderGuide(guide, { head, topbar, escapeHtml, jsonLd, breadcrumbLd }));
+    if (guide) Object.assign(files, rodGuide.renderGuide(guide, { head, topbar, escapeHtml, jsonLd, breadcrumbLd, SITE, footer, DEFAULT_SOCIAL }));
     for (const c of kb.CATEGORIES) {
       const list = visible.filter((a) => a.category === c.id);
       if (list.length) files[`knowledge/category/${c.id}/index.html`] = categoryPage(c, list, kb);

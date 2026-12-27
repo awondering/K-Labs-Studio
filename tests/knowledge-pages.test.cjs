@@ -522,3 +522,32 @@ test('glossary: linked terms point at existing Knowledge Base pages, other links
   const bad = { ...g, sections: [{ heading: 'X', blocks: [{ type: 'glossary', items: [{ term: 'X', definition: 'Y', href: 'https://example.com/' }] }] }] };
   assert.throws(() => gen.generate({ ...kb, ARTICLES: [...kb.ARTICLES.filter((x) => x.id !== g.id), bad] }, { includeGuide: false }), /glossary link/);
 });
+
+test('guide pages carry dated Article data, a visible author and date, sized figures and the worksheet links', () => {
+  const guide = require('../scripts/rod-building-guide.cjs');
+  const { chapters, extras } = guide.readGuide();
+  const files = gen.generate(kb);
+  const hub = files[`${guide.GUIDE.slice(1)}index.html`];
+  assert.match(hub, new RegExp(`<title>${guide.HUB_TITLE} \\| K-Labs Studio</title>`));
+  const [collection] = JSON.parse(meta(hub, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/))['@graph'];
+  assert.equal(collection['@type'], 'CollectionPage');
+  assert.equal(collection.hasPart.length, chapters.length + extras.length);
+  assert.ok(hub.indexOf('id="build-along"') < hub.indexOf('id="chapters"'), 'worksheet and worked example are signposted before chapter 1');
+  for (const page of [...chapters, ...extras]) {
+    const html = files[`${page.url.slice(1)}index.html`];
+    const [article] = JSON.parse(meta(html, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/))['@graph'];
+    assert.equal(article['@type'], 'Article', page.url);
+    assert.equal(article.datePublished, guide.PUBLISHED); assert.equal(article.dateModified, guide.UPDATED);
+    assert.deepEqual(article.author, { '@type': 'Organization', name: 'K-Labs', url: 'https://klabs.co.nz/' });
+    assert.ok(html.includes(`By K-Labs · Updated <time datetime="${guide.UPDATED}">`), page.url);
+    assert.ok(html.includes('href="/knowledge/#about-klabs"'), `${page.url}: About link`);
+    for (const img of html.match(/<figure class="rod-guide-figure"><img [^>]*>/g) || []) assert.match(img, /width="\d+" height="\d+"/, img);
+    assert.doesNotMatch(html, /Level [12]\b/, page.url);
+  }
+  const ws = files['knowledge/complete-rod-building-guide/worksheet/index.html'];
+  const worked = files['knowledge/complete-rod-building-guide/worked-example/index.html'];
+  assert.ok(ws.includes('href="/knowledge/complete-rod-building-guide/worked-example/"'));
+  assert.ok(worked.includes('href="/knowledge/complete-rod-building-guide/worksheet/"'));
+  assert.ok(worked.includes('illustrative') && worked.includes('no K-Labs build or test has been completed'));
+  assert.ok(files['knowledge/complete-rod-building-guide/final-inspection-and-testing/index.html'].includes('href="/knowledge/complete-rod-building-guide/worksheet/"'));
+});

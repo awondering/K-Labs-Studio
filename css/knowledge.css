@@ -137,3 +137,16 @@
 .rod-guide-table { width: 100%; table-layout: fixed; margin-block: var(--ds-space-6); font-size: inherit; }
 .rod-guide-table :is(th, td) { text-align: left; vertical-align: top; overflow-wrap: anywhere; }
 .rod-guide-table th:first-child { width: 32%; }
+.rod-guide-scroll { overflow-x: auto; margin-block: var(--ds-space-6); }
+.rod-guide-scroll .rod-guide-table { margin-block: 0; }
+.rod-guide-table--wide { table-layout: auto; min-width: 36rem; }
+.rod-guide-table--wide th:first-child { width: auto; }
+.rod-guide-table--wide :is(th, td) { overflow-wrap: normal; }
+.rod-guide-table--wide td:empty { height: var(--ds-space-6); }
+.rod-guide-jumps { margin-block: var(--ds-space-4) var(--ds-space-6); }
+@media print {
+  .topbar, .knowledge-crumbs, .rod-guide-nav, .rod-guide-start, .knowledge-public__studio, .knowledge-back-to-studio { display: none !important; }
+  .rod-guide-scroll { overflow: visible; }
+  .rod-guide-table--wide { min-width: 0; }
+  .rod-guide-table :is(th, td) { border: 1px solid currentColor; padding: var(--ds-space-1) var(--ds-space-2); }
+}
