@@ -5406,50 +5406,129 @@
       "id": "why-does-my-rod-cast-poorly-despite-premium-components",
       "category": "troubleshooting",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Why premium rod components can still cast poorly",
-      "summary": "Diagnose the reel, line, lure and guide train as a system by isolating the symptom before replacing an expensive component.",
+      "seoTitle": "Why Does My Rod Cast Poorly? Casting Fault Finder | K-Labs Studio",
+      "summary": "Good parts in the wrong layout, or with the wrong lure, reel setting or line, still cast badly. Match the symptom to its usual cause before changing parts.",
+      "metaDescription": "Why a rod with premium guides still casts badly: overruns, short casts, knots catching, line slap and wind knots, each matched to its cause and fix.",
       "aliases": [
         "Why does my rod cast poorly despite premium components?",
         "my rod cast poorly despite premium components",
-        "my fishing rod cast poorly despite premium components"
+        "rod casts badly",
+        "new rod not casting far",
+        "custom rod casting problems"
       ],
       "tags": [
         "troubleshooting",
+        "casting",
         "performance"
       ],
-      "source": "Shimano, Curado DC 150A (https://fish.shimano.com/en-US/product/reels/baitcast/a075f00004dfpuqat.html) | Fuji Kogyo, 2023 reference guide specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf)",
+      "source": "Fuji: 2023 reference guide specifications | Shimano: Curado DC 150A. Checked 27 Dec 2026.",
       "related": [
         "how-do-i-check-casting-performance-after-a-build",
         "what-causes-line-slap-during-a-cast",
-        "why-does-my-rod-feel-tip-heavy",
-        "why-do-guides-crack-or-lose-inserts"
+        "what-does-a-rod-s-casting-weight-rating-tell-me",
+        "how-do-i-select-guides-for-braid-and-leader-knots"
       ],
       "sections": [
         {
-          "heading": "Describe when performance breaks down",
+          "heading": "Components work as a system",
           "blocks": [
             {
               "type": "p",
-              "text": "A spool overrun at release, a leader knot catching at the tip, and casts that fall short with a particular lure are different symptoms. Note which one repeats, with the reel, line, lure and conditions beside it. That makes a comparison more useful than a list of component prices."
+              "text": "A rod casts well when the lure weight suits the blank, the reel is set for the line and lure, and the guides are laid out for that reel. Premium guides cannot make up for a layout that chokes the line too early, a lure outside the blank’s rating or a reel brake set for different conditions. Find the symptom first, then the cause."
             }
           ]
         },
         {
-          "heading": "Start with a known setup",
+          "heading": "Symptom index",
           "blocks": [
             {
-              "type": "p",
-              "text": "Check the reel and line against their makers’ instructions. For example, Shimano’s Curado DC documentation distinguishes braking modes for different conditions and line types. Use the guidance for your reel and keep its settings fixed when comparing guide behaviour."
+              "type": "table",
+              "caption": "Casting symptoms and where to look",
+              "columns": [
+                "Symptom",
+                "Usual cause",
+                "Read"
+              ],
+              "rows": [
+                [
+                  "Overrun or backlash on a casting reel",
+                  "Brake or spool tension set for different conditions",
+                  "Your reel maker’s settings guide"
+                ],
+                [
+                  "Short casts with a light lure",
+                  "Lure below the blank’s rated range, so it never loads",
+                  "Casting weight ratings"
+                ],
+                [
+                  "Short casts and tangles on a spinning rod",
+                  "First guides too close to the reel, or reducing too quickly",
+                  "Line slap during a cast"
+                ],
+                [
+                  "Leader knot catching",
+                  "Running guides or tip-top too small for the knot",
+                  "Guides for braid and leader knots"
+                ],
+                [
+                  "Line slapping the blank",
+                  "First guide too low, too small or too close",
+                  "Line slap during a cast"
+                ],
+                [
+                  "Line touching the blank under load",
+                  "A span between guides is too long",
+                  "Static guide testing"
+                ]
+              ],
+              "layout": "stack"
             }
           ]
         },
         {
-          "heading": "Compare the installed layout with the design",
+          "heading": "What Fuji says about layout faults",
           "blocks": [
             {
               "type": "p",
-              "text": "Check the actual guide heights and positions against the intended layout and note whether a specific opening or span is involved. Fuji distinguishes the line path for casting and spinning systems and treats the chart as a starting point. Evaluate the layout issue before substituting another guide with the same nominal size."
+              "text": "Fuji’s 2023 reference sheets link several of these symptoms to the first guides. For its KR spinning layout it says a butt guide too close to the reel can cost distance and cause casting tangles, while one too far away can reduce casting control, rod power and hooking power. It also warns that reducing the line too abruptly through the reduction guides reduces distance and causes tangles, so the guides should suit the lure, line and rod action."
+            }
+          ]
+        },
+        {
+          "heading": "Isolate one change at a time",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                "Set the reel to its maker’s recommended starting point for your line and lure. Shimano’s Curado DC documentation, for example, gives different brake modes for different conditions and line types.",
+                "Cast a lure in the middle of the blank’s rated range, in calm conditions, and note the symptom.",
+                "Change one thing: the lure weight, or the reel setting, or the line.",
+                "Only when the symptom stays with a correctly set reel and a suitable lure, look at the guide layout.",
+                "Check the layout against the layout procedure for the reel type, then do a static check."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Line slap is covered in what causes line slap during a cast, and the full post-build check in how to check casting performance after a build. Lure ratings are explained in what a rod’s casting weight rating tells you, and knot clearance in guides for braid and leader knots."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Fuji: reference guide specifications 2023 (Japanese, PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Shimano: Curado DC 150A"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -6691,50 +6770,129 @@
       "id": "how-do-i-select-a-hook-keeper",
       "category": "components",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Choosing a hook keeper for a fishing rod",
-      "summary": "Select a keeper that suits the rig and folds or sits where it clears the angler’s hand and the rest of the handle.",
+      "seoTitle": "How to Choose a Hook Keeper for a Rod | K-Labs Studio",
+      "summary": "Pick the style for what you hang on it: a standard wire keeper for bare hooks, an open drop-shot style for rigged soft baits, a folding keeper to sit flush.",
+      "metaDescription": "Choosing a rod hook keeper: standard, folding, drop-shot and ring-mounted styles, Fuji and ALPS examples, where to place it, and how to fit one.",
       "aliases": [
         "How do I select a hook keeper?",
         "select a hook keeper",
-        "How to select a hook keeper"
+        "best hook keeper for a rod",
+        "where to put a hook keeper",
+        "drop shot hook keeper"
       ],
       "tags": [
         "components",
-        "materials"
+        "hook keepers"
       ],
-      "source": "Fuji Kogyo, MHKM multi hook keeper (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_MHKM.pdf) | Flex Coat, Cork Ring Clamp and handle assembly instructions (https://flexcoat.com/wp-content/uploads/CorkRingClamp2023.pdf) | Fuji Kogyo, 2023 reference guide specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf)",
+      "source": "Fuji: MHKM multi hook keeper (PDF) | Batson catalogue: ALPS drop shot hook keeper | Mud Hole: the evolution of hook keepers. Checked 27 Dec 2026.",
       "related": [
         "how-do-i-choose-a-butt-cap",
-        "how-do-i-choose-guide-ring-material",
+        "how-do-i-select-a-tip-top-guide",
         "what-is-the-difference-between-single-foot-and-double-foot-guides",
-        "how-do-i-select-a-tip-top-guide"
+        "can-i-replace-a-damaged-guide-ring"
       ],
       "sections": [
         {
-          "heading": "Match the keeper to the rig",
+          "heading": "Why fit one",
           "blocks": [
             {
               "type": "p",
-              "text": "Choose a keeper for the rig you want it to hold. For example, Fuji’s MHKM is an open-hook design with a retaining body. Its drawing also lists the range of rod diameters for each mounting ring."
+              "text": "A hook keeper gives the hook somewhere to sit when the rod is carried. Without one, most people hook onto a guide, and the hook rubs the frame or ring. Mud Hole notes that this damages the guide, and that pulling the bait to tension the line, rather than winding in the slack, is an easy way to break a tip."
             }
           ]
         },
         {
-          "heading": "Check the handle with the hardware in place",
+          "heading": "Types of hook keeper",
           "blocks": [
             {
+              "type": "table",
+              "caption": "Common hook keeper styles",
+              "columns": [
+                "Style",
+                "How it mounts",
+                "Suits"
+              ],
+              "rows": [
+                [
+                  "Standard wire keeper",
+                  "Wrapped on, one or two feet",
+                  "Bare hooks and lures; small and large sizes"
+                ],
+                [
+                  "Folding keeper",
+                  "Wrapped on; folds flat when not in use",
+                  "Fly rods and light rods where a flush profile matters"
+                ],
+                [
+                  "Drop-shot or open style",
+                  "Wrapped on; open hanger",
+                  "Rigged soft baits, drop-shot and Texas rigs, held without tearing the bait"
+                ],
+                [
+                  "Ring-mounted keeper",
+                  "Held by rubber rings; slides to position",
+                  "Adding a keeper to a finished rod, or moving it later"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
               "type": "p",
-              "text": "With the reel in place, check the keeper footprint where you plan to put it. For a ring-mounted keeper, measure the blank at that location, then check the maker’s fit range and clearance around your usual grip."
+              "text": "Two examples show the range. ALPS’s drop-shot keeper, sold by Batson, is SS316 stainless; Batson’s catalogue says you hook the line just above the weight, so the sinker hangs clear and does not knock the blank. Fuji’s MHKM is ring-mounted: its sheet gives a stainless hook on an ABS or polyacetal body, a double-lock mechanism, and two rubber rings to fit rods of 5–9 mm and 9–16 mm."
             }
           ]
         },
         {
-          "heading": "Record the keeper separately",
+          "heading": "Where to put it",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "A common position is just in front of the foregrip or winding check, in line with the guides, so the line runs straight from the hook to the first guide.",
+                "Check it with the reel fitted and the rod in your hand: it must not sit where your fingers or the reel foot touch it.",
+                "For a ring-mounted keeper, measure the blank at the intended position and check it is within the maker’s fit range."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Fitting a wrapped keeper",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                "Prepare the keeper foot as you would a guide foot, with a smooth ramp at the end.",
+                "Tape it in line with the guides, at the position you chose with the reel fitted.",
+                "Wrap it like a guide and finish it with the guide wraps.",
+                "Check that the hook point sits clear of the blank when the keeper is in use."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Wrapping and finish are covered in the complete guide’s wrapping chapter. If a hook has been stored on a guide and marked it, see whether a damaged guide ring can be replaced."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
           "blocks": [
             {
               "type": "p",
-              "text": "Record the keeper model and its position separately from the line guides. Check the instructions for its mounting style before planning any wrap around it."
+              "text": "Fuji: MHKM multi hook keeper (Japanese, PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Batson catalogue: ALPS drop shot hook keeper"
+            },
+            {
+              "type": "p",
+              "text": "Mud Hole: the evolution of hook keepers"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026. Products named are examples, not endorsements."
             }
           ]
         }
@@ -7532,52 +7690,168 @@
       "id": "how-do-i-estimate-time-for-a-rod-repair",
       "category": "faqs",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Estimating bench time for a rod repair",
-      "summary": "Break the job into inspection, parts matching and bench work. Keep hands-on time separate from the collection date.",
+      "seoTitle": "How Long Does a Rod Repair Take? Estimating Time | K-Labs Studio",
+      "summary": "Add up the hands-on stages, then the cure waits, which usually set the return date. A single guide is often under an hour of work but two or more days elapsed.",
+      "metaDescription": "How to estimate time for a fishing rod repair: hands-on stages, cure waits that set the return date, an illustrative guide and tip-top breakdown, and contingency.",
       "aliases": [
         "How do I estimate time for a rod repair?",
         "estimate time for a rod repair",
-        "estimate time for a fishing rod repair",
-        "How to estimate time for a rod repair"
+        "how long does a rod repair take",
+        "rod guide replacement time",
+        "how long to replace a tip top"
       ],
       "tags": [
-        "maintenance",
+        "repairs",
         "workshop",
-        "practice"
+        "quoting"
       ],
-      "source": "Business.govt.nz, How to prepare a quote (https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-a-quote)",
+      "source": "ProKöte instructions (PDF) | Flex Coat: tip top adhesive | business.govt.nz: how to prepare a quote. Figures are illustrative, not K-Labs records. Checked 27 Dec 2026.",
       "related": [
-        "how-should-i-clean-saltwater-fishing-rods",
-        "how-should-i-store-multi-piece-rods",
+        "how-do-i-quote-a-rod-repair",
         "how-do-i-document-a-repair-before-starting",
-        "how-do-i-quote-a-rod-repair"
+        "can-i-replace-a-damaged-guide-ring",
+        "how-long-should-i-wait-before-using-a-newly-finished-rod"
       ],
       "sections": [
         {
-          "heading": "Price the bench time in stages",
+          "heading": "Two clocks: hands-on time and elapsed time",
           "blocks": [
             {
               "type": "p",
-              "text": "List what has to be checked, what has to be matched or ordered, and the work you can already see. If the repair is an isolated guide replacement, list the bench operations for that guide separately from work elsewhere on the rod. Estimate the known stages before allowing for uncertain ones."
+              "text": "A rod repair has two different durations. Hands-on time is what you charge for: inspecting, removing, fitting, wrapping and finishing. Elapsed time is when the customer gets the rod back, and it is usually set by the cure times of the finish and adhesive, plus any wait for parts. Estimate them separately and tell the customer both."
             }
           ]
         },
         {
-          "heading": "Keep elapsed time separate",
+          "heading": "An illustrative breakdown",
           "blocks": [
             {
               "type": "p",
-              "text": "A short bench operation can still have a later handover if the matching part is unavailable. Record parts availability and the current bench queue alongside the estimate. Give the customer an update point if either remains uncertain."
+              "text": "The figures below are illustrative, to show the method. They are not K-Labs records or a price list; replace them with your own times once you have measured a few jobs."
+            },
+            {
+              "type": "table",
+              "caption": "Illustrative estimate: replacing one running guide",
+              "columns": [
+                "Stage",
+                "Hands-on (illustrative)",
+                "Wait"
+              ],
+              "rows": [
+                [
+                  "Inspect the rod and identify the guide",
+                  "10–15 min",
+                  "Parts lead time, if not in stock"
+                ],
+                [
+                  "Remove the guide and clean the blank",
+                  "15–30 min",
+                  "None"
+                ],
+                [
+                  "Tape, align and wrap the new guide",
+                  "15–30 min",
+                  "None"
+                ],
+                [
+                  "First coat of finish",
+                  "10 min",
+                  "ProKöte: 24 h before a second coat"
+                ],
+                [
+                  "Second coat and final check",
+                  "15 min",
+                  "ProKöte: 24 h to full cure"
+                ],
+                [
+                  "Total",
+                  "About 1 to 1¾ hours",
+                  "About 2 days plus parts"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
+              "type": "table",
+              "caption": "Illustrative estimate: replacing a tip-top",
+              "columns": [
+                "Stage",
+                "Hands-on (illustrative)",
+                "Wait"
+              ],
+              "rows": [
+                [
+                  "Identify the tube and ring size",
+                  "5–10 min",
+                  "Parts lead time"
+                ],
+                [
+                  "Remove the old tip-top and clean the tip",
+                  "5–10 min",
+                  "None"
+                ],
+                [
+                  "Fit and align with hot-melt adhesive",
+                  "10 min",
+                  "Until cool; Flex Coat’s tip top adhesive is thermal"
+                ],
+                [
+                  "Total",
+                  "About 20 to 30 minutes",
+                  "Same day, once parts are in"
+                ]
+              ],
+              "layout": "stack"
             }
           ]
         },
         {
-          "heading": "Review the estimate when the scope changes",
+          "heading": "Adding contingency",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Inspection often finds more: a second cracked ring, a lifted wrap, a loose ferrule. Quote the extra work on its own line rather than absorbing it.",
+                "Older finishes can be slow to remove cleanly. Allow extra time on rods you did not build.",
+                "Cold workshops slow every cure. ProKöte’s times assume 70–80 °F (about 21–27 °C).",
+                "Matching thread colour on an older rod can take longer than the wrap itself."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Business.govt.nz advises setting out what is and is not included in a quote, and how long it is valid. Note what you will do if inspection finds more damage, and the date you expect to hand the rod back. See how to quote a rod repair and how to document a repair before starting."
+            }
+          ]
+        },
+        {
+          "heading": "Improving the estimate",
           "blocks": [
             {
               "type": "p",
-              "text": "If a check identifies another damaged guide, keep the original estimate on the job and prepare the additional scope on its own line. On completion, compare the time spent with the estimate to improve the next similar quote."
+              "text": "After each job, write down the actual hands-on time for each stage next to the estimate. After a handful of guide and tip-top jobs, your own figures will replace the illustrative ones. The replacement steps themselves are in can a damaged guide ring be replaced, and cure times in how long to wait before fishing a newly finished rod."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "ProKöte instructions (PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Flex Coat: tip top adhesive"
+            },
+            {
+              "type": "p",
+              "text": "business.govt.nz: how to prepare a quote"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -8239,65 +8513,187 @@
       "id": "how-do-i-choose-between-cork-and-eva-grips",
       "category": "components",
       "status": "verified",
-      "updated": "2026-12-02",
+      "updated": "2026-12-27",
       "title": "Choosing between cork and EVA rod grips",
-      "summary": "Compare cork and EVA grips at the shape and size you will actually hold, including the bore and how each meets the reel seat.",
+      "seoTitle": "Cork vs EVA Rod Grips: Which Should You Choose? | K-Labs Studio",
+      "summary": "EVA suits salt, boats and hard use: tough, easy to clean and holds when wet. Cork is warm and light but needs more care. Choose by where the rod will be fished.",
+      "metaDescription": "Cork or EVA rod grips: feel, weight, wet grip, durability, cleaning, repair and cost compared, with cork grades and EVA densities, and how to fit either.",
       "aliases": [
         "How do I choose between cork and EVA grips?",
         "choose between cork and eva grips",
-        "How to choose between cork and EVA grips"
+        "cork vs EVA grips",
+        "best rod grip material",
+        "EVA or cork for saltwater"
       ],
       "tags": [
-        "reel",
-        "seats",
-        "grip",
-        "layout"
+        "grips",
+        "handles",
+        "materials"
       ],
-      "source": "American Tackle, Cork Foregrip (https://www.americantackle.us/product-page/cork-foregrip) | American Tackle, EVA Foam Foregrips (https://www.americantackle.us/product-page/eva-foam-foregrips) | Fuji Kogyo, Grip Design (https://www.fujitackle.com/plus/from-rod-building-studio/grip-design/) | Flex Coat, Cork Ring Clamp and handle assembly instructions (https://flexcoat.com/wp-content/uploads/CorkRingClamp2023.pdf) | K-Labs grip material overview (https://klabs.co.nz/getting-a-grip-on-grips/) | K-Labs grip and reel seat fitting guide (https://klabs.co.nz/how-to-fit-fishing-rod-grips-correctly-building-a-seamless-connection-between-grip-and-reel-seat/)",
+      "source": "American Tackle: EVA and cork foregrips | K-Labs, Getting a grip on grips (https://klabs.co.nz/getting-a-grip-on-grips/) | K-Labs, Fitting grips to a reel seat (https://klabs.co.nz/how-to-fit-fishing-rod-grips-correctly-building-a-seamless-connection-between-grip-and-reel-seat/). Checked 27 Dec 2026.",
       "related": [
         "how-do-i-choose-the-correct-reel-seat-size",
         "how-do-i-measure-reel-seat-position",
         "should-i-use-an-exposed-blank-reel-seat",
-        "how-should-i-measure-guide-positions"
+        "how-do-i-check-rod-balance-before-bonding-grips"
       ],
       "sections": [
         {
-          "heading": "Compare the finished shape",
+          "heading": "The short answer",
           "blocks": [
             {
               "type": "p",
-              "text": "Compare cork and EVA in the handle shape and length you want to hold. American Tackle publishes separate cork and EVA foregrip listings. Specify the shape as well as the material so the two candidates are comparable."
+              "text": "For saltwater, boat, surf and heavy rods, EVA is usually the practical choice: it shrugs off water, sun and knocks and cleans easily. For freshwater, fly and light finesse rods, cork is the traditional choice for its warmth and light weight, if you are willing to look after it. Both work well when the grip is the right shape and size for the hand."
             }
           ]
         },
         {
-          "heading": "Check the catalogue bore",
+          "heading": "Cork and EVA compared",
           "blocks": [
             {
-              "type": "p",
-              "text": "Read the bore for the exact part. American Tackle’s cork table separates inside and outside diameters and length. Its EVA listing uses length and hole diameter in its sizing. Compare the part with the blank at the station where it will actually sit."
-            }
-          ]
-        },
-        {
-          "heading": "Dry fit the transition",
-          "blocks": [
-            {
-              "type": "p",
-              "text": "Place the chosen foregrip at the seat and check it with the intended reel fitted. Look where the fingers cross the join and where the grip ends against the blank. Write down the material, part number and finished profile so a later reorder preserves the intended shape."
-            }
-          ]
-        },
-        {
-          "heading": "Dry fit the grip and seat together",
-          "blocks": [
-            {
-              "type": "p",
-              "text": "Compare samples at the planned diameter with the intended reel fitted. Try the grip with wet hands and in the positions the customer uses when casting or working the rod. Mark the rear grip, foregrip and seat stations together."
+              "type": "table",
+              "caption": "Cork and EVA grips",
+              "columns": [
+                "Property",
+                "Cork",
+                "EVA foam"
+              ],
+              "rows": [
+                [
+                  "Feel",
+                  "Warm, natural, firm",
+                  "Soft to hard, depending on density"
+                ],
+                [
+                  "Weight",
+                  "Light",
+                  "Light; American Tackle calls its EVA remarkably light"
+                ],
+                [
+                  "Wet grip",
+                  "Good",
+                  "Good"
+                ],
+                [
+                  "Durability",
+                  "Can chip, pit and wear",
+                  "American Tackle describes its EVA as durable and chip-resistant"
+                ],
+                [
+                  "Cleaning",
+                  "Gentle cleaning; can stain",
+                  "Easy to clean; does not absorb water"
+                ],
+                [
+                  "Repair",
+                  "Pits can be filled; worn cork can be refinished",
+                  "Damage is harder to repair invisibly"
+                ],
+                [
+                  "Cost",
+                  "Higher grades are expensive",
+                  "Generally cheaper"
+                ],
+                [
+                  "Choice",
+                  "Grades from Flor (best) down to A or B",
+                  "Densities from soft to hard, and colours"
+                ]
+              ],
+              "layout": "stack"
             },
             {
               "type": "p",
-              "text": "Where the grip is rebated around a seat shoulder, check the seat engagement, alignment and feel of the joint through a full dry fit. Follow the component and adhesive makers’ instructions for fit and bonding. See the K-Labs grip material overview and K-Labs grip and reel seat fitting guide."
+              "text": "K-Labs’ grips article ranks cork from Flor grade, with very few imperfections, through AAA and AA to A or B grade, which use more filler. It describes EVA in soft, medium and hard densities, with hard EVA often chosen for jigging and offshore rods. Shrink-tube, carbon and Hypalon grips are other options for particular rods."
+            }
+          ]
+        },
+        {
+          "heading": "Choosing by application",
+          "blocks": [
+            {
+              "type": "table",
+              "caption": "A starting recommendation",
+              "columns": [
+                "Rod",
+                "Usual choice",
+                "Why"
+              ],
+              "rows": [
+                [
+                  "Saltwater spin and jig, boat rods",
+                  "Hard EVA, or shrink tube",
+                  "Toughness, cleaning, no water uptake"
+                ],
+                [
+                  "Surf rods",
+                  "EVA or shrink tube",
+                  "Sand, salt and long handles"
+                ],
+                [
+                  "Freshwater finesse and trout",
+                  "Cork",
+                  "Light weight and feel"
+                ],
+                [
+                  "Fly rods",
+                  "Cork",
+                  "Tradition, weight and shaping"
+                ],
+                [
+                  "General-purpose softbait rods",
+                  "Either",
+                  "Choose by feel and look"
+                ]
+              ],
+              "layout": "stack"
+            }
+          ]
+        },
+        {
+          "heading": "Fitting either material",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The material decision comes before the fit, but the fit decides how the handle feels. Read the bore for the exact part: American Tackle’s EVA listing, for example, gives each foregrip’s length, hole size and outside diameter. Compare the bore with the blank where the grip will sit, and ream it if needed."
+            },
+            {
+              "type": "steps",
+              "items": [
+                "Dry-fit the foregrip and rear grip with the reel seat and reel in place.",
+                "Hold the rod as you will fish it, with dry and wet hands, and check where fingers cross the grip-to-seat join.",
+                "Check the balance point before bonding; see how to check rod balance before bonding grips.",
+                "Record the material, part number and finished profile, so a repair or reorder matches."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Grip material changes the balance point, so see how to check rod balance before bonding grips. Reaming and bonding are covered in the complete guide’s grip reamers chapter and handle assembly chapter, and K-Labs’ article on fitting grips to a reel seat covers the join."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "American Tackle: EVA foam foregrips"
+            },
+            {
+              "type": "p",
+              "text": "American Tackle: cork foregrips"
+            },
+            {
+              "type": "p",
+              "text": "K-Labs: getting a grip on grips"
+            },
+            {
+              "type": "p",
+              "text": "K-Labs: fitting grips to a reel seat"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026. Products named are examples, not endorsements."
             }
           ]
         }
@@ -8909,58 +9305,144 @@
       "id": "what-is-the-difference-between-graphite-and-fibreglass-blanks",
       "category": "components",
       "status": "verified",
-      "updated": "2026-12-02",
-      "title": "Comparing graphite and fibreglass rod blanks",
-      "summary": "Identify the material and construction, then compare exact blank models by application, weight and action before choosing between them.",
+      "updated": "2026-12-27",
+      "title": "Graphite and fibreglass rod blanks compared",
+      "seoTitle": "Graphite vs Fibreglass Rod Blanks: Differences | K-Labs Studio",
+      "summary": "Carbon (graphite) is stiffer for its weight, so blanks are lighter, thinner and quicker to recover. Glass bends deeper and stretches further before failing.",
+      "metaDescription": "Graphite (carbon) vs fibreglass rod blanks: stiffness, weight, diameter, recovery, durability and typical uses, with CTS’s published material figures.",
       "aliases": [
         "What is the difference between graphite and fibreglass blanks?",
-        "graphite and fibreglass blanks"
+        "graphite and fibreglass blanks",
+        "carbon vs glass rod blank",
+        "fibreglass vs graphite fishing rod",
+        "S-glass rod blank"
       ],
       "tags": [
         "blanks",
-        "rod",
+        "materials",
         "design"
       ],
-      "source": "St. Croix Rod, Physyx construction materials (https://stcroixrods.com/pages/rod-materials-technologies-and-registration-physyx) | St. Croix Rod, Legend Glass model specifications (https://stcroixrods.com/products/legend-glass) | North Fork Composites, Freshwater Rod Blanks (https://northforkcomposites.com/freshwater-rod-blanks/) | K-Labs custom blank selection guide (https://klabs.co.nz/custom-fishing-rod-blanks-nz/) | K-Labs blank action guide (https://klabs.co.nz/understanding-the-action-of-fishing-rod-blanks-why-it-matters/)",
+      "source": "CTS Fishing: materials and build systems | St. Croix: Legend Glass specifications | K-Labs, Glass vs carbon surf rods (https://klabs.co.nz/glass-vs-carbon-surf-rods-the-real-difference-isnt-what-most-people-think/) | K-Labs, Understanding blank action (https://klabs.co.nz/understanding-the-action-of-fishing-rod-blanks-why-it-matters/). Checked 27 Dec 2026.",
       "related": [
         "how-do-i-choose-a-rod-blank-for-a-particular-lure",
-        "how-should-i-measure-guide-positions",
-        "comparing-solid-and-tubular-carbon-blanks"
+        "comparing-solid-and-tubular-carbon-blanks",
+        "what-is-the-difference-between-rod-power-and-action",
+        "why-does-a-rod-bend-unevenly"
       ],
       "sections": [
         {
-          "heading": "Read how the maker describes the blank",
+          "heading": "The difference in one line",
           "blocks": [
             {
               "type": "p",
-              "text": "Graphite is the usual catalogue term for carbon-fibre rod construction. Fibreglass models use glass reinforcement. Catalogue families can also include hybrids. Read the builder’s material notes as well as the table of model specifications."
+              "text": "“Graphite” is the catalogue name for carbon fibre. Two material properties explain most of what anglers notice: carbon fibre is far stiffer than glass fibre for the same mass, and glass fibre can stretch much further before it breaks."
             }
           ]
         },
         {
-          "heading": "Compare actual candidates",
+          "heading": "What CTS publishes",
           "blocks": [
             {
               "type": "p",
-              "text": "A fibre label alone does not specify the finished blank’s action, power or weight. St. Croix’s Legend Glass range, for example, uses Linear S-Glass across models with several power ratings. To compare two crankbait blanks, hold the intended lure and technique constant and line up the model rows beside each other."
+              "text": "CTS, a New Zealand blank maker, publishes figures for its own materials. Its carbon systems are rated by modulus, a measure of stiffness: HM at 57 msi, IM at 44 msi and HS at 33 msi. CTS says lower-modulus HS stretches 25 % further before failure than IM, and 55 % further than HM, which is why it uses HS for heavy loads where weight matters less."
+            },
+            {
+              "type": "p",
+              "text": "Its CrystalGlass is a unidirectional S-glass. CTS gives its elongation to failure as 105 % more than its HS carbon, so it can stretch about twice as far before failing, and describes it as the best stiffness-to-weight of any glass system it knows. CTS’s own figures, in other words, put glass at the far end of the same trade-off it describes within its carbon range."
             }
           ]
         },
         {
-          "heading": "Write down what matters to the build",
+          "heading": "Practical differences",
           "blocks": [
             {
+              "type": "table",
+              "caption": "Carbon and glass blanks of similar power, in general",
+              "columns": [
+                "Property",
+                "Carbon (graphite)",
+                "Fibreglass"
+              ],
+              "rows": [
+                [
+                  "Weight",
+                  "Lighter",
+                  "Heavier"
+                ],
+                [
+                  "Diameter",
+                  "Thinner",
+                  "Thicker"
+                ],
+                [
+                  "Bend and recovery",
+                  "Recovers quickly; tends to faster actions",
+                  "Bends deeper and recovers more slowly"
+                ],
+                [
+                  "Stretch before failure",
+                  "Less, especially at high modulus",
+                  "More"
+                ],
+                [
+                  "Feel",
+                  "Crisp, transmits small knocks clearly",
+                  "Softer, more cushioned"
+                ],
+                [
+                  "Typical uses",
+                  "Lures, softbaits, finesse, long casting",
+                  "Crankbaits, bait fishing, heavy-load and small-stream fly rods"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
               "type": "p",
-              "text": "Record the listed application, the action and power, and the blank weight if available. If a model appeals because of the way an existing rod fishes, keep that rod as a separate handling reference alongside the catalogue comparison."
+              "text": "These are tendencies, not rules. Each blank’s taper, wall thickness and construction matter as much as its fibre. A fibre label alone does not set a blank’s action, power or weight: St. Croix’s Legend Glass range, for example, uses one S-glass across several powers and actions."
             }
           ]
         },
         {
-          "heading": "Compare carbon construction within the shortlist",
+          "heading": "Choosing between them",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Choose glass when you want a slow, forgiving bend: treble-hooked crankbaits that pull free from a stiff rod, or a rod that cushions light tippets.",
+                "Choose carbon when weight, sensitivity or casting distance matter more.",
+                "Compare actual models side by side, with the listed power, action, lure weight and blank weight.",
+                "Within carbon, also check whether the blank is tubular, solid or has a solid tip; see solid and tubular carbon blanks compared."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "For surf rods specifically, K-Labs’ glass vs carbon surf rods article argues that glass often gives more consistent distance for overhead casters and bait fishing, while carbon rewards advanced casting styles. Construction is compared in solid and tubular carbon blanks compared. For choosing a blank for a particular lure, see that page; the terms are explained in power and action."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
           "blocks": [
             {
               "type": "p",
-              "text": "Once carbon blanks are on the shortlist, confirm whether each model is tubular, solid or has a solid tip. Record the construction alongside taper and application in the build brief. The K-Labs custom blank selection guide and K-Labs blank action guide explain why models need to be compared against their intended use."
+              "text": "CTS Fishing: materials and build systems"
+            },
+            {
+              "type": "p",
+              "text": "St. Croix: Legend Glass model specifications"
+            },
+            {
+              "type": "p",
+              "text": "K-Labs: glass vs carbon surf rods"
+            },
+            {
+              "type": "p",
+              "text": "K-Labs: understanding blank action"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026. CTS figures are for CTS materials only. Products named are examples, not endorsements."
             }
           ]
         }
@@ -10917,6 +11399,48 @@
   // Link the named primary guidance where readers need it to apply the article.
   // Inline links: each label is linked where it first appears in a paragraph of that article.
   const ARTICLE_LINKS=Object.freeze({
+    "how-do-i-estimate-time-for-a-rod-repair":[
+      ["how to quote a rod repair", "/knowledge/how-do-i-quote-a-rod-repair/"],
+      ["how to document a repair before starting", "/knowledge/how-do-i-document-a-repair-before-starting/"],
+      ["can a damaged guide ring be replaced", "/knowledge/can-i-replace-a-damaged-guide-ring/"],
+      ["how long to wait before fishing a newly finished rod", "/knowledge/how-long-should-i-wait-before-using-a-newly-finished-rod/"],
+      ["ProKöte instructions (PDF)", "https://cdn.shopify.com/s/files/1/0275/1342/1957/files/PROKOTE.pdf"],
+      ["Flex Coat: tip top adhesive", "https://flexcoat.com/products/tip-top-adhesive"],
+      ["business.govt.nz: how to prepare a quote", "https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-a-quote"],
+    ],
+    "what-is-the-difference-between-graphite-and-fibreglass-blanks":[
+      ["solid and tubular carbon blanks compared", "/knowledge/comparing-solid-and-tubular-carbon-blanks/"],
+      ["choosing a blank for a particular lure", "/knowledge/how-do-i-choose-a-rod-blank-for-a-particular-lure/"],
+      ["power and action", "/knowledge/what-is-the-difference-between-rod-power-and-action/"],
+      ["K-Labs’ glass vs carbon surf rods article", "https://klabs.co.nz/glass-vs-carbon-surf-rods-the-real-difference-isnt-what-most-people-think/"],
+      ["CTS Fishing: materials and build systems", "https://ctsfishing.com/materials/"],
+      ["St. Croix: Legend Glass model specifications", "https://stcroixrods.com/products/legend-glass"],
+      ["K-Labs: understanding blank action", "https://klabs.co.nz/understanding-the-action-of-fishing-rod-blanks-why-it-matters/"],
+    ],
+    "how-do-i-select-a-hook-keeper":[
+      ["complete guide’s wrapping chapter", "/knowledge/complete-rod-building-guide/guide-thread-wrapping/"],
+      ["whether a damaged guide ring can be replaced", "/knowledge/can-i-replace-a-damaged-guide-ring/"],
+      ["Fuji: MHKM multi hook keeper (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_MHKM.pdf"],
+      ["Batson catalogue: ALPS drop shot hook keeper", "https://storage.westernbass.com/brochures/2015_batson/page190/index.html"],
+      ["Mud Hole: the evolution of hook keepers", "https://mudhole.com/blogs/product-reviews/the-evolution-of-hook-keepers-in-rod-building"],
+    ],
+    "why-does-my-rod-cast-poorly-despite-premium-components":[
+      ["what causes line slap during a cast", "/knowledge/what-causes-line-slap-during-a-cast/"],
+      ["how to check casting performance after a build", "/knowledge/how-do-i-check-casting-performance-after-a-build/"],
+      ["what a rod’s casting weight rating tells you", "/knowledge/what-does-a-rod-s-casting-weight-rating-tell-me/"],
+      ["guides for braid and leader knots", "/knowledge/how-do-i-select-guides-for-braid-and-leader-knots/"],
+      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
+      ["Shimano: Curado DC 150A", "https://fish.shimano.com/en-US/product/reels/baitcast/a075f00004dfpuqat.html"],
+    ],
+    "how-do-i-choose-between-cork-and-eva-grips":[
+      ["how to check rod balance before bonding grips", "/knowledge/how-do-i-check-rod-balance-before-bonding-grips/"],
+      ["grip reamers chapter", "/knowledge/complete-rod-building-guide/grip-reamers/"],
+      ["handle assembly chapter", "/knowledge/complete-rod-building-guide/handle-assembly/"],
+      ["K-Labs’ article on fitting grips to a reel seat", "https://klabs.co.nz/how-to-fit-fishing-rod-grips-correctly-building-a-seamless-connection-between-grip-and-reel-seat/"],
+      ["K-Labs’ grips article", "https://klabs.co.nz/getting-a-grip-on-grips/"],
+      ["American Tackle: EVA foam foregrips", "https://www.americantackle.us/product-page/eva-foam-foregrips"],
+      ["American Tackle: cork foregrips", "https://www.americantackle.us/product-page/cork-foregrip"],
+    ],
     "why-does-a-rod-bend-unevenly":[
       ["power and action", "/knowledge/what-is-the-difference-between-rod-power-and-action/"],
       ["what static guide testing checks", "/knowledge/what-is-static-guide-testing/"],
@@ -11171,10 +11695,6 @@
       ['Tom Kirkman’s Simple Spiral reference','https://www.rodmakermagazine.com/wp-content/uploads/2025/06/simplespiral.pdf'],
       ['K-Labs acid-wrap jig rod article','https://klabs.co.nz/acid-wrap-jig-rods-the-pros-cons-and-why-theyre-still-around/'],
     ],
-    'how-do-i-choose-between-cork-and-eva-grips':[
-      ['K-Labs grip material overview','https://klabs.co.nz/getting-a-grip-on-grips/'],
-      ['K-Labs grip and reel seat fitting guide','https://klabs.co.nz/how-to-fit-fishing-rod-grips-correctly-building-a-seamless-connection-between-grip-and-reel-seat/'],
-    ],
     'how-do-i-choose-a-butt-cap':[
       ['K-Labs rod butt guide','https://klabs.co.nz/which-rod-butt/'],
     ],
@@ -11191,10 +11711,6 @@
     'comparing-solid-and-tubular-carbon-blanks':[
       ['K-Labs solid and hollow carbon comparison','https://klabs.co.nz/solid-carbon-vs-hollow-carbon-nz/'],
       ['K-Labs carbon tonnage article','https://klabs.co.nz/carbon-tonnage-24t-30t-36t-explained-nz/'],
-    ],
-    'what-is-the-difference-between-graphite-and-fibreglass-blanks':[
-      ['K-Labs custom blank selection guide','https://klabs.co.nz/custom-fishing-rod-blanks-nz/'],
-      ['K-Labs blank action guide','https://klabs.co.nz/understanding-the-action-of-fishing-rod-blanks-why-it-matters/'],
     ],
     'how-should-i-prepare-a-customer-facing-invoice':[
       ['Inland Revenue’s taxable supply information guidance','https://www.ird.govt.nz/gst/tax-invoices-for-gst/how-tax-invoices-for-gst-work'],
