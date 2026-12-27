@@ -2625,50 +2625,89 @@
       "id": "how-do-i-prepare-a-blank-before-bonding-a-grip",
       "category": "techniques",
       "status": "verified",
-      "updated": "2026-11-28",
-      "title": "Checking a blank before bonding a rod grip",
-      "summary": "Dry-fit the grip at its exact station and confirm the surface and adhesive instructions for the blank and grip materials before mixing.",
+      "updated": "2026-12-27",
+      "title": "Preparing a blank before bonding a rod grip",
+      "seoTitle": "How to Prepare a Rod Blank Before Gluing a Grip | K-Labs Studio",
+      "summary": "Dry-fit the grip, lightly abrade the bond area where the finish allows, clean it with the cleaner the adhesive maker names, then glue promptly.",
+      "metaDescription": "How to prepare a rod blank before gluing a grip: dry fit, light abrasion where the finish allows, cleaning to the adhesive maker’s instructions, and blank coating cautions.",
       "aliases": [
         "How do I prepare a blank before bonding a grip?",
-        "prepare a blank before bonding a grip",
-        "How to prepare a blank before bonding a grip"
+        "prepare blank for gluing grip",
+        "sand blank before epoxy",
+        "rod grip glue preparation",
+        "clean blank before epoxy"
       ],
       "tags": [
+        "handles",
         "adhesives",
-        "finishing"
+        "preparation"
       ],
-      "source": "Flex Coat, Cork Ring Clamp and handle assembly instructions (https://flexcoat.com/wp-content/uploads/CorkRingClamp2023.pdf) | WEST SYSTEM, Surface Preparation (https://www.westsystem.com/instruction/epoxy-basics/surface-preparation/) | Flex Coat, Rod Builders Epoxy Glue (https://flexcoat.com/products/rod-builders-epoxy-glue)",
+      "source": "WEST SYSTEM: epoxy problem solver (https://www.westsystem.com/instruction/epoxy-problem-solver-faq/) | Flex Coat: Rod Builders Epoxy Glue (https://flexcoat.com/products/rod-builders-epoxy-glue) | Flex Coat: cork ring clamp instructions (PDF) (https://flexcoat.com/wp-content/uploads/CorkRingClamp2023.pdf). Checked 27 Dec 2026. K-Labs complete guide, ch. 6.",
       "related": [
-        "how-should-i-measure-a-tapered-grip",
-        "what-is-the-difference-between-rod-building-epoxy-adhesive-and-thread-finish",
-        "what-causes-fisheyes-in-rod-finish",
-        "why-does-rod-finish-remain-tacky"
+        "keeping-glue-where-it-belongs-on-a-rod-handle",
+        "what-are-reel-seat-arbors-and-why-are-they-used",
+        "how-do-i-inspect-a-new-blank-before-building",
+        "how-should-i-measure-a-tapered-grip"
       ],
       "sections": [
         {
-          "heading": "Make the grip position repeatable",
+          "heading": "The usual preparation",
           "blocks": [
             {
+              "type": "steps",
+              "items": [
+                "Dry-fit the grip and mark where each end sits on the blank.",
+                "Lightly abrade the bond area between the marks, where the blank maker allows it, to give the epoxy a key. Stop short of the marks so no scratches show.",
+                "Clean the area with the solvent or cleaner the adhesive maker specifies, using a clean cloth, and let it dry.",
+                "Keep fingers off the cleaned surface and glue within the time the adhesive maker allows."
+              ]
+            },
+            {
               "type": "p",
-              "text": "Mark the station and identify both grip ends. Dry fit the grip against its adjoining seat or check and record the bore fit you found. Flex Coat’s cork assembly example fits the cork to the taper before bonding. Keep this measurement separate from any decision about surface treatment."
+              "text": "WEST SYSTEM’s guidance for epoxy bonding is the general version of this: a clean, dry, sanded surface, contamination avoided after preparation, and a solvent wipe where needed. Its fish-eye troubleshooting names fingerprints and cloths treated with fabric softener as contaminants."
             }
           ]
         },
         {
-          "heading": "Identify the surfaces involved",
+          "heading": "Blank finishes",
           "blocks": [
             {
-              "type": "p",
-              "text": "Record the blank model and finish and the actual grip material. Check the adhesive maker’s directions for the chosen surfaces, and the blank maker’s directions for its coating. WEST SYSTEM distinguishes surfaces by material in its own guidance, which illustrates why a general epoxy preparation recipe does not establish compatibility with a finished blank."
+              "type": "caution",
+              "text": "Some blanks have a painted, clear-coated or special finish that should not be sanded through, and some makers say how to prepare it. Check the blank maker’s instructions first, and if there are none for the finish, ask. Never sand into the carbon or glass fibres."
             }
           ]
         },
         {
-          "heading": "Keep the documented preparation with the job",
+          "heading": "The grip side",
           "blocks": [
             {
               "type": "p",
-              "text": "Write down the product and the preparation approved for those parts before starting. If the instructions leave the blank coating or grip material unspecified, ask the maker rather than borrowing an abrasive grade or cleaning method from a different application."
+              "text": "Clean the grip bore too. Cork can be brushed out; EVA and foam may need the cleaner the adhesive maker approves for them. The bore should be a snug, even fit on the blank. Flex Coat’s cork assembly instructions ream the rings to the taper before gluing."
+            },
+            {
+              "type": "p",
+              "text": "Gluing and glue control are covered in the complete guide’s handle chapter and in keeping glue where it belongs on a rod handle. Seat arbors are covered in what reel-seat arbors do."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "WEST SYSTEM: epoxy problem solver"
+            },
+            {
+              "type": "p",
+              "text": "Flex Coat: Rod Builders Epoxy Glue"
+            },
+            {
+              "type": "p",
+              "text": "Flex Coat: cork ring clamp instructions (PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -4940,48 +4979,148 @@
       "id": "what-are-checks-and-trim-rings-used-for",
       "category": "components",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Where checks and trim rings fit on a rod handle",
-      "summary": "Identify the mating surfaces for each ring, then use its drawing to match the blank, grip or seat shoulder in the dry assembly.",
+      "seoTitle": "Reel Seat Trim Rings and Seat Front Rings | K-Labs Studio",
+      "summary": "Trim rings and seat-front rings finish the joins between a reel seat and its grips. Each is sized to a seat, not to the blank, so match it to the seat model.",
+      "metaDescription": "Reel seat trim rings, seat-front rings and nut rings: what each does, how Fuji sizes them to the seat, the two diameters to check, and where winding checks fit instead.",
       "aliases": [
-        "What are checks and trim rings used for?"
+        "What are checks and trim rings used for?",
+        "reel seat trim ring",
+        "seat front ring",
+        "trim rings rod handle",
+        "nut ring reel seat"
       ],
       "tags": [
-        "components",
-        "materials"
+        "handles",
+        "reel-seats",
+        "fittings"
       ],
-      "source": "Fuji Kogyo, Rodbuilding materials: metal parts (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_metalparts.pdf)",
+      "source": "Fuji: metal parts, winding checks and seat rings (Japanese, PDF) (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_metalparts.pdf) | Fuji: DPS spinning pipe seat specifications (Japanese, PDF) (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_DPS.pdf). Checked 27 Dec 2026.",
       "related": [
         "what-is-a-winding-check",
-        "how-do-i-measure-a-blank-s-diameter-accurately",
-        "how-do-i-choose-guide-ring-material",
-        "what-is-the-difference-between-single-foot-and-double-foot-guides"
+        "how-do-i-choose-the-correct-reel-seat-size",
+        "how-do-i-plan-a-split-grip-layout",
+        "what-are-reel-seat-arbors-and-why-are-they-used"
       ],
       "sections": [
         {
-          "heading": "Look at the drawing before the finish colour",
+          "heading": "Two kinds of ring",
           "blocks": [
             {
               "type": "p",
-              "text": "A ring at a grip-to-blank transition must fit that blank station. A trim ring at the front of a seat can register against a different shoulder. Fuji gives separate drawings for WCH foregrip fittings and WCP seat-front rings, with more than one relevant diameter on some models."
+              "text": "A winding check fits the blank. The rings around a reel seat fit the seat: their bore slides over the seat body, and their outside meets the grip. So the first question for any ring on a handle is what it slides over. Checks at the front of a grip are covered in what a winding check does on a fishing rod."
+            },
+            {
+              "type": "table",
+              "caption": "Rings around a reel seat",
+              "columns": [
+                "Ring",
+                "Where it sits",
+                "Sized to"
+              ],
+              "rows": [
+                [
+                  "Seat-front ring",
+                  "Between the front of the seat and a fixed foregrip",
+                  "The seat size"
+                ],
+                [
+                  "Nut ring",
+                  "Behind or around a seat’s locking nut",
+                  "The specific seat model"
+                ],
+                [
+                  "Colour or trim ring",
+                  "A thin decorative ring at a seat end",
+                  "The specific seat model"
+                ]
+              ],
+              "layout": "stack"
             }
           ]
         },
         {
-          "heading": "Measure the two pieces that meet it",
+          "heading": "How Fuji sizes them",
           "blocks": [
             {
               "type": "p",
-              "text": "Identify what passes through the ring and what seats against its edge or recess. Compare those dimensions with the part drawing. If two rings share a nominal size, check both their bore and outside profile before treating them as interchangeable."
+              "text": "Fuji’s seat-front rings are sized to match its pipe seats. The figures below are from its metal parts sheet; each ring is 5 mm wide."
+            },
+            {
+              "type": "table",
+              "caption": "Fuji seat-front rings, in millimetres",
+              "columns": [
+                "Seat size",
+                "Bore",
+                "Outside, smaller end",
+                "Outside, larger end"
+              ],
+              "rows": [
+                [
+                  "16",
+                  "15.5",
+                  "17.0",
+                  "19.0"
+                ],
+                [
+                  "17",
+                  "17.0",
+                  "18.5",
+                  "20.0"
+                ],
+                [
+                  "18",
+                  "18.0",
+                  "19.5",
+                  "21.0"
+                ],
+                [
+                  "20",
+                  "20.0",
+                  "21.5",
+                  "23.0"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
+              "type": "p",
+              "text": "Fuji also lists thin colour rings for each DPS seat size, with a 1.2 mm width, and nut rings for named seat models. Because these rings are model-specific, order them with the seat."
             }
           ]
         },
         {
-          "heading": "Put it on the assembly sketch",
+          "heading": "Checking the fit",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Slide the ring over the seat body in the dry fit and check it seats against the shoulder without rocking.",
+                "Compare the ring’s outside with the grip end it meets, so there is no step.",
+                "Include the ring’s width when you measure the handle, because it moves the grip along the blank."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Seat sizes are explained in choosing the correct reel seat size, arbors in what reel-seat arbors do, and the order of fitting in planning a split-grip rod handle."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
           "blocks": [
             {
               "type": "p",
-              "text": "Label each ring by station and part number, for example seat front or tip-side end of the foregrip. Check the widths with the grips and seat together. A different trim width can shift the shoulder used to measure the handle."
+              "text": "Fuji: metal parts, winding checks and seat rings (Japanese, PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Fuji: DPS spinning pipe seat specifications (Japanese, PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -6283,49 +6422,99 @@
       "id": "why-does-my-reel-loosen-in-the-seat",
       "category": "troubleshooting",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Why a reel loosens in its seat",
-      "summary": "Check whether the reel foot moves inside the hoods, a nut backs off, or the entire seat body moves relative to the handle.",
+      "seoTitle": "Reel Loose in Reel Seat: Causes and Fixes | K-Labs Studio",
+      "summary": "Find which part moves: the reel foot in the hoods, the locking nut, or the whole seat on the blank. Each has a different cause and fix.",
+      "metaDescription": "Why a reel loosens in its seat: diagnosing the reel foot, the hood and locking nut, or the seat body, with the fix for each and when it is a repair job.",
       "aliases": [
         "Why does my reel loosen in the seat?",
-        "my reel loosen in the seat"
+        "reel loose in reel seat",
+        "reel seat keeps loosening",
+        "reel foot moving",
+        "reel seat lock nut"
       ],
       "tags": [
+        "reel-seats",
         "troubleshooting",
-        "performance"
+        "repairs"
       ],
-      "source": "Fuji Kogyo, DPS and SBDPS spinning reel seats (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_DPS.pdf)",
+      "source": "Fuji: DPS spinning pipe seat specifications (Japanese, PDF) (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_DPS.pdf). Checked 27 Dec 2026.",
       "related": [
+        "how-do-i-prevent-a-reel-seat-from-rotating",
         "how-do-i-choose-the-correct-reel-seat-size",
-        "what-are-reel-seat-arbors-and-why-are-they-used",
-        "why-does-my-rod-cast-poorly-despite-premium-components",
-        "what-causes-line-slap-during-a-cast"
+        "can-i-reuse-a-reel-seat-after-removal",
+        "should-i-use-an-exposed-blank-reel-seat"
       ],
       "sections": [
         {
-          "heading": "Locate the movement without the line pulling",
+          "heading": "Find what is moving",
           "blocks": [
             {
               "type": "p",
-              "text": "With the rod at rest, watch the foot and both hoods while checking where the movement appears. Look separately at the nut and the barrel relative to the grip. A moving reel foot and a moving seat body identify different fit questions for the workshop."
+              "text": "With the reel locked in, hold the rod still and try to move the reel by hand. Watch three places: the reel foot inside the hoods, the locking nut on its thread, and the seat body against the grip or blank."
+            },
+            {
+              "type": "table",
+              "caption": "Three places a reel can loosen",
+              "columns": [
+                "What moves",
+                "Usual cause",
+                "Fix"
+              ],
+              "rows": [
+                [
+                  "Reel foot moves inside the hoods",
+                  "Foot too thin, short or a different shape from what the seat was chosen for",
+                  "Try the reel in another seat model before blaming the seat; a thin shim is a temporary fix only"
+                ],
+                [
+                  "Locking nut backs off",
+                  "No lock nut, a worn thread, or salt and grit in the thread",
+                  "Clean and inspect the thread; a seat with a lock nut, such as Fuji’s DPS, resists backing off"
+                ],
+                [
+                  "Whole seat turns or slides",
+                  "The bond between seat, arbor and blank has failed",
+                  "A repair: see preventing a reel seat from rotating"
+                ]
+              ],
+              "layout": "stack"
             }
           ]
         },
         {
-          "heading": "Check the design and the reel together",
+          "heading": "Locking nuts",
           "blocks": [
             {
               "type": "p",
-              "text": "Compare the actual reel foot with the installed seat and note which end is loose. Fuji’s DPS drawings distinguish the screw hood and the separate locknut on some models. Identify the hardware on your seat before expecting it to work like another model."
+              "text": "Fuji’s DPS seats have a separate lock nut behind the main hood nut; tightening it against the hood nut stops the hood working loose. If your seat has one, check it is tightened after the reel is locked. Fuji notes that some reel foot shapes will not fit some seats, so a reel that never locks firmly may simply be the wrong pairing."
+            },
+            {
+              "type": "caution",
+              "text": "Do not glue a reel or hood in place. If the nut will not hold, clean and inspect the thread and the hood; a cracked hood or stripped thread means a replacement seat."
             }
           ]
         },
         {
-          "heading": "Hand the observation to the builder",
+          "heading": "When it is the seat itself",
           "blocks": [
             {
               "type": "p",
-              "text": "For example, report whether the rear hood lost its position, or whether both hoods stayed with the reel while the seat body moved. Add the reel model and a photo of the assembled fit. That helps the builder assess the relevant interface rather than treating every movement as a loose nut."
+              "text": "If the whole seat turns, the bond has failed and the handle needs repair; causes and prevention are covered in preventing a reel seat from rotating, and reusing hardware in whether an old reel seat can be reused. Seat size and reel fit are in choosing the correct reel seat size."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Fuji: DPS spinning pipe seat specifications (Japanese, PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -7864,52 +8053,117 @@
       "id": "how-do-i-check-rod-balance-before-bonding-grips",
       "category": "components",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Checking rod balance during a handle dry fit",
-      "summary": "Compare handle positions with the intended reel fitted and the grip and butt pieces in place before committing to the layout.",
+      "seoTitle": "How to Check Rod Balance Before Gluing Grips | K-Labs Studio",
+      "summary": "With guides and tip-top taped on and the reel fitted, find where the outfit balances. Then move the seat or add butt weight before anything is glued.",
+      "metaDescription": "How to check rod balance before gluing the handle: what to fit, finding the balance point, and a worked example of how far a butt weight or seat shift moves it.",
       "aliases": [
         "How do I check rod balance before bonding grips?",
-        "check rod balance before bonding grips",
-        "check fishing rod balance before bonding grips",
-        "How to check rod balance before bonding grips"
+        "rod balance point",
+        "balance a fishing rod",
+        "butt weight rod balance",
+        "rod balance before gluing"
       ],
       "tags": [
-        "reel",
-        "seats",
-        "grip",
-        "layout"
+        "handles",
+        "balance",
+        "assembly"
       ],
-      "source": "Flex Coat, Cork Ring Clamp and handle assembly instructions (https://flexcoat.com/wp-content/uploads/CorkRingClamp2023.pdf) | OpenStax, University Physics §10.6 Torque (https://openstax.org/books/university-physics-volume-1/pages/10-6-torque) | Fuji Kogyo, BRC and BRC-GC butt caps (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2022/10/2022_BRC_BRC-GC.pdf)",
+      "source": "Fuji: BRC and BRC-GC butt caps (PDF) (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2022/10/2022_BRC_BRC-GC.pdf) | Flex Coat: cork ring clamp instructions (PDF) (https://flexcoat.com/wp-content/uploads/CorkRingClamp2023.pdf). Checked 27 Dec 2026. Worked example: K-Labs illustration.",
       "related": [
+        "why-does-my-rod-feel-tip-heavy",
         "how-do-i-measure-reel-seat-position",
-        "how-do-i-choose-the-correct-reel-seat-size",
-        "should-i-use-an-exposed-blank-reel-seat"
+        "how-do-i-choose-a-butt-cap",
+        "how-do-i-plan-a-split-grip-layout"
       ],
       "sections": [
         {
-          "heading": "Assemble the parts you are comparing",
+          "heading": "Assemble what will be on the rod",
           "blocks": [
             {
+              "type": "steps",
+              "items": [
+                "Tape on every guide and the tip-top at their planned positions.",
+                "Dry-fit the seat, grips and butt cap at their planned positions.",
+                "Fit the reel the rod will be fished with, spooled with line.",
+                "Rest the rod on a narrow edge, such as a pencil or a finger, and slide it until it balances. Mark that point.",
+                "Measure from the balance point to where the angler’s hand will hold the rod."
+              ]
+            },
+            {
               "type": "p",
-              "text": "Fit the intended reel and temporarily assemble the seat and handle. Compare the positions you would actually fish. An unfinished mock-up gives a preliminary comparison, so record any parts that are still missing."
+              "text": "A rod that balances at or just in front of the hand feels light in use. One that balances well forward feels tip-heavy; see why a rod feels tip-heavy."
             }
           ]
         },
         {
-          "heading": "Compare from the fishing grip",
+          "heading": "Moving the balance point",
           "blocks": [
             {
               "type": "p",
-              "text": "When comparing seat positions, use the same reel and hold the outfit from the same point on the proposed grip. Note whether the tip still wants to fall. Changing your grip point changes the leverage of the rest of the outfit."
+              "text": "The balance point moves when you add weight behind the hand or move the reel. The amount is simple lever arithmetic: the weight needed equals the outfit’s mass times the distance you want to move the balance point, divided by how far behind the balance point the new weight sits."
+            },
+            {
+              "type": "table",
+              "caption": "A worked example, with illustrative figures",
+              "columns": [
+                "Step",
+                "Figures"
+              ],
+              "rows": [
+                [
+                  "Outfit mass, rod and reel",
+                  "400 g"
+                ],
+                [
+                  "Balance point now",
+                  "50 mm in front of the hand"
+                ],
+                [
+                  "Turning effect to cancel",
+                  "400 g × 50 mm = 20,000 g·mm"
+                ],
+                [
+                  "Butt weight position",
+                  "450 mm behind the hand"
+                ],
+                [
+                  "Weight needed",
+                  "20,000 ÷ 450 ≈ 44 g"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
+              "type": "p",
+              "text": "Moving the reel seat back has the same effect without adding weight, but it changes where the hand sits and the reach to the reel. Try both in the dry fit. A heavier butt cap is one way to add the weight."
             }
           ]
         },
         {
-          "heading": "Keep the preferred setting",
+          "heading": "Record it",
           "blocks": [
             {
               "type": "p",
-              "text": "Record the butt-to-seat dimension, the hand position and the fitted parts. If the reel or butt hardware changes later, repeat the comparison with the new part before using the old measurements as the final layout."
+              "text": "Write down the balance point, the reel used and any added weight, so the result can be repeated after gluing. Measuring the seat position is covered in how to measure reel seat position, and butt caps in choosing a butt cap."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Fuji: BRC and BRC-GC butt caps (PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Flex Coat: cork ring clamp instructions (PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026. The worked example uses illustrative figures."
             }
           ]
         }
@@ -10222,52 +10476,152 @@
       "id": "how-do-i-choose-the-correct-reel-seat-size",
       "category": "components",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Choosing the correct reel seat size",
-      "summary": "Check how the seat fits the blank, how its hoods capture the reel foot, and how the outside profile joins the grips.",
+      "seoTitle": "Reel Seat Sizes Explained: How to Choose | K-Labs Studio",
+      "summary": "A seat’s size is close to its bore in millimetres. Choose one that fits the reel foot and the hand, then make up the gap to the blank with an arbor.",
+      "metaDescription": "How to choose a reel seat size: Fuji DPS sizes and bores, matching the reel foot, the hand and the blank, and when an arbor or a smaller seat is the answer.",
       "aliases": [
-        "How do I choose the correct reel-seat size?",
-        "choose the correct reel-seat size",
-        "How to choose the correct reel-seat size"
+        "How do I choose the correct reel seat size?",
+        "reel seat size chart",
+        "reel seat sizes",
+        "what size reel seat do I need",
+        "Fuji DPS sizes"
       ],
       "tags": [
-        "reel",
-        "seats",
-        "grip",
-        "layout"
+        "reel-seats",
+        "components",
+        "handles"
       ],
-      "source": "Fuji Kogyo, DPS/SBDPS pipe seat specification (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_DPS.pdf) | Flex Coat, Custom Fitting Reel Seat Arbors (https://flexcoat.com/blogs/rod-building-resources/custom-fitting-reel-seat-arbors) | Fuji Kogyo, 2025 catalogue corrections, ECS seat (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2025/01/a6286edbc9a2a0f5c32512d08b6ea843.pdf) | Fuji Kogyo, SKSS/SKTS skeleton reel seats (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_SKSS_SKTS.pdf) | Fuji Kogyo, Grip Design (https://www.fujitackle.com/plus/from-rod-building-studio/grip-design/)",
+      "source": "Fuji: DPS spinning pipe seat specifications (Japanese, PDF) (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_DPS.pdf) | Fuji: SKSS and SKTS skeleton reel seats (Japanese, PDF) (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_SKSS_SKTS.pdf). Checked 27 Dec 2026.",
       "related": [
-        "how-do-i-measure-reel-seat-position",
-        "should-i-use-an-exposed-blank-reel-seat",
         "what-are-reel-seat-arbors-and-why-are-they-used",
-        "how-should-i-measure-guide-positions"
+        "why-does-my-reel-loosen-in-the-seat",
+        "should-i-use-an-exposed-blank-reel-seat",
+        "how-do-i-measure-a-blank-s-diameter-accurately"
       ],
       "sections": [
         {
-          "heading": "Measure the blank at the seat",
+          "heading": "What the size number means",
           "blocks": [
             {
               "type": "p",
-              "text": "Measure at the planned seat position. Compare the bare blank or the proposed arbor with the seat’s specified bore, depending on its design. The Fuji DPS table has separate columns for catalogue size and inside diameter."
+              "text": "Fuji names its pipe seats by size, and the size is close to the seat’s bore in millimetres. The figures below are from its DPS spinning seat sheet."
+            },
+            {
+              "type": "table",
+              "caption": "Fuji DPS spinning seats, in millimetres",
+              "columns": [
+                "Size",
+                "Bore",
+                "Body outside",
+                "Overall length"
+              ],
+              "rows": [
+                [
+                  "16",
+                  "15.5",
+                  "18.3",
+                  "105.0"
+                ],
+                [
+                  "17",
+                  "17.0",
+                  "20.0",
+                  "119.0"
+                ],
+                [
+                  "18",
+                  "18.0",
+                  "21.0",
+                  "124.0"
+                ],
+                [
+                  "20",
+                  "20.0",
+                  "23.0",
+                  "129.0"
+                ],
+                [
+                  "22",
+                  "22.0",
+                  "25.0",
+                  "129.0"
+                ],
+                [
+                  "24",
+                  "24.0",
+                  "27.0",
+                  "137.0"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
+              "type": "p",
+              "text": "Fuji does not tie each size to a reel size. Larger seats suit larger reels and hands, but the reel foot and the grip feel decide, not a chart."
             }
           ]
         },
         {
-          "heading": "Fit the actual reel",
+          "heading": "Three fits to check",
           "blocks": [
             {
+              "type": "table",
+              "caption": "Choosing a seat size",
+              "columns": [
+                "Fit",
+                "Check",
+                "If it is wrong"
+              ],
+              "rows": [
+                [
+                  "Reel foot",
+                  "Lock the actual reel in the seat; the foot should sit fully under both hoods with adjustment left",
+                  "Try the next size or another model; Fuji warns some reel feet will not fit some seats"
+                ],
+                [
+                  "Hand",
+                  "Hold the dry-fitted seat and grips in the fishing grip",
+                  "A smaller or larger body changes the feel more than any other choice"
+                ],
+                [
+                  "Blank",
+                  "Compare the bore with the blank at the seat position",
+                  "Make up the gap with an arbor; the bore must not be smaller than the blank"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
               "type": "p",
-              "text": "Seat the reel foot under both hoods and close the locking mechanism during the dry fit. Check which parts of the reel foot sit inside the hoods and whether there is usable adjustment left. Repeat with any alternate reel the customer expects to fish."
+              "text": "A seat bore larger than the blank is normal: an arbor fills the space, as explained in what reel-seat arbors do. Measure the blank as described in measuring a blank diameter accurately."
             }
           ]
         },
         {
-          "heading": "Check the outside of the assembly",
+          "heading": "Other seat types",
           "blocks": [
             {
               "type": "p",
-              "text": "Compare the seat shoulders with the adjacent grip profiles. If a larger seat barrel solves a bore problem, fit the grips again and check the shape in the hand before ordering the full handle set."
+              "text": "Exposed-blank seats such as Fuji’s SKSS and SKTS are sized the same way, in 16 and 17, but come as separate parts whose spacing is set by the reel foot; see choosing an exposed-blank reel seat. If a reel works loose later, see why a reel loosens in its seat."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Fuji: DPS spinning pipe seat specifications (Japanese, PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Fuji: SKSS and SKTS skeleton reel seats (Japanese, PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -10384,52 +10738,159 @@
       "id": "how-do-i-plan-a-split-grip-layout",
       "category": "components",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Planning a split-grip rod handle",
-      "summary": "Set the seat and hand positions first, then dry fit the rear grip, butt grip and checks to see where the exposed gap falls.",
+      "seoTitle": "Split Grip Rod Handle Layout: How to Plan It | K-Labs Studio",
+      "summary": "A split grip replaces a full rear grip with a short butt grip and an exposed section. Fix the seat and hand positions, then add up the lengths to find the gap.",
+      "metaDescription": "How to plan a split-grip handle: why builders choose one, a dimensioned length sum for the exposed gap, typical rear-grip lengths as starting points, and dry fitting.",
       "aliases": [
-        "How do I plan a split-grip layout?",
-        "plan a split-grip layout",
-        "How to plan a split-grip layout"
+        "How do I plan a split grip layout?",
+        "split grip rod handle",
+        "split grip dimensions",
+        "split grip vs full grip",
+        "split grip length"
       ],
       "tags": [
-        "reel",
-        "seats",
-        "grip",
+        "handles",
+        "grips",
         "layout"
       ],
-      "source": "Fuji Kogyo, Grip Design (https://www.fujitackle.com/plus/from-rod-building-studio/grip-design/) | Flex Coat, Cork Ring Clamp and handle assembly instructions (https://flexcoat.com/wp-content/uploads/CorkRingClamp2023.pdf) | Fuji Kogyo, Rodbuilding materials: metal parts (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_metalparts.pdf)",
+      "source": "American Tackle: TiForged double-foot spinning kit spacing, with rear-grip lengths (PDF) (https://www.americantackle.us/_files/ugd/8bdd64_871a674de70a463c885ee58f01551c87.pdf) | Fuji: metal parts, winding checks and seat rings (Japanese, PDF) (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_metalparts.pdf) | Flex Coat: cork ring clamp instructions (PDF) (https://flexcoat.com/wp-content/uploads/CorkRingClamp2023.pdf). Checked 27 Dec 2026.",
       "related": [
-        "how-do-i-choose-the-correct-reel-seat-size",
+        "what-is-a-winding-check",
         "how-do-i-measure-reel-seat-position",
-        "should-i-use-an-exposed-blank-reel-seat",
-        "how-should-i-measure-guide-positions"
+        "how-do-i-check-rod-balance-before-bonding-grips",
+        "should-i-use-an-exposed-blank-reel-seat"
       ],
       "sections": [
         {
-          "heading": "Start at the hand positions",
+          "heading": "Why a split grip",
           "blocks": [
             {
               "type": "p",
-              "text": "Fit the intended reel and mock up the rear grip and butt grip at the positions the angler will use. Try the handle in the angler’s normal hold. A comfortable reference rod gives you a butt-to-seat dimension to transfer as a starting point."
+              "text": "A split grip has a rear grip behind the seat, a bare section of blank, and a short butt grip at the end. Builders choose it to save weight, for its look, and because the forearm only needs support at the butt. The total handle length is unchanged; only the material along it is."
             }
           ]
         },
         {
-          "heading": "Lay out the exposed gap",
+          "heading": "Typical starting lengths",
           "blocks": [
             {
               "type": "p",
-              "text": "With the seat and grip pieces in place, measure the remaining exposed section between the two grip faces. If the gap is wrong for the intended handle, identify which part can move and check the handle feel again before fixing the layout."
+              "text": "American Tackle’s spacing charts assume a rear grip length, measured from the butt to the rear edge of the reel seat, for each rod length. They are useful starting points, not rules."
+            },
+            {
+              "type": "table",
+              "caption": "Rear-grip lengths assumed in American Tackle’s spinning charts",
+              "columns": [
+                "Rod length",
+                "Rear grip (butt to seat)"
+              ],
+              "rows": [
+                [
+                  "6 ft 6 in",
+                  "8 in (203 mm)"
+                ],
+                [
+                  "7 ft 0 in",
+                  "10 in (254 mm)"
+                ],
+                [
+                  "7 ft 6 in",
+                  "11 in (279 mm)"
+                ],
+                [
+                  "8 ft 0 in",
+                  "12 in (305 mm)"
+                ],
+                [
+                  "9 ft 0 in",
+                  "14 in (356 mm)"
+                ]
+              ],
+              "layout": "stack"
             }
           ]
         },
         {
-          "heading": "Stage the checks in assembly order",
+          "heading": "Adding up the gap",
           "blocks": [
             {
               "type": "p",
-              "text": "Put each winding check against the face it will meet and label its station. Two checks on opposite ends of the gap can sit over different blank diameters. Include them in the dry assembly so the chosen parts and their order are recorded together."
+              "text": "Lay the parts out from the butt and add their lengths. Whatever is left between the rear grip and the butt grip is the exposed gap."
+            },
+            {
+              "type": "table",
+              "caption": "A worked length sum for a 254 mm butt-to-seat dimension, illustrative",
+              "columns": [
+                "Part",
+                "Length (mm)"
+              ],
+              "rows": [
+                [
+                  "Butt cap",
+                  "15"
+                ],
+                [
+                  "Butt grip",
+                  "60"
+                ],
+                [
+                  "Exposed gap",
+                  "84"
+                ],
+                [
+                  "Winding checks either side of the gap, 5 mm each",
+                  "10"
+                ],
+                [
+                  "Rear grip, behind the seat",
+                  "85"
+                ],
+                [
+                  "Total, butt to rear of seat",
+                  "254"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
+              "type": "list",
+              "items": [
+                "If the gap is too short to look deliberate, shorten one of the grips.",
+                "If the butt grip does not reach the forearm comfortably, the butt-to-seat dimension is too short, not the gap too long.",
+                "The checks at each end of the gap sit at different points on the taper and need different sizes."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Dry fit in order",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Mock up the whole handle with the reel fitted, check the hand positions, then record every part and its order. The checks are sized as in what a winding check does on a fishing rod; balance is checked as in checking rod balance during a handle dry fit, and the seat position measured as in how to measure reel seat position."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "American Tackle: TiForged double-foot spinning kit spacing, with rear-grip lengths (PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Fuji: metal parts, winding checks and seat rings (Japanese, PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Flex Coat: cork ring clamp instructions (PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026. The length sum uses illustrative figures."
             }
           ]
         }
@@ -10554,52 +11015,108 @@
       "id": "how-should-i-measure-a-tapered-grip",
       "category": "components",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Measuring a tapered fishing rod grip",
-      "summary": "Record the length, outside profile and bore of a tapered grip separately, with each diameter tied to its measurement station.",
+      "seoTitle": "How to Measure a Tapered Rod Grip | K-Labs Studio",
+      "summary": "Measure the length, then the outside diameter at both ends and at any swell, each from a named end. A simple cone needs two diameters; a swell needs sections.",
+      "metaDescription": "How to measure a tapered rod grip: which points to measure, keeping bore and outside separate, calliper technique, and how the figures go into the grip wrap calculator.",
       "aliases": [
         "How should I measure a tapered grip?",
-        "measure a tapered grip",
-        "How to measure a tapered grip"
+        "measure tapered grip",
+        "grip diameter measurement",
+        "measure rod handle",
+        "tapered grip dimensions"
       ],
       "tags": [
-        "reel",
-        "seats",
-        "grip",
-        "layout"
+        "handles",
+        "grips",
+        "measuring"
       ],
-      "source": "Mitutoyo, Check Points for Measuring Instruments (https://www.mitutoyo.com/Images/E12024_Check_Points_for_Measuring_Instruments.pdf)",
+      "source": "Mitutoyo: check points for measuring instruments (PDF) (https://www.mitutoyo.com/Images/E12024_Check_Points_for_Measuring_Instruments.pdf). Checked 27 Dec 2026. K-Labs Studio grip wrap calculator.",
       "related": [
-        "how-do-i-choose-the-correct-reel-seat-size",
-        "how-do-i-measure-reel-seat-position",
-        "should-i-use-an-exposed-blank-reel-seat",
+        "how-do-i-use-a-grip-wrap-calculator",
+        "how-do-i-measure-a-blank-s-diameter-accurately",
+        "how-do-i-convert-circumference-to-diameter",
         "how-should-i-record-measurements-in-millimetres-and-inches"
       ],
       "sections": [
         {
-          "heading": "Label both ends",
+          "heading": "Where to measure",
           "blocks": [
             {
+              "type": "table",
+              "caption": "Measurement points on a tapered grip",
+              "columns": [
+                "Point",
+                "Measure",
+                "Why"
+              ],
+              "rows": [
+                [
+                  "Length",
+                  "End face to end face, along the axis",
+                  "Sets the wrap length and handle layout"
+                ],
+                [
+                  "Butt end",
+                  "Outside diameter, 2–3 mm in from the face",
+                  "Avoids a chamfer or worn edge"
+                ],
+                [
+                  "Tip end",
+                  "Outside diameter, 2–3 mm in from the face",
+                  "As above"
+                ],
+                [
+                  "Swell or shoulder",
+                  "Outside diameter, and its distance from the butt end",
+                  "A swell is not on the straight line between the ends"
+                ],
+                [
+                  "Bore",
+                  "Inside diameter at each end, separately",
+                  "Fit on the blank, not shape"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
               "type": "p",
-              "text": "Identify the butt-facing and tip-facing ends. Measure the grip along its axis and record the outside size at each end. Where a shoulder or swell matters to the hand fit, mark that station from a named end and record its outside size there too."
+              "text": "Measure each diameter twice at right angles and average them, because cork and EVA are rarely perfectly round. Mitutoyo’s guidance on callipers applies: jaws square to the work, light and even pressure, and the reading taken without rocking the jaws. EVA compresses easily, so use the lightest pressure that gives a steady reading."
             }
           ]
         },
         {
-          "heading": "Keep bore and outside profile separate",
+          "heading": "Into the grip wrap calculator",
           "blocks": [
             {
               "type": "p",
-              "text": "Use the caliper orientation and measuring faces intended for each dimension you are checking. The bore data describes fit on the blank. The outside sizes describe the shape and the join against the hardware. Record which reading is which when comparing cork and EVA versions of a similar grip."
+              "text": "The K-Labs grip wrap calculator treats a tapered grip as a straight cone: a start diameter, an end diameter and a grip length. For a simple taper, enter the two end diameters and the length. For a grip with a swell, the cone does not fit; split it into two sections, butt end to swell and swell to tip end, and calculate each."
+            },
+            {
+              "type": "list",
+              "items": [
+                "Start diameter: the end where the wrap begins.",
+                "End diameter: the other end.",
+                "Grip length: the length to be wrapped."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Using the calculator is explained in how to use a grip wrap calculator, converting a tape measurement in converting circumference to diameter, and units in recording measurements in millimetres and inches."
             }
           ]
         },
         {
-          "heading": "Check the join in a dry fit",
+          "heading": "Sources and further reading",
           "blocks": [
             {
               "type": "p",
-              "text": "At the seat end, place the grip against the seat and compare the two shoulders. If a measurement seems off, return to the original station with the jaws square and steady. A reading farther along the taper describes a different part of the grip."
+              "text": "Mitutoyo: check points for measuring instruments (PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -10609,51 +11126,113 @@
       "id": "should-i-use-an-exposed-blank-reel-seat",
       "category": "components",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Choosing an exposed-blank reel seat",
-      "summary": "Compare an exposed-blank seat with a conventional barrel by dry fitting the actual reel and checking hand contact and blank fit.",
+      "seoTitle": "Exposed Blank (Skeleton) Reel Seats: Pros and Cons | K-Labs Studio",
+      "summary": "Exposed-blank seats let fingers touch the blank and save weight, but the separate parts must be spaced to the reel foot. They suit light spinning and lure rods.",
+      "metaDescription": "Exposed-blank and skeleton reel seats compared with full seats: feel, weight and fit, Fuji SKSS and SKTS details, and the spacing the reel foot sets before bonding.",
       "aliases": [
         "Should I use an exposed-blank reel seat?",
-        "use an exposed-blank reel seat"
+        "skeleton reel seat",
+        "exposed blank reel seat",
+        "split reel seat",
+        "Fuji SKSS"
       ],
       "tags": [
-        "reel",
-        "seats",
-        "grip",
-        "layout"
+        "reel-seats",
+        "handles",
+        "spinning"
       ],
-      "source": "Fuji Kogyo, 2025 catalogue corrections, ECS seat (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2025/01/a6286edbc9a2a0f5c32512d08b6ea843.pdf) | Fuji Kogyo, Grip Design (https://www.fujitackle.com/plus/from-rod-building-studio/grip-design/) | Flex Coat, Cork Ring Clamp and handle assembly instructions (https://flexcoat.com/wp-content/uploads/CorkRingClamp2023.pdf) | Fuji Kogyo, DPS/SBDPS pipe seat specification (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_DPS.pdf) | Flex Coat, Custom Fitting Reel Seat Arbors (https://flexcoat.com/blogs/rod-building-resources/custom-fitting-reel-seat-arbors)",
+      "source": "Fuji: SKSS and SKTS skeleton reel seats (Japanese, PDF) (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_SKSS_SKTS.pdf) | Fuji: DPS spinning pipe seat specifications (Japanese, PDF) (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_DPS.pdf). Checked 27 Dec 2026.",
       "related": [
         "how-do-i-choose-the-correct-reel-seat-size",
-        "how-do-i-measure-reel-seat-position",
+        "how-do-i-plan-a-split-grip-layout",
         "what-are-reel-seat-arbors-and-why-are-they-used",
-        "how-should-i-measure-guide-positions"
+        "why-does-my-reel-loosen-in-the-seat"
       ],
       "sections": [
         {
-          "heading": "Try both hand positions",
+          "heading": "What is different",
           "blocks": [
             {
               "type": "p",
-              "text": "An exposed seat has an opening that leaves part of the blank accessible. Put the intended reel in each candidate seat. Check where the angler’s fingers land and whether they actually reach the window in their normal grip."
+              "text": "A full pipe seat is one body, with the blank hidden inside it. An exposed-blank seat leaves the blank bare where the fingers hold it, either through a window or, as with Fuji’s SKSS and SKTS skeleton seats, as separate front and rear parts bonded to the blank with a gap between."
+            },
+            {
+              "type": "table",
+              "caption": "Exposed-blank and full seats compared",
+              "columns": [
+                "",
+                "Exposed-blank seat",
+                "Full pipe seat"
+              ],
+              "rows": [
+                [
+                  "Feel",
+                  "Fingers touch the blank; Fuji describes its skeleton seats as designed for grip feel",
+                  "Fingers on the seat body"
+                ],
+                [
+                  "Weight",
+                  "Light; Fuji lists 6.6 g and 7.5 g for the two SKSS sizes",
+                  "Heavier, one piece"
+                ],
+                [
+                  "Fit",
+                  "The gap between the parts is set by the reel foot and must be right before bonding",
+                  "Set by the seat"
+                ],
+                [
+                  "Suits",
+                  "Fuji lists the SKSS for small and medium spinning reels on lure and light boat rods",
+                  "Any reel class, including heavy outfits"
+                ]
+              ],
+              "layout": "stack"
             }
           ]
         },
         {
-          "heading": "Measure the fit at the chosen station",
+          "heading": "Spacing the parts",
           "blocks": [
             {
               "type": "p",
-              "text": "Check how the chosen seat is sized and compare the blank at the planned position. A fitted model and an arbor-supported barrel use different fit arrangements. An exposed window is a design choice, while the manufacturer’s fit dimensions are a separate requirement."
+              "text": "Fuji gives a guide dimension of 34 mm between the skeleton seat’s trigger hood body and its screw body, and supplies a ruler on the package for it. It warns that the right dimension varies with the reel foot, so the actual reel must be fitted and checked before bonding. Fuji’s package also includes a cut-out reel-foot card that helps line up the guides afterwards."
+            },
+            {
+              "type": "steps",
+              "items": [
+                "Dry-fit both parts on the blank with the reel locked in.",
+                "Adjust the gap until the reel foot is held firmly, and mark both parts.",
+                "Check the hand position and the grips either side in the same dry fit.",
+                "Bond one part, check the spacing again with the reel, then bond the other."
+              ]
             }
           ]
         },
         {
-          "heading": "Include the adjoining grips",
+          "heading": "Choosing",
           "blocks": [
             {
               "type": "p",
-              "text": "Mock up the rear grip and any foregrip with the seat. If the rear grip or hood shape moves the hand away from the window, try the conventional seat in the same handle position before ordering."
+              "text": "Choose an exposed seat for a light rod where blank contact and low weight matter and the reel is known. Choose a full seat for heavy reels, for rods where the reel may change, or where the handle will take knocks. Sizing is covered in choosing the correct reel seat size, the grips around it in planning a split-grip rod handle, and reel movement in why a reel loosens in its seat."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Fuji: SKSS and SKTS skeleton reel seats (Japanese, PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Fuji: DPS spinning pipe seat specifications (Japanese, PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -10663,50 +11242,103 @@
       "id": "what-are-reel-seat-arbors-and-why-are-they-used",
       "category": "components",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "What reel-seat arbors do in a rod handle",
-      "summary": "A reel-seat arbor fits between the seat barrel and blank. Compare both mating dimensions before choosing the arbor system.",
+      "seoTitle": "Reel Seat Arbors: Types and When to Use Them | K-Labs Studio",
+      "summary": "An arbor fills the space between a seat’s bore and the blank, keeping the seat centred with a defined glue gap. Tape and drilled arbors are common.",
+      "metaDescription": "What reel seat arbors are, the main types (tape bands, preformed and drilled arbors), when each suits, how they are fitted and sealed, and links to the method.",
       "aliases": [
-        "What are reel-seat arbors and why are they used?"
+        "What are reel seat arbors and why are they used?",
+        "reel seat arbor",
+        "masking tape arbor",
+        "how to fit a reel seat arbor",
+        "reel seat bushing"
       ],
       "tags": [
-        "reel",
-        "seats",
-        "grip",
-        "layout"
+        "reel-seats",
+        "handles",
+        "assembly"
       ],
-      "source": "Flex Coat, Custom Fitting Reel Seat Arbors (https://flexcoat.com/blogs/rod-building-resources/custom-fitting-reel-seat-arbors) | Fuji Kogyo, DPS/SBDPS pipe seat specification (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_DPS.pdf) | Fuji Kogyo, 2025 catalogue corrections, ECS seat (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2025/01/a6286edbc9a2a0f5c32512d08b6ea843.pdf) | Flex Coat, Cork Ring Clamp and handle assembly instructions (https://flexcoat.com/wp-content/uploads/CorkRingClamp2023.pdf)",
+      "source": "Flex Coat: custom fitting reel seat arbors (https://flexcoat.com/blogs/rod-building-resources/custom-fitting-reel-seat-arbors) | Fuji: DPS spinning pipe seat specifications (Japanese, PDF) (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_DPS.pdf). Checked 27 Dec 2026. K-Labs complete guide, ch. 5.",
       "related": [
         "how-do-i-choose-the-correct-reel-seat-size",
-        "how-do-i-measure-reel-seat-position",
-        "should-i-use-an-exposed-blank-reel-seat",
-        "how-should-i-measure-guide-positions"
+        "how-do-i-prevent-a-reel-seat-from-rotating",
+        "how-do-i-prepare-a-blank-before-bonding-a-grip",
+        "keeping-glue-where-it-belongs-on-a-rod-handle"
       ],
       "sections": [
         {
-          "heading": "Picture both fits",
+          "heading": "Why an arbor",
           "blocks": [
             {
               "type": "p",
-              "text": "A barrel can be larger inside than the blank at the reel seat. The arbor occupies that space and locates the barrel on the blank. Check its outer fit in the seat and its inner fit at the planned blank position. A correct seat bore dimension addresses only one of those fits."
+              "text": "A reel seat’s bore is usually larger than the blank at the seat. The arbor fills that space so the seat sits centred, straight and supported along its length, with a controlled gap for the structural epoxy that actually holds it. A seat glued over a large, unsupported gap can sit off-centre and leave voids."
             }
           ]
         },
         {
-          "heading": "Check the seat design first",
+          "heading": "Types and when each suits",
           "blocks": [
             {
-              "type": "p",
-              "text": "Check the exact seat before choosing a support. A blank-touch model uses its specified blank fit. An arbor-supported barrel has a separate part between it and the blank. Flex Coat’s fitting notes distinguish the seat fit and the bore matched to the taper."
+              "type": "table",
+              "caption": "Reel seat arbor types",
+              "columns": [
+                "Type",
+                "Suits",
+                "Watch for"
+              ],
+              "rows": [
+                [
+                  "Masking tape bands",
+                  "Small gaps and one-off builds; easy to adjust a layer at a time",
+                  "Tape is not waterproof; both seat ends must be sealed with epoxy"
+                ],
+                [
+                  "Preformed arbor drilled to the blank",
+                  "Larger gaps; Flex Coat drills its arbors with a pilot bit to just under the blank size, then reams to the taper",
+                  "The bore must follow the taper, not a straight cylinder"
+                ],
+                [
+                  "Arbor made for the seat model",
+                  "Seats sold with or for a specific arbor",
+                  "Follow the seat maker’s fit"
+                ]
+              ],
+              "layout": "stack"
             }
           ]
         },
         {
-          "heading": "Mark each support position",
+          "heading": "Fitting and sealing",
           "blocks": [
             {
               "type": "p",
-              "text": "During dry fitting, label the seat position and check every intended support on the taper. When a seat is moved along the blank, revisit the fit at each support before keeping the same arbor dimensions."
+              "text": "Whatever the type, the seat must slide on without rocking, the epoxy must reach the blank and the seat bore between the supports, and both ends of the seat must be sealed all round so water cannot creep in. The complete guide’s reel seat chapter gives the full method, with tape band widths and spacing."
+            },
+            {
+              "type": "caution",
+              "text": "Masking tape absorbs water at exposed edges. Seal both ends of the seat with a continuous ring of epoxy, and check it all round before a grip or check hides it."
+            },
+            {
+              "type": "p",
+              "text": "Choosing the seat is covered in choosing the correct reel seat size, stopping a seat turning in preventing a reel seat from rotating, and glue control in keeping glue where it belongs on a rod handle."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Flex Coat: custom fitting reel seat arbors"
+            },
+            {
+              "type": "p",
+              "text": "Fuji: DPS spinning pipe seat specifications (Japanese, PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -10836,51 +11468,104 @@
       "id": "what-is-a-winding-check",
       "category": "components",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "What a winding check does on a fishing rod",
-      "summary": "A winding check finishes the transition around the blank at a grip or seat. Size each one where its finished face will sit.",
+      "seoTitle": "What Is a Winding Check? Types and Sizing | K-Labs Studio",
+      "summary": "A winding check is the small ring that finishes the front of a grip where it meets the blank. Size it by its bore at the exact point it will sit.",
+      "metaDescription": "What a winding check is, the types (metal, rubber, screw-fitting), how Fuji sizes them by bore in millimetres, and how to measure the blank for one.",
       "aliases": [
         "What is a winding check?",
-        "a winding check"
+        "winding check sizes",
+        "rod winding check",
+        "how to size a winding check",
+        "hook keeper and winding check"
       ],
       "tags": [
-        "reel",
-        "seats",
-        "grip",
-        "layout"
+        "handles",
+        "components",
+        "fittings"
       ],
-      "source": "Fuji Kogyo, Rodbuilding materials: metal parts (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_metalparts.pdf) | Fuji Kogyo, Grip Design (https://www.fujitackle.com/plus/from-rod-building-studio/grip-design/) | Flex Coat, Cork Ring Clamp and handle assembly instructions (https://flexcoat.com/wp-content/uploads/CorkRingClamp2023.pdf)",
+      "source": "Fuji: metal parts, winding checks and seat rings (Japanese, PDF) (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_metalparts.pdf). Checked 27 Dec 2026.",
       "related": [
-        "how-do-i-choose-the-correct-reel-seat-size",
-        "how-do-i-measure-reel-seat-position",
-        "should-i-use-an-exposed-blank-reel-seat",
-        "how-should-i-measure-guide-positions"
+        "what-are-checks-and-trim-rings-used-for",
+        "how-do-i-measure-a-blank-s-diameter-accurately",
+        "how-do-i-plan-a-split-grip-layout",
+        "keeping-glue-where-it-belongs-on-a-rod-handle"
       ],
       "sections": [
         {
-          "heading": "Find the transition",
+          "heading": "What it does",
           "blocks": [
             {
               "type": "p",
-              "text": "A check is a ring that sits at a handle transition, commonly where the foregrip ends on the blank or where a split grip meets the exposed section. Lay it out against the adjoining face so you can see which end and profile need to match."
+              "text": "A winding check is the ring at the front of a foregrip, or at either end of an exposed section of a split grip, where the grip meets the bare blank. It covers the end of the grip, hides the glue line and gives a neat, durable edge against which the next wrap or the blank begins. It is not a structural part: the grip is held by the adhesive under it."
             }
           ]
         },
         {
-          "heading": "Size each station separately",
+          "heading": "Types",
           "blocks": [
             {
+              "type": "table",
+              "caption": "Common winding check types",
+              "columns": [
+                "Type",
+                "Where it is used"
+              ],
+              "rows": [
+                [
+                  "Metal check (aluminium or titanium)",
+                  "Front of cork or EVA grips; Fuji sells them anodised in colours and in titanium"
+                ],
+                [
+                  "Screw-fitting check",
+                  "Fuji makes a separate type for screw-on foregrips, with two bores and a stepped profile"
+                ],
+                [
+                  "Rubber or plastic check",
+                  "Widely sold; flexes over small diameter differences"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
               "type": "p",
-              "text": "Mark the intended contact point and measure the blank there. On a tapered split-grip blank, the forward and rear checks can require different bores. Label the two parts by position before taking the handle apart."
+              "text": "Seat-front rings and trim rings do a similar job against a reel seat; they are covered in where checks and trim rings fit on a rod handle."
             }
           ]
         },
         {
-          "heading": "Dry fit in sequence",
+          "heading": "Sizing",
           "blocks": [
             {
               "type": "p",
-              "text": "Stage the checks with their neighbouring grip parts and run through the order they go on the blank. Look down the assembly for an obvious shoulder or gap before choosing the outside profile of each check."
+              "text": "Fuji sizes its checks for fixed foregrips by bore, from 5 to 15 mm, mostly in half-millimetre steps; a size 8 check, for example, has an 8.0 mm bore. To choose one:"
+            },
+            {
+              "type": "steps",
+              "items": [
+                "Dry-fit the grip and mark where its front face will sit on the blank.",
+                "Measure the blank at that mark, square to the axis; measuring a blank diameter accurately explains how.",
+                "Choose the check whose bore is the nearest size that slides on and stops at the mark. A check that is too large will slide past the grip face; a size too small will not reach it.",
+                "Check the outside diameter against the grip end, so the check covers the face without a step."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Measuring a blank diameter accurately covers the measuring technique. On a split grip, the front and rear checks sit at different points on the taper and usually need different sizes; see planning a split-grip rod handle. Keeping glue off the check and grip is covered in keeping glue where it belongs on a rod handle."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Fuji: metal parts, winding checks and seat rings (Japanese, PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -13563,6 +14248,79 @@
   // Link the named primary guidance where readers need it to apply the article.
   // Inline links: each label is linked where it first appears in a paragraph of that article.
   const ARTICLE_LINKS=Object.freeze({
+    "what-is-a-winding-check":[
+      ["where checks and trim rings fit on a rod handle", "/knowledge/what-are-checks-and-trim-rings-used-for/"],
+      ["Measuring a blank diameter accurately", "/knowledge/how-do-i-measure-a-blank-s-diameter-accurately/"],
+      ["planning a split-grip rod handle", "/knowledge/how-do-i-plan-a-split-grip-layout/"],
+      ["keeping glue where it belongs on a rod handle", "/knowledge/keeping-glue-where-it-belongs-on-a-rod-handle/"],
+      ["Fuji: metal parts, winding checks and seat rings (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_metalparts.pdf"],
+    ],
+    "what-are-checks-and-trim-rings-used-for":[
+      ["what a winding check does on a fishing rod", "/knowledge/what-is-a-winding-check/"],
+      ["choosing the correct reel seat size", "/knowledge/how-do-i-choose-the-correct-reel-seat-size/"],
+      ["what reel-seat arbors do", "/knowledge/what-are-reel-seat-arbors-and-why-are-they-used/"],
+      ["planning a split-grip rod handle", "/knowledge/how-do-i-plan-a-split-grip-layout/"],
+      ["Fuji: metal parts, winding checks and seat rings (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_metalparts.pdf"],
+      ["Fuji: DPS spinning pipe seat specifications (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_DPS.pdf"],
+    ],
+    "how-do-i-choose-the-correct-reel-seat-size":[
+      ["what reel-seat arbors do", "/knowledge/what-are-reel-seat-arbors-and-why-are-they-used/"],
+      ["measuring a blank diameter accurately", "/knowledge/how-do-i-measure-a-blank-s-diameter-accurately/"],
+      ["choosing an exposed-blank reel seat", "/knowledge/should-i-use-an-exposed-blank-reel-seat/"],
+      ["why a reel loosens in its seat", "/knowledge/why-does-my-reel-loosen-in-the-seat/"],
+      ["Fuji: DPS spinning pipe seat specifications (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_DPS.pdf"],
+      ["Fuji: SKSS and SKTS skeleton reel seats (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_SKSS_SKTS.pdf"],
+    ],
+    "what-are-reel-seat-arbors-and-why-are-they-used":[
+      ["reel seat chapter", "/knowledge/complete-rod-building-guide/reel-seat-arbors/"],
+      ["choosing the correct reel seat size", "/knowledge/how-do-i-choose-the-correct-reel-seat-size/"],
+      ["preventing a reel seat from rotating", "/knowledge/how-do-i-prevent-a-reel-seat-from-rotating/"],
+      ["keeping glue where it belongs on a rod handle", "/knowledge/keeping-glue-where-it-belongs-on-a-rod-handle/"],
+      ["Flex Coat: custom fitting reel seat arbors", "https://flexcoat.com/blogs/rod-building-resources/custom-fitting-reel-seat-arbors"],
+      ["Fuji: DPS spinning pipe seat specifications (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_DPS.pdf"],
+    ],
+    "why-does-my-reel-loosen-in-the-seat":[
+      ["preventing a reel seat from rotating", "/knowledge/how-do-i-prevent-a-reel-seat-from-rotating/"],
+      ["whether an old reel seat can be reused", "/knowledge/can-i-reuse-a-reel-seat-after-removal/"],
+      ["choosing the correct reel seat size", "/knowledge/how-do-i-choose-the-correct-reel-seat-size/"],
+      ["Fuji: DPS spinning pipe seat specifications (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_DPS.pdf"],
+    ],
+    "should-i-use-an-exposed-blank-reel-seat":[
+      ["choosing the correct reel seat size", "/knowledge/how-do-i-choose-the-correct-reel-seat-size/"],
+      ["planning a split-grip rod handle", "/knowledge/how-do-i-plan-a-split-grip-layout/"],
+      ["why a reel loosens in its seat", "/knowledge/why-does-my-reel-loosen-in-the-seat/"],
+      ["Fuji: SKSS and SKTS skeleton reel seats (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_SKSS_SKTS.pdf"],
+      ["Fuji: DPS spinning pipe seat specifications (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_DPS.pdf"],
+    ],
+    "how-do-i-check-rod-balance-before-bonding-grips":[
+      ["why a rod feels tip-heavy", "/knowledge/why-does-my-rod-feel-tip-heavy/"],
+      ["how to measure reel seat position", "/knowledge/how-do-i-measure-reel-seat-position/"],
+      ["choosing a butt cap", "/knowledge/how-do-i-choose-a-butt-cap/"],
+      ["Fuji: BRC and BRC-GC butt caps (PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2022/10/2022_BRC_BRC-GC.pdf"],
+      ["Flex Coat: cork ring clamp instructions (PDF)", "https://flexcoat.com/wp-content/uploads/CorkRingClamp2023.pdf"],
+    ],
+    "how-do-i-plan-a-split-grip-layout":[
+      ["what a winding check does on a fishing rod", "/knowledge/what-is-a-winding-check/"],
+      ["checking rod balance during a handle dry fit", "/knowledge/how-do-i-check-rod-balance-before-bonding-grips/"],
+      ["how to measure reel seat position", "/knowledge/how-do-i-measure-reel-seat-position/"],
+      ["American Tackle: TiForged double-foot spinning kit spacing, with rear-grip lengths (PDF)", "https://www.americantackle.us/_files/ugd/8bdd64_871a674de70a463c885ee58f01551c87.pdf"],
+      ["Fuji: metal parts, winding checks and seat rings (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_metalparts.pdf"],
+      ["Flex Coat: cork ring clamp instructions (PDF)", "https://flexcoat.com/wp-content/uploads/CorkRingClamp2023.pdf"],
+    ],
+    "how-should-i-measure-a-tapered-grip":[
+      ["how to use a grip wrap calculator", "/knowledge/how-do-i-use-a-grip-wrap-calculator/"],
+      ["converting circumference to diameter", "/knowledge/how-do-i-convert-circumference-to-diameter/"],
+      ["recording measurements in millimetres and inches", "/knowledge/how-should-i-record-measurements-in-millimetres-and-inches/"],
+      ["Mitutoyo: check points for measuring instruments (PDF)", "https://www.mitutoyo.com/Images/E12024_Check_Points_for_Measuring_Instruments.pdf"],
+    ],
+    "how-do-i-prepare-a-blank-before-bonding-a-grip":[
+      ["handle chapter", "/knowledge/complete-rod-building-guide/handle-assembly/"],
+      ["keeping glue where it belongs on a rod handle", "/knowledge/keeping-glue-where-it-belongs-on-a-rod-handle/"],
+      ["what reel-seat arbors do", "/knowledge/what-are-reel-seat-arbors-and-why-are-they-used/"],
+      ["WEST SYSTEM: epoxy problem solver", "https://www.westsystem.com/instruction/epoxy-problem-solver-faq/"],
+      ["Flex Coat: Rod Builders Epoxy Glue", "https://flexcoat.com/products/rod-builders-epoxy-glue"],
+      ["Flex Coat: cork ring clamp instructions (PDF)", "https://flexcoat.com/wp-content/uploads/CorkRingClamp2023.pdf"],
+    ],
     "how-do-i-decide-whether-a-blank-suits-braid":[
       ["how line diameter affects a guide train", "/knowledge/how-does-line-diameter-affect-a-guide-train/"],
       ["choosing guide ring material", "/knowledge/how-do-i-choose-guide-ring-material/"],
