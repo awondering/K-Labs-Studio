@@ -33,6 +33,17 @@
 .knowledge-table table{width:100%;min-width:34rem;border-collapse:collapse;font-size:14px;line-height:1.5}
 .knowledge-table :is(th,td,caption){text-align:left;vertical-align:top;padding:var(--ds-space-3);border-bottom:1px solid var(--edge)}
 .knowledge-table :is(th,caption){color:var(--ds-text-strong);font-weight:600}
+/* Key tables with several text columns become labelled cards on phones, so no column is hidden off-screen (pattern P4). */
+@media (max-width:40rem){
+.knowledge-table--stack table{min-width:0}
+.knowledge-table--stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.knowledge-table--stack :is(table,tbody,tr,th,td){display:block}
+.knowledge-table--stack caption{display:block;padding-inline:0}
+.knowledge-table--stack tbody tr{border-bottom:1px solid var(--edge);padding-block:var(--ds-space-3)}
+.knowledge-table--stack tbody :is(th,td){border-bottom:0;padding:var(--ds-space-1) 0}
+.knowledge-table--stack tbody th{font-size:15px}
+.knowledge-table--stack td::before{content:attr(data-label);display:block;font-size:12px;font-weight:600;color:var(--titanium);letter-spacing:.02em}
+}
 .knowledge-article__section[id]{scroll-margin-top:var(--ds-space-6)}
 .knowledge-article__heading{margin:0;padding-top:calc(var(--ds-space-6) + 2px);border-top:1px solid var(--edge);font-size:14px;line-height:1.4;letter-spacing:.04em;color:var(--ds-text-strong)}
 .knowledge-article__section p,.knowledge-article li{margin:0;font-size:15px;line-height:1.6}
@@ -44,6 +55,12 @@
 .knowledge-glossary__entry{overflow-wrap:anywhere}
 .knowledge-article__list,.knowledge-article__steps{margin:0;padding-left:22px;display:grid;gap:var(--ds-space-3)}
 .knowledge-article__steps li::marker{color:var(--titanium);font-variant-numeric:tabular-nums}
+.knowledge-figure{margin:0;display:grid;gap:var(--ds-space-3);min-width:0}
+/* A stand-alone text link in page copy keeps the 44 px touch target. */
+.knowledge-public__link{display:inline-flex;align-items:center;min-height:44px}
+.knowledge-figure__full{display:flex;width:max-content;align-items:center;min-height:44px;white-space:nowrap;color:inherit;text-decoration:underline;text-underline-offset:2px}
+.knowledge-figure img{display:block;width:100%;height:auto;border-radius:var(--ds-radius-sm)}
+.knowledge-figure figcaption{font-size:13px;line-height:1.5;color:var(--titanium)}
 .knowledge-article__caution{padding:var(--ds-space-4) var(--ds-space-5) var(--ds-space-4) var(--ds-space-6);border-left:2px solid var(--kl-red-base);
   border-radius:0 var(--ds-radius-md) var(--ds-radius-md) 0;background:rgba(var(--kl-red-rgb),.08)}
 /* Only the open Workshop reader expands the otherwise phone-width app shell. */
@@ -120,3 +137,16 @@
 .rod-guide-table { width: 100%; table-layout: fixed; margin-block: var(--ds-space-6); font-size: inherit; }
 .rod-guide-table :is(th, td) { text-align: left; vertical-align: top; overflow-wrap: anywhere; }
 .rod-guide-table th:first-child { width: 32%; }
+.rod-guide-scroll { overflow-x: auto; margin-block: var(--ds-space-6); }
+.rod-guide-scroll .rod-guide-table { margin-block: 0; }
+.rod-guide-table--wide { table-layout: auto; min-width: 36rem; }
+.rod-guide-table--wide th:first-child { width: auto; }
+.rod-guide-table--wide :is(th, td) { overflow-wrap: normal; }
+.rod-guide-table--wide td:empty { height: var(--ds-space-6); }
+.rod-guide-jumps { margin-block: var(--ds-space-4) var(--ds-space-6); }
+@media print {
+  .topbar, .knowledge-crumbs, .rod-guide-nav, .rod-guide-start, .knowledge-public__studio, .knowledge-back-to-studio { display: none !important; }
+  .rod-guide-scroll { overflow: visible; }
+  .rod-guide-table--wide { min-width: 0; }
+  .rod-guide-table :is(th, td) { border: 1px solid currentColor; padding: var(--ds-space-1) var(--ds-space-2); }
+}

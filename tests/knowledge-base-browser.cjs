@@ -52,8 +52,10 @@ async function run(browser, base, db, { tag, width, mobile }) {
     sameSearchStyle: document.querySelector(`${KB} [data-knowledge-search]`).classList.contains('studio-components-shell__search'),
     sameRowStyle: [...document.querySelectorAll(`${KB} [data-knowledge-category]`)].every((e) => e.classList.contains('workshop-tool-launch--landing')),
   }), KB);
-  await p.waitForFunction((KB) => /^2 articles$/.test(document.querySelector(`${KB} [data-knowledge-category="repairs"] .knowledge-row__detail`)?.textContent || ''), KB);
-  ck(tag, 'local review: drafts from the git-ignored local file appear (Repairs: 2 articles)', true);
+  // Repairs shows the two fixture drafts from the git-ignored local file on top of the published Repairs articles.
+  const repairs = 2 + require('../js/knowledge-base.js').ARTICLES.filter((x) => x.category === 'repairs' && x.status === 'verified').length;
+  await p.waitForFunction(({ KB, repairs }) => new RegExp(`^${repairs} articles$`).test(document.querySelector(`${KB} [data-knowledge-category="repairs"] .knowledge-row__detail`)?.textContent || ''), { KB, repairs });
+  ck(tag, `local review: drafts from the git-ignored local file appear (Repairs: ${repairs} articles)`, true);
   ck(tag, 'home: tool list hidden, search shown, six categories', home.list && home.search && home.categories.join('|') === 'FAQs|Techniques|Troubleshooting|Component Selection|Repairs|Product & Technology Updates', home);
   ck(tag, 'home: uses Studio\'s existing search field and Workshop row styles', home.sameSearchStyle && home.sameRowStyle, home);
   let l = await layout(p, mobile);
@@ -67,11 +69,13 @@ async function run(browser, base, db, { tag, width, mobile }) {
   const results = await p.evaluate((KB) => ({
     status: document.querySelector(`${KB} .knowledge-count`)?.textContent,
     first: document.querySelector(`${KB} [data-knowledge-article]`)?.getAttribute('data-knowledge-article'),
+    ids: [...document.querySelectorAll(`${KB} [data-knowledge-article]`)].map((e) => e.getAttribute('data-knowledge-article')),
     marks: document.querySelectorAll(`${KB} .knowledge-mark`).length,
     drafts: [...document.querySelectorAll(`${KB} [data-knowledge-article] .knowledge-status`)].map((e) => e.textContent),
   }), KB);
-  ck(tag, 'search "reelseat": both drafts plus matching verified articles, reel-seat removal first, matches marked, drafts labelled Draft',
-    new RegExp(`^${2 + verifiedMatches} articles`).test(results.status) && results.first === 'fixture-seat-removal' && results.marks > 0 && results.drafts.join() === 'Draft,Draft', results);
+  // Published reel-seat articles may now outrank the synthetic drafts; the drafts must still appear, labelled.
+  ck(tag, 'search "reelseat": both drafts plus matching verified articles, matches marked, drafts labelled Draft',
+    new RegExp(`^${2 + verifiedMatches} articles`).test(results.status) && results.ids.includes('fixture-seat-removal') && results.ids.includes('fixture-route-choice') && results.marks > 0 && results.drafts.join() === 'Draft,Draft', results);
   l = await layout(p, mobile);
   ck(tag, `results: ${mobile ? 'touch targets >= 44 px, ' : ''}no sideways scroll`, !l.small.length && l.overflow <= 0, l);
   await snap(p, tag, '2-results');
@@ -128,7 +132,7 @@ async function run(browser, base, db, { tag, width, mobile }) {
   ck(tag, 'reopening starts fresh at the category home', reopened === '', reopened);
   // The verified article from the shipped source: found by search, no Draft label, opens in the reader.
   const kbSource = require('../js/knowledge-base.js');
-  const real = kbSource.ARTICLES[0];
+  const real = kbSource.ARTICLES.find((x) => x.id === 'how-do-i-convert-circumference-to-diameter');
   await p.fill(`${KB} [data-knowledge-search]`, 'calculate circumference from diameter');
   await p.waitForSelector(`${KB} [data-knowledge-article="${real.id}"]`);
   const realRow = await p.evaluate(({ KB, id }) => {
@@ -148,6 +152,67 @@ async function run(browser, base, db, { tag, width, mobile }) {
     && realArticle.examples.includes('A blank 12.0 mm in diameter: 12.0 × π = 37.70 mm around.') && realArticle.overflow <= 0, { realRow, realArticle });
   await snap(p, tag, '4-verified-article');
   await tap(`${KB} .knowledge-back`);
+
+  // In-paragraph links (Codex final audit): with the network off, an explanation link opens the other article in the
+  // reader rather than the public page the service worker does not serve, Back returns to the source article, and a
+  // glossary term link opens the glossary at that term. The page URL never changes.
+  {
+    const src = kbSource.ARTICLES.find((x) => x.id === 'fuji-mc-guides');
+    await p.fill(`${KB} [data-knowledge-search]`, src.aliases[0]);
+    await p.waitForSelector(`${KB} [data-knowledge-article="${src.id}"]`);
+    await tap(`${KB} [data-knowledge-article="${src.id}"]`);
+    await p.waitForSelector(`${KB} [data-knowledge-reader="${src.id}"]`);
+    const url = p.url();
+    const offlineFailures = [];
+    const onFail = (r) => offlineFailures.push(r.url());
+    p.on('requestfailed', onFail);
+    await D.context.setOffline(true);
+    await tap(`${KB} [data-knowledge-reader] p [data-knowledge-link="what-is-the-kr-concept-guide-system"]`);
+    await p.waitForSelector(`${KB} [data-knowledge-reader="what-is-the-kr-concept-guide-system"]`);
+    const opened = await p.evaluate((KB) => ({ back: document.querySelector(`${KB} .knowledge-back`)?.textContent.trim(), url: location.href }), KB);
+    ck(tag, 'offline: an explanation link opens the article in the reader; Back says Previous article; URL unchanged', /PREVIOUS ARTICLE$/.test(opened.back) && opened.url === url, opened);
+    await tap(`${KB} .knowledge-back`);
+    await p.waitForSelector(`${KB} [data-knowledge-reader="${src.id}"]`);
+    ck(tag, 'offline: Back returns to the source article', true);
+    await tap(`${KB} [data-knowledge-reader] p [data-knowledge-link="rod-building-glossary"][href$="#term-running-guide"]`);
+    await p.waitForSelector(`${KB} [data-knowledge-reader="rod-building-glossary"] #term-running-guide`);
+    const term = await p.evaluate(() => { const r = document.getElementById('term-running-guide').getBoundingClientRect(); return { top: Math.round(r.top), h: window.innerHeight, url: location.href, count: document.querySelectorAll('[id^="term-"]').length }; });
+    ck(tag, 'offline: a glossary term link opens the glossary scrolled to that term, every term has its public anchor id', term.top >= 0 && term.top < term.h && term.url === url && term.count > 100, term);
+    await tap(`${KB} .knowledge-back`);
+    await p.waitForSelector(`${KB} [data-knowledge-reader="${src.id}"]`);
+    await D.context.setOffline(false);
+    p.off('requestfailed', onFail);
+    // This harness blocks service workers, so a diagram cannot load with the network off here. Allow only diagrams in
+    // the worker's precache list, which tests/service-worker-install-probe.cjs shows being served offline.
+    const precache = fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8');
+    ck(tag, 'offline: the only failed requests are precached diagrams (workers are blocked in this harness)',
+      offlineFailures.every((u) => /^\/assets\/knowledge\/[a-z0-9-]+\.svg$/.test(new URL(u).pathname) && precache.includes(`'${new URL(u).pathname.slice(1)}'`)), offlineFailures);
+    for (let i = 0; i < offlineFailures.length; i++) {
+      const at = D.errors.findIndex((e) => /Failed to load resource/.test(e));
+      if (at >= 0) D.errors.splice(at, 1);
+    }
+    await tap(`${KB} .knowledge-back`);
+  }
+
+  // Diagrams and stacked tables in the in-app reader: the figure loads from the app shell, and on a phone the key table
+  // becomes labelled cards with no sideways scroll.
+  for (const [id, q] of [['where-should-the-stripper-guide-sit-on-a-spinning-rod', 'stripper guide placement'], ['how-do-i-troubleshoot-an-uneven-guide-wrap-finish', 'uneven wrap finish']]) {
+    await p.fill(`${KB} [data-knowledge-search]`, q);
+    await p.waitForSelector(`${KB} [data-knowledge-article="${id}"]`);
+    await tap(`${KB} [data-knowledge-article="${id}"]`);
+    await p.waitForSelector(`${KB} [data-knowledge-reader="${id}"] .knowledge-figure img`);
+    await p.waitForFunction((KB) => [...document.querySelectorAll(`${KB} .knowledge-figure img`)].every((i) => i.complete && i.naturalWidth > 0), KB, { timeout: 10000 }).catch(() => {});
+    const r = await p.evaluate(({ KB, narrow }) => ({
+      figures: [...document.querySelectorAll(`${KB} .knowledge-figure img`)].map((i) => i.complete && i.naturalWidth > 0 && i.alt.length > 40),
+      stacks: [...document.querySelectorAll(`${KB} .knowledge-table--stack`)].map((s) => ({ inside: s.scrollWidth <= s.clientWidth + 1, label: getComputedStyle(s.querySelector('tbody td'), '::before').content })),
+      overflow: document.scrollingElement.scrollWidth - window.innerWidth, narrow,
+    }), { KB, narrow: width <= 640 });
+    ck(tag, `in-app ${id}: diagram loads with alt text${r.stacks.length ? (width <= 640 ? '; key table stacks into labelled cards' : '; key table shows as a table') : ''}; no sideways scroll`,
+      r.figures.length > 0 && r.figures.every(Boolean) && r.overflow <= 0
+      && r.stacks.every((s) => (width <= 640 ? s.inside && !['none', 'normal', ''].includes(s.label) : ['none', 'normal', ''].includes(s.label))), r);
+    await snap(p, tag, `5-${id}`);
+    await tap(`${KB} .knowledge-back`);
+  }
   ck(tag, 'no page errors', D.errors.length === 0, D.errors);
   await D.context.close();
 }

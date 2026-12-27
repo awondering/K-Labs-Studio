@@ -161,3 +161,62 @@ test('batch 01: merged questions find their one article', () => {
     assert.equal(kb.search(q)[0]?.article.id, id, q);
   }
 });
+
+// ---------- Remediation batch 15 (27 Dec 2026) ----------
+test('batch 15 figures: fractional rounding, oval section, offset vs scale, grip calculator output', () => {
+  const u = article('how-should-i-record-measurements-in-millimetres-and-inches');
+  for (const s of ['To the nearest 1/16 in that is 11 13/16 in, which is 300.04 mm', 'To the nearest 1/8 in it is 11 3/4 in, which is 298.45 mm, 1.55 mm short']) has(u, s);
+  const inches = 300 / 25.4;
+  assert.equal(Math.round(inches * 16), 189); assert.equal(189 / 16, 11 + 13 / 16); assert.equal(fixed(189 / 16 * 25.4, 2), '300.04');
+  assert.equal(Math.round(inches * 8), 94); assert.equal(94 / 8, 11.75); assert.equal(fixed(11.75 * 25.4, 2), '298.45'); assert.equal(fixed(300 - 11.75 * 25.4, 2), '1.55');
+  const c = article('how-do-i-convert-circumference-to-diameter');
+  has(c, 'is about 38.02 mm around');
+  const [a, b] = [6.2, 5.9]; const h = ((a - b) / (a + b)) ** 2; // Ramanujan's ellipse perimeter approximation
+  assert.equal(fixed(Math.PI * (a + b) * (1 + 3 * h / (10 + Math.sqrt(4 - 3 * h))), 2), '38.02');
+  assert.ok(12.2 > 38.02 / Math.PI && 12.2 < 12.4, 'the bore passes the circumference test but not the widest direction');
+  const tables = (id) => JSON.stringify(kb.ARTICLES.find((x) => x.id === id).sections); // includes table cells
+  const o = tables('why-do-calculations-differ-from-measurements-on-the-rod');
+  for (const [planned, offset, scaled] of [[100, 105, 98], [500, 505, 490], [1000, 1005, 980]]) {
+    has(o, `reads ${offset} mm`); has(o, `reads ${scaled} mm`);
+    assert.equal(planned + 5, offset); assert.equal(Math.round(planned * 0.98), scaled);
+  }
+  const g = tables('how-do-i-use-a-grip-wrap-calculator');
+  for (const s of ['11.90', '942.478 mm', '989.6 mm', '78.5 × 120 ÷ 10']) has(g, s);
+  const src = read('js/ui.js'); const start = src.indexOf('function gripWrapCoverage'); const end = src.indexOf('// Square, flush finished end');
+  const gripWrapCoverage = new Function('numberOrZero', `${src.slice(start, end)}; return gripWrapCoverage;`)((v) => Number(v) || 0);
+  const out = gripWrapCoverage(25, 25, 120, 10);
+  assert.equal(out.revolutions.toFixed(2), '11.90'); assert.equal(out.lengthMm.toFixed(3), '942.478'); assert.equal((out.lengthMm * 1.05).toFixed(1), '989.6');
+  assert.match(src, /allowancePercent:5,/);
+});
+
+// Codex final audit (27 Dec 2026): the worked figures it found wrong or inconsistent are recomputed here.
+test('Codex final-audit figures: tip repair spans, leverage, balance, surf stripper geometry, margins, pricing, repair time', () => {
+  const art = (id) => textOf(kb.ARTICLES.find((a) => a.id === id)) + '\n' + kb.ARTICLES.find((a) => a.id === id).sections.flatMap((s) => s.blocks.flatMap((b) => (b.rows || []).map((r) => r.join(' / ')))).join('\n');
+  const has = (id, s) => assert.ok(art(id).includes(s), `${id}: ${s}`);
+  // [7] 20 mm lost with guide 1 intact: 100 → 80; break takes guide 1, cut 150 mm: 220 − 150 = 70 to guide 2.
+  assert.equal(100 - 20, 80); assert.equal(220 - 150, 70);
+  has('recording-a-rod-tip-repair', 'Tip to guide 1: 80'); has('recording-a-rod-tip-repair', 'Tip to guide 2: 70');
+  // [55] 2 g at 1,800 mm = 3,600 g·mm; ÷ 450 mm = 8 g.
+  assert.equal(2 * 1800, 3600); assert.equal(3600 / 450, 8);
+  has('why-does-my-rod-feel-tip-heavy', '2 × 1,800 = 3,600 g·mm'); has('why-does-my-rod-feel-tip-heavy', '3,600 ÷ 450 = 8 g');
+  // [57] 400 g × 50 mm = 20,000 g·mm; divisor is the distance behind the new balance point: 20,000 ÷ 450 = 44.4 g.
+  assert.equal((400 * 50 / 450).toFixed(1), '44.4');
+  has('how-do-i-check-rod-balance-before-bonding-grips', '20,000 ÷ 450 ≈ 44.4 g');
+  // [113] x = (H − h) / tan θ with H = 60 mm, θ = 4°: a taller frame sits closer to the reel.
+  const x = (h) => Math.round((60 - h) / Math.tan(4 * Math.PI / 180));
+  assert.equal(x(20), 572); assert.equal(x(30), 429); assert.ok(x(30) < x(20));
+  has('how-should-i-select-a-surf-rod-stripper-guide', 'About 572 mm'); has('how-should-i-select-a-surf-rod-stripper-guide', 'About 429 mm, closer to the reel');
+  // [119] $40 → $60: 50% markup, 33.3% margin; 40% margin on $40 = $66.67; $69.00 incl. 15% GST = $60.00.
+  assert.equal((20 / 60 * 100).toFixed(1), '33.3'); assert.equal((40 / 0.6).toFixed(2), '66.67'); assert.equal((69 / 1.15).toFixed(2), '60.00');
+  has('how-should-i-compare-component-cost-and-selling-price', 'margin is exactly 100%; markup cannot be calculated');
+  // [120] $650 − $328 = $322 over 9 h = $35.78; 49.5% margin, 98.2% markup; GST, delivery, deposit carried through.
+  assert.equal((322 / 9).toFixed(2), '35.78'); assert.equal((322 / 650 * 100).toFixed(1), '49.5'); assert.equal((322 / 328 * 100).toFixed(1), '98.2');
+  assert.equal((650 * 1.15).toFixed(2), '747.50'); assert.equal((24 * 1.15).toFixed(2), '27.60');
+  const total = 747.5 + 27.6; assert.equal(total.toFixed(2), '775.10');
+  assert.equal((total * 0.3).toFixed(2), '232.53'); assert.equal((total - 232.53).toFixed(2), '542.57');
+  assert.equal((449 / 0.55).toFixed(2), '816.36'); assert.equal((151 / 11).toFixed(2), '13.73'); assert.equal((262 / 9).toFixed(2), '29.11');
+  for (const s of ['$35.78', '49.5% margin and a 98.2% markup', '$775.10', '$232.53', '$542.57', '$816.36', '$29.11']) has('how-to-price-a-custom-fishing-rod', s);
+  // [72] stage minimums 10+15+15+10+15 = 65, maximums 15+30+30+10+15 = 100; the brief matches the table.
+  assert.equal(10 + 15 + 15 + 10 + 15, 65); assert.equal(15 + 30 + 30 + 10 + 15, 100);
+  has('how-do-i-estimate-time-for-a-rod-repair', '65–100 minutes of work'); has('how-do-i-estimate-time-for-a-rod-repair', 'Total / 65–100 min');
+});

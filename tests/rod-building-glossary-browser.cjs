@@ -34,7 +34,7 @@ const server=http.createServer((req,res)=>{
       const rendered=await page.evaluate(()=>({
         title:document.querySelector('h1')?.textContent.trim(),
         entries:document.querySelectorAll('.knowledge-glossary__entry').length,
-        index:[...document.querySelectorAll('.knowledge-glossary-index a')].map((a)=>({label:a.textContent.trim(),href:a.getAttribute('href'),height:a.getBoundingClientRect().height})),
+        index:[...document.querySelectorAll('.knowledge-glossary-index a')].map((a)=>({label:a.textContent.trim(),href:a.getAttribute('href'),height:a.getBoundingClientRect().height,target:!!document.querySelector(`section${a.getAttribute('href')}`)})),
         terms:[...document.querySelectorAll('.knowledge-glossary__entry strong')].length,
         first:document.querySelector('.knowledge-glossary__entry')?.innerText,
         last:[...document.querySelectorAll('.knowledge-glossary__entry')].at(-1)?.innerText,
@@ -47,7 +47,7 @@ const server=http.createServer((req,res)=>{
       assert.equal(rendered.terms,287,device.name);
       assert.equal(rendered.index.map((item)=>item.label).join(''),'ABCDEFGHIJKLMNOPQRSTUVWXYZ',device.name);
       assert.ok(rendered.index.every((item)=>item.height>=44),`${device.name}: A–Z touch targets`);
-      assert.ok(rendered.index.every((item)=>document.querySelector(`section${item.href}`)),`${device.name}: letter anchor targets`);
+      assert.ok(rendered.index.every((item)=>item.target),`${device.name}: letter anchor targets`);
       assert.ok(rendered.overflow<=0,`${device.name}: horizontal overflow ${rendered.overflow}`);
       assert.ok(rendered.fontSize>=15,`${device.name}: glossary text ${rendered.fontSize}px`);
       assert.equal(rendered.authenticatedUi,false,`${device.name}: public page has no account gate`);
@@ -69,8 +69,12 @@ const server=http.createServer((req,res)=>{
     await result.waitFor({state:'visible'});
     assert.equal(await result.locator('.knowledge-row__title').textContent(),'Rod Building Glossary');
     await result.click();
-    await page.waitForURL('**/knowledge/rod-building-glossary/?q=*');
+    // The query stays on the landing page's address (?q=), so Back from the glossary returns to the same results.
+    await page.waitForURL('**/knowledge/rod-building-glossary/');
     assert.equal(await page.locator('.knowledge-glossary__entry strong').count(),287);
+    await page.goBack();
+    await page.waitForURL('**/knowledge/?q=*');
+    assert.equal(await search.inputValue(),'Winding Check Diameter');
     await page.close();
   }finally{
     await browser.close();

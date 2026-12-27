@@ -63,7 +63,7 @@ test('every link and asset resolves: Knowledge Base articles are published, the 
   let articles = 0;
   for (const h of hrefs) {
     if (h === '/' || h === '/?demo') continue;
-    if (/^\/knowledge\/[^/]+\/$/.test(h)) { assert.ok(published.has(h), `published article ${h}`); articles++; }
+    if (/^\/knowledge\/[^/]+\/$/.test(h) && h !== '/knowledge/complete-rod-building-guide/') { /* the guide hub is a generated page, not an article */ assert.ok(published.has(h), `published article ${h}`); articles++; }
     const file = h.endsWith('/') ? `${h.slice(1)}index.html` : h.slice(1);
     assert.ok(fs.existsSync(path.join(root, file)), `${h} -> ${file}`);
   }
@@ -76,7 +76,8 @@ test('every link and asset resolves: Knowledge Base articles are published, the 
 test('sitemap and Knowledge Base pages link it; the service worker never answers it with the app', () => {
   const files = gen.generate(kb);
   assert.equal(read('sitemap.xml'), files['sitemap.xml']);
-  assert.ok(read('sitemap.xml').includes(`<loc>${URL_}</loc>\n    <lastmod>2026-11-29</lastmod>`));
+  assert.ok(read('sitemap.xml').includes(`<loc>${URL_}</loc>\n    <lastmod>2026-12-27</lastmod>`)); // moved with the 27 Dec 2026 Complete Guide link
+  assert.ok(html.includes('href="/knowledge/complete-rod-building-guide/"'), 'links the Complete Guide');
   for (const page of ['knowledge/index.html', 'knowledge/how-to-price-a-custom-fishing-rod/index.html']) {
     assert.ok(read(page).includes('<a href="/rod-building-software/">see what it does</a>'), page);
     assert.equal(read(page), files[page]);

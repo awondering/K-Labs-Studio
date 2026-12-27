@@ -100,3 +100,48 @@ test('Demo Mode loads the Knowledge Base (it is not excluded)', () => {
 test('renders text only: no innerHTML in the module', () => {
   assert.doesNotMatch(read('js/knowledge-base.js'), /innerHTML|insertAdjacentHTML|outerHTML/);
 });
+
+test('offline reading: every diagram in a published article is in the service worker precache', () => {
+  const sw = read('service-worker.js');
+  const figures = new Set(kb.ARTICLES.flatMap((a) => a.sections.flatMap((s) => s.blocks)).filter((b) => b.type === 'figure').map((b) => b.src));
+  assert.ok(figures.size >= 10);
+  for (const src of figures) {
+    assert.ok(sw.includes(`'${src.slice(1)}'`), `${src} is precached for the in-app reader`);
+    assert.ok(fs.existsSync(path.join(__dirname, '..', src.slice(1))), `${src} exists`);
+  }
+});
+
+test('search: every published alias ranks its own article first (Codex final-audit sweep, 27 Dec 2026)', () => {
+  const misses = [];
+  for (const a of kb.ARTICLES) for (const q of a.aliases || []) {
+    const top = kb.search(q)[0];
+    if (!top || top.article.id !== a.id) misses.push(`${q} -> ${top ? top.article.id : '(none)'} (wanted ${a.id})`);
+  }
+  assert.deepEqual(misses, []);
+  // Two intents the audit named explicitly.
+  assert.equal(kb.search('guide spacing test')[0].article.id, 'what-is-static-guide-testing');
+  assert.equal(kb.search('glue control')[0].article.id, 'keeping-glue-where-it-belongs-on-a-rod-handle');
+});
+
+test('in-app reader: term anchors match the public pages, every term link resolves, and a term links once per article', () => {
+  const build = require('../scripts/build-knowledge-pages.cjs');
+  const glossary = kb.ARTICLES.find((a) => a.id === 'rod-building-glossary');
+  const terms = glossary.sections.flatMap((s) => s.blocks).flatMap((b) => (b.type === 'glossary' ? b.items : []));
+  for (const t of terms) assert.equal(kb.termAnchor(t.term), build.termAnchor(t.term), t.term);
+  const ids = new Set(terms.map((t) => kb.termAnchor(t.term)));
+  for (const a of kb.ARTICLES) {
+    const seen = new Map();
+    for (const s of a.sections) for (const b of s.blocks) if (b.type === 'p') {
+      for (const { href } of kb.articleParagraph(a.id, b.text, b)) if (href && href.includes('#term-')) {
+        assert.ok(ids.has(href.split('#')[1]), `${a.id}: ${href}`);
+        seen.set(href, (seen.get(href) || 0) + 1);
+      }
+    }
+    for (const [href, n] of seen) assert.equal(n, 1, `${a.id}: ${href} linked ${n} times`);
+  }
+  // First use is by block identity: a second paragraph with identical text does not carry the link again.
+  const a = kb.ARTICLES.find((x) => x.id === 'fuji-mc-guides');
+  const first = a.sections.flatMap((s) => s.blocks).find((b) => b.type === 'p' && kb.articleParagraph(a.id, b.text, b).some((x) => x.href && x.href.includes('#term-')));
+  const twin = { type: 'p', text: first.text };
+  assert.ok(!kb.articleParagraph(a.id, twin.text, twin).some((x) => x.href && x.href.includes('#term-')));
+});

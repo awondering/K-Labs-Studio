@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" aria-label="End-on views of a blank, seen from the butt, each tilted slightly to the right. Left: a guide on top. The line pulls straight down from the ring, beside the blank centre, and rolls the blank further over. Right: a guide underneath. The downward pull from the ring again passes beside the centre, but now it swings the blank back upright.">
+<title>Why guides on top roll under load and guides underneath do not</title>
+<rect width="720" height="400" fill="#f1f2f3" rx="12"/>
+<g font-family="system-ui,sans-serif" fill="#29333b">
+<text x="360.0" y="34" font-size="20" text-anchor="middle">Seen from the butt, with the rod tilted slightly</text>
+<text x="180" y="74" font-size="17" font-weight="600" text-anchor="middle">Guide on top</text>
+<path d="M180 87L180 323" stroke="#8c979e" stroke-width="1.2" stroke-dasharray="5 5"/>
+<path d="M190.1 183.2L218.0 123.4" stroke="#29333b" stroke-width="4"/>
+<circle cx="180" cy="205" r="22" fill="#53636d" stroke="#29333b" stroke-width="2"/><circle cx="180" cy="205" r="3" fill="#f1f2f3"/>
+<circle cx="218.0" cy="123.4" r="11" fill="#f1f2f3" stroke="#29333b" stroke-width="3"/>
+<path d="M218.0 135.4L218.0 290.0" stroke="#982e40" stroke-width="3"/><path d="M218.0 300.0L212.0 289.0L224.0 289.0z" fill="#982e40"/>
+<text x="228.0" y="292.0" font-size="13" fill="#982e40">line pull</text>
+<path d="M180 239L218.0 239" stroke="#982e40" stroke-width="2"/><path d="M180 234v10M218.0 234v10" stroke="#982e40" stroke-width="2"/><text x="199.0" y="256" font-size="13" text-anchor="middle" fill="#982e40">d</text>
+<path d="M131.1 187.2A52 52 0 0 1 162.2 156.1" fill="none" stroke="#982e40" stroke-width="3"/><path d="M162.2 156.1L153.9 165.5L149.8 154.3z" fill="#982e40"/>
+<text x="180" y="338" font-size="14" text-anchor="middle">The turn tips the ring further</text><text x="180" y="358" font-size="14" text-anchor="middle">from upright: the rod rolls over</text>
+<text x="540" y="74" font-size="17" font-weight="600" text-anchor="middle">Guide underneath</text>
+<path d="M540 47L540 283" stroke="#8c979e" stroke-width="1.2" stroke-dasharray="5 5"/>
+<path d="M550.1 186.8L578.0 246.6" stroke="#29333b" stroke-width="4"/>
+<circle cx="540" cy="165" r="22" fill="#53636d" stroke="#29333b" stroke-width="2"/><circle cx="540" cy="165" r="3" fill="#f1f2f3"/>
+<circle cx="578.0" cy="246.6" r="11" fill="#f1f2f3" stroke="#29333b" stroke-width="3"/>
+<path d="M578.0 258.6L578.0 298.6" stroke="#982e40" stroke-width="3"/><path d="M578.0 308.6L572.0 297.6L584.0 297.6z" fill="#982e40"/>
+<text x="588.0" y="300.6" font-size="13" fill="#982e40">line pull</text>
+<path d="M540 133L578.0 133" stroke="#982e40" stroke-width="2"/><path d="M540 128v10M578.0 128v10" stroke="#982e40" stroke-width="2"/><text x="559.0" y="125" font-size="13" text-anchor="middle" fill="#982e40">d</text>
+<path d="M491.1 147.2A52 52 0 0 1 522.2 116.1" fill="none" stroke="#53636d" stroke-width="3"/><path d="M522.2 116.1L513.9 125.5L509.8 114.3z" fill="#53636d"/>
+<text x="540" y="338" font-size="14" text-anchor="middle">The same turn brings the ring</text><text x="540" y="358" font-size="14" text-anchor="middle">back below the blank: stable</text>
+<text x="696" y="386" font-size="11" text-anchor="end" fill="#53636d">K-Labs schematic after Kirkman. d is the lever arm. Not to scale.</text>
+</g></svg>

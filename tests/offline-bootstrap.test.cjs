@@ -32,3 +32,16 @@ test('service worker precaches all authentication and private bootstrap scripts'
   }
   assert.equal(typeof handlers.install,'function');
 });
+
+// One missing file fails the whole install (a release installs as one complete set), which would strand every user on the
+// old release. Every precached path must exist, so a renamed or deleted asset such as a Knowledge Base diagram fails here first.
+test('every app-shell asset the service worker precaches exists on disk',()=>{
+  const context={URL,self:{registration:{scope:'https://example.test/'},addEventListener:()=>{}}};
+  vm.runInNewContext(worker+';globalThis.assets=APP_SHELL_ASSETS;',context);
+  assert.ok(context.assets.length>20);
+  for(const asset of context.assets){
+    if(asset==='')continue; // the scope root: index.html, checked by its own tests
+    const file=asset.replace(/^\.?\//,'').split('?')[0];
+    assert.ok(fs.existsSync(path.join(root,file)),`${asset} is precached but does not exist`);
+  }
+});

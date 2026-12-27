@@ -1,5 +1,5 @@
 // TEMPORARY DIAGNOSTIC surface: this cache id is also shown in Settings → Account → Sync diagnostics.
-const APP_SHELL_VERSION='build148-v389';
+const APP_SHELL_VERSION='build148-v390';
 const CACHE_PREFIX='klabs-studio-app-shell-';
 const CACHE=`${CACHE_PREFIX}${APP_SHELL_VERSION}`;
 const LEGACY_CACHE_PREFIX='klabs-studio-build';
@@ -60,6 +60,16 @@ const APP_SHELL_ASSETS=[
 	'js/app.js',
 	'assets/logo.svg',
 	'assets/rod-carbon.svg',
+	'assets/knowledge/kr-spinning-butt-guide.svg',
+	'assets/knowledge/finish-fault-profiles.svg',
+	'assets/knowledge/starved-grip-bore.svg',
+	'assets/knowledge/static-guide-check.svg',
+	'assets/knowledge/guide-near-join.svg',
+	'assets/knowledge/blank-action-curves.svg',
+	'assets/knowledge/spiral-twist-end-on.svg',
+	'assets/knowledge/spiral-wrap-transitions.svg',
+	'assets/knowledge/reel-seat-position.svg',
+	'assets/knowledge/guide-measuring-point.svg',
 	'assets/icons/icon-180.png',
 	'assets/icons/icon-192.png',
 	'assets/icons/icon-512.png',

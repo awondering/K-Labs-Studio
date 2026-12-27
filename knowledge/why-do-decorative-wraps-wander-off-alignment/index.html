@@ -3,15 +3,20 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Why decorative rod wraps drift off alignment | K-Labs Studio</title>
-  <meta name="description" content="Check the axial reference marks, starting station and pass direction before treating a crossing that wanders as a thread-spacing problem." />
+  <title>Why Diamond and Cross Wraps Go Out of Line | K-Labs Studio</title>
+  <meta name="description" content="Why diamond and cross wraps drift out of alignment: constant offset vs growing drift, bad marks, taper and tension, and how to find and correct the cause." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://studio.klabs.co.nz/knowledge/why-do-decorative-wraps-wander-off-alignment/" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="K-Labs Studio" />
-  <meta property="og:title" content="Why decorative rod wraps drift off alignment | K-Labs Studio" />
-  <meta property="og:description" content="Check the axial reference marks, starting station and pass direction before treating a crossing that wanders as a thread-spacing problem." />
+  <meta property="og:title" content="Why Diamond and Cross Wraps Go Out of Line | K-Labs Studio" />
+  <meta property="og:description" content="Why diamond and cross wraps drift out of alignment: constant offset vs growing drift, bad marks, taper and tension, and how to find and correct the cause." />
   <meta property="og:url" content="https://studio.klabs.co.nz/knowledge/why-do-decorative-wraps-wander-off-alignment/" />
+  <meta property="og:image" content="https://studio.klabs.co.nz/assets/knowledge/social/knowledge-base.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="K-Labs Studio Rod Building Knowledge Base" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#020303" />
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
   <script src="/js/appearance.js"></script>
@@ -57,7 +62,7 @@
   <link rel="stylesheet" href="/css/layout.css" />
   <link rel="stylesheet" href="/css/studio.css" />
   <link rel="stylesheet" href="/css/knowledge.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Why decorative rod wraps drift off alignment","description":"Check the axial reference marks, starting station and pass direction before treating a crossing that wanders as a thread-spacing problem.","dateModified":"2026-11-28","articleSection":"Techniques","mainEntityOfPage":"https://studio.klabs.co.nz/knowledge/why-do-decorative-wraps-wander-off-alignment/","author":{"@type":"Organization","name":"K-Labs","url":"https://klabs.co.nz/"},"publisher":{"@type":"Organization","name":"K-Labs","url":"https://klabs.co.nz/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Knowledge Base","item":"https://studio.klabs.co.nz/knowledge/"},{"@type":"ListItem","position":2,"name":"Techniques","item":"https://studio.klabs.co.nz/knowledge/category/techniques/"},{"@type":"ListItem","position":3,"name":"Why decorative rod wraps drift off alignment","item":"https://studio.klabs.co.nz/knowledge/why-do-decorative-wraps-wander-off-alignment/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Why decorative rod wraps drift off alignment","description":"Why diamond and cross wraps drift out of alignment: constant offset vs growing drift, bad marks, taper and tension, and how to find and correct the cause.","image":"https://studio.klabs.co.nz/assets/knowledge/social/knowledge-base.png","dateModified":"2026-12-27","datePublished":"2026-11-28","articleSection":"Techniques","mainEntityOfPage":"https://studio.klabs.co.nz/knowledge/why-do-decorative-wraps-wander-off-alignment/","author":{"@type":"Organization","name":"K-Labs","url":"https://klabs.co.nz/"},"publisher":{"@type":"Organization","name":"K-Labs","url":"https://klabs.co.nz/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Knowledge Base","item":"https://studio.klabs.co.nz/knowledge/"},{"@type":"ListItem","position":2,"name":"Techniques","item":"https://studio.klabs.co.nz/knowledge/category/techniques/"},{"@type":"ListItem","position":3,"name":"Why decorative rod wraps drift off alignment","item":"https://studio.klabs.co.nz/knowledge/why-do-decorative-wraps-wander-off-alignment/"}]}]}</script>
 </head>
 <body class="knowledge-public">
   <header class="topbar">
@@ -70,29 +75,58 @@
   <main class="knowledge-public__main">
     <nav class="knowledge-crumbs" aria-label="Breadcrumb"><a href="/knowledge/">Knowledge Base</a><span aria-hidden="true">›</span><a href="/knowledge/category/techniques/">Techniques</a></nav>
     <article class="knowledge-article">
-      <p class="knowledge-article__kicker">Techniques · 1 min read · Updated <time datetime="2026-11-28">28 November 2026</time></p>
+      <p class="knowledge-article__kicker">Techniques · 2 min read · Updated <time datetime="2026-12-27">27 December 2026</time></p>
       <h1 class="knowledge-article__title">Why decorative rod wraps drift off alignment</h1>
       <div class="knowledge-article__brief">
         <span class="knowledge-article__label">In brief</span>
-        <p>Check the axial reference marks, starting station and pass direction before treating a crossing that wanders as a thread-spacing problem.</p>
+        <p>A constant offset means the start or the marks were wrong; drift that grows means spacing, tension or taper. Check the first crossing, then the marks.</p>
       </div>
       <section class="knowledge-article__section">
-        <h2 class="knowledge-article__heading">Find the first crossing that moved</h2>
-        <p>Compare the first misplaced crossing with its reference mark. If crossings are already offset at the first pass, look at the start station and line identity. A change that begins later is easier to isolate when you can name the first mark and pass where it appears.</p>
+        <h2 class="knowledge-article__heading">Two kinds of misalignment</h2>
+        <p>A diamond or cross wrap is built from threads that spiral up and back along the blank, crossing on a set of marks. When the crossings miss the marks, look at how they miss. A constant offset, the same at every crossing, means something was wrong from the start. Drift that grows along the wrap means something is accumulating, turn by turn.</p>
+        <div class="knowledge-table knowledge-table--stack" role="region" aria-label="Reading the misalignment" tabindex="0">
+          <table>
+            <caption>Reading the misalignment</caption>
+            <thead><tr><th scope="col">Pattern</th><th scope="col">Usual cause</th><th scope="col">Check</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Every crossing offset by the same amount</th><td data-label="Usual cause">Started from the wrong mark or on the wrong line</td><td data-label="Check">The start position and which line it is on</td></tr>
+              <tr><th scope="row">Offset that grows towards one end</th><td data-label="Usual cause">Spacing marks not evenly spaced, or a template not to scale</td><td data-label="Check">Measure the marks; check the template scale</td></tr>
+              <tr><th scope="row">Crossings narrow towards the tip</th><td data-label="Usual cause">The blank tapers, so each turn covers less distance round it</td><td data-label="Check">Expect it on a long wrap; keep wraps short or adjust the marks</td></tr>
+              <tr><th scope="row">Crossings wander irregularly</th><td data-label="Usual cause">Tension changing, or thread slipping at the turn-arounds</td><td data-label="Check">Tension and the turn-around tape</td></tr>
+              <tr><th scope="row">One side of the diamond wider than the other</th><td data-label="Usual cause">Reference lines not exactly opposite each other</td><td data-label="Check">Re-measure the two lines round the blank</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
       <section class="knowledge-article__section">
-        <h2 class="knowledge-article__heading">Check the reference lines as a pair</h2>
-        <p>Studio’s base diamond uses opposite A and C reference lines with staggered axial marks. Make sure you are reading the correct column before comparing a crossing with the marking guide. Other patterns can use different mark arrangements.</p>
+        <h2 class="knowledge-article__heading">Check the reference lines</h2>
+        <p>Most diamond layouts use two reference lines along the blank, exactly opposite each other, with marks on one line falling halfway between the marks on the other. In Thread Design Studio these are labelled line A, at 0°, and line C, at 180°. If the lines are not exactly opposite, every crossing on one side will be displaced. A common way to find them is to wrap a strip of tape once round the blank, measure it, and mark the halfway point.</p>
+        <p>Tools exist for this job. Mud Hole sells the <a class="knowledge-article__citation" href="https://mudhole.com/products/crb-butt-wrap-alignment-tool">CRB butt wrap alignment tool</a> for aligning wrap crosses on any axis.</p>
       </section>
       <section class="knowledge-article__section">
-        <h2 class="knowledge-article__heading">Keep the digital and physical checks distinct</h2>
-        <p>Print template marks as intended by the tool and verify scale before transferring them. The digital geometry and crossing positions are tested in Studio. A physical sample lets you see whether the marks and the actual thread pass agree on your blank.</p>
+        <h2 class="knowledge-article__heading">Fixing it</h2>
+        <ol class="knowledge-article__steps">
+          <li>Find the first crossing that misses its mark. Everything before it is usually sound, but check those crossings too before you rewrap from there.</li>
+          <li>If the first crossing of the wrap misses, unwind to the start and check the start mark and line.</li>
+          <li>If the miss begins part-way, measure the marks there; one may have been placed wrongly.</li>
+          <li>Check that the thread tension is the same for every pass and that the thread is not slipping where it turns round.</li>
+          <li>Rewrap from the last good crossing, holding the thread on each mark as it crosses.</li>
+        </ol>
+        <p>If you print a template, check it is to scale before you mark the blank; see <a class="knowledge-article__citation" href="/knowledge/how-do-i-verify-a-printed-wrap-template-is-to-scale/">how to verify a printed wrap template is to scale</a>. <a class="knowledge-article__citation" href="/knowledge/diamond-cross-wrap-layout/">The diamond wrap layout page</a> explains the layout itself.</p>
+      </section>
+      <section class="knowledge-article__section">
+        <h2 class="knowledge-article__heading">Sources and further reading</h2>
+        <p><a class="knowledge-article__citation" href="https://rodbuilding.org/glossary">Rod Builders glossary: cross wrap, diamond wrap, chevron</a></p>
+        <p>Mud Hole: <a class="knowledge-article__citation" href="https://mudhole.com/products/crb-butt-wrap-alignment-tool">CRB butt wrap alignment tool</a></p>
+        <p>Sources checked 27 December 2026.</p>
       </section>
       <section class="knowledge-article__section">
         <h2 class="knowledge-article__heading">Related articles</h2>
         <div class="knowledge-related">
           <a class="knowledge-related__card" href="/knowledge/diamond-cross-wrap-layout/">Planning a diamond wrap in Thread Design Studio</a>
           <a class="knowledge-related__card" href="/knowledge/how-do-i-verify-a-printed-wrap-template-is-to-scale/">How to check a printed wrap template is to scale</a>
+          <a class="knowledge-related__card" href="/knowledge/how-tight-should-rod-wrapping-thread-be/">How tight should rod wrapping thread be?</a>
+          <a class="knowledge-related__card" href="/knowledge/why-do-thread-wraps-have-gaps/">Why fishing rod thread wraps develop gaps</a>
         </div>
       </section>
     </article>
