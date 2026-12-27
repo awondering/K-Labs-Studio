@@ -2611,7 +2611,7 @@
             },
             {
               "type": "p",
-              "text": "Before any cut, heat or load, inspect the blank unloaded. Look and feel along it for cracks, crushed or flattened spots, lifted fibres or a soft or crunching feel when it is flexed gently by hand. If you find any, or the damage runs further than you can see, stop and refer the blank to its maker or an experienced repairer rather than loading it to find out."
+              "text": "Before cutting or heating anything, inspect the unloaded blank in good light. Do not flex it to check for damage. If you see cracks, crushed spots or lifted fibres, or cannot tell how far the damage extends, stop and have the blank assessed by its maker or an experienced rod repairer."
             }
           ]
         },
@@ -2634,7 +2634,7 @@
             },
             {
               "type": "caution",
-              "text": "To remove an old tip-top, Mud Hole advises gentle heat on the tube and pulling it straight off, never twisting, because twisting can split the blank. Find out what holds the part before you apply heat. Tip-tops are usually fixed with hot-melt cement, which softens with gentle heat, but some are bonded with epoxy and some are also thread-wrapped. Ask the rod or blank maker, or look at the build record. If the adhesive is unknown, warm the tube in short passes and try a straight pull after each one. If it will not move after a few passes, stop: more heat risks the blank. Cut the tube away carefully or refer the rod rather than keep heating. Keep all heat off the bare blank and within any limit the blank maker gives."
+              "text": "Check the build record or ask the maker how the tip-top is secured. If the adhesive is unknown, the tube is wrapped in thread or the joint is bonded with epoxy, leave it in place. Do not heat or cut the tube. Ask the maker or an experienced rod repairer about removal. For confirmed hot-melt cement, follow the maker’s heat limits. Mud Hole advises gentle heat on the tube and a straight pull. Keep heat off the blank and never twist the tip-top. If it resists, stop and refer the repair."
             }
           ]
         },
@@ -3194,12 +3194,12 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Before any cut, heat or load, inspect the blank unloaded. Look and feel along it for cracks, crushed or flattened spots, lifted fibres or a soft or crunching feel when it is flexed gently by hand. If you find any, or the damage runs further than you can see, stop and refer the blank to its maker or an experienced repairer rather than loading it to find out."
+              "text": "Inspect the blank without bending it. If you see cracks, flattened areas or lifted fibres, or noticed a soft spot or a crunching sound in use, stop. If there is any doubt about the blank, have its maker or an experienced rod repairer assess it before applying any load."
             },
             {
               "type": "steps",
               "items": [
-                "Sight along the unloaded blank while turning it; look and feel for any mark, crack or soft spot, especially where the curve seemed to change.",
+                "Only proceed with the static check if the blank is sound and all sections are seated correctly.",
                 "Fit the reel and thread a line from it through every guide and the tip-top, with just enough tension to show its path.",
                 "Bend the blank as in the static check, with a separate loading line, and look at the blank and the guide line separately.",
                 "If the blank curves smoothly but the line touches it, or turns sharply at one guide, the fault is guide spacing.",
@@ -5839,11 +5839,11 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Find out what holds the part before you apply heat. Tip-tops are usually fixed with hot-melt cement, which softens with gentle heat, but some are bonded with epoxy and some are also thread-wrapped. Ask the rod or blank maker, or look at the build record. If the adhesive is unknown, warm the tube in short passes and try a straight pull after each one. If it will not move after a few passes, stop: more heat risks the blank. Cut the tube away carefully or refer the rod rather than keep heating. Keep all heat off the bare blank and within any limit the blank maker gives."
+              "text": "Check the build record or ask the maker how the tip-top is secured. If the adhesive is unknown, the tube is wrapped in thread or the joint is bonded with epoxy, leave it in place. Do not heat or cut the tube. Ask the maker or an experienced rod repairer about removal."
             },
             {
               "type": "p",
-              "text": "Where it is hot-melt, gentle heat on the tube and a straight pull will remove it, as Mud Hole advises; it says never twist it off. Measure the tube size and the ring size and buy a tip-top of the right style. Tube sizes are in 64ths of an inch, and many makers, Fuji among them, also give the bore in millimetres: a size 6 tube is 6/64 in, about 2.4 mm. The blank tip must go all the way into the new tube, and the ring must be aligned with the running guides before the adhesive sets."
+              "text": "For confirmed hot-melt cement, follow the maker’s heat limits. Mud Hole advises gentle heat on the tube and a straight pull. Keep heat off the blank and never twist the tip-top. If it resists, stop and refer the repair. Measure the tube size and the ring size and buy a tip-top of the right style. Tube sizes are in 64ths of an inch, and many makers, Fuji among them, also give the bore in millimetres: a size 6 tube is 6/64 in, about 2.4 mm. The blank tip must go all the way into the new tube, and the ring must be aligned with the running guides before the adhesive sets."
             }
           ]
         },
@@ -14718,19 +14718,19 @@
                 [
                   "Tip-top hot-melt",
                   "The usual choice; allows alignment while warm and later replacement",
-                  "Gentle heat on the tube, then pull straight off"
+                  "Only if the maker permits it, warm the tube gently and pull straight. Stop if it resists"
                 ],
                 [
                   "Epoxy",
                   "Where the blank or tip-top maker specifies it, or heat would harm a finish",
-                  "Much harder: ask the maker. Do not keep heating; if a straight pull fails after a few short passes, cut the tube away or refer the rod"
+                  "Leave the tube in place and consult the maker or an experienced rod repairer"
                 ]
               ],
               "layout": "stack"
             },
             {
               "type": "caution",
-              "text": "Heat the tube, not the blank, and keep a flame moving rather than holding it in one place. Never twist an old tip-top off; Mud Hole says to pull it straight off to avoid further damage. If the adhesive is unknown and the top will not move after a few short passes, stop rather than adding heat, and keep flames away from any open solvent."
+              "text": "If you cannot identify the adhesive or the tube is thread-wrapped, do not heat, pull or cut it. Consult the maker or an experienced rod repairer. For confirmed hot-melt cement, follow the maker’s instructions and Mud Hole’s advice to pull straight, never twist. Keep heat away from the blank and any solvents."
             }
           ]
         },
