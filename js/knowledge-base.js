@@ -3871,48 +3871,128 @@
       "id": "what-causes-finish-sagging-on-guide-wraps",
       "category": "techniques",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Why thread finish sags on a rod wrap",
-      "summary": "Locate the pooling or ridge and compare the film, support and rotation with the finish maker’s directions for that product.",
+      "seoTitle": "Why Rod Wrap Finish Sags and How to Stop It | K-Labs Studio",
+      "summary": "Too much finish on the wrap, or rotation stopped before it gelled. Gravity pulls a heavy coat to the low side. Load less, keep turning, and level a cured sag.",
+      "metaDescription": "Why epoxy finish sags or forms a football on guide wraps: too much finish, stopped rotation, heat and thinning, how to rescue a wet sag and fix a cured one.",
       "aliases": [
-        "What causes finish sagging on guide wraps?"
+        "What causes finish sagging on guide wraps?",
+        "rod finish sagging",
+        "epoxy football on guide wrap",
+        "finish runs to one side",
+        "rod dryer stopped finish sag"
       ],
       "tags": [
-        "adhesives",
-        "finishing"
+        "finishing",
+        "troubleshooting"
       ],
-      "source": "Flex Coat, Finish Application Wave Technique (https://flexcoat.com/blogs/instructional-videos/flex-coat-rod-building-finish-application-wave-technique) | Flex Coat, Rod Wrapping Finish (https://flexcoat.com/products/flex-coat-rod-wrapping-finish) | WEST SYSTEM, Epoxy Problem Solver (https://www.westsystem.com/instruction/epoxy-problem-solver-faq/)",
+      "source": "Flex Coat: rod wrapping finish tips (https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips) | Flex Coat: measuring and mixing (https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing) | ProKöte instructions (PDF) (https://cdn.shopify.com/s/files/1/0275/1342/1957/files/PROKOTE.pdf) | Mud Hole: heat on thread finish (https://mudhole.com/blogs/tips-tricks/heat-on-thread-finish-smart-tool-or-recipe-for-failure). Checked 27 Dec 2026.",
       "related": [
         "how-do-i-troubleshoot-an-uneven-guide-wrap-finish",
         "how-much-epoxy-finish-should-i-use",
-        "what-causes-fisheyes-in-rod-finish",
+        "how-do-i-avoid-bubbles-in-thread-finish",
         "why-does-rod-finish-remain-tacky"
       ],
       "sections": [
         {
-          "heading": "Distinguish pooling from the shape below",
+          "heading": "Why finish sags",
           "blocks": [
             {
               "type": "p",
-              "text": "A bead that develops during levelling is a different observation from a ridge visible at the same place in the dry wrap. Use side light and note when the shape first appeared. Compare a neighbouring wrap from the same mix."
+              "text": "Rod finish stays liquid for hours after it goes on, and gravity pulls it towards the lowest point of the wrap. Turning the rod keeps moving the low point, so the finish stays even until it gels. A sag forms when there is more finish on the wrap than its surface tension can hold, or when the rod stops turning before the finish has set. ProKöte, for example, gives a gel time of 4 to 6 hours at room temperature, and the rod has to keep turning for all of it."
+            },
+            {
+              "type": "table",
+              "caption": "Causes of sagging",
+              "columns": [
+                "Cause",
+                "What it looks like",
+                "Prevention"
+              ],
+              "rows": [
+                [
+                  "Too much finish in one coat",
+                  "A football: thick in the middle, thin at the ends",
+                  "Two thin coats instead of one heavy one"
+                ],
+                [
+                  "Rotation stopped early",
+                  "A drip or bulge on one side",
+                  "Keep turning until the finish has gelled"
+                ],
+                [
+                  "Finish thinned or warmed",
+                  "Runs faster and further than usual",
+                  "Thin only within the maker’s limits; avoid heat that thins a heavy coat"
+                ],
+                [
+                  "Long or tall wraps",
+                  "Sag over the guide foot or a long underwrap",
+                  "Use a light build; consider a thinner formula"
+                ]
+              ],
+              "layout": "stack"
             }
           ]
         },
         {
-          "heading": "Review the film and handling record",
+          "heading": "Rescuing a wet sag",
           "blocks": [
             {
+              "type": "steps",
+              "items": [
+                "If the rod has stopped turning, restart it at once. A sag that has not yet gelled often levels out again.",
+                "Lift surplus finish from the heavy side with a clean, dry brush, wiping the brush on a paper towel each time.",
+                "Keep the rod turning until the finish has gelled, checking every few minutes at first."
+              ]
+            },
+            {
               "type": "p",
-              "text": "Record the product, coat sequence and how the rod was supported while the coat levelled. Flex Coat describes thinner and higher-build options and its own approach to even coverage. The support and rotation setting are worth recording when one wrap pools and others do not."
+              "text": "Mud Hole notes that heat applied to finish that has started to set can leave waves, so do not try to level a thickening sag with heat."
             }
           ]
         },
         {
-          "heading": "Use the maker’s remedy for the product",
+          "heading": "Fixing a cured sag",
           "blocks": [
             {
               "type": "p",
-              "text": "Before trying to flatten a cured edge or coating over it, determine whether the issue is a local run or a batch that has not cured as expected. Compare the recorded conditions with the maker’s guidance on the actual coating."
+              "text": "Once the finish has fully cured, level the high side with a sharp blade in thin cuts, or with fine abrasive, without reaching the thread. Clean off the dust, then apply a thin coat and keep the rod turning until it has set. Flex Coat notes that solvents will not remove cured finish. The finish fault page compares sags with ridges, low spots and fisheyes, with a diagram of each profile."
+            }
+          ]
+        },
+        {
+          "heading": "Prevent the next one",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Measure the finish for the number of wraps rather than loading each wrap until it looks full. Flex Coat suggests a stiff brush to spread finish thinly, or its Lite Build formula for a thinner coat. See how much rod wrap finish to mix, and the troubleshooting page for uneven wrap finish."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Flex Coat: rod wrapping finish tips"
+            },
+            {
+              "type": "p",
+              "text": "Flex Coat: measuring and mixing"
+            },
+            {
+              "type": "p",
+              "text": "ProKöte instructions (PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Mud Hole: heat on thread finish"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -5011,51 +5091,87 @@
       "id": "where-should-a-spiral-wrap-transition-finish",
       "category": "techniques",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Where a spiral guide transition finishes",
-      "summary": "Identify the first guide in the underside run and record its station separately from any side guide used to keep line clear of the blank.",
+      "seoTitle": "Where Should a Spiral Wrap Transition End? | K-Labs Studio",
+      "summary": "At the first guide that lines up with the underside guides. Set it with the line loaded: the line should reach the underside without touching the blank.",
+      "metaDescription": "Where a progressive spiral wrap transition should finish, how to find the first underside guide with the line loaded, and how the Simple Spiral avoids the question.",
       "aliases": [
         "Where should a spiral wrap transition finish?",
-        "a spiral wrap transition finish"
+        "a spiral wrap transition finish",
+        "spiral transition guides",
+        "how many transition guides spiral wrap",
+        "end of spiral transition"
       ],
       "tags": [
         "spiral",
-        "wraps",
         "casting",
-        "orientations"
+        "guides"
       ],
-      "source": "Tom Kirkman, RodMaker Magazine, Simple Spiral Revisited (https://www.rodmakermagazine.com/wp-content/uploads/2025/06/simplespiral.pdf) | RodMaker technical article hosted by U-40, Spiral Wrap for Casting Rods (https://www.u-40.com/Userfiles/PDF-Articles/RodMaker/Finishing%20tips.pdf)",
+      "source": "Tom Kirkman, RodMaker Magazine: The Simple Spiral revisited (PDF) (https://www.rodmakermagazine.com/wp-content/uploads/2025/06/simplespiral.pdf). Checked 27 Dec 2026.",
       "related": [
         "what-is-a-spiral-wrapped-casting-rod",
         "how-should-i-number-guides-in-a-spiral-layout",
-        "how-do-i-choose-left-or-right-spiral-orientation",
-        "what-is-an-offset-stripper-guide"
+        "why-does-line-touch-the-blank-in-a-spiral-layout",
+        "how-do-i-choose-left-or-right-spiral-orientation"
       ],
       "sections": [
         {
-          "heading": "Identify the end by orientation",
+          "heading": "The end of the transition",
           "blocks": [
             {
               "type": "p",
-              "text": "On the bench plan, mark the first guide that sits in line with the underside runners. That is where the line path joins the underside run. Record its reference and station. Its position cannot be inferred from the rod length alone."
+              "text": "On a progressive spiral, the transition is the group of guides turned part-way round the blank between the butt guide on top and the guides underneath. It finishes at the first guide that sits in line with the underside guides. That position is not a fixed distance or a fixed number of guides; it depends on the blank, the reel and how the line runs when the rod is loaded."
             }
           ]
         },
         {
-          "heading": "Label the parts on either side",
+          "heading": "Finding it on the rod",
           "blocks": [
             {
-              "type": "p",
-              "text": "A stepped spiral can use rotating guides before reaching the underside. In Kirkman’s Simple Spiral, the optional side guide has a clearance role, while the first underside runner still belongs to the main run. Keep those parts separate on the drawing."
+              "type": "steps",
+              "items": [
+                "Tape the butt guide on top and the running guides underneath at the positions from your static check.",
+                "Tape the transition guides at your starting angles, for example 60° and 120° from the top, viewed from the butt.",
+                "Thread line from the reel and load the rod gradually through the line.",
+                "Watch the line between each pair of guides. It should run into each ring without pressing on the side of the frame and without touching the blank.",
+                "Adjust the angle of one transition guide at a time. The first guide at which the line already runs straight to the next underside guide is the end of the transition."
+              ]
+            },
+            {
+              "type": "caution",
+              "text": "Load the rod through the line and reel, never by lifting a weight with the tip, and wear eye protection."
             }
           ]
         },
         {
-          "heading": "Review the entry into the underside run",
+          "heading": "The Simple Spiral has no transition",
           "blocks": [
             {
               "type": "p",
-              "text": "Read the path from the preceding guide to that first underside frame and then to the next runner. If a frame or rotation changes, revisit those two segments on the drawing and on the actual assembly. Record the chosen end of the transition instead of applying an angle or distance from a different method."
+              "text": "Kirkman’s Simple Spiral removes the question: every guide past the butt guide is turned straight to the underside, and the line moves under on its own. If the line touches the blank between the first two guides, he adds an optional low rub guide at about 90°, roughly halfway between them, or protects the spot with a thread wrap. That side guide is not a transition guide and does not change the spacing. The spiral-wrapped casting rod page compares the two layouts with a diagram."
+            }
+          ]
+        },
+        {
+          "heading": "Record the result",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Write down the position and angle of every transition guide and the first underside guide, with the viewing direction. Why line touches the blank in a spiral layout covers the faults you may see, and how to number guides in a spiral layout gives a recording table."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Tom Kirkman, RodMaker Magazine: The Simple Spiral revisited (PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -6144,64 +6260,97 @@
       "id": "how-do-i-determine-guide-spacing-on-a-spinning-rod",
       "category": "techniques",
       "status": "verified",
-      "updated": "2026-12-26",
-      "title": "Planning a spinning rod’s guide spacing",
-      "summary": "Start from the spool and reduction system, then lay out the transition and running section as separate parts of the same guide train.",
+      "updated": "2026-12-27",
+      "title": "Guide spacing on a spinning rod",
+      "seoTitle": "Spinning Rod Guide Spacing: Layout Method | K-Labs Studio",
+      "summary": "Fit the reel, place the first guide from the spool’s line path, reduce the coils over a few guides, then space the running guides closer towards the tip.",
+      "metaDescription": "How to lay out guides on a spinning rod: first guide, reduction and choke, running guides and tip, using Fuji’s methods, with a static check and a spacing record.",
       "aliases": [
         "How do I determine guide spacing on a spinning rod?",
         "determine guide spacing on a spinning rod",
-        "How to determine guide spacing on a spinning rod"
+        "spinning rod guide spacing chart",
+        "guide spacing for a 7 foot spinning rod",
+        "how far apart should spinning guides be"
       ],
       "tags": [
         "guides",
-        "spacing"
+        "spacing",
+        "spinning"
       ],
-      "source": "Fuji Kogyo, 2023 reference guide specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf) | K-Labs Studio, Guide Setup implementation (K-Labs Studio source dfa17b0: js/ui.js:1093,1190,1340,1359 and README.md:55) | K-Labs softbait guide layout (https://klabs.co.nz/softbait-guide-layout-nz/) | K-Labs guide spacing overview (https://klabs.co.nz/fishing-rod-guide-spacing-nz/)",
+      "source": "Fuji: reference guide specifications 2023 (Japanese, PDF) (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf) | K-Labs: softbait guide layout (https://klabs.co.nz/softbait-guide-layout-nz/) | K-Labs: fishing rod guide spacing (https://klabs.co.nz/fishing-rod-guide-spacing-nz/). Checked 27 Dec 2026.",
       "related": [
-        "how-do-i-determine-guide-spacing-on-a-casting-rod",
-        "what-is-the-kr-concept-guide-system",
         "where-should-the-stripper-guide-sit-on-a-spinning-rod",
+        "what-is-the-kr-concept-guide-system",
+        "how-many-running-guides-should-i-use",
         "what-is-static-guide-testing",
         "how-should-i-measure-guide-positions"
       ],
       "sections": [
         {
-          "heading": "Select the right spinning reference",
+          "heading": "Three parts of one guide train",
           "blocks": [
             {
               "type": "p",
-              "text": "Fit the intended reel and record the spool reference. Fuji’s published guide notes describe different layouts for its New Guide Concept and KR Concept. Use the system that matches the guide family and reel arrangement you are planning rather than mixing positions from different charts."
-            }
-          ]
-        },
-        {
-          "heading": "Lay out the whole reduction group",
-          "blocks": [
-            {
-              "type": "p",
-              "text": "Set the first guide and transition on the sketch, then compare the positions and heights between them. If the entry guide changes, check the view from the spool through the intermediate rings again. A spacing list without the intended guide models leaves out the frame heights that shape the path."
-            }
-          ]
-        },
-        {
-          "heading": "Record the running section independently",
-          "blocks": [
-            {
-              "type": "p",
-              "text": "Keep the transition and the low runners identified on the build drawing. Record their stations from one named reference and update the drawing when a guide moves. Studio’s Guide Setup distinguishes guide positions from the gaps between adjacent guides."
-            }
-          ]
-        },
-        {
-          "heading": "Check a softbait layout with its working leader",
-          "blocks": [
-            {
-              "type": "p",
-              "text": "Tape on the candidate guide train and check it with the actual softbait reel, braid and leader knot. Observe knot passage through the reduction guides, runners and tip-top, then inspect line clearance under a controlled bend. If adjustment is needed, change one station or guide size at a time and recheck the whole train before wrapping."
+              "text": "A spinning layout has three jobs to do in order. The first guides gather the wide spiral of line coming off the spool. The next few reduce it to a straight line, at the choke point. The running guides then carry that line along the bending blank to the tip. Laying them out in that order, with the reel fitted, is what makes a spinning rod cast well."
             },
             {
+              "type": "table",
+              "caption": "The parts of a spinning guide train",
+              "columns": [
+                "Part",
+                "Job",
+                "Where it is set out"
+              ],
+              "rows": [
+                [
+                  "First (stripper) guide",
+                  "Gathers the coils without slapping the blank",
+                  "Where the stripper guide should sit"
+                ],
+                [
+                  "Reduction guides",
+                  "Reduce the coils smoothly to the choke point",
+                  "What a choke point is"
+                ],
+                [
+                  "Running guides and tip",
+                  "Keep the line off the blank under load",
+                  "How many running guides a rod needs"
+                ]
+              ],
+              "layout": "stack"
+            }
+          ]
+        },
+        {
+          "heading": "Choose one system and follow it",
+          "blocks": [
+            {
               "type": "p",
-              "text": "Keep a record of the reel, leader knot and guide sizes alongside the final stations. See the K-Labs softbait guide layout and K-Labs guide spacing overview for the fishing and layout context."
+              "text": "Fuji publishes two spinning methods, and their positions should not be mixed. In its new guide concept, the final reduction guide sits near the point where the reel’s centre line, sloping at about 4°, meets the rod. In its KR concept, a tall butt guide is slid along the blank until the top of its ring meets that centre line, then the rest of the reduction guides are placed on a straight line to the first running guide. What the KR concept guide system is explains the second in full, and how reel size affects spinning guide placement explains why the reel must be fitted first."
+            },
+            {
+              "type": "steps",
+              "items": [
+                "Fit the reel in the seat at its fishing position.",
+                "Place the first guide by the method you are following.",
+                "On a KR layout, place the first running guide about halfway between the butt guide and the tip-top, as Fuji’s KR procedure does, then the reduction guides between them. On a new guide concept layout, place the final reduction guide near the centre-line crossing.",
+                "Place the remaining running guides at progressively shorter spacing towards the tip.",
+                "Tape everything, thread the line and do a static check."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Check it under load",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Fuji’s final step is the same for both systems: bend the rod with line through the guides, check that the spacing looks natural and the line does not touch the blank, and adjust. If the rod is for softbaits on braid, check the leader knot through every guide as well; see guides for braid and leader knots. K-Labs’ softbait guide layout and guide spacing articles give fishing context for New Zealand softbait rods."
+            },
+            {
+              "type": "caution",
+              "text": "Load the rod through the line and reel, never by lifting a weight with the tip, and wear eye protection."
             }
           ]
         },
@@ -6210,15 +6359,32 @@
           "blocks": [
             {
               "type": "p",
-              "text": "For an illustrative set of four guide stations measured from the tip, write down 120, 245, 390 and 560 mm. The gaps are 120 mm from tip to first guide, then 125, 145 and 170 mm. Those are example measurements, not a recommended guide train. If guide three moves to 400 mm, the two neighbouring gaps become 155 and 160 mm; the other stations stay put."
+              "text": "Record each guide’s position from one named reference, usually the tip-top, and the gap to the next guide. An illustrative record: guides at 120, 245, 390 and 560 mm from the tip give gaps of 120, 125, 145 and 170 mm. These are example figures, not a recommended layout. If the third guide moves to 400 mm, its two gaps become 155 and 160 mm and nothing else changes. How to measure guide positions covers the marking, and the complete guide’s guide placement chapter covers the bench procedure."
             },
             {
               "type": "p",
-              "text": "Record both the stations and the gaps so you can reproduce either layout. Photograph the line path under the same controlled bend each time, using the same reel and line. The complete guide to guide selection and placement covers the bench procedure."
+              "text": "If you change guide frames during the layout, check the new frame’s height as well as its ring size; Fuji’s MC chart is one example of a frame chart that gives both."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Fuji: reference guide specifications 2023 (Japanese, PDF)"
             },
             {
               "type": "p",
-              "text": "When changing frames, use the Fuji MC size chart to check the footprint, then measure the ring centre on the fitted guide."
+              "text": "K-Labs: softbait guide layout"
+            },
+            {
+              "type": "p",
+              "text": "K-Labs: fishing rod guide spacing"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -6357,65 +6523,101 @@
       "id": "what-is-a-spiral-wrapped-casting-rod",
       "category": "techniques",
       "status": "verified",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "title": "What a spiral-wrapped casting rod is",
-      "summary": "The reel stays above the blank while the line path moves around it and continues through guides underneath toward the tip.",
+      "seoTitle": "Spiral Wrap Casting Rod: What It Is and Why | K-Labs Studio",
+      "summary": "A casting rod whose guides turn from the top of the blank to the underside, so the line hangs below under load and the rod does not try to twist in your hand.",
+      "metaDescription": "What a spiral-wrapped (acid-wrapped) casting rod is, why builders use it, progressive and Simple Spiral layouts compared in a diagram, and how to record one.",
       "aliases": [
         "What is a spiral-wrapped casting rod?",
-        "a spiral-wrapped casting rod"
+        "a spiral-wrapped casting rod",
+        "acid wrap rod",
+        "spiral wrap explained",
+        "why spiral wrap a rod"
       ],
       "tags": [
         "spiral",
-        "wraps",
         "casting",
-        "orientations"
+        "guides"
       ],
-      "source": "Ralph O’Quinn, RodMaker Magazine, Spiral Wrap for Casting Rods (https://www.u-40.com/Userfiles/PDF-Articles/RodMaker/Finishing%20tips.pdf) | Tom Kirkman, RodMaker Magazine, Simple Spiral Revisited (https://www.rodmakermagazine.com/wp-content/uploads/2025/06/simplespiral.pdf) | K-Labs Studio, Guide Setup implementation (K-Labs Studio source dfa17b0: js/ui.js:1093,1190,1340,1359 and README.md:55) | K-Labs acid-wrap jig rod article (https://klabs.co.nz/acid-wrap-jig-rods-the-pros-cons-and-why-theyre-still-around/)",
+      "source": "Tom Kirkman, RodMaker Magazine: The Simple Spiral revisited (PDF) (https://www.rodmakermagazine.com/wp-content/uploads/2025/06/simplespiral.pdf) | K-Labs: acid-wrap jig rods, the pros and cons (https://klabs.co.nz/acid-wrap-jig-rods-the-pros-cons-and-why-theyre-still-around/). Checked 27 Dec 2026. Diagram: K-Labs schematic.",
       "related": [
         "can-spiral-wrapping-reduce-rod-twist-under-load",
         "what-guides-work-for-a-spiral-wrapped-rod",
         "how-do-i-choose-left-or-right-spiral-orientation",
-        "what-is-an-offset-stripper-guide",
-        "why-does-line-touch-the-blank-in-a-spiral-layout"
+        "where-should-a-spiral-wrap-transition-finish",
+        "how-should-i-number-guides-in-a-spiral-layout"
       ],
       "sections": [
         {
-          "heading": "Follow the line from reel to tip",
+          "heading": "Why a casting rod is spiral wrapped",
           "blocks": [
             {
               "type": "p",
-              "text": "Start with the rod held reel up. Near the handle the line leaves the reel above the blank, then moves around the side and reaches runners underneath. The name describes the route of the line and guide orientations, rather than the pattern of thread around a guide foot."
+              "text": "On a normal casting rod the guides sit on top of the blank, on the outside of the bend. Under heavy load the line pulls the guides towards the inside of the bend, and the rod tries to roll over in your hand. Turning the guides to the underside, as on a spinning rod, puts the line on the inside of the bend where it is stable. The reel still sits on top, so the guides have to turn from top to bottom along the rod: hence “spiral”. Builders also call it an acid wrap, especially on jig rods; K-Labs’ acid-wrap article covers the fishing trade-offs."
             }
           ]
         },
         {
-          "heading": "Recognise two layout styles",
+          "heading": "Two ways to make the turn",
           "blocks": [
             {
-              "type": "p",
-              "text": "A gradual spiral may use several rotated guides between top and bottom. In Kirkman’s Simple Spiral, the entry guide remains on top and most of the train lies underneath, with a side guide available for clearance. Both look different from an inline guides-on-top casting layout."
-            }
-          ]
-        },
-        {
-          "heading": "Read each guide’s two coordinates",
-          "blocks": [
+              "type": "figure",
+              "src": "/assets/knowledge/spiral-wrap-transitions.svg",
+              "alt": "End-on views of the guides along two spiral layouts. Top: a progressive transition, with guides turned to 0, 60, 120 and then 180 degrees. Bottom: the Simple Spiral, with the butt guide on top, an optional low rub guide at 90 degrees, and every other guide at 180 degrees.",
+              "caption": "Progressive transitions turn the line over several guides; the Simple Spiral turns every guide past the butt guide straight to the underside.",
+              "width": 720,
+              "height": 420
+            },
             {
-              "type": "p",
-              "text": "On a spiral drawing, look for where each guide sits along the rod and how it is rotated around the blank. A guide can occupy the same station as on an inline rod and still point in a different direction. Keep position and rotation separate when reading or describing the build."
-            }
-          ]
-        },
-        {
-          "heading": "Check the transition with the jigging outfit",
-          "blocks": [
-            {
-              "type": "p",
-              "text": "Fit the intended reel and dry lay the transition with tape. Run the working line and inspect the path from the reel through the first underside guide under a controlled bend. Look for blank contact, an abrupt change in direction or movement among the taped guides. Check the line path across the available spool width where appropriate."
+              "type": "table",
+              "caption": "Progressive transition and Simple Spiral compared",
+              "columns": [
+                "",
+                "Progressive transition",
+                "Kirkman’s Simple Spiral"
+              ],
+              "rows": [
+                [
+                  "Butt guide",
+                  "On top",
+                  "On top, set as normal"
+                ],
+                [
+                  "Transition",
+                  "One or more guides turned part-way round",
+                  "None; the line moves under by itself"
+                ],
+                [
+                  "Guides past the transition",
+                  "Underneath",
+                  "All underneath, all the same size"
+                ],
+                [
+                  "Spacing",
+                  "Set for the spiral",
+                  "Exactly as for the same rod with guides on top"
+                ],
+                [
+                  "Side guide",
+                  "Part of the transition",
+                  "Optional low rub guide, only to keep line off the blank"
+                ]
+              ],
+              "layout": "stack"
             },
             {
               "type": "p",
-              "text": "Record the transition direction and finished guide angles from a stated reference. Check the wrapped-side clearance in the customer’s holder or rack. The K-Labs acid-wrap jig rod article discusses the fishing trade-offs."
+              "text": "Kirkman developed the Simple Spiral as a method that could be explained in under a minute: set the rod up with guides on top, do a static check, then turn every guide past the butt guide, including the tip-top, to the bottom without moving any of them. He says there is no need to transition the line; it goes under naturally. Because there are no transition guides, it can be rigged to either side."
+            }
+          ]
+        },
+        {
+          "heading": "Where the transition finishes",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "On a progressive layout, the transition finishes at the first guide that lines up with the underside guides. Record that guide by its position and angle; it cannot be worked out from the rod length. On a Simple Spiral there is no transition to finish: the second guide is already underneath. Where a spiral wrap transition should finish covers the progressive case in more detail."
             }
           ]
         },
@@ -6423,16 +6625,34 @@
           "heading": "Write down the clock positions",
           "blocks": [
             {
-              "type": "p",
-              "text": "Use the reel side as 0° and the underside as 180°. State whether the rotation is viewed from butt to tip or tip to butt, so left and right cannot be confused. For an illustrative progressive transition, four successive stations might face 0°, 60°, 120° and 180°. These are orientation examples, not prescribed positions or angles for a particular rod."
+              "type": "list",
+              "items": [
+                "Use the reel side as 0° and the underside as 180°. The angles in the diagram are orientation examples, not prescribed positions for a particular rod.",
+                "State the viewing direction, normally from the butt towards the tip, so left and right cannot be confused.",
+                "Number guides in one direction, say whether the tip-top is counted, and give every guide a position and an angle.",
+                "Check the finished rod with the reel fitted and the line loaded, for line touching the blank between the first guides."
+              ]
             },
             {
               "type": "p",
-              "text": "On a simple spiral the side guide serves a different purpose: it keeps the line from rubbing against the blank as it passes from the entry guide towards the underside. Compare that route with the gradual layout before choosing. Tom Kirkman’s Simple Spiral reference explains the original method."
+              "text": "How to number guides in a spiral layout sets out a recording table. Guide choice is covered in what guides work for a spiral-wrapped rod, the side in left or right spiral orientation, and the twist question in whether spiral wrapping reduces rod twist under load."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Tom Kirkman, RodMaker Magazine: The Simple Spiral revisited (PDF)"
             },
             {
               "type": "p",
-              "text": "With the reel fitted, inspect the line at each transition guide under a controlled bend. If the line contacts the blank, do not simply add an arbitrary amount of rotation; check the guide position, ring height and clearance with the neighbouring guides first. Record the chosen direction, station and rotation of every guide."
+              "text": "K-Labs: acid-wrap jig rods, the pros and cons"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026. The diagram is a K-Labs schematic."
             }
           ]
         }
@@ -7119,48 +7339,144 @@
       "id": "what-maintenance-should-customers-perform-on-custom-rods",
       "category": "faqs",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "A maintenance routine for custom fishing rods",
-      "summary": "Give the owner a short after-trip and seasonal care routine tailored to the rod, its sections and its usual fishing conditions.",
+      "seoTitle": "Fishing Rod Care and Maintenance Routine | K-Labs Studio",
+      "summary": "Rinse and dry after every trip, check guides, ferrules and the seat each season, and bring the rod in at the first sign of damage. A care routine in one page.",
+      "metaDescription": "A simple care routine for a custom fishing rod: after each trip, each season and before storage, what to check on guides, ferrules and seat, and when to stop.",
       "aliases": [
-        "What maintenance should customers perform on custom rods?"
+        "What maintenance should customers perform on custom rods?",
+        "fishing rod maintenance",
+        "how to look after a fishing rod",
+        "rod care routine",
+        "custom rod care instructions"
       ],
       "tags": [
         "maintenance",
-        "workshop",
-        "practice"
+        "care",
+        "customers"
       ],
-      "source": "Orvis, Extending the Life of Your Fly Fishing Equipment (https://www.orvis.co.uk/blogs/explore-orvis/fly-fishing-gear-maintenance-extending-the-life-of-your-equipment) | ONE&ONE, Pack Rod Product Care (https://www.oneandonefishing.com/pages/pack-rod-product-care)",
+      "source": "Orvis UK: extending the life of your fly fishing equipment (https://www.orvis.co.uk/blogs/explore-orvis/fly-fishing-gear-maintenance-extending-the-life-of-your-equipment) | Orvis: how not to break your fly rod (https://news.orvis.com/fly-fishing/classic-pro-tips-how-not-to-break-your-fly-rod) | ONE&ONE: pack rod product care (https://www.oneandonefishing.com/pages/pack-rod-product-care) | Scott Fly Rods: care and maintenance (via Flyfish Europe) (https://flyfisheurope.com/flyfisheurope/care-and-maintenance/2785). Checked 27 Dec 2026.",
       "related": [
         "how-should-i-clean-saltwater-fishing-rods",
         "how-do-i-inspect-a-custom-rod-before-a-fishing-trip",
-        "how-should-i-store-multi-piece-rods"
+        "how-should-i-store-multi-piece-rods",
+        "why-does-a-ferrule-joint-loosen-during-fishing"
       ],
       "sections": [
         {
-          "heading": "Provide a routine with the rod",
+          "heading": "After every trip",
           "blocks": [
             {
+              "type": "list",
+              "items": [
+                "Rinse the rod, guides and reel seat with fresh water, especially after salt; Orvis and ONE&ONE both advise it.",
+                "Wipe off the water and let every section dry fully before it goes into a bag or tube. Scott warns that a rod stored wet can grow mildew and corrode.",
+                "Take multi-piece rods apart by pulling and twisting close to the joint, never by the guides.",
+                "Look along the guides for anything bent, and feel the rings for chips as you dry them."
+              ]
+            },
+            {
               "type": "p",
-              "text": "Explain where to find the maker’s care directions and which parts of the custom handle or guide train deserve attention. Include rinsing after exposure to salt or grit and drying before the rod goes into its sleeve."
+              "text": "Saltwater cleaning, including the reel seat and threads, is covered step by step in how to clean saltwater fishing rods."
             }
           ]
         },
         {
-          "heading": "Add a seasonal check",
+          "heading": "Each season, or every few months of regular use",
           "blocks": [
             {
+              "type": "table",
+              "caption": "A seasonal check",
+              "columns": [
+                "Part",
+                "What to check",
+                "If it fails"
+              ],
+              "rows": [
+                [
+                  "Guide rings and tip-top",
+                  "Chips, cracks or a ring loose in its frame; run a cotton bud through each",
+                  "Stop using it; replace the guide"
+                ],
+                [
+                  "Guide wraps",
+                  "Cracked or lifting finish, loose thread, a guide that moves",
+                  "Rewrap before the guide works loose"
+                ],
+                [
+                  "Ferrules",
+                  "Clean, no cracks, seat firmly; Orvis advises checking them while fishing too",
+                  "Clean and reseat; have a cracked one assessed"
+                ],
+                [
+                  "Reel seat",
+                  "Nut runs freely; seat does not turn on the blank",
+                  "Clean the threads; a turning seat needs a repair"
+                ],
+                [
+                  "Grips",
+                  "Splits, loose sections, worn cork",
+                  "Clean or repair before the damage spreads"
+                ],
+                [
+                  "Blank",
+                  "Scratches, cracks or soft spots, especially after a knock",
+                  "Stop and have it assessed"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
               "type": "p",
-              "text": "At the end of the season, review the rod while it is clean and out of its case. Note changes at the guides, joints or handle, and keep the record with the rod. Make time for a workshop inspection if there are concerns about its condition."
+              "text": "ONE&ONE notes that impact damage to carbon is not always visible straight away, so look carefully at any rod that has been knocked, stepped on or caught in a door. The full pre-trip check is in how to inspect a custom rod before a fishing trip, and loose joints in why a ferrule works loose."
             }
           ]
         },
         {
-          "heading": "Keep service details handy",
+          "heading": "Storage",
           "blocks": [
             {
               "type": "p",
-              "text": "Record the make, model and sections together with the builder’s contact details. If a guide or other component has been changed, add the replacement model and position to the service note so the next repair can refer back to it."
+              "text": "Store rods clean, dry and supported, out of hot cars and direct sun; Orvis warns that heat can cause delamination, soften glue and damage cork. Multi-piece rods are safest in their tube or sleeve, sections separated. See how to store multi-piece rods."
+            }
+          ]
+        },
+        {
+          "heading": "When to bring it in",
+          "blocks": [
+            {
+              "type": "caution",
+              "text": "Stop using the rod and bring it in if a guide ring is chipped or missing, the blank has a crack, crush mark or soft spot, a ferrule is split, or the reel seat turns on the blank. Carbon fibre conducts electricity: keep rods away from overhead power lines, as ONE&ONE reminds owners."
+            },
+            {
+              "type": "p",
+              "text": "Keep the build record or care card with the rod, with the components used, so a repair can match the original guides and thread."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Orvis UK: extending the life of your fly fishing equipment"
+            },
+            {
+              "type": "p",
+              "text": "Orvis: how not to break your fly rod"
+            },
+            {
+              "type": "p",
+              "text": "ONE&ONE: pack rod product care"
+            },
+            {
+              "type": "p",
+              "text": "Scott Fly Rods: care and maintenance (via Flyfish Europe)"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -7481,50 +7797,146 @@
       "id": "how-should-i-number-guides-in-a-spiral-layout",
       "category": "techniques",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Numbering guides on a spiral-wrapped rod",
-      "summary": "Pick a numbering direction and record guide position and rotation separately so transition guides can be identified without guessing.",
+      "seoTitle": "How to Number and Record Spiral Wrap Guides | K-Labs Studio",
+      "summary": "Number from one end, state which end and the viewing direction, and give each guide a position and an angle. A one-row-per-guide table does it.",
+      "metaDescription": "How to number and record the guides on a spiral-wrapped rod: direction, reference point, angle convention and a recording table, so repairs match the build.",
       "aliases": [
         "How should I number guides in a spiral layout?",
         "number guides in a spiral layout",
-        "How to number guides in a spiral layout"
+        "spiral wrap guide chart",
+        "recording a spiral wrap",
+        "spiral guide angles"
       ],
       "tags": [
         "spiral",
-        "wraps",
-        "casting",
-        "orientations"
+        "records",
+        "guides"
       ],
-      "source": "Tom Kirkman, RodMaker Magazine, Simple Spiral Revisited (https://www.rodmakermagazine.com/wp-content/uploads/2025/06/simplespiral.pdf) | K-Labs Studio, Guide Setup implementation (K-Labs Studio source dfa17b0: js/ui.js:1093,1190,1340,1359 and README.md:55)",
+      "source": "Tom Kirkman, RodMaker Magazine: The Simple Spiral revisited (PDF) (https://www.rodmakermagazine.com/wp-content/uploads/2025/06/simplespiral.pdf). Checked 27 Dec 2026.",
       "related": [
+        "what-is-a-spiral-wrapped-casting-rod",
+        "where-should-a-spiral-wrap-transition-finish",
         "how-do-i-check-whether-a-guide-train-is-aligned",
         "how-should-i-measure-guide-positions"
       ],
       "sections": [
         {
-          "heading": "Name the direction before assigning numbers",
+          "heading": "Why spiral guides need two numbers",
           "blocks": [
             {
               "type": "p",
-              "text": "A spiral train has guides at different rotations between the reel and the underside. For a workshop drawing you can number from the reel toward the tip. Write that direction at the top of the drawing and state whether the tip top is counted or listed separately."
+              "text": "On a straight rod a guide is identified by its position along the blank. On a spiral rod two guides can sit at similar positions but face different ways, so each guide needs two figures: how far along, and how far round. Without both, a repair or a copy of the rod cannot reproduce the layout."
             }
           ]
         },
         {
-          "heading": "Give each transition guide its own row",
+          "heading": "Conventions to state on the record",
           "blocks": [
             {
-              "type": "p",
-              "text": "Record the number, the position along the blank, the distance reference and the viewing direction used for rotation. For example, identify the first transition guide by its station and angle rather than merely writing “side guide.”"
+              "type": "list",
+              "items": [
+                "Numbering direction: from the tip-top towards the butt, which matches how spacing charts measure, or from the butt guide forward. Say which.",
+                "Whether the tip-top is guide 0, guide 1, or listed separately.",
+                "Position reference: distance from the tip-top ring, or from the butt, in millimetres.",
+                "Angle reference: the reel side (top) as 0° and the underside as 180°.",
+                "Viewing direction for angles: from the butt looking towards the tip. Then a guide at 90° to the right is unambiguous."
+              ]
             }
           ]
         },
         {
-          "heading": "Translate supplier diagrams explicitly",
+          "heading": "A recording table",
+          "blocks": [
+            {
+              "type": "table",
+              "caption": "Illustrative spiral record, numbered from the tip-top and viewed from the butt. Example figures only.",
+              "columns": [
+                "Guide",
+                "From tip-top (mm)",
+                "Angle",
+                "Frame and ring",
+                "Role"
+              ],
+              "rows": [
+                [
+                  "Tip-top",
+                  "0",
+                  "180°",
+                  "Record the model",
+                  "Tip"
+                ],
+                [
+                  "1",
+                  "110",
+                  "180°",
+                  "Record the model",
+                  "Running"
+                ],
+                [
+                  "2",
+                  "240",
+                  "180°",
+                  "Record the model",
+                  "Running"
+                ],
+                [
+                  "3",
+                  "400",
+                  "180°",
+                  "Record the model",
+                  "First underside"
+                ],
+                [
+                  "4",
+                  "600",
+                  "120°",
+                  "Record the model",
+                  "Transition"
+                ],
+                [
+                  "5",
+                  "820",
+                  "60°",
+                  "Record the model",
+                  "Transition"
+                ],
+                [
+                  "6",
+                  "1080",
+                  "0°",
+                  "Record the model",
+                  "Butt guide"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
+              "type": "p",
+              "text": "For a Simple Spiral, the table is shorter: every guide is at 180° except the butt guide at 0°, plus any rub guide at about 90°, which Kirkman treats as an addition rather than part of the spacing."
+            }
+          ]
+        },
+        {
+          "heading": "Copying someone else’s layout",
           "blocks": [
             {
               "type": "p",
-              "text": "If an existing diagram numbers from the other end, write both identifiers beside the corresponding part before you copy dimensions. Keep the same identifiers on the temporary layout and finished record so a later repair refers to the right guide."
+              "text": "If a published diagram numbers from the other end, or views from the tip, write both numbers against each guide before copying any dimension. Keep the same identifiers on the taped layout, the build record and any later repair note. Measuring positions is covered in how to measure guide positions, and checking alignment in how to check a guide train is aligned. The spiral-wrapped casting rod page explains the layouts themselves."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Tom Kirkman, RodMaker Magazine: The Simple Spiral revisited (PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -9836,41 +10248,102 @@
       "id": "how-does-line-diameter-affect-a-guide-train",
       "category": "components",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "How line diameter affects a guide train",
-      "summary": "Use the main line, leader and knot together when choosing guide openings or comparing two spinning setups.",
+      "seoTitle": "Does Line Diameter Change Guide Size or Spacing? | K-Labs Studio",
+      "summary": "Thin braid lets the guides come smaller and closer to the reel, as Fuji’s PE layouts show; a thick leader or knot sets the minimum running ring size.",
+      "metaDescription": "How line diameter affects rod guides: why thin PE braid allows smaller guides closer to the reel, how the leader knot sets ring size, and what to check.",
       "aliases": [
-        "How does line diameter affect a guide train?"
+        "How does line diameter affect a guide train?",
+        "line diameter and guide size",
+        "braid guide size",
+        "do I need bigger guides for thicker line",
+        "PE line guide layout"
       ],
       "tags": [
-        "casting",
-        "lines",
-        "reel",
-        "matching"
+        "guides",
+        "line",
+        "braid"
       ],
-      "source": "Fuji Kogyo, 2023 Reference Guide Specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf) | Fuji Kogyo, Torzite ring geometry (https://www.fujitackle.com/fujitackle/onlyone/torzite/)",
+      "source": "Fuji: reference guide specifications 2023 (Japanese, PDF) (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf) | Fuji: area-rod spinning reference specifications 2023 (Japanese, PDF) (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/05_ariarod_spinning.pdf). Checked 27 Dec 2026.",
       "related": [
-        "how-does-reel-size-influence-spinning-guide-placement",
         "how-do-i-select-guides-for-braid-and-leader-knots",
+        "how-does-reel-size-influence-spinning-guide-placement",
         "what-is-the-difference-between-spinning-and-casting-guide-trains",
-        "how-should-i-measure-guide-positions"
+        "how-do-i-decide-whether-a-blank-suits-braid"
       ],
       "sections": [
         {
-          "heading": "Separate the two checks",
+          "heading": "Two effects, in two parts of the rod",
           "blocks": [
             {
               "type": "p",
-              "text": "In the reduction section, look at the path from the reel through the first guides. In the running section, check the bulkiest part of the rig that actually passes through it. A fine braid can be paired with a much bulkier leader connection, so main-line diameter alone leaves out an important part of the fit."
+              "text": "Line diameter matters in two separate places. In the reduction guides, thin, light and supple line passes the guides with less resistance, which is why braid layouts can bring the guides closer to the reel. In the running guides and tip, the thickest thing that has to pass, usually the leader knot, sets the smallest ring you can use. Main line diameter on its own does not tell you either."
             }
           ]
         },
         {
-          "heading": "Record a comparable setup",
+          "heading": "Thin braid in the reduction guides",
           "blocks": [
             {
               "type": "p",
-              "text": "If a customer swaps between two lines, list each line with its intended leader and knot. Keep the reel and guide layout fixed when comparing those two rigs. For example, if only the thicker leader catches in the runners, isolate the connection before changing the entire reduction train."
+              "text": "Fuji’s 2023 reference sheets say that PE (braid) is several times stronger than nylon or fluorocarbon of the same size, and that because it is thin, light and supple it meets less guide resistance. For some rods, Fuji says, that allows the guides to sit closer to the reel than with nylon or fluorocarbon. It gives two kinds of rod where this is most likely to help: rods that cast a reasonable weight, and rods whose butt bends well and recovers strongly."
+            },
+            {
+              "type": "list",
+              "items": [
+                "Move the guides in small steps; Fuji warns that moving them too far forward can upset the bend and risk breaking the rod.",
+                "Do not add guides first. Adjust the spacing with the same number, and add a guide only in the light tip section if needed.",
+                "Distance does not always improve, and can fall. Fuji says to tape the guides and test before fixing them."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Fuji’s area-rod sheets show the difference in practice: they publish separate monofilament and PE example layouts for the same rod lengths."
+            }
+          ]
+        },
+        {
+          "heading": "The leader knot in the running guides",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A fine braid can be joined to a leader several times its diameter, with a knot that is bulkier still. If the knot sits on the reel at the start of a cast, it has to pass every guide. Size the running guides and tip-top for the knot, not the braid; guides for braid and leader knots explains how to test it."
+            }
+          ]
+        },
+        {
+          "heading": "Comparing two lines on one rod",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                "Keep the reel and the taped guide layout fixed.",
+                "Rig the first line with its own leader and knot, and pull the knot through every guide by hand.",
+                "Repeat with the second line.",
+                "If only one rig catches, change the guide it catches on, not the whole train."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Whether the blank itself suits braid is a separate question; see whether a blank suits braid."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Fuji: reference guide specifications 2023 (Japanese, PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Fuji: area-rod spinning reference specifications 2023 (Japanese, PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -9980,42 +10453,86 @@
       "id": "should-i-position-the-reel-seat-before-spacing-guides",
       "category": "components",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Setting reel-seat position before guide spacing",
-      "summary": "Establish the reel position before laying out the guide train, and record a repeatable reference for the assembled handle.",
+      "seoTitle": "Position the Reel Seat Before Spacing Guides? | K-Labs Studio",
+      "summary": "Yes. The first guide is placed from the reel, so fix the seat, handle and reel first. Fuji’s casting procedure makes it step one.",
+      "metaDescription": "Why the reel seat position must be fixed before guide spacing, what moving the seat does to the first guides, and how to recheck a layout after a handle change.",
       "aliases": [
         "Should I position the reel seat before spacing guides?",
-        "position the reel seat before spacing guides"
+        "position the reel seat before spacing guides",
+        "reel seat position and guide spacing",
+        "handle length guide spacing",
+        "move reel seat after guides"
       ],
       "tags": [
-        "casting",
-        "lines",
-        "reel",
-        "matching"
+        "reel seats",
+        "guides",
+        "spacing"
       ],
-      "source": "Fuji Kogyo, 2023 Reference Guide Specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf) | K-Labs Studio, Build Layout reference measurements (K-Labs Studio v295 source dfa17b0: js/ui.js:4284–4295,17105–17153) | K-Labs Studio, Guide Train Designer geometry (K-Labs Studio v295 source dfa17b0: js/guide-train.js:61,170–175,597–598; README.md:62)",
+      "source": "Fuji: reference guide specifications 2023 (Japanese, PDF) (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf). Checked 27 Dec 2026.",
       "related": [
+        "how-do-i-measure-reel-seat-position",
         "how-does-reel-size-influence-spinning-guide-placement",
-        "how-do-i-select-guides-for-braid-and-leader-knots",
-        "what-is-the-difference-between-spinning-and-casting-guide-trains",
+        "how-do-i-determine-guide-spacing-on-a-casting-rod",
         "how-should-i-measure-guide-positions"
       ],
       "sections": [
         {
-          "heading": "Mock up the handle first",
+          "heading": "The reel is the start of the guide train",
           "blocks": [
             {
               "type": "p",
-              "text": "Fit the intended reel in the proposed seat position before taking guide measurements. On a spinning build, moving the reel also moves the starting point for the reduction train. Record which part of the seat or reel foot you measured from so a second dry fit can reproduce it."
+              "text": "Every first-guide method starts from the reel. Fuji’s spinning methods use the reel’s centre line; its casting method uses the level-wind. If the seat moves after the guides are spaced, the reel moves with it, and the first guide is now in the wrong place. Fuji’s baitcasting procedure puts it plainly: set the grip lengths and reel seat position first, because the distance from the reel to the butt guide matters most."
             }
           ]
         },
         {
-          "heading": "Recheck after a handle change",
+          "heading": "The order to work in",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                "Decide the rear grip length for how the rod will be fished and held.",
+                "Dry-fit the handle and seat, and fit the reel.",
+                "Mark the seat position on the blank and note the reference you measured from.",
+                "Only then lay out the first guide and the rest of the train."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "If the seat moves",
           "blocks": [
             {
               "type": "p",
-              "text": "If the seat moves to make room for a longer rear grip, fit the reel again and revisit the path into the first guide before wrapping. Keep the old positions on the sketch until you have compared them with the new setup. This makes it easier to tell a genuine layout change from a shift in the measurement reference."
+              "text": "Suppose a customer asks for a rear grip 50 mm longer after the guides are taped. The seat, and the reel, move 50 mm up the blank. On a casting rod, the butt guide is now 50 mm closer to the level-wind than the layout intended. On a spinning rod, the line from a reel 50 mm further forward meets the butt guide at a different point. The guides further up the rod are usually unaffected."
+            },
+            {
+              "type": "steps",
+              "items": [
+                "Move the seat and reel, and keep the old layout on the drawing.",
+                "Re-set the first guide from the reel by the method you used before.",
+                "Check the reduction guides against the new first guide.",
+                "Do a static check before wrapping."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Choosing the grip length is covered in how to measure reel seat position. For the layouts themselves, see guide spacing on a casting rod and how reel size affects spinning guide placement. Guide positions are marked as described in how to measure guide positions."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Fuji: reference guide specifications 2023 (Japanese, PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -10271,38 +10788,111 @@
       "id": "what-is-a-choke-point-in-spinning-guide-layouts",
       "category": "techniques",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "What a spinning guide choke point does",
-      "summary": "Locate the transition from the reduction group to the running guides and check how the guides on either side work together.",
+      "seoTitle": "Choke Point in Spinning Rod Guides, Explained | K-Labs Studio",
+      "summary": "The guide where a spinning reel’s coils have been gathered into a straight line. Fuji sets it differently in its two systems; choking too fast costs distance.",
+      "metaDescription": "What the choke point is in a spinning rod guide layout, where Fuji places it in its new guide and KR concepts, and why choking too fast costs distance.",
       "aliases": [
         "What is a choke point in spinning-guide layouts?",
-        "a choke point in spinning-guide layouts"
+        "a choke point in spinning-guide layouts",
+        "choke guide",
+        "final choke point",
+        "line choke spinning rod"
       ],
       "tags": [
         "guides",
-        "spacing"
+        "spacing",
+        "spinning"
       ],
-      "source": "Fuji Kogyo, Area spinning guide specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/05_ariarod_spinning.pdf) | Fuji Kogyo, 2023 Reference Guide Specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf) | K-Labs Studio, Guide Train Designer geometry (K-Labs Studio v295 source dfa17b0: js/guide-train.js:61,170–175,597–598; README.md:62)",
+      "source": "Fuji: reference guide specifications 2023 (Japanese, PDF) (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf) | Fuji: area-rod spinning reference specifications 2023 (Japanese, PDF) (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/05_ariarod_spinning.pdf). Checked 27 Dec 2026.",
       "related": [
+        "what-is-the-difference-between-reduction-guides-and-running-guides",
         "where-should-the-stripper-guide-sit-on-a-spinning-rod",
-        "how-should-i-measure-guide-positions"
+        "what-is-the-kr-concept-guide-system",
+        "how-do-i-determine-guide-spacing-on-a-spinning-rod"
       ],
       "sections": [
         {
-          "heading": "Identify the transition",
+          "heading": "What chokes",
           "blocks": [
             {
               "type": "p",
-              "text": "The choke point marks where the reduction train hands the line over to the running section. In some Fuji KR examples a running-size KB belly guide sits at that handoff. Fuji’s KR guide notes also show a layout with a separate low third reduction guide before the belly guide, so check the chart for the layout you are using."
+              "text": "Line leaves a spinning spool in a wide spiral. The first few guides narrow that spiral; Fuji calls them choke guides. The choke point is the guide where the spiral has been narrowed to a straight line. From there to the tip, the guides only have to carry a straight line, so they can be small and low."
             }
           ]
         },
         {
-          "heading": "Check the neighbouring guides",
+          "heading": "Where Fuji puts it",
+          "blocks": [
+            {
+              "type": "table",
+              "caption": "The choke point in Fuji’s two spinning methods",
+              "columns": [
+                "Method",
+                "Choke point",
+                "After it"
+              ],
+              "rows": [
+                [
+                  "New guide concept",
+                  "Final choke guide near where the reel’s centre line meets the rod",
+                  "Guides as light and small as line resistance allows"
+                ],
+                [
+                  "KR concept",
+                  "The belly (first running) guide, about halfway from butt guide to tip",
+                  "Tip guides the same ring size as the tip-top"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
+              "type": "p",
+              "text": "In the KR concept, the second and third choke guides are placed between the butt guide and the belly guide, on the straight line joining their ring centres. Fuji’s area-rod sheets show it in a typical set: three KL reduction guides, sizes 20H, 10H and 5.5M, then KB and KT guides of size 4 matching a size 4 tip-top."
+            }
+          ]
+        },
+        {
+          "heading": "Too fast a choke",
           "blocks": [
             {
               "type": "p",
-              "text": "Review the approach from the last reduction guide and the exit toward the tip. If you move the transition in a mock-up, keep track of the two adjacent gaps and compare the whole path again. A layout calculator can propose a starting position when its guide series and rod type match your build."
+              "text": "Fuji warns that choking the line too abruptly reduces distance and causes casting tangles, so the guides should be chosen and placed to suit the lure, line and rod action. Short casts, wind knots or the line slapping the reduction guides point to a choke that is too fast or too close to the reel."
+            }
+          ]
+        },
+        {
+          "heading": "Checking it on the rod",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                "Tape the reduction guides and first running guide at your starting positions, with the reel fitted.",
+                "Pull line off the spool by hand and look from behind the reel: the coils should narrow steadily and run straight through the choke guide.",
+                "Test-cast within the safety limits set out on the stripper guide page, or do a static check, before fixing the positions."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "If you test-cast, keep within the limits on the stripper guide page. How the reduction guides differ from running guides is on that page, and the full KR method in what the KR concept guide system is."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Fuji: reference guide specifications 2023 (Japanese, PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Fuji: area-rod spinning reference specifications 2023 (Japanese, PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -11399,6 +11989,77 @@
   // Link the named primary guidance where readers need it to apply the article.
   // Inline links: each label is linked where it first appears in a paragraph of that article.
   const ARTICLE_LINKS=Object.freeze({
+    "what-maintenance-should-customers-perform-on-custom-rods":[
+      ["how to clean saltwater fishing rods", "/knowledge/how-should-i-clean-saltwater-fishing-rods/"],
+      ["how to inspect a custom rod before a fishing trip", "/knowledge/how-do-i-inspect-a-custom-rod-before-a-fishing-trip/"],
+      ["why a ferrule works loose", "/knowledge/why-does-a-ferrule-joint-loosen-during-fishing/"],
+      ["how to store multi-piece rods", "/knowledge/how-should-i-store-multi-piece-rods/"],
+      ["Orvis UK: extending the life of your fly fishing equipment", "https://www.orvis.co.uk/blogs/explore-orvis/fly-fishing-gear-maintenance-extending-the-life-of-your-equipment"],
+      ["Orvis: how not to break your fly rod", "https://news.orvis.com/fly-fishing/classic-pro-tips-how-not-to-break-your-fly-rod"],
+      ["ONE&ONE: pack rod product care", "https://www.oneandonefishing.com/pages/pack-rod-product-care"],
+      ["Scott Fly Rods: care and maintenance (via Flyfish Europe)", "https://flyfisheurope.com/flyfisheurope/care-and-maintenance/2785"],
+    ],
+    "how-do-i-determine-guide-spacing-on-a-spinning-rod":[
+      ["What the KR concept guide system is", "/knowledge/what-is-the-kr-concept-guide-system/"],
+      ["how reel size affects spinning guide placement", "/knowledge/how-does-reel-size-influence-spinning-guide-placement/"],
+      ["guides for braid and leader knots", "/knowledge/how-do-i-select-guides-for-braid-and-leader-knots/"],
+      ["K-Labs’ softbait guide layout", "https://klabs.co.nz/softbait-guide-layout-nz/"],
+      ["guide spacing articles", "https://klabs.co.nz/fishing-rod-guide-spacing-nz/"],
+      ["How to measure guide positions", "/knowledge/how-should-i-measure-guide-positions/"],
+      ["guide placement chapter", "/knowledge/complete-rod-building-guide/guide-selection-and-placement/"],
+      ["Fuji’s MC chart", "/knowledge/fuji-mc-guides/"],
+      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
+    ],
+    "what-is-a-spiral-wrapped-casting-rod":[
+      ["K-Labs’ acid-wrap article", "https://klabs.co.nz/acid-wrap-jig-rods-the-pros-cons-and-why-theyre-still-around/"],
+      ["Where a spiral wrap transition should finish", "/knowledge/where-should-a-spiral-wrap-transition-finish/"],
+      ["How to number guides in a spiral layout", "/knowledge/how-should-i-number-guides-in-a-spiral-layout/"],
+      ["what guides work for a spiral-wrapped rod", "/knowledge/what-guides-work-for-a-spiral-wrapped-rod/"],
+      ["left or right spiral orientation", "/knowledge/how-do-i-choose-left-or-right-spiral-orientation/"],
+      ["whether spiral wrapping reduces rod twist under load", "/knowledge/can-spiral-wrapping-reduce-rod-twist-under-load/"],
+      ["Tom Kirkman, RodMaker Magazine: The Simple Spiral revisited (PDF)", "https://www.rodmakermagazine.com/wp-content/uploads/2025/06/simplespiral.pdf"],
+    ],
+    "what-causes-finish-sagging-on-guide-wraps":[
+      ["The finish fault page", "/knowledge/how-do-i-troubleshoot-an-uneven-guide-wrap-finish/"],
+      ["how much rod wrap finish to mix", "/knowledge/how-much-epoxy-finish-should-i-use/"],
+      ["troubleshooting page for uneven wrap finish", "/knowledge/how-do-i-troubleshoot-an-uneven-guide-wrap-finish/"],
+      ["Flex Coat: rod wrapping finish tips", "https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips"],
+      ["Flex Coat: measuring and mixing", "https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing"],
+      ["ProKöte instructions (PDF)", "https://cdn.shopify.com/s/files/1/0275/1342/1957/files/PROKOTE.pdf"],
+      ["Mud Hole: heat on thread finish", "https://mudhole.com/blogs/tips-tricks/heat-on-thread-finish-smart-tool-or-recipe-for-failure"],
+    ],
+    "how-does-line-diameter-affect-a-guide-train":[
+      ["guides for braid and leader knots", "/knowledge/how-do-i-select-guides-for-braid-and-leader-knots/"],
+      ["whether a blank suits braid", "/knowledge/how-do-i-decide-whether-a-blank-suits-braid/"],
+      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
+      ["Fuji: area-rod spinning reference specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/05_ariarod_spinning.pdf"],
+    ],
+    "where-should-a-spiral-wrap-transition-finish":[
+      ["The spiral-wrapped casting rod page", "/knowledge/what-is-a-spiral-wrapped-casting-rod/"],
+      ["Why line touches the blank in a spiral layout", "/knowledge/why-does-line-touch-the-blank-in-a-spiral-layout/"],
+      ["how to number guides in a spiral layout", "/knowledge/how-should-i-number-guides-in-a-spiral-layout/"],
+      ["Tom Kirkman, RodMaker Magazine: The Simple Spiral revisited (PDF)", "https://www.rodmakermagazine.com/wp-content/uploads/2025/06/simplespiral.pdf"],
+    ],
+    "how-should-i-number-guides-in-a-spiral-layout":[
+      ["how to measure guide positions", "/knowledge/how-should-i-measure-guide-positions/"],
+      ["how to check a guide train is aligned", "/knowledge/how-do-i-check-whether-a-guide-train-is-aligned/"],
+      ["The spiral-wrapped casting rod page", "/knowledge/what-is-a-spiral-wrapped-casting-rod/"],
+      ["Tom Kirkman, RodMaker Magazine: The Simple Spiral revisited (PDF)", "https://www.rodmakermagazine.com/wp-content/uploads/2025/06/simplespiral.pdf"],
+    ],
+    "what-is-a-choke-point-in-spinning-guide-layouts":[
+      ["stripper guide page", "/knowledge/where-should-the-stripper-guide-sit-on-a-spinning-rod/"],
+      ["How the reduction guides differ from running guides", "/knowledge/what-is-the-difference-between-reduction-guides-and-running-guides/"],
+      ["what the KR concept guide system is", "/knowledge/what-is-the-kr-concept-guide-system/"],
+      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
+      ["Fuji: area-rod spinning reference specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/05_ariarod_spinning.pdf"],
+    ],
+    "should-i-position-the-reel-seat-before-spacing-guides":[
+      ["how to measure reel seat position", "/knowledge/how-do-i-measure-reel-seat-position/"],
+      ["guide spacing on a casting rod", "/knowledge/how-do-i-determine-guide-spacing-on-a-casting-rod/"],
+      ["how reel size affects spinning guide placement", "/knowledge/how-does-reel-size-influence-spinning-guide-placement/"],
+      ["how to measure guide positions", "/knowledge/how-should-i-measure-guide-positions/"],
+      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
+    ],
     "how-do-i-estimate-time-for-a-rod-repair":[
       ["how to quote a rod repair", "/knowledge/how-do-i-quote-a-rod-repair/"],
       ["how to document a repair before starting", "/knowledge/how-do-i-document-a-repair-before-starting/"],
@@ -11676,12 +12337,6 @@
       ['Fuji guide layout reference','https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf'],
     ],
     'how-do-i-use-a-grip-wrap-calculator': [['checking a printed wrap template','/knowledge/how-do-i-verify-a-printed-wrap-template-is-to-scale/']],
-    'how-do-i-determine-guide-spacing-on-a-spinning-rod':[
-      ['Fuji MC size chart','/knowledge/fuji-mc-guides/'],
-      ['complete guide to guide selection and placement','/knowledge/complete-rod-building-guide/guide-selection-and-placement/'],
-      ['K-Labs softbait guide layout','https://klabs.co.nz/softbait-guide-layout-nz/'],
-      ['K-Labs guide spacing overview','https://klabs.co.nz/fishing-rod-guide-spacing-nz/'],
-    ],
     'how-do-i-approach-guide-spacing-for-a-multi-piece-surf-rod':[
       ['K-Labs surf guide count discussion','https://klabs.co.nz/surf-rod-guide-count-spacing/'],
       ['K-Labs progressive spacing guide','https://klabs.co.nz/progressive-guide-spacing-explained/'],
@@ -11690,10 +12345,6 @@
       ['K-Labs surf rod length comparison','https://klabs.co.nz/12ft-vs-13ft-vs-14ft-surf-rod-casting-distance/'],
       ['K-Labs guide to surfcasting distance','https://klabs.co.nz/why-surfcasting-rods-dont-cast-farther-nz/'],
       ['K-Labs glass and carbon surf rod comparison','https://klabs.co.nz/glass-vs-carbon-surf-rods-the-real-difference-isnt-what-most-people-think/'],
-    ],
-    'what-is-a-spiral-wrapped-casting-rod':[
-      ['Tom Kirkman’s Simple Spiral reference','https://www.rodmakermagazine.com/wp-content/uploads/2025/06/simplespiral.pdf'],
-      ['K-Labs acid-wrap jig rod article','https://klabs.co.nz/acid-wrap-jig-rods-the-pros-cons-and-why-theyre-still-around/'],
     ],
     'how-do-i-choose-a-butt-cap':[
       ['K-Labs rod butt guide','https://klabs.co.nz/which-rod-butt/'],

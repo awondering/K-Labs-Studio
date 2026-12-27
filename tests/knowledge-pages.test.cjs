@@ -384,7 +384,8 @@ test('five focused article updates retain examples and cite the relevant worksho
   };
   for (const [id, expected] of Object.entries(cases)) {
     const article = kb.ARTICLES.find(a => a.id === id);
-    assert.equal(article.updated, '2026-12-26');
+    // These pages were updated on 26 December 2026; later substantive edits may move the date forward, never back.
+    assert.ok(article.updated >= '2026-12-26', `${id} updated ${article.updated}`);
     for (const text of expected) assert.ok(files[`knowledge/${id}/index.html`].includes(text), id + ': ' + text);
   }
   assert.equal((650 - 328 - 35) / 10, 28.7);
