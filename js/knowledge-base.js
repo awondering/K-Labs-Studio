@@ -6588,51 +6588,121 @@
       "id": "how-do-i-decide-whether-a-blank-suits-braid",
       "category": "components",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Checking whether a rod blank suits braid",
-      "summary": "Start with the maker’s line rating for the exact blank and compare the braid, leader and reel as a complete outfit.",
+      "seoTitle": "Can I Use Braid on My Rod Blank? What to Check | K-Labs Studio",
+      "summary": "Most modern carbon blanks are fished with braid. Check how the line rating was set, the shock braid passes on, and the guides and leader knot.",
+      "metaDescription": "Does a rod blank suit braid? How mono-based line ratings translate to braid, why low stretch matters, guide rings and leader knots, and what to ask the blank maker.",
       "aliases": [
         "How do I decide whether a blank suits braid?",
-        "decide whether a blank suits braid",
-        "How to decide whether a blank suits braid"
+        "can I use braid on my rod",
+        "braid on a fibreglass rod",
+        "line rating for braid",
+        "braid line rating conversion"
       ],
       "tags": [
         "blanks",
-        "rod",
-        "design"
+        "line",
+        "braid"
       ],
-      "source": "Lamiglas, Rod Education (https://www.lamiglas.com/pages/rod-education) | Fuji Kogyo, 2023 reference guide specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf)",
+      "source": "Lamiglas: line rating, power and lure rating explained (https://www.lamiglas.com/pages/rod-education) | Fuji: reference guide specifications 2023 (Japanese, PDF) (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf) | Fuji: how to read product codes, with ring dimension table (Japanese) (https://www.fujitackle.com/fujitackle/productcode/). Checked 27 Dec 2026.",
       "related": [
-        "how-do-i-select-guides-for-braid-and-leader-knots",
         "how-does-line-diameter-affect-a-guide-train",
-        "how-do-i-choose-a-rod-blank-for-a-particular-lure",
-        "what-is-the-difference-between-rod-power-and-action"
+        "how-do-i-select-guides-for-braid-and-leader-knots",
+        "what-does-a-rod-s-casting-weight-rating-tell-me",
+        "how-do-i-choose-guide-ring-material"
       ],
       "sections": [
         {
-          "heading": "Read how the rating was expressed",
+          "heading": "The short answer",
           "blocks": [
             {
               "type": "p",
-              "text": "Find the exact blank model and ask whether its line range is given for mono, braid or a named application. Lamiglas explains its mono-based rating convention and why line diameter and breaking strength are different comparisons. Keep that interpretation attached to the maker instead of adopting it for every rod."
+              "text": "Braid is the usual main line on modern carbon spinning and softbait rods, so most blanks built for those uses suit it. The real questions are four: how the blank’s line rating was set, whether its tip can take braid’s lack of stretch, whether the guides suit it, and whether the leader knot passes the guides. Treat a blank as a maker’s design for a line class, not a rating that changes because the line does."
             }
           ]
         },
         {
-          "heading": "Record the outfit before committing",
+          "heading": "Translating the line rating",
           "blocks": [
             {
               "type": "p",
-              "text": "Write the braid’s stated diameter and strength beside the leader and reel. For example, two braids with a similar stated strength can have different published diameters. If you intend to change line type on a customer’s outfit, ask the blank maker how its rating applies to the proposed combination."
+              "text": "Lamiglas explains that most rod line ratings are, in effect, mono ratings: the range describes a line diameter based on monofilament. Braid is much thinner for its strength, so a heavier braid gives a similar diameter. Its example is a rod rated 10–20 lb working well with 15–30 lb braid, which it calls a guideline, not a rule. Other makers may rate differently, so read the exact model’s rating and ask the maker if it is unclear."
+            },
+            {
+              "type": "p",
+              "text": "The rating also matters for the leader. Lamiglas points out that a leader much heavier than the rod’s rating can break the rod before the line; within the rating, the line is more likely to break first."
             }
           ]
         },
         {
-          "heading": "Keep guide fit as a separate check",
+          "heading": "What braid changes",
+          "blocks": [
+            {
+              "type": "table",
+              "caption": "What braid asks of the blank and guides",
+              "columns": [
+                "Factor",
+                "What to check"
+              ],
+              "rows": [
+                [
+                  "Little stretch",
+                  "Shock goes straight to the tip and to the angler. A very fast, fine tip can be overloaded by a hard strike or hookset; the blank maker can say whether a model is designed for braid"
+                ],
+                [
+                  "Thin line",
+                  "Fuji says thin PE braid meets less guide resistance and, on some rods, allows guides closer to the reel; see how line diameter affects a guide train"
+                ],
+                [
+                  "Ring quality",
+                  "Braid cuts into a damaged or poor ring quickly. Use hard, smooth rings and check them for chips; see choosing guide ring material"
+                ],
+                [
+                  "Leader knot",
+                  "The knot is bulkier than the braid and sets the smallest usable running ring; see choosing guides for braid and leader knots"
+                ]
+              ],
+              "layout": "stack"
+            }
+          ]
+        },
+        {
+          "heading": "What to record",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "The blank model and its line rating as published.",
+                "The braid’s stated strength and diameter, from its maker’s label.",
+                "The leader strength and the knot used.",
+                "The guide ring sizes, especially the smallest running guides and tip-top."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "More detail is in how line diameter affects a guide train, choosing guide ring material and choosing guides for braid and leader knots. Lure weight, a separate rating, is explained in reading a rod’s casting-weight rating."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
           "blocks": [
             {
               "type": "p",
-              "text": "Check the proposed guide layout for the line arrangement you will actually use. On a spinning setup, the reduction layout deals with line leaving the spool. The running guides and top also have to accommodate the leader connection if it passes through them. Record those requirements separately from the blank’s rating."
+              "text": "Lamiglas: line rating, power and lure rating explained"
+            },
+            {
+              "type": "p",
+              "text": "Fuji: reference guide specifications 2023 (Japanese, PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Fuji: how to read product codes, with ring dimension table (Japanese)"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -6696,49 +6766,108 @@
       "id": "should-guides-follow-the-blank-s-spine",
       "category": "components",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Do rod guides need to follow the blank spine?",
-      "summary": "Treat the blank’s preferred flex orientation and visible straightness as separate observations when selecting a guide reference.",
+      "seoTitle": "Rod Spine: Do Guides Need to Follow It? | K-Labs Studio",
+      "summary": "Builders disagree. Some align the guides with the spine; Kirkman argues it has no practical effect and recommends building on the straightest axis instead.",
+      "metaDescription": "Does rod spine matter? The positions builders take, Kirkman’s case for the straightest axis, how to find spine and straightness, and what to do when they differ.",
       "aliases": [
-        "Should guides follow the blank's spine?"
+        "Should guides follow the blank’s spine?",
+        "rod spine",
+        "how to find the spine of a rod blank",
+        "does rod spine matter",
+        "spine vs straightest axis"
       ],
       "tags": [
         "blanks",
-        "rod",
-        "design"
+        "guides",
+        "spine"
       ],
-      "source": "Tom Kirkman, RodMaker Magazine, Rod Spine (https://www.rodmakermagazine.com/wp-content/uploads/2024/05/rodspine.pdf) | OpenStax, University Physics Volume 1, 10.6 Torque (https://openstax.org/books/university-physics-volume-1/pages/10-6-torque)",
+      "source": "Tom Kirkman, RodMaker Magazine: About rod “spine” (PDF) (https://www.rodmakermagazine.com/wp-content/uploads/2024/05/rodspine.pdf) | CTS: Air blank series, model and lure-weight options (https://ctsfishing.com/product/cts-air/). Checked 27 Dec 2026.",
       "related": [
-        "can-spiral-wrapping-reduce-rod-twist-under-load",
+        "what-is-the-difference-between-spinning-and-casting-guide-trains",
         "how-do-i-check-whether-a-guide-train-is-aligned",
-        "how-do-i-choose-a-rod-blank-for-a-particular-lure",
-        "what-is-the-difference-between-rod-power-and-action"
+        "what-is-a-spiral-wrapped-casting-rod",
+        "why-does-a-rod-bend-unevenly"
       ],
       "sections": [
         {
-          "heading": "Separate the two observations",
+          "heading": "What spine is",
           "blocks": [
             {
               "type": "p",
-              "text": "RodMaker author Tom Kirkman uses spine for a preferred flex orientation of a rolled blank. The axis you see as straightest when sighting down the blank can be different. A mark for one observation does not tell you where the other lies."
+              "text": "A rolled blank is never perfectly even: one side may be a little thicker, and the blank may not be perfectly straight. So its stiffness differs slightly around its circumference. Flex it by hand and it rolls to a preferred position; that effect is what builders call the spine. A blank can also have a slight curve, and the axis along which it looks straightest is often a different one."
             }
           ]
         },
         {
-          "heading": "Choose a guide reference you can reproduce",
+          "heading": "Where builders stand",
           "blocks": [
             {
+              "type": "table",
+              "caption": "Common positions on spine",
+              "columns": [
+                "Position",
+                "The reasoning"
+              ],
+              "rows": [
+                [
+                  "Guides on the spine, or opposite it",
+                  "An old convention: the blank bends in its preferred plane, so it is said to cast more accurately and not twist"
+                ],
+                [
+                  "Guides on the straightest axis",
+                  "The rod looks straight in use. Kirkman says this is what nearly all commercial rod companies do"
+                ],
+                [
+                  "It does not matter",
+                  "Kirkman’s view: in fishing, the guides’ lever effect turns the rod far more than spine can"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
               "type": "p",
-              "text": "Follow any model-specific instruction first. When comparing possible orientations, note which makes the tip and handle line up visually in the intended fishing position. Record the reference you chose so the seat and guide layout can be checked from the same view."
+              "text": "Kirkman, in RodMaker Magazine, calls spine “much ado about nothing”. He argues that under load the guides act as lever arms and turn the rod towards the load whatever the spine, and he cites mechanical casting tests in the early 1980s that found spine had virtually no effect on accuracy, while a blank with a pronounced curve set off the line of the cast did lose some. Builders who still align to spine are not doing harm, and Kirkman says so. Some makers, CTS among them, offer to print spine marks on a blank as an option."
             }
           ]
         },
         {
-          "heading": "Keep rotational behaviour in context",
+          "heading": "Finding spine and the straightest axis",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                "Spine: rest the butt on a hard surface, hold the tip lightly, press down in the middle and roll the blank. Mark where it settles.",
+                "Straightest axis: sight down the blank from the butt, rotating it slowly, and note where any curve is least visible, or where the tip lines up with the butt.",
+                "If there is a curve, Kirkman’s advice is to place it so that, in the fishing position, the butt and tip are high and the belly low."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "When they disagree",
           "blocks": [
             {
               "type": "p",
-              "text": "A preferred orientation observed on the bare blank is different from the moment that line force can produce through a guide at an offset from the rod axis. Kirkman discusses these as separate effects. Use the guide layout and reel orientation when reviewing line-induced roll."
+              "text": "If the spine and the straightest axis are in different places, choose one and record it. Following the maker’s instruction for that model comes first. Without one, the straightest axis gives a rod that looks right and, on Kirkman’s evidence, fishes no worse. Rolling under load on casting rods is a separate issue, solved by the guide layout; see spinning and casting guide trains compared and what a spiral-wrapped casting rod is. Checking the guides line up is in checking rod guide alignment at the bench."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Tom Kirkman, RodMaker Magazine: About rod “spine” (PDF)"
+            },
+            {
+              "type": "p",
+              "text": "CTS: Air blank series, model and lure-weight options"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -8904,49 +9033,120 @@
       "id": "what-is-the-difference-between-single-foot-and-double-foot-guides",
       "category": "components",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Single-foot and double-foot rod guides",
-      "summary": "Compare the number of attachment feet, the wrap footprint, and the frame’s intended job before substituting guides.",
+      "seoTitle": "Single Foot vs Double Foot Rod Guides | K-Labs Studio",
+      "summary": "A double-foot guide is wrapped at both ends and held firmly; a single-foot guide is lighter and lets more of the blank bend.",
+      "metaDescription": "Single-foot vs double-foot rod guides: mass, blank flex, strength, where each is used, Fuji KL and KW examples, and what to check when replacing one with the other.",
       "aliases": [
         "What is the difference between single-foot and double-foot guides?",
-        "single-foot and double-foot guides"
+        "single foot vs double foot guides",
+        "double foot guides",
+        "single foot guides",
+        "when to use double foot guides"
       ],
       "tags": [
+        "guides",
         "components",
-        "materials"
+        "frames"
       ],
-      "source": "Fuji Kogyo, KW stainless guide dimensional sheet (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_KW_stain.pdf) | Fuji Kogyo, KL titanium guide dimensional sheet (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2022/11/2022_KL_titanium.pdf) | Fuji Kogyo, Reference guide specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf)",
+      "source": "Fuji: KW stainless guide specifications (PDF) (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_KW_stain.pdf) | Fuji: KL titanium guide specifications (PDF) (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2022/11/2022_KL_titanium.pdf) | Fuji: area-rod spinning reference specifications 2023 (Japanese, PDF) (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/05_ariarod_spinning.pdf) | American Tackle: TiForged double-foot casting kit spacing (PDF) (https://www.americantackle.us/_files/ugd/8bdd64_7d4c307b983948e3a3bbfe6ddc2d52c9.pdf). Checked 27 Dec 2026.",
       "related": [
-        "how-do-i-choose-guide-ring-material",
-        "how-do-i-select-a-tip-top-guide",
         "should-i-use-titanium-guide-frames",
-        "how-should-i-measure-guide-positions"
+        "can-i-replace-a-damaged-guide-ring",
+        "what-does-guide-size-numbering-mean",
+        "what-guides-work-for-a-spiral-wrapped-rod"
       ],
       "sections": [
         {
-          "heading": "Count the feet on the component",
+          "heading": "The difference",
           "blocks": [
             {
               "type": "p",
-              "text": "A single-foot frame meets the blank at one foot. A double-foot frame has feet on both sides of the ring. That gives you one or two places to wrap respectively. In the Fuji K-Series, KW is an example of a double-foot frame and KL is an example of a single-foot frame."
+              "text": "A double-foot guide stands on two feet, one either side of the ring, and is wrapped at both. A single-foot guide stands on one foot with the ring cantilevered over the blank, so it needs one wrap. Fuji’s KW is a double-foot frame and its KL a single-foot frame; both appear in Fuji’s published layouts."
             }
           ]
         },
         {
-          "heading": "Match the job as well as the size",
+          "heading": "Trade-offs",
           "blocks": [
             {
+              "type": "table",
+              "caption": "Single foot and double foot compared",
+              "columns": [
+                "Factor",
+                "Single foot",
+                "Double foot"
+              ],
+              "rows": [
+                [
+                  "Mass",
+                  "Less frame and one wrap of thread and finish",
+                  "More frame, two wraps"
+                ],
+                [
+                  "Blank flex",
+                  "Only one short stiff section on the blank",
+                  "Two wraps and the frame bridge a longer length"
+                ],
+                [
+                  "Holding",
+                  "Relies on one wrap; the frame can be knocked sideways more easily",
+                  "Held at both ends; resists knocks and twisting"
+                ],
+                [
+                  "Typical use",
+                  "Running guides on light spinning and casting rods",
+                  "Butt and reduction positions, heavier rods, and where guides take knocks"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
               "type": "p",
-              "text": "On a replacement, note whether the old guide was a stripper, reducer or runner. Compare the new frame’s ring height, clear opening and feet with the original at that station. Foot count describes how the frame mounts. Check the guide family and line path to decide which station it suits."
+              "text": "Those uses are tendencies, not rules. Fuji’s area-rod sets, for example, use single-foot KL frames at every reduction position, while American Tackle’s casting kit used in the K-Labs casting spacing worked example is double-foot throughout."
             }
           ]
         },
         {
-          "heading": "Lay the frames next to the rod",
+          "heading": "Replacing one with the other",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Match the ring size and, above all, the ring height of the original at that position.",
+                "Check the new footprint against the old wrap marks; a double foot needs a longer wrap.",
+                "A change of foot type on one guide alone can look out of place; consider the guides either side."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Ring heights and sizes are explained in what rod guide size numbers mean, titanium frames in whether to use titanium guide frames, and replacements in can a damaged guide ring be replaced."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
           "blocks": [
             {
               "type": "p",
-              "text": "If a replacement has feet that extend beyond the old wrap marks, record the new footprint before you agree on the appearance of the repair. For a new build, compare the actual footprint and mass of the candidate frames instead of treating foot count as a weight specification."
+              "text": "Fuji: KW stainless guide specifications (PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Fuji: KL titanium guide specifications (PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Fuji: area-rod spinning reference specifications 2023 (Japanese, PDF)"
+            },
+            {
+              "type": "p",
+              "text": "American Tackle: TiForged double-foot casting kit spacing (PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -10516,51 +10716,117 @@
       "id": "what-does-a-rod-s-casting-weight-rating-tell-me",
       "category": "components",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Reading a rod’s casting-weight rating",
-      "summary": "Use the stated lure weight range for the exact model and keep its units and meaning separate from line rating, power and action.",
+      "seoTitle": "Rod Casting Weight Rating Explained (g and oz) | K-Labs Studio",
+      "summary": "The lure-weight range is what the blank casts well: too light and it will not load, too heavy and it is sluggish or overstressed.",
+      "metaDescription": "What a rod’s casting-weight or lure rating means, grams and ounces, a worked example from CTS Air blanks, and why a trolling rating differs from a casting one.",
       "aliases": [
-        "What does a rod's casting-weight rating tell me?",
-        "a rod's casting-weight rating tell me"
+        "What does a rod’s casting weight rating tell me?",
+        "casting weight rating",
+        "lure weight rating",
+        "rod cw rating",
+        "grams to ounces lure weight"
       ],
       "tags": [
+        "blanks",
         "casting",
-        "lines",
-        "reel",
-        "matching"
+        "ratings"
       ],
-      "source": "St. Croix Rod, Premier model specifications (https://stcroixrods.com/products/premier) | North Fork Composites, Freshwater Rod Blanks (https://northforkcomposites.com/freshwater-rod-blanks/)",
+      "source": "Lamiglas: line rating, power and lure rating explained (https://www.lamiglas.com/pages/rod-education) | CTS: Air blank series, model and lure-weight options (https://ctsfishing.com/product/cts-air/). Checked 27 Dec 2026.",
       "related": [
-        "how-does-reel-size-influence-spinning-guide-placement",
-        "how-do-i-select-guides-for-braid-and-leader-knots",
-        "what-is-the-difference-between-spinning-and-casting-guide-trains",
-        "how-should-i-record-measurements-in-millimetres-and-inches"
+        "how-do-i-decide-whether-a-blank-suits-braid",
+        "how-do-i-check-casting-performance-after-a-build",
+        "what-is-the-difference-between-graphite-and-fibreglass-blanks",
+        "how-many-running-guides-should-i-use"
       ],
       "sections": [
         {
-          "heading": "Read the heading and units",
+          "heading": "What the range means",
           "blocks": [
             {
               "type": "p",
-              "text": "St. Croix’s Premier tables have separate columns for lure weight in ounces and line weight in pounds. Read from the exact model row and record the heading with the amount. A model name or a power label alone does not convey that figure."
+              "text": "Lamiglas describes the lure rating as the weight that loads the rod properly on the cast. Too light a lure does not load the blank and the cast is short; too heavy loads it too much and the cast is sluggish. Lamiglas also warns that overloading a rod on the cast can break it. The rating is about casting; it says nothing about the size of fish the rod can land."
             }
           ]
         },
         {
-          "heading": "Compare using one unit",
+          "heading": "A worked example",
           "blocks": [
             {
               "type": "p",
-              "text": "Weigh the rig you intend to cast and use the same units as the model table. For example, if the rig changes from a bare lure to a lure with added casting weight, record both actual rig weights so the change stays visible when you compare models."
+              "text": "CTS names the models in its Air series by lure weight, and gives both units:"
+            },
+            {
+              "type": "table",
+              "caption": "CTS Air models and lure-weight ranges, as listed by CTS",
+              "columns": [
+                "Model",
+                "Grams",
+                "Ounces"
+              ],
+              "rows": [
+                [
+                  "A02",
+                  "3–10 g",
+                  "1/8–3/8 oz"
+                ],
+                [
+                  "A04",
+                  "6–15 g",
+                  "3/16–1/2 oz"
+                ],
+                [
+                  "A06",
+                  "10–30 g",
+                  "3/8–1 oz"
+                ],
+                [
+                  "A08",
+                  "20–50 g",
+                  "3/4–1 3/4 oz"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
+              "type": "p",
+              "text": "To convert, 1 oz is about 28.35 g. So a softbait rig of a 3/8 oz jig head (about 10.6 g) and a soft plastic of a few grams, around 14 g in all, sits near the top of the A04 range and comfortably inside the A06 range. Weigh the whole rig, not only the jig head, and compare the total with the range."
             }
           ]
         },
         {
-          "heading": "Keep the rating tied to its application",
+          "heading": "Ratings that are not about casting",
           "blocks": [
             {
               "type": "p",
-              "text": "Record the maker and exact model beside the figure. If a listing gives a jigging or trolling specification, consult the maker for how to interpret it for the intended use. Leave unspecified casting figures blank on the build sheet."
+              "text": "A trolling rating means something else. Lamiglas notes that trolling rods are often used with more than their lure rating, because the weight is let down rather than cast, and that a soft trolling rod rated 1–8 oz may cast poorly. If a blank lists a rating for a use other than casting, ask the maker how it applies before using it as a casting range."
+            }
+          ]
+        },
+        {
+          "heading": "Other ratings",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Line rating is a separate figure, explained in checking whether a rod blank suits braid. Guide count and layout affect how well the rod casts within its range; see how many running guides a rod needs and how to check casting performance after a build."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Lamiglas: line rating, power and lure rating explained"
+            },
+            {
+              "type": "p",
+              "text": "CTS: Air blank series, model and lure-weight options"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026. CTS models are an example, not an endorsement."
             }
           ]
         }
@@ -10824,42 +11090,117 @@
       "id": "can-a-rod-be-designed-for-more-than-one-reel",
       "category": "components",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Designing a rod for more than one reel",
-      "summary": "Set up the rod around its primary reel and compare the alternatives by reel position, line path and clearance before fixing the guides.",
+      "seoTitle": "Can One Rod Suit Two Reels? Guide Layout Checks | K-Labs Studio",
+      "summary": "Yes, within limits: lay the guides out for the main reel and check the other against five points. A different reel type needs a second rod.",
+      "metaDescription": "Can one rod suit two reels? Build around the primary reel, then check spool size and height, line exit, knot passage, seat fit and balance. When two rods are better.",
       "aliases": [
         "Can a rod be designed for more than one reel?",
-        "can a fishing rod be designed for more than one reel"
+        "one rod two reels",
+        "rod for two reel sizes",
+        "different reel on my rod",
+        "swap reels guide layout"
       ],
       "tags": [
-        "casting",
-        "lines",
-        "reel",
-        "matching"
+        "reels",
+        "guides",
+        "spinning"
       ],
-      "source": "Fuji Kogyo, 2023 Reference Guide Specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf) | K-Labs Studio, Guide Train Designer geometry (K-Labs Studio v295 source dfa17b0: js/guide-train.js:61,170–175,597–598; README.md:62)",
+      "source": "Fuji: reference guide specifications 2023 (Japanese, PDF) (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf). Checked 27 Dec 2026.",
       "related": [
         "how-does-reel-size-influence-spinning-guide-placement",
-        "how-do-i-select-guides-for-braid-and-leader-knots",
+        "where-should-the-stripper-guide-sit-on-a-spinning-rod",
         "what-is-the-difference-between-spinning-and-casting-guide-trains",
-        "how-should-i-measure-guide-positions"
+        "what-is-static-guide-testing"
       ],
       "sections": [
         {
-          "heading": "Choose the primary outfit",
+          "heading": "The short answer",
           "blocks": [
             {
               "type": "p",
-              "text": "Write down the reel, main line and leader the customer expects to fish most. Take reduction-guide measurements with that reel fitted. If a second spinning reel sits higher or has a different spool position, keep its measurements in a separate row so you can see what changed."
+              "text": "A rod can work well with more than one reel of the same type, but it can only be laid out for one. Choose the reel the angler will fish most, set the first guides for it, and check the alternative before the guides are wrapped. If the alternative is much larger, set the first guide for the larger reel and check that the smaller one still casts acceptably, as explained in how reel size affects spinning guide placement."
             }
           ]
         },
         {
-          "heading": "Compare the swap",
+          "heading": "Five checks for the second reel",
+          "blocks": [
+            {
+              "type": "table",
+              "caption": "Checking a second reel on the same rod",
+              "columns": [
+                "Check",
+                "How",
+                "Warning sign"
+              ],
+              "rows": [
+                [
+                  "Spool size and height",
+                  "Measure the spool lip diameter and its height above the blank, in the seat",
+                  "Much higher or wider than the primary reel"
+                ],
+                [
+                  "Line exit",
+                  "Watch the line into the first guides with the guides taped",
+                  "Coils hitting the blank or the first frame"
+                ],
+                [
+                  "Knot passage",
+                  "Pull the leader knot used with that reel through every guide",
+                  "The knot catching in a running guide or tip-top"
+                ],
+                [
+                  "Seat fit",
+                  "Lock the reel foot in the seat",
+                  "A loose or overhanging foot"
+                ],
+                [
+                  "Balance",
+                  "Hold the rod at the fishing grip with each reel",
+                  "A tip-heavy or butt-heavy feel the angler dislikes"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
+              "type": "p",
+              "text": "Do the line-exit and knot checks during the static check, with each reel fitted in turn."
+            },
+            {
+              "type": "caution",
+              "text": "Hold the butt in a padded fixture, bend the blank with a separate loading line under a slow, controlled pull, never by lifting a weight with the tip, and keep within the blank’s limits. Wear eye protection, keep people clear, and stop if you hear cracking or the bend kinks."
+            }
+          ]
+        },
+        {
+          "heading": "When two rods are better",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "The reels are different types: a spinning reel and a level-wind need guides on opposite sides of the blank.",
+                "The spools differ so much that a first guide set for one is badly placed for the other.",
+                "The lines differ widely, for example light braid on one and heavy mono on the other, so no running guide size suits both knots."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Record both reels’ measurements on the build sheet, so the compromise is visible later. For the first guide itself, see where the stripper guide should sit on a spinning rod."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
           "blocks": [
             {
               "type": "p",
-              "text": "Mock up the guide train before wrapping it. Fit each reel in turn and look along the path into the first guides. A reel that fits the seat can still put the line in a different place relative to the stripper. For example, if the alternate setup uses a heavier leader, check both that entry path and the knot through the smallest guides and top."
+              "text": "Fuji: reference guide specifications 2023 (Japanese, PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -11109,43 +11450,134 @@
       "id": "how-do-i-select-guides-for-braid-and-leader-knots",
       "category": "components",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Choosing guides for braid and leader knots",
-      "summary": "Size the running guides and tip top for the actual tied leader connection, including any knot that sits on the reel before the cast.",
+      "seoTitle": "Guides for Braid and Leader Knots: Ring Sizes | K-Labs Studio",
+      "summary": "The knot, not the braid, sets the smallest running ring. Measure the knot you tie, compare it with the ring’s inside diameter, and pull it through every guide.",
+      "metaDescription": "Choosing rod guides for braid and leader knots: why the knot sets ring size, comparing knot size with Fuji’s inside diameters, the tip-top, and a test to do first.",
       "aliases": [
         "How do I select guides for braid and leader knots?",
-        "select guides for braid and leader knots",
-        "How to select guides for braid and leader knots"
+        "leader knot through guides",
+        "FG knot guide size",
+        "guide size for braid",
+        "knot catching in guides"
       ],
       "tags": [
-        "casting",
-        "lines",
-        "reel",
-        "matching"
+        "guides",
+        "braid",
+        "knots"
       ],
-      "source": "K-Labs Studio, Guide Train Designer geometry (K-Labs Studio v295 source dfa17b0: js/guide-train.js:61,170–175,597–598; README.md:62) | Fuji Kogyo, Stainless LG tip-top chart (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_LG_stain.pdf) | Fuji Kogyo, Torzite ring geometry (https://www.fujitackle.com/fujitackle/onlyone/torzite/)",
+      "source": "Fuji: how to read product codes, with ring dimension table (Japanese) (https://www.fujitackle.com/fujitackle/productcode/) | Fuji: reference guide specifications 2023 (Japanese, PDF) (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf) | Fuji: LG tip-top specifications (PDF) (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_LG_stain.pdf). Checked 27 Dec 2026.",
       "related": [
-        "how-does-reel-size-influence-spinning-guide-placement",
-        "what-is-the-difference-between-spinning-and-casting-guide-trains",
-        "can-a-rod-be-designed-for-more-than-one-reel",
-        "how-should-i-measure-guide-positions"
+        "how-does-line-diameter-affect-a-guide-train",
+        "what-does-guide-size-numbering-mean",
+        "how-do-i-select-a-tip-top-guide",
+        "how-do-i-decide-whether-a-blank-suits-braid"
       ],
       "sections": [
         {
-          "heading": "Check the assembled connection",
+          "heading": "The knot sets the ring",
           "blocks": [
             {
               "type": "p",
-              "text": "Tie the connection you intend to fish using the actual line and leader. Check it through the smallest running ring and tip top in both directions. Keep leader length in the test setup. A knot that remains outside the tip has a different route from one wound through the guide train before casting."
+              "text": "A braid main line is fine, but the leader is thicker and the knot joining them is bulkier still. If the knot sits on the reel at the start of a cast, as it does with a long leader, it has to pass every guide on the way out and back. The smallest running guides and the tip-top therefore have to clear the knot, not the braid. Main line diameter matters more in the reduction guides; see how line diameter affects a guide train."
             }
           ]
         },
         {
-          "heading": "Find the bottleneck",
+          "heading": "Comparing knot and ring",
           "blocks": [
             {
               "type": "p",
-              "text": "If the knot clears every runner but snags at the tip, inspect the top separately. Compare the clear opening and entry shape instead of ordering by nominal guide number alone. A useful bench record names the knot and leader and identifies the first guide where you feel a catch."
+              "text": "The figure to compare is the ring’s inside diameter, which is smaller than its size number. Fuji’s ring dimension table gives it for each ring type."
+            },
+            {
+              "type": "table",
+              "caption": "Inside diameters of small Fuji SiC (S) rings, from Fuji’s table",
+              "columns": [
+                "Size",
+                "Inside diameter (mm)"
+              ],
+              "rows": [
+                [
+                  "4",
+                  "2.3"
+                ],
+                [
+                  "4.5",
+                  "2.6"
+                ],
+                [
+                  "5",
+                  "3.1"
+                ],
+                [
+                  "5.5",
+                  "3.7"
+                ],
+                [
+                  "6",
+                  "4.4"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
+              "type": "steps",
+              "items": [
+                "Tie the knot you will actually fish, with the actual braid and leader.",
+                "Measure its thickest point with callipers, and note its shape: a slim, tapered knot passes rings that a bulky one with tag ends will not.",
+                "Compare with the inside diameter of the smallest running guide and the tip-top. A knot close to the ring’s opening will tick or catch.",
+                "Pull the knot through the taped guides in both directions, by hand and then in a gentle cast, before committing to the size."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "The tip-top",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The tip-top is often the tightest point, and the first and last ring the knot meets. Match its ring to the running guides, or go a size larger if the knot ticks there. Choosing a tip-top guide covers tube size and frame."
+            }
+          ]
+        },
+        {
+          "heading": "A record for the build",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Main line: maker, product and stated diameter.",
+                "Leader: strength, diameter and length.",
+                "Knot: name and measured thickness.",
+                "The smallest running ring and tip-top, with their inside diameters, and where the knot first catches, if it does."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Size numbers are explained in what rod guide size numbers mean, and whether the blank itself suits braid in checking whether a rod blank suits braid."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Fuji: how to read product codes, with ring dimension table (Japanese)"
+            },
+            {
+              "type": "p",
+              "text": "Fuji: reference guide specifications 2023 (Japanese, PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Fuji: LG tip-top specifications (PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -11750,42 +12182,108 @@
       "id": "what-is-the-difference-between-spinning-and-casting-guide-trains",
       "category": "components",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Spinning and casting guide trains compared",
-      "summary": "Identify the reel and line path before choosing guide heights or borrowing a spacing chart for a different rod type.",
+      "seoTitle": "Spinning vs Casting Rod Guides: How They Differ | K-Labs Studio",
+      "summary": "Spinning guides tame wide coils off a fixed spool with large, tall rings below the blank; casting guides take a straight line on top.",
+      "metaDescription": "Spinning vs casting guide trains: line path from the reel, guide sizes and heights, guides on the underside or on top, published example layouts, and spacing.",
       "aliases": [
         "What is the difference between spinning and casting guide trains?",
-        "spinning and casting guide trains"
+        "spinning vs casting guides",
+        "baitcaster vs spinning rod guides",
+        "can I put spinning guides on a casting rod",
+        "casting rod guides on top"
       ],
       "tags": [
-        "casting",
-        "lines",
-        "reel",
-        "matching"
+        "guides",
+        "spinning",
+        "casting"
       ],
-      "source": "Fuji Kogyo, 2023 Reference Guide Specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf)",
+      "source": "Fuji: reference guide specifications 2023 (Japanese, PDF) (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf) | Fuji: area-rod spinning reference specifications 2023 (Japanese, PDF) (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/05_ariarod_spinning.pdf) | American Tackle: TiForged double-foot casting kit spacing (PDF) (https://www.americantackle.us/_files/ugd/8bdd64_7d4c307b983948e3a3bbfe6ddc2d52c9.pdf). Checked 27 Dec 2026.",
       "related": [
-        "how-does-reel-size-influence-spinning-guide-placement",
-        "how-do-i-select-guides-for-braid-and-leader-knots",
-        "can-a-rod-be-designed-for-more-than-one-reel",
-        "how-should-i-measure-guide-positions"
+        "how-do-i-determine-guide-spacing-on-a-spinning-rod",
+        "how-do-i-determine-guide-spacing-on-a-casting-rod",
+        "what-is-the-difference-between-reduction-guides-and-running-guides",
+        "what-is-a-spiral-wrapped-casting-rod"
       ],
       "sections": [
         {
-          "heading": "Start at the reel",
+          "heading": "Two different line paths",
           "blocks": [
             {
-              "type": "p",
-              "text": "A spinning reel sheds line in coils from a fixed spool. Its first guides manage those coils before the line reaches the running section. A casting reel sends line toward the stripper on a more direct path, so the tall reduction group used on many spinning rods solves a different problem."
+              "type": "table",
+              "caption": "Spinning and casting guide trains",
+              "columns": [
+                "",
+                "Spinning",
+                "Casting (level-wind)"
+              ],
+              "rows": [
+                [
+                  "Line leaves the reel",
+                  "In wide coils off the end of a fixed spool",
+                  "Nearly straight, from a set height"
+                ],
+                [
+                  "Guides sit",
+                  "Under the blank, below the reel",
+                  "On top of the blank, above the reel, or in a spiral"
+                ],
+                [
+                  "First guides",
+                  "Large, tall rings that gather and narrow the coils",
+                  "A modest ring that lowers the line towards the blank"
+                ],
+                [
+                  "Under load",
+                  "Stable, because the guides already face the load",
+                  "The rod tends to roll over towards the load"
+                ]
+              ],
+              "layout": "stack"
             }
           ]
         },
         {
-          "heading": "Choose a chart for the build",
+          "heading": "Published examples",
           "blocks": [
             {
               "type": "p",
-              "text": "If you have a casting blank and a spinning guide calculator, look for a casting reference that matches your components. Use the actual reel position and inspect the line path through the train. For both types, compare the running guide arrangement against the shape of the individual blank before making the positions permanent."
+              "text": "Fuji’s KR area-rod spinning sets use three reduction guides of sizes 20, 10 and 5.5, then size 4 running guides and a size 4 tip-top. Fuji’s casting procedure starts with a KW10 butt guide about 500 mm from the level-wind. American Tackle’s 7 ft 0 in double-foot casting chart places eight guides plus the tip-top, spaced progressively closer towards the tip; the K-Labs casting spacing page works through it."
+            },
+            {
+              "type": "p",
+              "text": "The size of the first guide tells the story: a spinning rod’s first ring can be twice the size of a casting rod’s, because it has to catch the coils off the spool."
+            }
+          ]
+        },
+        {
+          "heading": "Can you swap them?",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Putting a spinning reel on a casting rod, or the other way round, puts the line through guides designed for a different path, and on the wrong side of the blank. Lay out the guides for the reel the rod will be fished with, using the spacing method for that type: guide spacing on a spinning rod or guide spacing on a casting rod. The jobs of the spinning guides are set out in reduction guides versus running guides, and the rolling tendency of casting rods in what a spiral-wrapped casting rod is."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Fuji: reference guide specifications 2023 (Japanese, PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Fuji: area-rod spinning reference specifications 2023 (Japanese, PDF)"
+            },
+            {
+              "type": "p",
+              "text": "American Tackle: TiForged double-foot casting kit spacing (PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -13065,6 +13563,63 @@
   // Link the named primary guidance where readers need it to apply the article.
   // Inline links: each label is linked where it first appears in a paragraph of that article.
   const ARTICLE_LINKS=Object.freeze({
+    "how-do-i-decide-whether-a-blank-suits-braid":[
+      ["how line diameter affects a guide train", "/knowledge/how-does-line-diameter-affect-a-guide-train/"],
+      ["choosing guide ring material", "/knowledge/how-do-i-choose-guide-ring-material/"],
+      ["choosing guides for braid and leader knots", "/knowledge/how-do-i-select-guides-for-braid-and-leader-knots/"],
+      ["reading a rod’s casting-weight rating", "/knowledge/what-does-a-rod-s-casting-weight-rating-tell-me/"],
+      ["Lamiglas: line rating, power and lure rating explained", "https://www.lamiglas.com/pages/rod-education"],
+      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
+      ["Fuji: how to read product codes, with ring dimension table (Japanese)", "https://www.fujitackle.com/fujitackle/productcode/"],
+    ],
+    "what-is-the-difference-between-single-foot-and-double-foot-guides":[
+      ["casting spacing worked example", "/knowledge/how-do-i-determine-guide-spacing-on-a-casting-rod/"],
+      ["what rod guide size numbers mean", "/knowledge/what-does-guide-size-numbering-mean/"],
+      ["whether to use titanium guide frames", "/knowledge/should-i-use-titanium-guide-frames/"],
+      ["can a damaged guide ring be replaced", "/knowledge/can-i-replace-a-damaged-guide-ring/"],
+      ["Fuji: KW stainless guide specifications (PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_KW_stain.pdf"],
+      ["Fuji: KL titanium guide specifications (PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2022/11/2022_KL_titanium.pdf"],
+      ["Fuji: area-rod spinning reference specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/05_ariarod_spinning.pdf"],
+      ["American Tackle: TiForged double-foot casting kit spacing (PDF)", "https://www.americantackle.us/_files/ugd/8bdd64_7d4c307b983948e3a3bbfe6ddc2d52c9.pdf"],
+    ],
+    "what-is-the-difference-between-spinning-and-casting-guide-trains":[
+      ["K-Labs casting spacing page", "/knowledge/how-do-i-determine-guide-spacing-on-a-casting-rod/"],
+      ["guide spacing on a spinning rod", "/knowledge/how-do-i-determine-guide-spacing-on-a-spinning-rod/"],
+      ["reduction guides versus running guides", "/knowledge/what-is-the-difference-between-reduction-guides-and-running-guides/"],
+      ["what a spiral-wrapped casting rod is", "/knowledge/what-is-a-spiral-wrapped-casting-rod/"],
+      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
+      ["Fuji: area-rod spinning reference specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/05_ariarod_spinning.pdf"],
+      ["American Tackle: TiForged double-foot casting kit spacing (PDF)", "https://www.americantackle.us/_files/ugd/8bdd64_7d4c307b983948e3a3bbfe6ddc2d52c9.pdf"],
+    ],
+    "can-a-rod-be-designed-for-more-than-one-reel":[
+      ["how reel size affects spinning guide placement", "/knowledge/how-does-reel-size-influence-spinning-guide-placement/"],
+      ["static check", "/knowledge/what-is-static-guide-testing/"],
+      ["where the stripper guide should sit on a spinning rod", "/knowledge/where-should-the-stripper-guide-sit-on-a-spinning-rod/"],
+      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
+    ],
+    "should-guides-follow-the-blank-s-spine":[
+      ["spinning and casting guide trains compared", "/knowledge/what-is-the-difference-between-spinning-and-casting-guide-trains/"],
+      ["what a spiral-wrapped casting rod is", "/knowledge/what-is-a-spiral-wrapped-casting-rod/"],
+      ["checking rod guide alignment at the bench", "/knowledge/how-do-i-check-whether-a-guide-train-is-aligned/"],
+      ["print spine marks", "https://ctsfishing.com/product/cts-air/"],
+      ["Tom Kirkman, RodMaker Magazine: About rod “spine” (PDF)", "https://www.rodmakermagazine.com/wp-content/uploads/2024/05/rodspine.pdf"],
+    ],
+    "how-do-i-select-guides-for-braid-and-leader-knots":[
+      ["how line diameter affects a guide train", "/knowledge/how-does-line-diameter-affect-a-guide-train/"],
+      ["ring dimension table", "https://www.fujitackle.com/fujitackle/productcode/"],
+      ["Choosing a tip-top guide", "/knowledge/how-do-i-select-a-tip-top-guide/"],
+      ["what rod guide size numbers mean", "/knowledge/what-does-guide-size-numbering-mean/"],
+      ["checking whether a rod blank suits braid", "/knowledge/how-do-i-decide-whether-a-blank-suits-braid/"],
+      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
+      ["Fuji: LG tip-top specifications (PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_LG_stain.pdf"],
+    ],
+    "what-does-a-rod-s-casting-weight-rating-tell-me":[
+      ["checking whether a rod blank suits braid", "/knowledge/how-do-i-decide-whether-a-blank-suits-braid/"],
+      ["how many running guides a rod needs", "/knowledge/how-many-running-guides-should-i-use/"],
+      ["how to check casting performance after a build", "/knowledge/how-do-i-check-casting-performance-after-a-build/"],
+      ["Lamiglas: line rating, power and lure rating explained", "https://www.lamiglas.com/pages/rod-education"],
+      ["CTS: Air blank series, model and lure-weight options", "https://ctsfishing.com/product/cts-air/"],
+    ],
     "what-causes-line-slap-during-a-cast":[
       ["why premium components can still cast poorly", "/knowledge/why-does-my-rod-cast-poorly-despite-premium-components/"],
       ["stripper guide page", "/knowledge/where-should-the-stripper-guide-sit-on-a-spinning-rod/"],
