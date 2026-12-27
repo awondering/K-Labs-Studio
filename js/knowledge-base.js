@@ -2567,49 +2567,131 @@
       "id": "why-does-thread-finish-crack-near-a-guide-foot",
       "category": "troubleshooting",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Why thread finish cracks near a guide foot",
-      "summary": "Record the crack’s location and the finish system used before deciding whether the visible fault is confined to the coating.",
+      "seoTitle": "Why Rod Finish Cracks Near a Guide Foot | K-Labs Studio",
+      "summary": "Usually the finish, not the blank: colour preserver on guide wraps, an unequal mix or a heavy coat over the foot end. See if the crack follows the foot.",
+      "metaDescription": "Why rod wrap finish cracks at guide feet: colour preserver, unequal mixing, heavy coats and moving feet, how to tell a coating crack from blank damage, and the repair.",
       "aliases": [
         "Why does thread finish crack near a guide foot?",
-        "thread finish crack near a guide foot"
+        "thread finish crack near a guide foot",
+        "epoxy cracking at guide feet",
+        "rod finish crazing",
+        "finish cracked around guide"
       ],
       "tags": [
         "troubleshooting",
-        "performance"
+        "finishing",
+        "guides"
       ],
-      "source": "Flex Coat, Rod Wrapping Finish Tips (https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips) | Tom Kirkman, hosted by North Fork Composites, Rod Failure (https://northforkcomposites.com/wp-content/uploads/2019/10/Rod_Break_Article.pdf)",
+      "source": "Flex Coat: rod wrapping finish tips (tips 5, 11, 13), measuring and mixing (colour preserver note). Checked 27 Dec 2026.",
       "related": [
         "how-do-i-troubleshoot-an-uneven-guide-wrap-finish",
         "why-do-guides-crack-or-lose-inserts",
-        "why-does-my-rod-cast-poorly-despite-premium-components",
-        "what-causes-line-slap-during-a-cast"
+        "can-i-replace-a-damaged-guide-ring",
+        "how-tight-should-rod-wrapping-thread-be"
       ],
       "sections": [
         {
-          "heading": "Locate the line relative to the foot",
+          "heading": "Where the crack is tells you most",
           "blocks": [
             {
               "type": "p",
-              "text": "Use side light to record whether the crack follows the end of the foot, runs across the wrap or extends beyond the finished area. Compare the neighbouring guide. A photograph from two directions gives the repairer a better reference than the description cracked epoxy alone."
+              "text": "The end of a guide foot is where a stiff piece of metal meets a blank that bends, so it is the first place a finish that is too hard, too thick or poorly bonded will show stress. Most cracks there stay in the coating. The exception to watch for is a crack that runs out of the finish and into the blank, which needs a repairer rather than a recoat."
+            },
+            {
+              "type": "table",
+              "caption": "Common causes of finish cracking at a guide foot",
+              "columns": [
+                "Cause",
+                "What you see",
+                "What to do"
+              ],
+              "rows": [
+                [
+                  "Colour preserver on the guide wraps",
+                  "Crazing or lifting on several guides; finish looks like a shell over the thread",
+                  "Rewrap without preserver on structural wraps (Flex Coat tip 5)"
+                ],
+                [
+                  "Unequal parts or poor mixing",
+                  "Several wraps from one batch crack, sometimes with yellowing",
+                  "Remove and recoat with a measured, fully mixed batch"
+                ],
+                [
+                  "Heavy coat over the foot end",
+                  "A crack line following the end of the foot",
+                  "Level and recoat thinly; avoid building a thick fillet there"
+                ],
+                [
+                  "Foot moving under the wrap",
+                  "Guide rocks or has shifted; crack runs across the wrap",
+                  "Rewrap the guide"
+                ],
+                [
+                  "Blank damage",
+                  "Crack continues past the finish, or the blank feels soft or crunchy",
+                  "Stop using the rod and have the blank assessed"
+                ]
+              ],
+              "layout": "stack"
             }
           ]
         },
         {
-          "heading": "Check what the wraps share",
+          "heading": "What Flex Coat says",
           "blocks": [
             {
               "type": "p",
-              "text": "Record which finish, mix and colour-preserving product were used, if known. Flex Coat flags mix accuracy and colour preserver as items to review when its finish cracks around guide feet. These are product-specific checks rather than a diagnosis for every finish or rod."
+              "text": "Flex Coat’s tips page names two causes of crazing and cracking around guide feet: colour preserver on the wraps that hold the guides, and unequal portions of Part A and Part B. It explains that the component that makes its finish flexible is in Part B, the hardener. Its measuring guide adds that it never uses colour preserver on guide wraps, because preserver stops the finish soaking into the thread, which it calls essential for a strong bond."
+            },
+            {
+              "type": "p",
+              "text": "The heavy-coat cause is K-Labs’ explanation rather than a manufacturer statement: a thick, stiff fillet at the end of the foot has to bend with the blank, and it is the thinnest, most flexible coat that copes best with that."
             }
           ]
         },
         {
-          "heading": "Keep observations about the frame separate",
+          "heading": "Check before you repair",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                "Look at the crack under a strong side light and follow it with a magnifier. Note whether it stays within the finish or continues into the blank.",
+                "Check the guide: press each foot gently and sight along the ring. A guide that rocks or is out of line has a wrap problem, not just a finish problem.",
+                "Compare the neighbouring guides. The same fault on many wraps points to the batch or to colour preserver; one wrap points to that wrap.",
+                "Note the finish and any preserver used, if you know them, before you remove anything."
+              ]
+            },
+            {
+              "type": "caution",
+              "text": "If the crack runs into the blank, or the blank feels soft or makes a crunching sound when gently flexed by hand, stop using the rod. Do not load it to test it."
+            }
+          ]
+        },
+        {
+          "heading": "Repairing a cracked guide wrap",
           "blocks": [
             {
               "type": "p",
-              "text": "Record any visible change in guide position or surrounding blank finish. If you cannot tell which layer is affected, say so before asking about repair. The finish maker can review coating details while the rod repairer assesses the part and blank."
+              "text": "Cracked finish cannot be recoated successfully over a moving or poorly bonded wrap. Flex Coat’s advice for removing a guide is to shave or plane through the finish and thread down to the blank, taking care not to damage the blank’s own finish. Solvents will not remove cured finish. Rewrap the guide without colour preserver, then finish with a measured batch in thin coats. If the guide itself is damaged, see whether you can replace a damaged guide ring, and why guides crack or lose inserts."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Flex Coat: rod wrapping finish tips"
+            },
+            {
+              "type": "p",
+              "text": "Flex Coat: measuring and mixing"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -3071,48 +3153,156 @@
       "id": "how-long-should-i-wait-before-using-a-newly-finished-rod",
       "category": "techniques",
       "status": "verified",
-      "updated": "2026-11-28",
-      "title": "When a newly finished rod is ready to use",
-      "summary": "Use the maker’s service-ready guidance for the exact finish and assembly adhesive and record the conditions for each.",
+      "updated": "2026-12-27",
+      "title": "How long to wait before fishing a newly finished rod",
+      "seoTitle": "How Long Before Fishing a New Rod Finish? | K-Labs Studio",
+      "summary": "Most two-part rod finishes need a full 24 hours before fishing, as ProKöte and Mud Hole both say. Handle epoxy and tip-top adhesive have their own times.",
+      "metaDescription": "How long a newly finished rod needs before fishing: published cure times for rod finish, handle epoxy and tip-top adhesive, and how temperature changes them.",
       "aliases": [
-        "How long should I wait before using a newly finished rod?"
+        "How long should I wait before using a newly finished rod?",
+        "rod finish cure time",
+        "how long does rod epoxy take to cure",
+        "when can I fish my new rod",
+        "thread finish cure time"
       ],
       "tags": [
+        "finishing",
         "adhesives",
-        "finishing"
+        "curing"
       ],
-      "source": "Flex Coat, Rod Builders Epoxy Glue (https://flexcoat.com/products/rod-builders-epoxy-glue) | Flex Coat, Rod Wrapping Finish (https://flexcoat.com/products/flex-coat-rod-wrapping-finish) | Flex Coat, Measuring and Mixing (https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing) | WEST SYSTEM, Epoxy Problem Solver (https://www.westsystem.com/instruction/epoxy-problem-solver-faq/)",
+      "source": "ProKöte and ProKöte High Build instructions (PDF) | Mud Hole: epoxy finish | Flex Coat: measuring and mixing, tips 17, rod builders epoxy glue, tip top adhesive | WEST SYSTEM: epoxy problem solver. Checked 27 Dec 2026.",
       "related": [
         "why-does-rod-finish-remain-tacky",
         "what-is-the-difference-between-rod-building-epoxy-adhesive-and-thread-finish",
-        "what-causes-fisheyes-in-rod-finish",
+        "how-much-epoxy-finish-should-i-use",
         "how-do-i-avoid-bubbles-in-thread-finish"
       ],
       "sections": [
         {
-          "heading": "Identify which operations are still curing",
+          "heading": "Four stages, not one",
           "blocks": [
             {
               "type": "p",
-              "text": "List the finish on the guide wraps and any assembly adhesive used in the handle, including the time each was applied. The products can have different readiness stages. Flex Coat gives separate guidance for its assembly glue and wrap finish."
+              "text": "A finished rod is ready when the slowest-curing product on it is ready, and each product passes through stages that are easy to confuse. Working time is how long you can apply it. Gel is when it stops flowing, so the rod can stop turning. The recoat window is when another coat can go on. Full cure is when it can take service. Only the last one tells you when to fish."
             }
           ]
         },
         {
-          "heading": "Read the stage that matches use",
+          "heading": "Published times for named products",
           "blocks": [
             {
+              "type": "table",
+              "caption": "Times from each maker’s published instructions. Check your own product’s label, which controls.",
+              "columns": [
+                "Product",
+                "Stage",
+                "Published figure"
+              ],
+              "rows": [
+                [
+                  "ProKöte thread finish",
+                  "Gel / full cure",
+                  "Gels in 4–6 hours; fully cured and ready for use after a full 24 hours"
+                ],
+                [
+                  "ProKöte High Build",
+                  "Gel / full cure",
+                  "Gels in 2–4 hours; fully cured after a full 24 hours"
+                ],
+                [
+                  "ProKöte, either formula",
+                  "Second coat",
+                  "After 24 hours, and not more than 5 days after the first"
+                ],
+                [
+                  "Flex Coat rod finish",
+                  "Recoat",
+                  "24 hours after an acetone-thinned primer coat; 6–8 hours after an unthinned coat"
+                ],
+                [
+                  "Two-part finishes generally (Mud Hole)",
+                  "Ready to fish",
+                  "Most need a full 24 hours"
+                ],
+                [
+                  "Flex Coat rod builders epoxy glue",
+                  "Handle and seat bonding",
+                  "Pot life 20 minutes; full strength in 2 hours"
+                ],
+                [
+                  "Flex Coat tip top adhesive",
+                  "Tip-top",
+                  "A thermal (hot-melt) adhesive; no wait time is published"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
               "type": "p",
-              "text": "Use the maker’s documented stage for putting the product into service. A working time describes how long you can apply or handle the mix, and a recoat interval tells you when you may add another coat. Neither interval establishes that the rod is ready to fish."
+              "text": "Flex Coat’s pages give recoat times but not a time to fishing, so check its label. For a hot-melt tip-top adhesive, let the tip-top and tube cool fully to room temperature before you load the tip."
             }
           ]
         },
         {
-          "heading": "Compare the actual conditions",
+          "heading": "Temperature changes every figure",
           "blocks": [
             {
               "type": "p",
-              "text": "Check the product’s specified conditions against the workshop record. If a coat was added later, record its own application time. Ask the maker when the rod can enter service if the documented conditions or stage do not match the job."
+              "text": "Published times assume a reasonable workshop temperature. ProKöte gives 70–80 °F (about 21–27 °C) as its best application range and says gel time depends on the ambient temperature. Flex Coat says its finish works best between 65 and 90 °F (about 18–32 °C). WEST SYSTEM notes, for epoxy in general, that low temperature slows the cure. In a cold garage, allow longer than the label’s figure, or warm the curing space."
+            }
+          ]
+        },
+        {
+          "heading": "Counting from the right coat",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Count from the last coat applied, not the first.",
+                "If the handle was bonded after the guides were finished, the handle epoxy may be the limiting time.",
+                "Check the leftover finish on the foil rather than the wraps, as ProKöte and Mud Hole both suggest: if the sample is still soft or marks with a fingernail, the wraps are too."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "A finish that is still tacky well past its published cure time is a mixing or temperature problem, not a matter of waiting longer; see why rod finish stays tacky. For how glue and finish differ in use, see the difference between rod-building epoxy adhesive and thread finish."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "ProKöte instructions (PDF)"
+            },
+            {
+              "type": "p",
+              "text": "ProKöte High Build instructions (PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Mud Hole: epoxy finish mixing, applying and curing"
+            },
+            {
+              "type": "p",
+              "text": "Flex Coat: measuring and mixing"
+            },
+            {
+              "type": "p",
+              "text": "Flex Coat: rod builders epoxy glue"
+            },
+            {
+              "type": "p",
+              "text": "Flex Coat: tip top adhesive"
+            },
+            {
+              "type": "p",
+              "text": "WEST SYSTEM: epoxy problem solver"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026. Products named are examples, not endorsements."
             }
           ]
         }
@@ -3122,48 +3312,160 @@
       "id": "how-much-epoxy-finish-should-i-use",
       "category": "techniques",
       "status": "verified",
-      "updated": "2026-11-28",
-      "title": "Planning how much rod wrap finish you need",
-      "summary": "Plan the mix around the product’s measuring limits and the actual wraps, keeping mixed quantity separate from built-up film thickness.",
+      "updated": "2026-12-27",
+      "title": "How much rod wrap finish to mix",
+      "seoTitle": "How Much Epoxy Finish to Mix for Rod Wraps | K-Labs Studio",
+      "summary": "Mix the smallest batch you can measure accurately, not the smallest the wraps need: for Flex Coat, at least 2 cc of each part by syringe or 5 cc by cup.",
+      "metaDescription": "How much rod wrap finish to mix: the minimum batch your measuring method allows, a sourced estimate per rod, and why leftover finish is cheaper than a soft coat.",
       "aliases": [
-        "How much epoxy finish should I use?"
+        "How much epoxy finish should I use?",
+        "how much rod finish per rod",
+        "how much flex coat do I need",
+        "minimum epoxy batch size",
+        "rod wrap epoxy quantity"
       ],
       "tags": [
+        "finishing",
         "adhesives",
-        "finishing"
+        "measuring"
       ],
-      "source": "Flex Coat, Rod Wrapping Finish (https://flexcoat.com/products/flex-coat-rod-wrapping-finish) | Flex Coat, Measuring and Mixing (https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing)",
+      "source": "Flex Coat: measuring and mixing, rod wrapping finish tips, rod wrapping finish kit description | ProKöte instructions (PDF). Checked 27 Dec 2026.",
       "related": [
+        "how-do-i-avoid-bubbles-in-thread-finish",
         "what-causes-finish-sagging-on-guide-wraps",
-        "how-long-should-i-wait-before-using-a-newly-finished-rod",
-        "what-causes-fisheyes-in-rod-finish",
-        "why-does-rod-finish-remain-tacky"
+        "why-does-rod-finish-remain-tacky",
+        "how-long-should-i-wait-before-using-a-newly-finished-rod"
       ],
       "sections": [
         {
-          "heading": "Count the areas that will be coated",
+          "heading": "Why the measuring method sets the batch",
           "blocks": [
             {
               "type": "p",
-              "text": "List the guide wraps, trim and decorative areas that you plan to coat. A tall frame with long wraps presents a different job from a few short runners. Use any kit coverage estimate as a buying guide rather than a specification for each wrap."
+              "text": "A rod needs only a few cubic centimetres of finish, but a two-part finish only cures properly when the parts are equal. A small error in a tiny batch is a large error in the ratio, and an unequal mix can leave the finish sticky or soft. Flex Coat also notes that the flexible component of its finish is in the hardener, so a short measure of Part B gives a harder, more brittle coat. Mixing a little more than you need, and throwing the rest away, costs less than recoating a rod."
             }
           ]
         },
         {
-          "heading": "Plan the measuring setup",
+          "heading": "Minimum batches published by finish makers",
           "blocks": [
             {
+              "type": "table",
+              "caption": "Smallest measurable batch, from each maker’s own instructions. Check your product’s label.",
+              "columns": [
+                "Finish",
+                "Syringes",
+                "Graduated cups"
+              ],
+              "rows": [
+                [
+                  "Flex Coat",
+                  "Never less than 2 cc of each part; 3 cc of each (a 6 cc mix) for small batches",
+                  "Never less than 5 cc of each part; 7½ cc of each for larger batches"
+                ],
+                [
+                  "Flex Coat (tips page)",
+                  "Flex Coat syringes, which contain no silicone",
+                  "At least 10 cc of each part"
+                ],
+                [
+                  "ProKöte",
+                  "At least 3 ml from each syringe",
+                  "Not stated"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
               "type": "p",
-              "text": "Check the exact finish instructions for the measuring tools and minimum batch they describe. Flex Coat gives separate recommendations for its measuring methods. A small number of wraps does not in itself justify changing the ratio or guessing at a smaller measurable batch."
+              "text": "Flex Coat’s two pages differ on the cup minimum, 5 cc on its measuring and mixing guide and 10 cc on its tips page. If you measure by cup, the larger figure is the safer choice. Measure Part B first in a cup, as Flex Coat does, because the hardener is thinner and levels quickly."
             }
           ]
         },
         {
-          "heading": "Record the film you are aiming for",
+          "heading": "How much a rod uses",
           "blocks": [
             {
               "type": "p",
-              "text": "A quantity prepared in the cup and the amount on each wrap are different measurements. If you want a lighter coat, compare the coating options and manufacturer’s instructions for the intended build. Keep the product and coat count with the job notes."
+              "text": "Flex Coat sells a 24 cc loaded syringe kit as enough to finish four average rods, which is roughly 6 cc of mixed finish for each rod by its own estimate. Treat that as a buying guide. A surf rod with long double-foot wraps and a third coat uses more; a light spinning rod with short single-foot wraps uses less."
+            },
+            {
+              "type": "p",
+              "text": "Illustrative example, not a measured K-Labs build: a 2.1 m spinning rod with eight guide wraps, a tip-top wrap and a hook keeper is about ten small wraps. Two coats from 6 cc batches (3 cc of each part, Flex Coat’s small-batch syringe measure) gives 12 cc mixed, more than the wraps need. The surplus is the price of an accurate ratio."
+            },
+            {
+              "type": "p",
+              "text": "To find your own figure, note the batch size and how many wraps it covered on each rod, and how much was left on the foil. After two or three rods you will know how many wraps a 6 cc mix covers on your usual builds."
+            }
+          ]
+        },
+        {
+          "heading": "Mix per coat, not per rod",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Mix a fresh batch for each coat rather than one large batch for the whole job. Working time is limited: ProKöte gives about 30 to 45 minutes at 70–80 °F (about 21–27 °C), and its High Build about 20 to 30 minutes. Pouring the mix onto aluminium foil, as Flex Coat and ProKöte both suggest, extends the usable time and releases bubbles."
+            },
+            {
+              "type": "p",
+              "text": "If you are finishing several rods, a larger batch measured by cup is more accurate than several small syringe batches, and Flex Coat’s cup measure of 7½ cc of each part is aimed at that."
+            }
+          ]
+        },
+        {
+          "heading": "Mixed quantity is not coat thickness",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "How much you mix and how thick the finish ends up are separate decisions. A heavy coat comes from loading too much on each wrap, not from mixing a large batch. For a lighter build, Flex Coat suggests a stiff brush to spread the finish thinly, or its Lite Build formula. Its acetone-thinned primer coat is limited to 1/15 of the mix volume. See what causes finish sagging on guide wraps if a coat runs heavy."
+            }
+          ]
+        },
+        {
+          "heading": "Record the batch",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Finish, formula and batch number",
+                "Measuring method and amount of each part",
+                "Number of wraps coated, and the coat number",
+                "Room temperature and the time mixed",
+                "What was left over"
+              ]
+            },
+            {
+              "type": "p",
+              "text": "The batch record in the thread finish chapter of the complete guide has space for each of these."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Flex Coat: measuring and mixing"
+            },
+            {
+              "type": "p",
+              "text": "Flex Coat: rod wrapping finish tips"
+            },
+            {
+              "type": "p",
+              "text": "Flex Coat: rod wrapping finish"
+            },
+            {
+              "type": "p",
+              "text": "ProKöte instructions (PDF)"
+            },
+            {
+              "type": "p",
+              "text": "ProKöte High Build instructions (PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026. Products named are examples, not endorsements."
             }
           ]
         }
@@ -3173,48 +3475,139 @@
       "id": "how-tight-should-rod-wrapping-thread-be",
       "category": "techniques",
       "status": "verified",
-      "updated": "2026-11-28",
-      "title": "Setting rod-wrapping thread tension",
-      "summary": "Set up a steady feed and use a dry sample to judge whether the turns stay in place through the changes in the wrap profile.",
+      "updated": "2026-12-27",
+      "title": "How tight should rod wrapping thread be?",
+      "seoTitle": "How Tight Should Rod Wrapping Thread Be? | K-Labs Studio",
+      "summary": "Firm enough that each turn stays where you lay it and the guide holds its line; not so tight that the thread frays, breaks or drags the foot out of line.",
+      "metaDescription": "Rod wrapping thread tension by its results: signs of too loose and too tight, how thread type and size change the feel, and a one-change test on scrap.",
       "aliases": [
-        "How tight should rod-wrapping thread be?"
+        "How tight should rod-wrapping thread be?",
+        "rod wrapping thread tension",
+        "thread tension for guide wraps",
+        "how much tension when wrapping guides",
+        "wrapping thread too tight"
       ],
       "tags": [
         "thread",
         "wraps",
-        "decoration"
+        "tension"
       ],
-      "source": "Fuji Kogyo, Hand rod wrapper specification (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_rodbuilding_03.pdf) | Fuji Kogyo, EZ thread technical sheet (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2022/11/2022_ez_01.pdf)",
+      "source": "K-Labs complete guide, ch. 8 (guide preparation and wrapping) | Fuji: EZ thread sheet (PDF) | Flex Coat: measuring and mixing. Checked 27 Dec 2026.",
       "related": [
         "why-do-thread-wraps-have-gaps",
         "what-causes-thread-tunnels-beside-guide-feet",
-        "how-do-i-prevent-guide-feet-showing-through-thread-wraps"
+        "how-do-i-prevent-guide-feet-showing-through-thread-wraps",
+        "how-to-practise-wrapping-a-rod-guide"
       ],
       "sections": [
         {
-          "heading": "Start with repeatable feed",
+          "heading": "Judge tension by what the thread does",
           "blocks": [
             {
               "type": "p",
-              "text": "Route the thread through the wrapper as its maker shows, and check that it feeds steadily. Fuji’s hand wrapper includes a tensioner. Record the setting on your wrapper if you need to repeat the comparison with the same spool."
+              "text": "There is no single tension number that suits every thread, wrapper and guide, because thread type, thread size and the tensioner all change the feel. What you can judge reliably is the result on the rod: whether each turn stays put, whether the guide holds its line, and whether the thread keeps its shape."
+            },
+            {
+              "type": "table",
+              "caption": "Reading tension from the wrap",
+              "columns": [
+                "Sign",
+                "Too loose",
+                "Too tight"
+              ],
+              "rows": [
+                [
+                  "Turns on the foot ramp",
+                  "Slide back down the ramp or open gaps",
+                  "Climb cleanly, but the thread looks crushed or frayed"
+                ],
+                [
+                  "Guide position",
+                  "Foot shifts or rocks with a light touch",
+                  "Foot is pulled out of line as the wrap tightens"
+                ],
+                [
+                  "Burnishing",
+                  "Turns move apart again after you close them",
+                  "Turns will not move at all, even with a burnisher"
+                ],
+                [
+                  "Thread",
+                  "Loose loops and uneven spacing",
+                  "Breaks, or flattens so much the colour thins"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
+              "type": "p",
+              "text": "A correctly tensioned wrap still lets you nudge the guide into line by hand while the thread is dry. The complete guide’s wrapping chapter says to back out and redo the wrap if alignment takes force, or if the foot moves on its own after you have aligned it."
             }
           ]
         },
         {
-          "heading": "Judge the wrap on a sample",
+          "heading": "How thread type and size change the feel",
           "blocks": [
             {
               "type": "p",
-              "text": "Lay several turns and compare how they sit next to one another as the profile changes. The chosen thread can affect how readily a turn slips. Fuji describes that behaviour for its EZ thread. Compare the sample at a known setting rather than using one tension number for every material."
+              "text": "Conventional rod thread slips easily on the blank and the guide, so it has to be wound up the foot with each turn tight against the last. Fuji’s EZ thread is made differently: Fuji says it flattens into a thin band under tension and resists slipping on the blank and guide, so turns can be laid over each other to fill gaps. A flat, band-like look is normal for EZ thread and does not by itself mean the tension is too high."
+            },
+            {
+              "type": "p",
+              "text": "Thread size changes the feel too. Size D is a heavier thread than size A, so the same tensioner setting will not feel or look the same with both. Choose the size the guide and the look of the rod call for, then set the tension for that thread."
+            },
+            {
+              "type": "p",
+              "text": "Metallic and NCP (no colour preserver) threads need colour preserver before finish, as Mud Hole notes, but Flex Coat does not use colour preserver on the wraps that hold guides because it stops the finish soaking into the thread. If you want a particular colour on guide wraps, choose a thread that keeps its colour under finish rather than sealing structural wraps with preserver."
             }
           ]
         },
         {
-          "heading": "Identify what moved",
+          "heading": "A one-change test on scrap",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                "Tape a spare guide of the same model to a scrap blank or a length of dowel of a similar diameter.",
+                "Thread the wrapper exactly as you will on the rod, set the tensioner to a starting point and note the setting.",
+                "Wrap one foot and check the tag end is trapped, the turns climb the ramp without sliding back, and the guide can be nudged into line by hand but stays there.",
+                "Change one thing only, either the tension setting or the thread, and wrap the other foot.",
+                "Compare the two feet in good light and keep the better setting written on the spool or in your build notes."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Re-test whenever you change thread brand, thread size or wrapper. The complete guide’s wrapping chapter covers the full sequence, and how to practise wrapping a rod guide gives drills for the hand movements."
+            }
+          ]
+        },
+        {
+          "heading": "Faults tension causes, and where they are covered",
           "blocks": [
             {
               "type": "p",
-              "text": "If the turns stop tracking evenly, note whether the thread feed changed, the blank shifted in its supports, or the frame moved during the dry wrap. Restore a consistent reference and compare again with one setting changed at a time."
+              "text": "Gaps between turns usually point to uneven tension or the thread being laid at an angle; see why thread wraps have gaps. Open channels beside a foot are covered in what causes thread tunnels beside guide feet, and visible foot outlines in how to prevent guide feet showing through thread wraps."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Fuji: EZ thread (Japanese, PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Flex Coat: measuring and mixing"
+            },
+            {
+              "type": "p",
+              "text": "Mud Hole: epoxy finish mixing, applying and curing"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -3327,48 +3720,121 @@
       "id": "what-causes-thread-tunnels-beside-guide-feet",
       "category": "techniques",
       "status": "verified",
-      "updated": "2026-11-28",
-      "title": "Recognising thread tunnels beside guide feet",
-      "summary": "A tunnel is an opening under turns bridging a guide-foot edge. Locate it in the dry wrap so it is not confused with a finish bubble.",
+      "updated": "2026-12-27",
+      "title": "Thread tunnels beside guide feet: causes and prevention",
+      "seoTitle": "Thread Tunnels at Guide Feet: Causes and Fixes | K-Labs Studio",
+      "summary": "Turns that bridge the step from foot to blank leave an air channel. Prevent it with a filed foot ramp, close turns and a thin first coat worked in.",
+      "metaDescription": "What causes thread tunnels beside rod guide feet, how a normal channel differs from bridging, how to prevent them, and when a wrap needs redoing.",
       "aliases": [
-        "What causes thread tunnels beside guide feet?"
+        "What causes thread tunnels beside guide feet?",
+        "thread tunnel guide foot",
+        "air pocket beside guide foot",
+        "thread bridging guide foot",
+        "gap under thread at guide foot"
       ],
       "tags": [
         "thread",
         "wraps",
-        "decoration"
+        "guides"
       ],
-      "source": "Flex Coat, Measuring and Mixing (https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing) | Fuji Kogyo, EZ thread technical sheet (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2022/11/2022_ez_01.pdf)",
+      "source": "Flex Coat: measuring and mixing (primer coat and the foot air pocket) | Fuji: EZ thread sheet (PDF) | K-Labs complete guide, ch. 8 and ch. 9. Checked 27 Dec 2026.",
       "related": [
         "how-do-i-prevent-guide-feet-showing-through-thread-wraps",
         "how-tight-should-rod-wrapping-thread-be",
-        "why-do-thread-wraps-have-gaps"
+        "why-do-thread-wraps-have-gaps",
+        "how-do-i-avoid-bubbles-in-thread-finish"
       ],
       "sections": [
         {
-          "heading": "Inspect the edge of the foot",
+          "heading": "What a tunnel is",
           "blocks": [
             {
               "type": "p",
-              "text": "Look at the guide foot from the side. Where the turns bridge the transition from foot to blank, you may see a space underneath. Flex Coat identifies an air pocket at the foot, blank and thread junction. Describe a visible gap in the dry wrap separately from any bubble seen after coating."
+              "text": "Every guide foot leaves a small space beside it, where the thread runs from the top of the foot down to the blank. That space is normal. It becomes a fault when the thread bridges it as a hollow tunnel along the side of the foot and the finish never fills it. The trapped air later shows as a silvery line beside the foot, or works out as bubbles."
+            },
+            {
+              "type": "p",
+              "text": "Flex Coat describes this space as the air pocket formed by the guide foot, the rod blank and the threads, and its primer coat is designed to soak through the thread and fill it."
             }
           ]
         },
         {
-          "heading": "Compare a dry wrap on the same profile",
+          "heading": "A normal channel or a tunnel?",
           "blocks": [
             {
-              "type": "p",
-              "text": "Use a sample with a similar frame shape and watch where the thread first climbs the edge. Note whether the turns stay next to one another through that part of the profile. The spool and feed settings belong in the sample notes."
+              "type": "table",
+              "caption": "Telling them apart",
+              "columns": [
+                "Check",
+                "Normal channel",
+                "Tunnel"
+              ],
+              "rows": [
+                [
+                  "Dry wrap, side view",
+                  "Turns follow the foot down to the blank",
+                  "Turns stand off the blank along the foot side"
+                ],
+                [
+                  "After the first coat",
+                  "Finish soaks in; thread darkens evenly",
+                  "A pale or silver line stays beside the foot"
+                ],
+                [
+                  "Pressing gently with a burnisher",
+                  "Turns stay in contact",
+                  "Turns flex inwards over a hollow"
+                ]
+              ],
+              "layout": "stack"
             }
           ]
         },
         {
-          "heading": "Keep the foot location in the report",
+          "heading": "Preventing tunnels",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                "Prepare the foot before wrapping. The complete guide’s wrapping chapter files a steep toe into a smooth ramp and breaks the sharp corners, so the thread can climb rather than jump.",
+                "Keep each turn tight against the last as it climbs the foot. Turns that are laid at an angle or left loose are the ones that bridge.",
+                "Burnish the turns over the foot edge while the wrap is dry, without gouging the blank.",
+                "Apply a thin first coat and work it into the narrow channels beside each foot with the brush tip, giving the displaced air somewhere to escape."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Thread choice helps. Fuji says its EZ thread resists slipping and can be laid over itself to fill gaps, including at the step at the foot tip, which is where conventional thread is most likely to leave one."
+            }
+          ]
+        },
+        {
+          "heading": "When to rewrap",
           "blocks": [
             {
               "type": "p",
-              "text": "If the opening is repeated on several guides, identify whether they are the same frame or whether it only occurs on one style of foot. Use that comparison to discuss the wrap with the component maker rather than choosing a remedy solely from the word tunnel."
+              "text": "A thin first coat will fill a normal channel. It will not reliably fill a tunnel that runs the length of the foot, and piling on finish to fill it adds weight and risks a sag. The complete guide’s finishing chapter treats an open gap from a badly wrapped foot as a reason to rewrap rather than fill. Rewrap if the gap runs along the foot, if the turns move when pressed, or if the guide is not held firmly."
+            },
+            {
+              "type": "p",
+              "text": "For the full wrapping sequence, see the complete guide’s wrapping chapter; for gaps between turns, see why thread wraps have gaps, and how to avoid bubbles in thread finish."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Flex Coat: measuring and mixing"
+            },
+            {
+              "type": "p",
+              "text": "Fuji: EZ thread (Japanese, PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -9446,6 +9912,51 @@
   // Link the named primary guidance where readers need it to apply the article.
   // Inline links: each label is linked where it first appears in a paragraph of that article.
   const ARTICLE_LINKS=Object.freeze({
+    "how-much-epoxy-finish-should-i-use":[
+      ["what causes finish sagging on guide wraps", "/knowledge/what-causes-finish-sagging-on-guide-wraps/"],
+      ["thread finish chapter of the complete guide", "/knowledge/complete-rod-building-guide/thread-finish/"],
+      ["Flex Coat: measuring and mixing", "https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing"],
+      ["Flex Coat: rod wrapping finish tips", "https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips"],
+      ["Flex Coat: rod wrapping finish", "https://flexcoat.com/products/flex-coat-rod-wrapping-finish"],
+      ["ProKöte instructions (PDF)", "https://cdn.shopify.com/s/files/1/0275/1342/1957/files/PROKOTE.pdf"],
+      ["ProKöte High Build instructions (PDF)", "https://cdn.shopify.com/s/files/1/0275/1342/1957/files/PROKOTE-highbuild.pdf"],
+    ],
+    "how-tight-should-rod-wrapping-thread-be":[
+      ["complete guide’s wrapping chapter", "/knowledge/complete-rod-building-guide/guide-thread-wrapping/"],
+      ["how to practise wrapping a rod guide", "/knowledge/how-to-practise-wrapping-a-rod-guide/"],
+      ["why thread wraps have gaps", "/knowledge/why-do-thread-wraps-have-gaps/"],
+      ["what causes thread tunnels beside guide feet", "/knowledge/what-causes-thread-tunnels-beside-guide-feet/"],
+      ["how to prevent guide feet showing through thread wraps", "/knowledge/how-do-i-prevent-guide-feet-showing-through-thread-wraps/"],
+      ["Fuji: EZ thread (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2022/11/2022_ez_01.pdf"],
+      ["Flex Coat: measuring and mixing", "https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing"],
+      ["Mud Hole: epoxy finish mixing, applying and curing", "https://help.mudhole.com/en-US/epoxy-finish-5014516"],
+    ],
+    "why-does-thread-finish-crack-near-a-guide-foot":[
+      ["Flex Coat’s tips page", "https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips"],
+      ["replace a damaged guide ring", "/knowledge/can-i-replace-a-damaged-guide-ring/"],
+      ["why guides crack or lose inserts", "/knowledge/why-do-guides-crack-or-lose-inserts/"],
+      ["Flex Coat: rod wrapping finish tips", "https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips"],
+      ["Flex Coat: measuring and mixing", "https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing"],
+    ],
+    "what-causes-thread-tunnels-beside-guide-feet":[
+      ["complete guide’s wrapping chapter", "/knowledge/complete-rod-building-guide/guide-thread-wrapping/"],
+      ["complete guide’s finishing chapter", "/knowledge/complete-rod-building-guide/thread-finish/"],
+      ["why thread wraps have gaps", "/knowledge/why-do-thread-wraps-have-gaps/"],
+      ["how to avoid bubbles in thread finish", "/knowledge/how-do-i-avoid-bubbles-in-thread-finish/"],
+      ["Flex Coat: measuring and mixing", "https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing"],
+      ["Fuji: EZ thread (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2022/11/2022_ez_01.pdf"],
+    ],
+    "how-long-should-i-wait-before-using-a-newly-finished-rod":[
+      ["why rod finish stays tacky", "/knowledge/why-does-rod-finish-remain-tacky/"],
+      ["the difference between rod-building epoxy adhesive and thread finish", "/knowledge/what-is-the-difference-between-rod-building-epoxy-adhesive-and-thread-finish/"],
+      ["ProKöte instructions (PDF)", "https://cdn.shopify.com/s/files/1/0275/1342/1957/files/PROKOTE.pdf"],
+      ["ProKöte High Build instructions (PDF)", "https://cdn.shopify.com/s/files/1/0275/1342/1957/files/PROKOTE-highbuild.pdf"],
+      ["Mud Hole: epoxy finish mixing, applying and curing", "https://help.mudhole.com/en-US/epoxy-finish-5014516"],
+      ["Flex Coat: measuring and mixing", "https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing"],
+      ["Flex Coat: rod builders epoxy glue", "https://flexcoat.com/products/rod-builders-epoxy-glue"],
+      ["Flex Coat: tip top adhesive", "https://flexcoat.com/products/tip-top-adhesive"],
+      ["WEST SYSTEM: epoxy problem solver", "https://www.westsystem.com/instruction/epoxy-problem-solver-faq/"],
+    ],
     "how-do-i-choose-guide-ring-material":[
       ["titanium guide frames", "/knowledge/should-i-use-titanium-guide-frames/"],
       ["braid and leader knots", "/knowledge/how-do-i-select-guides-for-braid-and-leader-knots/"],
