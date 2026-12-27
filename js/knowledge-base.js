@@ -2140,12 +2140,12 @@
     },
     {
       "id": "how-to-remove-dents-from-eva-fishing-rod-grips",
-    "source": "Mud Hole grip-material guidance; documented independent steam trial, with heat and material limitations.",
+      "source": "Mud Hole: choosing the right grip material (https://help.mudhole.com/en-US/choosing-the-right-grip-material-5014503) | Independent builder’s steam trial on EVA (Japanese blog) (https://tomozoufreedom.com/post-1610/). Checked 27 Dec 2026.",
       "category": "repairs",
       "status": "verified",
-      "updated": "2026-12-06",
-      "title": "How to Remove Dents from EVA Fishing Rod Grips",
-      "summary": "Assess a shallow EVA pressure mark and use gentle steam only where the grip and bond can tolerate it.",
+      "updated": "2026-12-27",
+      "title": "How to remove dents from EVA fishing rod grips",
+      "summary": "Take the pressure off and give the EVA time first; many shallow marks recover. Gentle steam is a cautious second step, for sound grips only, with no guarantee.",
       "aliases": [
         "EVA grip compression marks",
         "steam a fishing rod grip"
@@ -2153,36 +2153,91 @@
       "related": [],
       "sections": [
         {
-          "heading": "At the workbench",
+          "heading": "Start without heat",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                "Remove whatever caused the dent: a tight strap, a narrow rod holder or a rack.",
+                "Clean the grip gently and let it rest, unloaded, for a few days.",
+                "Check it again. Many shallow pressure marks lift on their own."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Mud Hole’s guidance on grip materials says EVA can compress slightly over time if left under constant pressure in rod holders, and describes that as a cosmetic issue rather than a functional one. So a shallow mark on a sound grip does not need fixing at all."
+            }
+          ]
+        },
+        {
+          "heading": "If the mark remains: a cautious steam trial",
           "blocks": [
             {
               "type": "p",
-              "text": "A rod holder or tight strap can leave a smooth, shallow dent in otherwise intact EVA. Remove the pressure, clean the surface gently and let it rest before using heat. If the dent remains and the grip and its bonding system can tolerate warmth and moisture, a cautious trial with steam may help it lift. Check a scrap of the same material first. Workshop reports describe recovery with gentle heat, and some rod builders use steam. Foam grades and adhesives vary, so there is no dependable duration or guarantee of recovery. Do not use heat on a valuable or unfamiliar assembly with unknown limits."
+              "text": "Some builders use gentle steam to lift a persistent mark, and an independent builder has published a steam trial on EVA. That is one person’s result, not a supplier instruction: foam grades and adhesives differ, and there is no dependable time or guarantee."
+            },
+            {
+              "type": "steps",
+              "items": [
+                "Try it first on a scrap of similar EVA if you have one.",
+                "Support the rod securely, with the dented area easy to reach.",
+                "Use a steady, purpose-made steam source, and keep hands and face out of the plume.",
+                "Pass the edge of the steam briefly over the mark, then take it away.",
+                "Let it cool and dry before judging the result. Repeat only with care."
+              ]
+            },
+            {
+              "type": "caution",
+              "text": "Keep steam off epoxy joints, the blank finish, the reel seat, decals and joins. Do not soak the grip, enclose it in steam or hold it above boiling water. Stop if the surface changes sheen, softens, shrinks or the grip moves."
+            }
+          ]
+        },
+        {
+          "heading": "When steam will not help",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Cuts, tears or missing foam.",
+                "Hard, scorched or permanently crushed patches.",
+                "A grip that has come loose on the blank: that is a repair."
+              ]
             },
             {
               "type": "p",
-              "text": "Support the rod securely and use a stable, purpose-made steam source with an unobstructed outlet. Keep your hands and face out of the plume. Use heat-resistant protection and keep hot condensate away from your skin. Keep the mark at the edge of the steam and move it through a brief pass, then take it away. Allow it to cool and dry before judging the result. Keep steam off adjoining epoxy joints, the blank finish, reel seat, decals and ferrules. Avoid soaking, enclosing the grip in steam or holding it close above boiling water. Stop if the surface changes sheen, softens, shrinks or the grip moves. If no useful improvement appears after a cautious trial, leave it rather than increasing heat."
+              "text": "For prevention, loosen tight storage straps, use broad padded supports and do not leave a rod resting on one narrow point. Grip care is also covered in the complete rod-building guide."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Mud Hole: choosing the right grip material"
             },
             {
               "type": "p",
-              "text": "Look for intact surface skin around the mark. Cuts, missing foam, tears, hard or scorched patches, permanent compression and foam that has separated from the blank need a different assessment. Steam cannot replace missing material or restore the grip bond. A grip that shifts is a repair job. For prevention, loosen tight storage straps, use broad padded supports and avoid leaving a rod bearing on one narrow point."
+              "text": "Independent builder’s steam trial on EVA (Japanese blog)"
             },
             {
               "type": "p",
-              "text": "Read the supplier guidance on grip compression and the documented builder steam trial. Follow the complete rod-building guide for grip care."
+              "text": "Sources checked 27 December 2026. The steam trial is an individual builder’s report, cited as an example, not a proven method."
             }
           ]
         }
-      ]
+      ],
+      "seoTitle": "How to Remove Dents from EVA Rod Grips | K-Labs Studio",
+      "metaDescription": "Removing dents from EVA rod grips: rest the grip first, what Mud Hole says about compression, a cautious steam method with its risks, and when a grip needs replacing."
     },
     {
       "id": "keeping-glue-where-it-belongs-on-a-rod-handle",
-    "source": "K-Labs Complete Guide to Custom Rod Building, handle assembly and reel seat arbors.",
+      "source": "K-Labs Complete Guide to Custom Rod Building, handle assembly and reel seat arbors | Flex Coat: cork ring clamp instructions (PDF) (https://flexcoat.com/wp-content/uploads/CorkRingClamp2023.pdf). Checked 27 Dec 2026.",
       "category": "techniques",
       "status": "verified",
-      "updated": "2026-12-06",
-      "title": "Keeping Glue Where It Belongs on a Rod Handle",
-      "summary": "Keep adhesive on the grip and blank as parts slide into place, and preserve both reel seat end seals.",
+      "updated": "2026-12-27",
+      "title": "Keeping glue where it belongs on a rod handle",
+      "summary": "Coat the bore and blank, not only the final mark, so glue is not pushed ahead of the grip. Seal both seat ends, and clean up without wiping the seal.",
       "aliases": [
         "grip epoxy coverage",
         "reel seat glue gaps"
@@ -2190,23 +2245,78 @@
       "related": [],
       "sections": [
         {
-          "heading": "At the workbench",
+          "heading": "Why glue ends up in the wrong place",
           "blocks": [
             {
               "type": "p",
-              "text": "Mark both the final grip location and the point where a dry-fitted grip first starts to grip the blank. When you mix epoxy, wet the bore where you can reach it, the approach where the grip starts gripping and the full contact length at its final position. Turn the grip slightly as it goes down. If it reaches the mark with a dry edge and you know the glue was swept ahead of it, back it off while the epoxy is still workable and recoat. Have a clean rest ready before the adhesive is mixed."
+              "text": "A grip is a snug sliding fit. Glue put only at the final mark is pushed ahead of the grip as it slides, and the bore behind it stays dry. The grip reaches its mark looking fine, with a bead of squeeze-out, but most of its length is not bonded."
+            },
+            {
+              "type": "figure",
+              "src": "/assets/knowledge/starved-grip-bore.svg",
+              "alt": "Two sections through a grip on a blank. Glue placed only at the final mark is pushed ahead as a bead, leaving the bore dry. With blank and bore both coated, glue fills the full contact length.",
+              "caption": "Glue placed only at the mark is pushed ahead of the grip. Coat the bore and the blank along the whole contact length.",
+              "width": 720,
+              "height": 380
+            }
+          ]
+        },
+        {
+          "heading": "Grips, step by step",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                "Dry-fit the grip and mark two points: where it first starts to grip the blank, and where it must stop.",
+                "Have a clean rest ready for the rod before mixing.",
+                "Wet the inside of the bore as far as you can reach with a suitable applicator.",
+                "Coat the blank from the first-contact mark to the final mark.",
+                "Slide the grip on steadily with a slight turn.",
+                "If it reaches the mark with a dry edge and you know the glue was swept ahead, back it off while the epoxy is workable and recoat.",
+                "Lift excess away with a clean stick, working outwards, then a lint-free wipe."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Reel seats",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                "Build tape bands for the seat. The complete guide’s chapter 5 gives an example to start from: bands about 15–20 mm wide with 10–15 mm of clear blank between them, and the outer bands set back from the seat ends. Adjust for the actual seat.",
+                "Spread epoxy over the blank between the bands and inside the seat bore.",
+                "Slide the seat on, then make a continuous ring of epoxy at each end, between blank and seat.",
+                "Inspect both end rings all round with a light before any grip or check covers them.",
+                "Clean excess outwards with a clean stick, leaving the sealing ring in place."
+              ]
             },
             {
               "type": "p",
-              "text": "For a seat, dry-fit each band and try 15–20 mm widths with 10–15 mm clear gaps as a starting point. Support both ends and the middle, with the outer bands set back so you can inspect both seals. Change the count and spacing to fit the actual seat. Spread epoxy inside the bore and across the exposed blank between the bands. A tape mask can catch cleanup drips if placed outside the bond and removed before epoxy sets. Inspect both seat-end rings with a light before covering them. Pull excess outwards with a clean stick so cleaning preserves the joint. A trim ring should cover a finished junction, with no job to do as a substitute for the epoxy seal."
+              "text": "A narrow tape mask outside the bond line can catch drips, if it is lifted before the epoxy sets. A trim ring or winding check is a finish over a sealed joint; it is not a substitute for the epoxy seal."
             },
             {
               "type": "p",
-              "text": "Follow the complete rod-building guide for the full procedure."
+              "text": "The full procedure is in the complete rod-building guide, and arbors are explained in what reel-seat arbors do."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Flex Coat: cork ring clamp instructions (PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
-      ]
+      ],
+      "seoTitle": "Gluing Rod Grips and Reel Seats Without a Mess | K-Labs Studio",
+      "metaDescription": "How to glue rod grips and reel seats cleanly: coating the bore and blank, why glue only at the mark starves the joint, seat band spacing, seals and clean-up."
     },
     {
       "id": "how-to-practise-wrapping-a-rod-guide",
@@ -5079,9 +5189,9 @@
     },
     {
       "id": "how-do-i-check-casting-performance-after-a-build",
-      "category": "components",
+      "category": "techniques",
       "status": "verified",
-      "updated": "2026-12-02",
+      "updated": "2026-12-27",
       "title": "Checking casting performance on a finished rod",
       "summary": "Compare repeat casts with the intended outfit and keep a short record of distance, control and any recurring line problems.",
       "aliases": [
@@ -5103,6 +5213,67 @@
         "how-do-i-select-guides-for-braid-and-leader-knots"
       ],
       "sections": [
+        {
+          "heading": "When to cast, and a trial log",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Cast a finished rod only after the finish and adhesives have fully cured, and after a static check has passed. Start with gentle casts and increase effort only when nothing slaps, catches or moves."
+            },
+            {
+              "type": "table",
+              "caption": "Casting trial log",
+              "columns": [
+                "Field",
+                "Trial 1",
+                "Trial 2"
+              ],
+              "rows": [
+                [
+                  "Rod and reel",
+                  "",
+                  ""
+                ],
+                [
+                  "Line, leader and knot",
+                  "",
+                  ""
+                ],
+                [
+                  "Rig weight",
+                  "",
+                  ""
+                ],
+                [
+                  "Wind and direction",
+                  "",
+                  ""
+                ],
+                [
+                  "Casts made",
+                  "",
+                  ""
+                ],
+                [
+                  "Typical distance, and the spread",
+                  "",
+                  ""
+                ],
+                [
+                  "Knot catching, line slap or overruns",
+                  "",
+                  ""
+                ],
+                [
+                  "Notes",
+                  "",
+                  ""
+                ]
+              ],
+              "layout": "stack"
+            }
+          ]
+        },
         {
           "heading": "Define what counts as a good cast",
           "blocks": [
@@ -5143,7 +5314,9 @@
             }
           ]
         }
-      ]
+      ],
+      "seoTitle": "How to Test Cast a New Custom Rod | K-Labs Studio",
+      "metaDescription": "How to check casting performance after a build: when to cast, a repeatable trial, an empty trial log, and comparing surf rod lengths fairly."
     },
     {
       "id": "what-are-checks-and-trim-rings-used-for",
@@ -13717,7 +13890,7 @@
       "id": "how-do-i-measure-a-blank-s-diameter-accurately",
       "category": "techniques",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Measuring a fishing rod blank’s diameter",
       "summary": "Use the caliper’s outside jaws at the actual component station, and repeat any reading that changes with the jaws or measuring position.",
       "aliases": [
@@ -13756,6 +13929,50 @@
           ]
         },
         {
+          "heading": "Recording an oval station",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Blanks are rarely perfectly round. Measure twice at each station, the second time at right angles to the first, and record both."
+            },
+            {
+              "type": "table",
+              "caption": "A two-axis record, illustrative",
+              "columns": [
+                "Station (from butt)",
+                "Reading 1",
+                "Reading 2, at 90°",
+                "Use"
+              ],
+              "rows": [
+                [
+                  "Reel seat, rear",
+                  "13.42 mm",
+                  "13.18 mm",
+                  "Larger figure for a rigid fit; average for tape bands"
+                ],
+                [
+                  "Reel seat, front",
+                  "12.96 mm",
+                  "12.80 mm",
+                  "As above"
+                ],
+                [
+                  "Winding check",
+                  "10.15 mm",
+                  "10.02 mm",
+                  "Larger figure: the check must pass over it"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
+              "type": "p",
+              "text": "For a rigid part such as a check or seat, the larger reading decides whether it will pass. Then dry-fit the actual part at the mark."
+            }
+          ]
+        },
+        {
           "heading": "Preserve the measurement context",
           "blocks": [
             {
@@ -13764,7 +13981,9 @@
             }
           ]
         }
-      ]
+      ],
+      "seoTitle": "How to Measure a Rod Blank’s Diameter Accurately | K-Labs Studio",
+      "metaDescription": "How to measure a rod blank diameter with callipers: setting the station, repeatable readings, and recording two axes where the blank is slightly oval."
     },
     {
       "id": "can-a-rod-be-designed-for-more-than-one-reel",
@@ -14077,7 +14296,7 @@
       "id": "how-do-i-select-a-tip-top-guide",
       "category": "components",
       "status": "verified",
-      "updated": "2026-12-02",
+      "updated": "2026-12-27",
       "title": "Choosing a tip-top guide for a rod blank",
       "summary": "Specify the tube fit and the line opening separately when replacing a tip top or ordering one for a new blank.",
       "aliases": [
@@ -14089,7 +14308,7 @@
         "components",
         "materials"
       ],
-      "source": "Fuji Kogyo, LG stainless-frame tip-top specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_LG_stain.pdf) | North Fork Composites, Freshwater Rod Blanks (https://northforkcomposites.com/freshwater-rod-blanks/) | Fuji Kogyo, TORZITE ring technical reference (https://www.fujitackle.com/fujitackle/onlyone/torzite/) | Fuji Kogyo, 2023 reference guide specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf) | K-Labs damaged tip-top insert guide (https://klabs.co.nz/how-to-replace-a-fishing-rod-tip/)",
+      "source": "Fuji Kogyo, LG stainless-frame tip-top specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_LG_stain.pdf) | North Fork Composites, Freshwater Rod Blanks (https://northforkcomposites.com/freshwater-rod-blanks/) | Fuji Kogyo, TORZITE ring technical reference (https://www.fujitackle.com/fujitackle/onlyone/torzite/) | Fuji Kogyo, 2023 reference guide specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf) | K-Labs damaged tip-top insert guide (https://klabs.co.nz/how-to-replace-a-fishing-rod-tip/) | Mud Hole: replacing a tip-top (https://mudhole.com/blogs/tips-tricks/6-simple-steps-to-replace-a-tip-top). Checked 27 Dec 2026.",
       "related": [
         "how-do-i-choose-guide-ring-material",
         "should-i-use-titanium-guide-frames",
@@ -14103,6 +14322,82 @@
             {
               "type": "p",
               "text": "Compare the blank at the fitting location with the specified inside diameter of the tube. On Fuji’s LG sheet, ring and pipe sizes are listed together, while the drawing’s O/D column describes the tube exterior. Use the pipe fit and the units specified for the exact model."
+            }
+          ]
+        },
+        {
+          "heading": "Tube sizes and fitting",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Mud Hole explains that tip-top tube sizes are the numerator of a fraction of 64ths of an inch, so a size 6 tube is 6/64 in inside. Common sizes run from about 3.5 to 12."
+            },
+            {
+              "type": "table",
+              "caption": "Tube size conversions, 64ths of an inch to millimetres",
+              "columns": [
+                "Tube size",
+                "Inches",
+                "Millimetres"
+              ],
+              "rows": [
+                [
+                  "4",
+                  "4/64 in",
+                  "1.6 mm"
+                ],
+                [
+                  "5",
+                  "5/64 in",
+                  "2.0 mm"
+                ],
+                [
+                  "6",
+                  "6/64 in",
+                  "2.4 mm"
+                ],
+                [
+                  "8",
+                  "8/64 in",
+                  "3.2 mm"
+                ],
+                [
+                  "10",
+                  "10/64 in",
+                  "4.0 mm"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
+              "type": "p",
+              "text": "Some makers, Fuji among them, also give the tube’s inside diameter in millimetres on their drawings; use the figure for the exact model. Measure the blank about a tube’s length down from the tip, where the tube will actually sit."
+            },
+            {
+              "type": "table",
+              "caption": "Fitting a tip-top",
+              "columns": [
+                "Adhesive",
+                "Use",
+                "Removal"
+              ],
+              "rows": [
+                [
+                  "Tip-top hot-melt",
+                  "The usual choice; allows alignment while warm and later replacement",
+                  "Gentle heat on the tube, then pull straight off"
+                ],
+                [
+                  "Epoxy",
+                  "Where the blank or tip-top maker specifies it, or heat would harm a finish",
+                  "Much harder; heat and time"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
+              "type": "caution",
+              "text": "Keep a flame moving under the tube rather than holding it in one place, and never twist an old tip-top off; Mud Hole says to pull it straight off to avoid further damage."
             }
           ]
         },
@@ -14123,8 +14418,23 @@
               "text": "Check whether the insert alone is damaged or the blank itself has fractured. Stop fishing if the ring is sharp or the blank shows damage. For an intact blank, confirm the tube fit over its intended seating length and test the actual leader knot through the ring. The K-Labs damaged tip-top insert guide shows common clues such as frayed line and a rough insert."
             }
           ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Mud Hole: replacing a tip-top"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
+            }
+          ]
         }
-      ]
+      ],
+      "seoTitle": "Choosing a Tip-Top Guide: Tube and Ring Sizes | K-Labs Studio",
+      "metaDescription": "How to choose a rod tip-top: tube sizes in 64ths of an inch and millimetres, ring size, Fuji LG figures, and fitting with hot-melt or epoxy."
     },
     {
       "id": "how-do-i-select-guides-for-braid-and-leader-knots",
@@ -16243,6 +16553,26 @@
   // Link the named primary guidance where readers need it to apply the article.
   // Inline links: each label is linked where it first appears in a paragraph of that article.
   const ARTICLE_LINKS=Object.freeze({
+    "how-do-i-select-a-tip-top-guide":[
+      ["K-Labs damaged tip-top insert guide", "https://klabs.co.nz/how-to-replace-a-fishing-rod-tip/"],
+    ],
+    "keeping-glue-where-it-belongs-on-a-rod-handle":[
+      ["complete rod-building guide", "/knowledge/complete-rod-building-guide/handle-assembly/"],
+      ["what reel-seat arbors do", "/knowledge/what-are-reel-seat-arbors-and-why-are-they-used/"],
+    ],
+    "how-do-i-measure-a-blank-s-diameter-accurately":[
+
+    ],
+    "how-do-i-check-casting-performance-after-a-build":[
+      ["K-Labs surf rod length comparison", "https://klabs.co.nz/12ft-vs-13ft-vs-14ft-surf-rod-casting-distance/"],
+      ["K-Labs guide to surfcasting distance", "https://klabs.co.nz/why-surfcasting-rods-dont-cast-farther-nz/"],
+      ["K-Labs glass and carbon surf rod comparison", "https://klabs.co.nz/glass-vs-carbon-surf-rods-the-real-difference-isnt-what-most-people-think/"],
+    ],
+    "how-to-remove-dents-from-eva-fishing-rod-grips":[
+      ["complete rod-building guide", "/knowledge/complete-rod-building-guide/final-inspection-and-testing/"],
+      ["guidance on grip materials", "https://help.mudhole.com/en-US/choosing-the-right-grip-material-5014503"],
+      ["published a steam trial on EVA", "https://tomozoufreedom.com/post-1610/"],
+    ],
     "what-information-should-i-collect-before-quoting-a-custom-rod":[
       ["Business.govt.nz suggests", "https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-a-quote"],
     ],
@@ -17020,8 +17350,6 @@
       ["Anglers Resource: MC range and model options", "https://anglersresource.net/product/next-generation-tangle-free-guide/"],
       ["Mud Hole: listed MC ring, size and frame variants", "https://mudhole.com/products/fuji-mc-concept-guides"],
     ],
-    'how-to-remove-dents-from-eva-fishing-rod-grips': [['complete rod-building guide','/knowledge/complete-rod-building-guide/final-inspection-and-testing/'], ['supplier guidance on grip compression','https://help.mudhole.com/en-US/choosing-the-right-grip-material-5014503'], ['documented builder steam trial','https://tomozoufreedom.com/post-1610/']],
-    'keeping-glue-where-it-belongs-on-a-rod-handle': [['complete rod-building guide','/knowledge/complete-rod-building-guide/handle-assembly/']],
     'how-to-practise-wrapping-a-rod-guide': [['complete rod-building guide','/knowledge/complete-rod-building-guide/guide-thread-wrapping/']],
 
     'what-is-the-kr-concept-guide-system':[
@@ -17029,14 +17357,6 @@
       ['Fuji guide layout reference','https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf'],
     ],
     'how-do-i-use-a-grip-wrap-calculator': [['checking a printed wrap template','/knowledge/how-do-i-verify-a-printed-wrap-template-is-to-scale/']],
-    'how-do-i-check-casting-performance-after-a-build':[
-      ['K-Labs surf rod length comparison','https://klabs.co.nz/12ft-vs-13ft-vs-14ft-surf-rod-casting-distance/'],
-      ['K-Labs guide to surfcasting distance','https://klabs.co.nz/why-surfcasting-rods-dont-cast-farther-nz/'],
-      ['K-Labs glass and carbon surf rod comparison','https://klabs.co.nz/glass-vs-carbon-surf-rods-the-real-difference-isnt-what-most-people-think/'],
-    ],
-    'how-do-i-select-a-tip-top-guide':[
-      ['K-Labs damaged tip-top insert guide','https://klabs.co.nz/how-to-replace-a-fishing-rod-tip/'],
-    ],
     'how-to-price-a-custom-fishing-rod':[
       ['Margin and markup: what is the difference?','/knowledge/how-should-i-compare-component-cost-and-selling-price/'],
       ['What to ask before quoting a custom rod','/knowledge/what-information-should-i-collect-before-quoting-a-custom-rod/'],

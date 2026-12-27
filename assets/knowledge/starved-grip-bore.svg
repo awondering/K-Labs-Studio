@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" role="img" aria-label="Two long sections through a grip sliding onto a blank. Top: glue was put only at the final mark, so the grip pushes it ahead as a bead and the bore behind it stays dry. Bottom: the blank and bore were both coated, so glue fills the full contact length.">
+<title>Why glue placed only at the mark leaves a starved bore</title>
+<rect width="720" height="380" fill="#f1f2f3" rx="12"/>
+<g font-family="system-ui,sans-serif" fill="#29333b">
+<text x="360.0" y="34" font-size="20" text-anchor="middle">Coat the bore and the blank, not just the mark</text>
+<text x="40" y="74" font-size="16" font-weight="600">Glue only at the final mark</text>
+<rect x="40" y="120" width="640" height="20" fill="#53636d" stroke="#29333b" stroke-width="1.5"/>
+<rect x="260" y="90" width="260" height="26" rx="4" fill="#c9a77c" stroke="#29333b" stroke-width="1.5"/>
+<rect x="260" y="144" width="260" height="26" rx="4" fill="#c9a77c" stroke="#29333b" stroke-width="1.5"/>
+<rect x="516" y="116" width="30" height="4" fill="#d9a400"/><rect x="516" y="140" width="30" height="4" fill="#d9a400"/>
+<ellipse cx="550" cy="118" rx="10" ry="6" fill="#d9a400"/><ellipse cx="550" cy="142" rx="10" ry="6" fill="#d9a400"/>
+<text x="568" y="104" font-size="13">glue pushed</text><text x="568" y="118" font-size="13">ahead</text>
+<text x="390.0" y="192" font-size="13" text-anchor="middle" fill="#982e40">dry bore: no bond</text>
+<path d="M270 178L480 178" stroke="#982e40" stroke-width="2"/><path d="M270 173v10M480 173v10" stroke="#982e40" stroke-width="2"/>
+<path d="M590 160L640 160" stroke="#29333b" stroke-width="2"/><path d="M648 160l-10 -5v10z" fill="#29333b"/><text x="590" y="182" font-size="12" fill="#53636d">grip slides on</text>
+<text x="40" y="229" font-size="16" font-weight="600">Blank and bore both coated</text>
+<rect x="40" y="275" width="640" height="20" fill="#53636d" stroke="#29333b" stroke-width="1.5"/>
+<rect x="260" y="245" width="260" height="26" rx="4" fill="#c9a77c" stroke="#29333b" stroke-width="1.5"/>
+<rect x="260" y="299" width="260" height="26" rx="4" fill="#c9a77c" stroke="#29333b" stroke-width="1.5"/>
+<rect x="260" y="271" width="260" height="4" fill="#d9a400"/><rect x="260" y="295" width="260" height="4" fill="#d9a400"/>
+<text x="390.0" y="347" font-size="13" text-anchor="middle" fill="#53636d">glue along the full contact length</text>
+<path d="M590 315L640 315" stroke="#29333b" stroke-width="2"/><path d="M648 315l-10 -5v10z" fill="#29333b"/><text x="590" y="337" font-size="12" fill="#53636d">grip slides on</text>
+<text x="696" y="368" font-size="11" text-anchor="end" fill="#53636d">K-Labs schematic, section through the grip. Glue shown yellow. Not to scale.</text>
+</g></svg>
