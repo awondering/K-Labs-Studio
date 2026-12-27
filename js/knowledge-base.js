@@ -3442,6 +3442,10 @@
             {
               "type": "p",
               "text": "Builders report spacings from about the blank’s diameter up to an X every inch; there is no single correct figure. Closer spacing makes smaller, steeper diamonds."
+            },
+            {
+              "type": "p",
+              "text": "A worked example: on a 12 mm section with a 12 mm spacing, the marks on line A sit at 0, 12, 24 and 36 mm from the start of the wrap, and those on line C at 6, 18 and 30 mm, halfway between. On a tapered section the diameter changes along the wrap, so one spacing gives slightly different diamonds at each end: measure the diameter at both ends, and keep the wrap short enough that the difference does not show, or plan it in sections."
             }
           ]
         },
@@ -6920,7 +6924,7 @@
       "updated": "2026-12-27",
       "title": "Why rod guide rings crack or come loose",
       "seoTitle": "Why Rod Guide Inserts Crack or Fall Out | K-Labs Studio",
-      "summary": "Most cracked or lost guide rings come from a knock: car doors, rod racks, sinkers or a lure hitting the guide. Check every ring, then replace the damaged guide.",
+      "summary": "A knock is a common cause of a cracked or lost guide ring: car doors, racks, sinkers or a lure. Check every ring, then replace the damaged guide.",
       "metaDescription": "Why fishing rod guide inserts crack, chip or fall out, how to find a damaged ring before it cuts your line, and why the usual repair is a whole new guide.",
       "aliases": [
         "Why do guides crack or lose inserts?",
@@ -6943,11 +6947,11 @@
       ],
       "sections": [
         {
-          "heading": "The usual cause is impact",
+          "heading": "Impact is a common cause",
           "blocks": [
             {
               "type": "p",
-              "text": "Guide rings are ceramic or similar hard materials held in a metal frame. They are very smooth and hard, but brittle, so a sharp knock can crack, chip or dislodge one even when the frame looks fine. Scott lists car doors, windows, ceiling fans and pets among the most common causes of broken rods, and warns against hitting the rod with sinkers, weighted flies or rocks. The same knocks damage guides."
+              "text": "Guide rings are ceramic or similar hard materials held in a metal frame. They are very smooth and hard, but brittle, so a sharp knock can crack, chip or dislodge one even when the frame looks fine. Knocks are a common cause, not the only one; a ring can also loosen when its bond to the frame fails. Scott lists car doors, windows, ceiling fans and pets among the most common causes of broken rods, and warns against hitting the rod with sinkers, weighted flies or rocks. The same knocks can damage guides."
             },
             {
               "type": "table",
@@ -6997,7 +7001,7 @@
                 "Look at every ring, including the tip-top, under good light and with a magnifier, turning the rod so you see the inside face from both sides.",
                 "Draw a cotton bud gently through each ring. Fibres that catch point to a chip or crack at the surface.",
                 "Pull a length of fine line, or a strand of nylon stocking, through each ring at an angle and feel for any catch.",
-                "Press each ring gently with a fingertip; a ring that moves in its frame has lost its bond.",
+                "Press each ring gently with the wooden end of a cotton bud, not a fingertip, because a cracked ring can cut; a ring that moves in its frame has lost its bond.",
                 "Check the line for abrasion or a white, frayed section, which often appears just past a damaged guide."
               ]
             },
@@ -9404,7 +9408,7 @@
             },
             {
               "type": "p",
-              "text": "Two examples show the range. ALPS’s drop-shot keeper, sold by Batson, is SS316 stainless; Batson’s catalogue says you hook the line just above the weight, so the sinker hangs clear and does not knock the blank. Fuji’s MHKM is ring-mounted: its sheet gives a stainless hook on an ABS or polyacetal body, a double-lock mechanism, and two rubber rings to fit rods of 5–9 mm and 9–16 mm."
+              "text": "Two examples show the range. ALPS’s drop-shot keeper, sold by Batson, is SS316 stainless; Batson’s catalogue says the line goes over it just above the weight, so the keeper holds the line rather than the hook or the bait, and the sinker hangs clear of the blank. A standard keeper holds the hook itself. Fuji’s MHKM is ring-mounted: its sheet gives a stainless hook on an ABS or polyacetal body, a double-lock mechanism, and two rubber rings to fit rods of 5–9 mm and 9–16 mm."
             }
           ]
         },
@@ -9492,7 +9496,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Use labelled compartments for each exact guide model and size. For a tip top, keep both its ring designation and tube size. A loose top that looks right from above can have a different tube, so avoid relying on appearance when returning it to stock."
+              "text": "Use labelled compartments for each exact guide model and size. A sample label, with a fictional part code: “Example Co. KL-10. Ring 10, single foot, stainless frame. Qty 3. Returned from job 1042, 27 Dec 2026.” For a tip top, keep both its ring designation and tube size. A loose top that looks right from above can have a different tube, so avoid relying on appearance when returning it to stock."
             }
           ]
         },
@@ -9556,7 +9560,7 @@
             },
             {
               "type": "p",
-              "text": "Check the finish or adhesive maker’s stated shelf life and storage temperature on the label, and use older stock first. Before a job, read why rod finish can stay tacky: old or cold material is a common cause."
+              "text": "Check the finish or adhesive maker’s stated shelf life and storage temperature on the label, and use older stock first. Before a job, read why rod finish can stay tacky: old or cold material can be one cause."
             }
           ]
         }
@@ -9639,7 +9643,7 @@
                 [
                   "Line and leader",
                   "Check the end of the braid that does the work",
-                  "Frayed, flattened or nicked: cut back and retie"
+                  "Not a reason to leave the rod: if it is frayed, flattened or nicked, cut back and retie or respool, then recheck the rings it ran through"
                 ]
               ],
               "layout": "stack"
@@ -9655,7 +9659,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Clean the male and female ends before fitting, push them together firmly with a slight twist and align the guides. CTS says its Sensor Fit joins should be firm and checked periodically during use, and that its technicians aim for a fit gap of 0.5–1 mm between sections. A join that works loose during the day will wear; see why a ferrule joint loosens during fishing."
+              "text": "Follow the rod or blank maker’s instructions for that joint first. In general, clean the male and female ends before fitting, push them together firmly, twisting only if the maker says to, and align the guides. CTS says its Sensor Fit joins should be firm and checked periodically during use, and that its technicians aim for a fit gap of 0.5–1 mm between sections. A join that works loose during the day will wear; see why a ferrule joint loosens during fishing."
             }
           ]
         },
@@ -9776,6 +9780,10 @@
             {
               "type": "p",
               "text": "If one bench must do everything, separate the jobs in time instead: sand and clean up, then wrap and finish another day."
+            },
+            {
+              "type": "p",
+              "text": "Dusty work needs extraction or a dust mask and eye protection, and finishes and solvents need ventilation and the protection on their safety data sheets. Keep solvents and any heat or flame apart. The complete guide covers this under working safely in the getting-started chapter."
             }
           ]
         },
@@ -12410,7 +12418,7 @@
       "updated": "2026-12-27",
       "title": "Choosing a rod blank for a particular lure",
       "seoTitle": "Choosing a Rod Blank for Your Lure Weight | K-Labs Studio",
-      "summary": "Weigh the rig you will actually cast, then choose a blank whose lure range puts it in the middle rather than at either end, with the action the lure needs.",
+      "summary": "Weigh the rig you will actually cast, then choose a blank whose lure range takes it comfortably inside, not at either end, with the action the lure needs.",
       "metaDescription": "How to choose a rod blank for a lure: weighing the whole rig, two worked examples against CTS Air ranges, why the middle of the range suits best, and action.",
       "aliases": [
         "How do I choose a rod blank for a particular lure?",
@@ -12468,7 +12476,7 @@
             },
             {
               "type": "p",
-              "text": "The soft-plastic weights are illustrative; weigh your own. The ranges are those CTS lists for its Air models."
+              "text": "The soft-plastic weights are illustrative; weigh your own. The ranges are those CTS lists for its Air models. The 24 g rig sits above the middle of the A06 range, which is 20 g, but well inside it; the A08, at 20–50 g, would put it near the bottom."
             }
           ]
         },
@@ -13907,7 +13915,7 @@
             },
             {
               "type": "p",
-              "text": "To convert, 1 oz is about 28.35 g. So a softbait rig of a 3/8 oz jig head (about 10.6 g) and a soft plastic of a few grams, around 14 g in all, sits near the top of the A04 range and comfortably inside the A06 range. Weigh the whole rig, not only the jig head, and compare the total with the range."
+              "text": "The ounce ranges are CTS’s own rounded listing, not exact conversions: 10–30 g is 0.35–1.06 oz. To convert, 1 oz is about 28.35 g. So a softbait rig of a 3/8 oz jig head (about 10.6 g) and a soft plastic of a few grams, around 14 g in all, sits near the top of the A04 range and comfortably inside the A06 range. Weigh the whole rig, not only the jig head, and compare the total with the range."
             }
           ]
         },
@@ -17399,6 +17407,64 @@
   // Link the named primary guidance where readers need it to apply the article.
   // Inline links: each label is linked where it first appears in a paragraph of that article.
   const ARTICLE_LINKS=Object.freeze({
+    "diamond-cross-wrap-layout":[
+      ["Rod Builders glossary", "https://rodbuilding.org/glossary"],
+      ["why decorative wraps drift off alignment", "/knowledge/why-do-decorative-wraps-wander-off-alignment/"],
+      ["how to verify a printed wrap template is to scale", "/knowledge/how-do-i-verify-a-printed-wrap-template-is-to-scale/"],
+      ["open the demonstration", "/?demo"],
+    ],
+    "why-do-guides-crack-or-lose-inserts":[
+      ["how to diagnose an unexplained line break", "/knowledge/how-do-i-diagnose-an-unexplained-line-break/"],
+      ["Can a damaged guide ring be replaced", "/knowledge/can-i-replace-a-damaged-guide-ring/"],
+      ["Scott Fly Rods: care and maintenance (via Flyfish Europe)", "https://flyfisheurope.com/flyfisheurope/care-and-maintenance/2785"],
+      ["Shimano Canada: FAQ (guide repairs)", "https://fishshopcanada.shimano.com/pages/shimano-faq"],
+      ["Fuji: how to read product codes", "https://www.fujitackle.com/fujitackle/productcode/"],
+    ],
+    "how-do-i-select-a-hook-keeper":[
+      ["complete guide’s wrapping chapter", "/knowledge/complete-rod-building-guide/guide-thread-wrapping/"],
+      ["whether a damaged guide ring can be replaced", "/knowledge/can-i-replace-a-damaged-guide-ring/"],
+      ["Fuji: MHKM multi hook keeper (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_MHKM.pdf"],
+      ["Batson catalogue: ALPS drop shot hook keeper", "https://storage.westernbass.com/brochures/2015_batson/page190/index.html"],
+      ["Mud Hole: the evolution of hook keepers", "https://mudhole.com/blogs/product-reviews/the-evolution-of-hook-keepers-in-rod-building"],
+    ],
+    "how-should-i-store-spare-rod-building-components":[
+      ["why rod finish can stay tacky", "/knowledge/why-does-rod-finish-remain-tacky/"],
+    ],
+    "how-do-i-inspect-a-custom-rod-before-a-fishing-trip":[
+      ["why a ferrule joint loosens during fishing", "/knowledge/why-does-a-ferrule-joint-loosen-during-fishing/"],
+      ["cleaning a fishing rod after saltwater use", "/knowledge/how-should-i-clean-saltwater-fishing-rods/"],
+      ["what maintenance customers should perform on custom rods", "/knowledge/what-maintenance-should-customers-perform-on-custom-rods/"],
+      ["why guides crack or lose inserts", "/knowledge/why-do-guides-crack-or-lose-inserts/"],
+      ["ONE&ONE: pack rod product care", "https://www.oneandonefishing.com/pages/pack-rod-product-care"],
+      ["CTS: Sensor Fit joins, fit gap and care", "https://ctsfishing.com/sensor-fit/"],
+      ["Shimano / PowerPro: post-trip care for braided line", "https://fishshop.shimano.com/blogs/powerpro/post-trip-care-and-maintenance-for-braided-line"],
+    ],
+    "how-should-i-organise-a-rod-building-bench":[
+      ["what tools are essential for a beginner rod builder", "/knowledge/what-tools-are-essential-for-a-beginner-rod-builder/"],
+      ["practising wrapping a rod guide", "/knowledge/how-to-practise-wrapping-a-rod-guide/"],
+      ["how long to wait before using a newly finished rod", "/knowledge/how-long-should-i-wait-before-using-a-newly-finished-rod/"],
+      ["storing spare rod-building components", "/knowledge/how-should-i-store-spare-rod-building-components/"],
+      ["getting-started chapter", "/knowledge/complete-rod-building-guide/getting-started/"],
+      ["CRB: HWS-1 hand wrapping system instructions (PDF, via Mud Hole)", "https://blog.mudhole.com/wp-content/uploads/2015/03/CRB-Hand-Wrapping-System.pdf"],
+      ["Fuji: hand rod wrapper specifications (PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_rodbuilding_03.pdf"],
+      ["working safely in the getting-started chapter", "/knowledge/complete-rod-building-guide/getting-started/"],
+    ],
+    "how-do-i-choose-a-rod-blank-for-a-particular-lure":[
+      ["comparing fast and moderate rod blanks", "/knowledge/how-do-i-compare-fast-and-moderate-action-blanks/"],
+      ["reading a rod’s casting-weight rating", "/knowledge/what-does-a-rod-s-casting-weight-rating-tell-me/"],
+      ["choosing a blank length", "/knowledge/how-should-i-choose-a-blank-length/"],
+      ["jighead weight guide", "https://klabs.co.nz/softbait-rod-jighead-weight-nz/"],
+      ["CTS: Air blank series, models, lengths and pieces", "https://ctsfishing.com/product/cts-air/"],
+      ["Lamiglas: line rating, power and lure rating explained", "https://www.lamiglas.com/pages/rod-education"],
+    ],
+    "what-does-a-rod-s-casting-weight-rating-tell-me":[
+      ["checking whether a rod blank suits braid", "/knowledge/how-do-i-decide-whether-a-blank-suits-braid/"],
+      ["how many running guides a rod needs", "/knowledge/how-many-running-guides-should-i-use/"],
+      ["how to check casting performance after a build", "/knowledge/how-do-i-check-casting-performance-after-a-build/"],
+      ["Lamiglas: line rating, power and lure rating explained", "https://www.lamiglas.com/pages/rod-education"],
+      ["CTS: Air blank series, model and lure-weight options", "https://ctsfishing.com/product/cts-air/"],
+      ["Line rating", "/knowledge/rod-building-glossary/#term-line-rating"],
+    ],
     "how-do-i-prevent-a-reel-seat-from-rotating":[
       ["complete guide’s reel seat chapter", "/knowledge/complete-rod-building-guide/reel-seat-arbors/"],
       ["what reel seat arbors are", "/knowledge/what-are-reel-seat-arbors-and-why-are-they-used/"],
@@ -18199,12 +18265,6 @@
       ["Fuji: DPS spinning pipe seat specifications (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_DPS.pdf"],
       ["chapter 6 of the complete guide", "/knowledge/complete-rod-building-guide/handle-assembly/"],
     ],
-    "diamond-cross-wrap-layout":[
-      ["Rod Builders glossary", "https://rodbuilding.org/glossary"],
-      ["why decorative wraps drift off alignment", "/knowledge/why-do-decorative-wraps-wander-off-alignment/"],
-      ["how to verify a printed wrap template is to scale", "/knowledge/how-do-i-verify-a-printed-wrap-template-is-to-scale/"],
-      ["open the demonstration", "/?demo"],
-    ],
     "how-should-i-store-multi-piece-rods":[
       ["why a ferrule joint loosens during fishing", "/knowledge/why-does-a-ferrule-joint-loosen-during-fishing/"],
       ["cleaning a fishing rod after saltwater use", "/knowledge/how-should-i-clean-saltwater-fishing-rods/"],
@@ -18274,14 +18334,6 @@
       ["Fuji: DPS spinning pipe seat specifications (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_DPS.pdf"],
       ["reel foot", "/knowledge/rod-building-glossary/#term-reel-foot"],
     ],
-    "what-does-a-rod-s-casting-weight-rating-tell-me":[
-      ["checking whether a rod blank suits braid", "/knowledge/how-do-i-decide-whether-a-blank-suits-braid/"],
-      ["how many running guides a rod needs", "/knowledge/how-many-running-guides-should-i-use/"],
-      ["how to check casting performance after a build", "/knowledge/how-do-i-check-casting-performance-after-a-build/"],
-      ["Lamiglas: line rating, power and lure rating explained", "https://www.lamiglas.com/pages/rod-education"],
-      ["CTS: Air blank series, model and lure-weight options", "https://ctsfishing.com/product/cts-air/"],
-      ["Line rating", "/knowledge/rod-building-glossary/#term-line-rating"],
-    ],
     "how-should-i-measure-guide-positions":[
       ["guide spacing on a spinning rod", "/knowledge/how-do-i-determine-guide-spacing-on-a-spinning-rod/"],
       ["Studio demonstration", "/?demo"],
@@ -18297,51 +18349,8 @@
       ["Scott Fly Rods: care and maintenance (via Flyfish Europe)", "https://flyfisheurope.com/flyfisheurope/care-and-maintenance/2785"],
       ["Orvis: how not to break your fly rod", "https://news.orvis.com/fly-fishing/classic-pro-tips-how-not-to-break-your-fly-rod"],
     ],
-    "why-do-guides-crack-or-lose-inserts":[
-      ["how to diagnose an unexplained line break", "/knowledge/how-do-i-diagnose-an-unexplained-line-break/"],
-      ["Can a damaged guide ring be replaced", "/knowledge/can-i-replace-a-damaged-guide-ring/"],
-      ["Scott Fly Rods: care and maintenance (via Flyfish Europe)", "https://flyfisheurope.com/flyfisheurope/care-and-maintenance/2785"],
-      ["Shimano Canada: FAQ (guide repairs)", "https://fishshopcanada.shimano.com/pages/shimano-faq"],
-      ["Fuji: how to read product codes", "https://www.fujitackle.com/fujitackle/productcode/"],
-    ],
-    "how-do-i-select-a-hook-keeper":[
-      ["complete guide’s wrapping chapter", "/knowledge/complete-rod-building-guide/guide-thread-wrapping/"],
-      ["whether a damaged guide ring can be replaced", "/knowledge/can-i-replace-a-damaged-guide-ring/"],
-      ["Fuji: MHKM multi hook keeper (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_MHKM.pdf"],
-      ["Batson catalogue: ALPS drop shot hook keeper", "https://storage.westernbass.com/brochures/2015_batson/page190/index.html"],
-      ["Mud Hole: the evolution of hook keepers", "https://mudhole.com/blogs/product-reviews/the-evolution-of-hook-keepers-in-rod-building"],
-    ],
-    "how-should-i-store-spare-rod-building-components":[
-      ["why rod finish can stay tacky", "/knowledge/why-does-rod-finish-remain-tacky/"],
-    ],
-    "how-do-i-inspect-a-custom-rod-before-a-fishing-trip":[
-      ["why a ferrule joint loosens during fishing", "/knowledge/why-does-a-ferrule-joint-loosen-during-fishing/"],
-      ["cleaning a fishing rod after saltwater use", "/knowledge/how-should-i-clean-saltwater-fishing-rods/"],
-      ["what maintenance customers should perform on custom rods", "/knowledge/what-maintenance-should-customers-perform-on-custom-rods/"],
-      ["why guides crack or lose inserts", "/knowledge/why-do-guides-crack-or-lose-inserts/"],
-      ["ONE&ONE: pack rod product care", "https://www.oneandonefishing.com/pages/pack-rod-product-care"],
-      ["CTS: Sensor Fit joins, fit gap and care", "https://ctsfishing.com/sensor-fit/"],
-      ["Shimano / PowerPro: post-trip care for braided line", "https://fishshop.shimano.com/blogs/powerpro/post-trip-care-and-maintenance-for-braided-line"],
-    ],
-    "how-should-i-organise-a-rod-building-bench":[
-      ["what tools are essential for a beginner rod builder", "/knowledge/what-tools-are-essential-for-a-beginner-rod-builder/"],
-      ["practising wrapping a rod guide", "/knowledge/how-to-practise-wrapping-a-rod-guide/"],
-      ["how long to wait before using a newly finished rod", "/knowledge/how-long-should-i-wait-before-using-a-newly-finished-rod/"],
-      ["storing spare rod-building components", "/knowledge/how-should-i-store-spare-rod-building-components/"],
-      ["getting-started chapter", "/knowledge/complete-rod-building-guide/getting-started/"],
-      ["CRB: HWS-1 hand wrapping system instructions (PDF, via Mud Hole)", "https://blog.mudhole.com/wp-content/uploads/2015/03/CRB-Hand-Wrapping-System.pdf"],
-      ["Fuji: hand rod wrapper specifications (PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_rodbuilding_03.pdf"],
-    ],
     "how-do-i-use-a-grip-wrap-calculator":[
       ["checking a printed wrap template", "/knowledge/how-do-i-verify-a-printed-wrap-template-is-to-scale/"],
-    ],
-    "how-do-i-choose-a-rod-blank-for-a-particular-lure":[
-      ["comparing fast and moderate rod blanks", "/knowledge/how-do-i-compare-fast-and-moderate-action-blanks/"],
-      ["reading a rod’s casting-weight rating", "/knowledge/what-does-a-rod-s-casting-weight-rating-tell-me/"],
-      ["choosing a blank length", "/knowledge/how-should-i-choose-a-blank-length/"],
-      ["jighead weight guide", "https://klabs.co.nz/softbait-rod-jighead-weight-nz/"],
-      ["CTS: Air blank series, models, lengths and pieces", "https://ctsfishing.com/product/cts-air/"],
-      ["Lamiglas: line rating, power and lure rating explained", "https://www.lamiglas.com/pages/rod-education"],
     ],
     "how-should-i-record-measurements-in-millimetres-and-inches":[
 
