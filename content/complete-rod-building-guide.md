@@ -30,7 +30,7 @@ Keep a build sheet beside the bench and record what you end up using.
 
 ### Separate dusty and clean work
 
-1. Plan separate dusty and clean tasks. Ream and file before setting out resin or thread finish. Put disposable measuring supplies, clean gloves and waste containers within reach. A wrapping stand supports the work. A slow rod dryer is a separate convenience for keeping wet finish even.
+1. Plan separate dusty and clean tasks. Ream and file before setting out resin or thread finish. Put disposable measuring supplies, clean gloves and waste containers within reach. A wrapping stand supports the work. A slow rod dryer keeps wet finish even. Some finishes require one, ProKöte for example (chapter 9), so check your finish’s label before you buy.
 
 ### Work safely
 
