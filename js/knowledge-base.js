@@ -2398,55 +2398,123 @@
       "id": "recording-a-rod-tip-repair",
       "category": "repairs",
       "status": "verified",
-      "updated": "2026-12-02",
+      "updated": "2026-12-27",
       "title": "What to record when a rod tip breaks",
-      "summary": "Document whether the tip-top or blank failed, measure any lost length, and check the guide train before signing off a re-tip.",
+      "seoTitle": "Rod Tip Repair: Re-Tipping Method and Records | K-Labs Studio",
+      "summary": "Record what failed and how much length was lost, size the new tip-top tube at the new tip, and re-check the guide spacing near the tip after fitting.",
+      "metaDescription": "Rod tip repair: what to record at intake, the re-tip method summary (tube size in 64ths, tip-top adhesive, alignment), before-and-after records and spacing checks.",
       "aliases": [
-        "rod tip repair record",
-        "shortened rod tip",
-        "re-tip after a blank fracture"
+        "Recording a rod tip repair",
+        "broken rod tip repair",
+        "re-tip a fishing rod",
+        "replace rod tip top",
+        "rod tip shortened"
       ],
       "tags": [
-        "tip-top",
-        "repair",
-        "guides",
-        "blank"
+        "repairs",
+        "tip-tops",
+        "records"
       ],
-      "source": "K-Labs Rod Revival service (https://klabs.co.nz/revival/) | K-Labs tip replacement guide (https://klabs.co.nz/how-to-replace-a-damaged-rod-tip-step-by-step-guide/)",
+      "source": "Mud Hole: replacing a tip-top (https://mudhole.com/blogs/tips-tricks/6-simple-steps-to-replace-a-tip-top) | K-Labs: how to replace a damaged rod tip (https://klabs.co.nz/how-to-replace-a-damaged-rod-tip-step-by-step-guide/) | K-Labs: Rod Revival repair service (https://klabs.co.nz/revival/). Checked 27 Dec 2026.",
       "related": [
         "how-do-i-select-a-tip-top-guide",
         "when-is-replacement-better-than-repair",
-        "how-do-i-determine-guide-spacing-on-a-spinning-rod"
+        "how-do-i-document-a-repair-before-starting",
+        "what-does-guide-size-numbering-mean"
       ],
       "sections": [
         {
-          "heading": "Record what arrived at the bench",
+          "heading": "At intake",
           "blocks": [
             {
-              "type": "p",
-              "text": "Photograph the tip and the first intact runner on intake. Record the original length from a reliable specification or build sheet if available, plus the measured length and the datum used. Note whether the insert, tube or blank shows damage."
+              "type": "list",
+              "items": [
+                "Photograph the break and the tip section.",
+                "Record whether the tip-top, its ring or the blank failed.",
+                "Record the original length, from a build sheet or the maker’s specification, and the length now.",
+                "Inspect the remaining tip for splits or crushed fibres; if there are any, the blank needs cutting back further or the section replacing."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "The re-tip, in summary",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                "Cut back to sound blank, square, with a fine blade.",
+                "Measure the new tip’s outside diameter where the tube will sit. Mud Hole explains that tip-top tubes are sized in 64ths of an inch, so a size 6 tube is 6/64 in, about 2.4 mm.",
+                "Choose a tip-top with that tube size and a ring to suit the running guides; see choosing a tip-top guide.",
+                "Fit it with tip-top hot-melt adhesive warmed gently, keeping the flame moving so the tube is not scorched, or with the adhesive the maker specifies.",
+                "Align the ring with the guides before the adhesive sets."
+              ]
+            },
+            {
+              "type": "caution",
+              "text": "To remove an old tip-top, Mud Hole advises gentle heat on the tube and pulling it straight off, never twisting. Twisting can split the blank."
+            }
+          ]
+        },
+        {
+          "heading": "After the repair",
+          "blocks": [
+            {
+              "type": "table",
+              "caption": "Before and after record",
+              "columns": [
+                "Item",
+                "Before",
+                "After"
+              ],
+              "rows": [
+                [
+                  "Overall length",
+                  "",
+                  ""
+                ],
+                [
+                  "Tip-top: tube and ring size",
+                  "",
+                  ""
+                ],
+                [
+                  "Tip-top to first guide",
+                  "",
+                  ""
+                ],
+                [
+                  "Static check near the tip",
+                  "",
+                  ""
+                ]
+              ],
+              "layout": "stack"
             },
             {
               "type": "p",
-              "text": "Refer visible splits, crushed fibres or uncertain faults for structural assessment before loading the rod. The K-Labs Rod Revival service offers repair assessment."
+              "text": "A shorter tip can leave a long span between the tip-top and the first guide. Do a static check; if the line touches the blank or cuts a straight chord near the tip, move the first guide or add one. Explain the lost length and any change in feel to the customer. The tip-top itself is covered in choosing a tip-top guide. Whether to re-tip at all is covered in when to replace a rod part instead of repairing it, size numbers in what rod guide size numbers mean, and intake records in documenting a repair before starting. The K-Labs tip replacement guide gives a step-by-step walkthrough."
             }
           ]
         },
         {
-          "heading": "Measure for the new seating position",
+          "heading": "Sources and further reading",
           "blocks": [
             {
               "type": "p",
-              "text": "If the remaining blank is sound and suitable for a re-tip, measure the outside diameter where the replacement tube will seat. Confirm the manufacturer’s tube sizing and check the actual dry fit. Record tube and ring sizes separately. The K-Labs tip replacement guide covers the parts and fitting process. Follow the blank, guide and adhesive makers’ fitting instructions."
-            }
-          ]
-        },
-        {
-          "heading": "Record the new guide reference",
-          "blocks": [
+              "text": "Mud Hole: replacing a tip-top"
+            },
             {
               "type": "p",
-              "text": "Measure the new tip-to-first-runner distance. Check alignment, leader passage and line clearance under controlled load after the repair has cured and the blank has been assessed as sound. Record changes to guide positions and explain the revised length and any observed change in feel to the customer."
+              "text": "K-Labs: how to replace a damaged rod tip"
+            },
+            {
+              "type": "p",
+              "text": "K-Labs: Rod Revival repair service"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -8957,53 +9025,115 @@
     },
     {
       "id": "how-should-i-organise-a-rod-building-bench",
-      "category": "faqs",
+      "category": "techniques",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Organising a rod-building workbench",
-      "summary": "Set up a clear rod path with movable supports, useful sighting light and separate places for parts and measurements.",
+      "seoTitle": "Setting Up a Rod Building Bench | K-Labs Studio",
+      "summary": "Give the longest blank a clear path, keep sanding away from wrapping and finishing, light from the side, and keep a dust-free curing spot.",
+      "metaDescription": "How to set up a rod building bench: length for the longest blank, clean and dusty zones, lighting, the wrapper and thread path, a curing area and dust control.",
       "aliases": [
-        "How should I organise a rod-building bench?",
-        "organise a rod-building bench",
-        "How to organise a rod-building bench"
+        "How should I organise a rod building bench?",
+        "rod building bench setup",
+        "rod building workshop layout",
+        "rod wrapping station",
+        "curing area for rods"
       ],
       "tags": [
-        "maintenance",
         "workshop",
-        "practice"
+        "setup",
+        "beginners"
       ],
-      "source": "CRB, HWS-1 Hand Wrapping System manufacturer instruction sheet (https://blog.mudhole.com/wp-content/uploads/2015/03/CRB-Hand-Wrapping-System.pdf) | Fuji Kogyo, Hand rod wrapper specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_rodbuilding_03.pdf) | Fuji Kogyo, 2023 reference guide specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf)",
+      "source": "CRB: HWS-1 hand wrapping system instructions (PDF, via Mud Hole) (https://blog.mudhole.com/wp-content/uploads/2015/03/CRB-Hand-Wrapping-System.pdf) | Fuji: hand rod wrapper specifications (PDF) (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_rodbuilding_03.pdf). Checked 27 Dec 2026.",
       "related": [
         "what-tools-are-essential-for-a-beginner-rod-builder",
-        "how-do-i-check-whether-a-guide-train-is-aligned",
-        "how-should-i-clean-saltwater-fishing-rods",
-        "how-do-i-inspect-a-custom-rod-before-a-fishing-trip"
+        "how-to-practise-wrapping-a-rod-guide",
+        "how-long-should-i-wait-before-using-a-newly-finished-rod",
+        "how-should-i-store-spare-rod-building-components"
       ],
       "sections": [
         {
-          "heading": "Give the rod an uninterrupted path",
+          "heading": "Length first",
           "blocks": [
             {
               "type": "p",
-              "text": "Set the hand wrapper where you can move its supports as you work along the blank. The CRB system provides an extra stand for the tip or butt. Dry-fit the longest job you expect to handle and check where each support can sit without crowding the working area."
+              "text": "The bench, or the space around it, needs to take the longest blank you will build, assembled, with room to move along it. Assembled, a surf blank can be 4 m or more. Hand-wrapping systems such as CRB’s use movable supports along the blank and an extra stand for the tip or butt; dry-run the longest job you expect and check every support can sit where it is needed."
             }
           ]
         },
         {
-          "heading": "Keep the thread path clear",
+          "heading": "Zones",
           "blocks": [
             {
+              "type": "table",
+              "caption": "Bench zones",
+              "columns": [
+                "Zone",
+                "Work",
+                "Keep away from"
+              ],
+              "rows": [
+                [
+                  "Dusty",
+                  "Sanding, reaming, cutting cork, trimming",
+                  "Wet finish and curing rods"
+                ],
+                [
+                  "Clean",
+                  "Wrapping, finishing",
+                  "Dust, sanding and draughts"
+                ],
+                [
+                  "Curing",
+                  "Rods turning on a dryer while finish sets",
+                  "Dust, traffic and anything that can knock them"
+                ],
+                [
+                  "Storage",
+                  "Parts in labelled trays, thread, adhesives",
+                  "Heat and direct sun"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
               "type": "p",
-              "text": "Put the thread stand where it can feed through its tensioner without crossing the blank’s working area. Fuji’s hand-wrapper drawing identifies the thread stand and tensioner as part of that setup. Check that the rod and supports can move independently of the thread stand."
+              "text": "If one bench must do everything, separate the jobs in time instead: sand and clean up, then wrap and finish another day."
             }
           ]
         },
         {
-          "heading": "Give parts and notes fixed places",
+          "heading": "Light, thread path and dust",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Light the blank from the side as well as above: a low light shows gaps in thread wraps and bubbles in finish.",
+                "Place the thread stand so the thread feeds through its tensioner without crossing the working area; Fuji’s hand wrapper drawing shows the stand and tensioner as part of the setup.",
+                "Vacuum rather than sweep before finishing, and let the dust settle before opening finish.",
+                "Lay guides out in order in a tray, with the sheet beside them."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Tools for a first build are in what tools are essential for a beginner rod builder, wrapping practice in practising wrapping a rod guide, curing in how long to wait before using a newly finished rod, and parts storage in storing spare rod-building components. The complete guide’s getting-started chapter covers setting up for a first build."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
           "blocks": [
             {
               "type": "p",
-              "text": "Lay guides in installation order in a tray beside the station, with tip top and trim pieces labelled separately. Keep the sketch or build sheet visible so you can compare the laid-out pieces and measurements without moving the blank off its supports."
+              "text": "CRB: HWS-1 hand wrapping system instructions (PDF, via Mud Hole)"
+            },
+            {
+              "type": "p",
+              "text": "Fuji: hand rod wrapper specifications (PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -10176,52 +10306,99 @@
       "id": "how-do-i-quote-a-rod-repair",
       "category": "faqs",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Preparing a quote for a rod repair",
-      "summary": "Describe the repair you are pricing, the parts included and how you will handle additional work found during the job.",
+      "seoTitle": "How to Quote a Fishing Rod Repair | K-Labs Studio",
+      "summary": "Quote a stated scope, name the parts, price the unknowns separately, and say what will trigger a call to the owner before any extra work is done.",
+      "metaDescription": "How to quote a rod repair: a stated scope, quote types, an illustrative accepted repair line with a substitution, and the triggers for re-approval.",
       "aliases": [
         "How do I quote a rod repair?",
-        "quote a rod repair",
-        "quote a fishing rod repair",
-        "How to quote a rod repair"
+        "rod repair quote",
+        "fishing rod repair price",
+        "repair estimate",
+        "quote vs estimate repair"
       ],
       "tags": [
-        "studio",
-        "workflow",
-        "records"
+        "business",
+        "repairs",
+        "quoting"
       ],
-      "source": "Business.govt.nz, How to prepare a quote (https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-a-quote)",
+      "source": "Business.govt.nz: how to prepare a quote (https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-a-quote). Checked 27 Dec 2026.",
       "related": [
-        "what-information-should-i-collect-before-quoting-a-custom-rod",
-        "how-should-i-compare-component-cost-and-selling-price",
-        "what-should-a-rod-build-confirmation-include",
-        "how-do-i-document-a-repair-before-starting"
+        "how-do-i-estimate-time-for-a-rod-repair",
+        "how-to-price-a-custom-fishing-rod",
+        "how-do-i-document-a-repair-before-starting",
+        "when-is-replacement-better-than-repair"
       ],
       "sections": [
         {
-          "heading": "Quote a stated scope",
+          "heading": "Choose the kind of quote",
           "blocks": [
             {
               "type": "p",
-              "text": "Refer to the intake record and name the part and position, such as replacing the stripper and matching its wrap colour as closely as stock allows. State whether the quote includes parts, labour and return delivery, and identify anything still awaiting inspection."
+              "text": "Business.govt.nz describes three kinds: a fixed price, a fixed price plus that allows for changes, and an estimate where you charge for the actual work and materials. A simple guide replacement suits a fixed price. A repair where the damage under a wrap is unknown suits a fixed price plus, or an estimate, with the unknown stated."
             }
           ]
         },
         {
-          "heading": "Price the unknowns separately",
+          "heading": "An illustrative accepted repair line",
           "blocks": [
             {
+              "type": "table",
+              "caption": "Example repair quote line, illustrative",
+              "columns": [
+                "Item",
+                "Detail"
+              ],
+              "rows": [
+                [
+                  "Scope",
+                  "Replace the second guide from the tip; rewrap to match the existing thread colour as closely as stock allows"
+                ],
+                [
+                  "Part",
+                  "Same model and size as the original"
+                ],
+                [
+                  "Substitution",
+                  "If that model is unavailable, the nearest frame in the same ring size and height, with the customer told before fitting"
+                ],
+                [
+                  "Included",
+                  "Part, labour and finish; return courier quoted separately"
+                ],
+                [
+                  "Re-approval trigger",
+                  "Damage to the blank under the old wrap, or a second guide found loose"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
               "type": "p",
-              "text": "If several guide options are possible, write down which one the amount covers. If the condition of the surrounding area could change the scope, give an inspection step and agree when to contact the owner with a revised price."
+              "text": "The trigger matters most. Say what you will do if you find more damage: stop, photograph it and contact the owner with a revised price before going on."
             }
           ]
         },
         {
-          "heading": "Send a version the owner can accept",
+          "heading": "Keep the accepted version",
           "blocks": [
             {
               "type": "p",
-              "text": "Identify the rod, scope, customer total and expected timing in the version you send. Keep the accepted version with the job. If the customer later asks for a complete guide set, describe and price that as a new scope."
+              "text": "Keep the version the owner accepts with the job. If they later ask for more, such as a full guide set, quote that as a new scope. Time is estimated as in estimating time for a rod repair, pricing in how to price a custom fishing rod, and the intake record in documenting a repair before starting. Whether to repair at all is in when to replace a rod part instead of repairing it."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Business.govt.nz: how to prepare a quote"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026. The example is illustrative."
             }
           ]
         }
@@ -10339,51 +10516,116 @@
       "id": "how-should-i-handle-delivery-charges-on-a-custom-rod",
       "category": "faqs",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Quoting delivery charges for a custom rod",
-      "summary": "Record the agreed delivery method and customer charge in the quote, and keep the workshop’s freight and packaging assumptions traceable.",
+      "seoTitle": "Shipping a Fishing Rod in NZ: Quoting Delivery | K-Labs Studio",
+      "summary": "Price the packed rod, not the rod. A one-piece rod in a tube is usually longer than NZ Post’s 1.5 m parcel limit, so check the carrier’s long-item rules first.",
+      "metaDescription": "How to quote delivery for a custom rod in NZ: packing in a tube, NZ Post’s 1.5 m length limit and oversize surcharge, collection vs courier, and recording the charge.",
       "aliases": [
         "How should I handle delivery charges on a custom rod?",
-        "handle delivery charges on a custom rod",
-        "How to handle delivery charges on a custom rod"
+        "shipping a fishing rod nz",
+        "courier a fishing rod",
+        "rod tube shipping",
+        "oversize parcel nz"
       ],
       "tags": [
-        "studio",
-        "workflow",
-        "records"
+        "business",
+        "delivery",
+        "quoting"
       ],
-      "source": "NZ Post, Complying with our sending standards (https://www.nzpost.co.nz/business/shipping-in-nz/sending-standards) | K-Labs Studio, Delivery entry and customer quote (K-Labs Studio source dfa17b0: index.html:1090–1091; js/ui.js:3939,4420,15443)",
+      "source": "NZ Post: oversize sending limits and surcharges (https://www.nzpost.co.nz/business/shipping-in-nz/oversize-surcharge) | NZ Post: complying with our sending standards (https://www.nzpost.co.nz/business/shipping-in-nz/sending-standards). Checked 27 Dec 2026.",
       "related": [
+        "how-to-price-a-custom-fishing-rod",
         "what-information-should-i-collect-before-quoting-a-custom-rod",
-        "how-should-i-compare-component-cost-and-selling-price",
-        "what-should-a-rod-build-confirmation-include",
+        "how-does-the-number-of-blank-sections-affect-a-rod",
         "how-should-i-prepare-a-customer-facing-invoice"
       ],
       "sections": [
         {
-          "heading": "Price the delivery method you are offering",
+          "heading": "The length problem",
           "blocks": [
             {
               "type": "p",
-              "text": "Confirm collection or courier and the destination before completing the quote. For courier, price the packed rod using the package you expect to send. Keep carrier assumptions with the job so a change in destination or packing can be checked against the original figure."
+              "text": "A rod is posted in a rigid tube, and the tube’s length decides the price. At 27 December 2026, NZ Post’s published parcel limits are 25 kg, 1.5 m in length and 0.125 m³ in volume, with an oversize surcharge of $30.00 plus GST on parcels that exceed them. NZ Post also says it may not pick up items over its limits."
+            },
+            {
+              "type": "table",
+              "caption": "Packed length against NZ Post’s 1.5 m limit, approximate",
+              "columns": [
+                "Rod",
+                "Packed tube",
+                "Within 1.5 m?"
+              ],
+              "rows": [
+                [
+                  "7 ft one-piece",
+                  "About 2.2 m",
+                  "No"
+                ],
+                [
+                  "7 ft two-piece",
+                  "About 1.15 m",
+                  "Yes"
+                ],
+                [
+                  "9 ft two-piece",
+                  "About 1.45 m",
+                  "Only just; measure the tube"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
+              "type": "p",
+              "text": "For a long one-piece rod, ask carriers for their long-item service and price before quoting, or offer collection. Rates and limits change; check the carrier’s current page on the day you quote. Section count and packed length are covered in choosing between one-piece and multi-piece rods."
             }
           ]
         },
         {
-          "heading": "Check the customer-facing total",
+          "heading": "Packing",
           "blocks": [
             {
-              "type": "p",
-              "text": "Studio’s Freight and Packaging fields are workshop cost inputs. Check the delivery charge and customer-facing total separately in the Customer Quote. If the customer changes to collection, check the revised fulfilment method and total before sending."
+              "type": "list",
+              "items": [
+                "A rigid tube, longer than the rod, with end caps taped on.",
+                "The tip protected and the guides padded so they cannot rub through a sleeve.",
+                "The tube’s outside length and weight measured after packing, for the quote."
+              ]
             }
           ]
         },
         {
-          "heading": "Keep a record when the charge changes",
+          "heading": "Recording the charge",
           "blocks": [
             {
               "type": "p",
-              "text": "Record what the accepted quote included and what changed. If delivery was included in the price, say so in the quote. If it is priced separately, check that the separate line and final total agree before sending."
+              "text": "State on the quote whether delivery is included or charged separately, the method, and the destination. If the customer changes to collection, or the destination changes, update the quote before it is accepted. Pricing is covered in how to price a custom fishing rod, and what to ask before quoting in what to collect before quoting a custom rod."
+            }
+          ]
+        },
+        {
+          "heading": "In Studio",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Freight and Packaging are workshop cost inputs. Check the delivery line and the total the customer will see in the Customer Quote before sending it."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "NZ Post: oversize sending limits and surcharges"
+            },
+            {
+              "type": "p",
+              "text": "NZ Post: complying with our sending standards"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026. Carrier figures were read from the live page on the date shown and can change."
             }
           ]
         }
@@ -10393,51 +10635,126 @@
       "id": "how-should-i-list-components-used-in-a-refurbishment",
       "category": "faqs",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Recording components on a rod refurbishment",
-      "summary": "Record what was retained, supplied and replaced, with each component tied to its position and the finished job.",
+      "seoTitle": "Refurbishment Parts Record: What to Write Down | K-Labs Studio",
+      "summary": "List every component by position and outcome: kept, replaced or added, naming the exact replacement, so the next repair can see what was done.",
+      "metaDescription": "How to record components on a rod refurbishment: a parts record by position, kept, replaced or added, with a sample table, and what to show the customer.",
       "aliases": [
         "How should I list components used in a refurbishment?",
-        "list components used in a refurbishment",
-        "How to list components used in a refurbishment"
+        "refurbishment parts list",
+        "rod refurbishment record",
+        "record replaced guides",
+        "repair parts record"
       ],
       "tags": [
-        "studio",
-        "workflow",
-        "records"
+        "records",
+        "repairs",
+        "refurbishment"
       ],
-      "source": "K-Labs Studio, Build layout and component specification (K-Labs Studio source dfa17b0: js/ui.js:4284,4644,1448,17105,17153) | K-Labs Studio, Lifecycle and customer documents (K-Labs Studio source dfa17b0: js/ui.js:15426,15457,15484,15512; README.md:24)",
+      "source": "Business.govt.nz: how to prepare an invoice (https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-an-invoice). Checked 27 Dec 2026. K-Labs Studio build records.",
       "related": [
-        "what-information-should-i-collect-before-quoting-a-custom-rod",
-        "how-should-i-compare-component-cost-and-selling-price",
-        "what-should-a-rod-build-confirmation-include",
-        "how-do-i-document-a-repair-before-starting"
+        "how-do-i-document-a-repair-before-starting",
+        "how-do-i-quote-a-rod-repair",
+        "what-should-be-included-in-a-rod-specification-sheet",
+        "how-should-i-prepare-a-customer-facing-invoice"
       ],
       "sections": [
         {
-          "heading": "Separate parts by outcome",
+          "heading": "A parts record by position",
           "blocks": [
             {
               "type": "p",
-              "text": "On the bench record, identify each item and mark whether it stayed on the rod or was replaced. For instance, distinguish the existing stripper that was retained from the replacement runner and top supplied for the job. Keep their positions clear if several look alike."
+              "text": "A refurbishment changes some parts and keeps others. Record each by its position on the rod and what happened to it, so the record shows the rod as it left the bench. A sample, with illustrative parts:"
+            },
+            {
+              "type": "table",
+              "caption": "Sample refurbishment parts record",
+              "columns": [
+                "Position",
+                "Before",
+                "Outcome",
+                "Fitted part"
+              ],
+              "rows": [
+                [
+                  "Tip-top",
+                  "Cracked ring",
+                  "Replaced",
+                  "Same style, ring 6, tube 5.5"
+                ],
+                [
+                  "Guide 1 (from tip)",
+                  "Sound",
+                  "Kept, rewrapped",
+                  "Original"
+                ],
+                [
+                  "Guide 2",
+                  "Insert loose",
+                  "Replaced",
+                  "Same model and size"
+                ],
+                [
+                  "Butt guide",
+                  "Sound",
+                  "Kept",
+                  "Original wrap"
+                ],
+                [
+                  "Winding check",
+                  "Missing",
+                  "Added",
+                  "Size 10 aluminium check"
+                ],
+                [
+                  "Thread and finish",
+                  "Faded",
+                  "Replaced",
+                  "Thread colour and finish product named"
+                ]
+              ],
+              "layout": "stack"
             }
           ]
         },
         {
-          "heading": "Record the fitted item",
+          "heading": "What to write for each part",
           "blocks": [
             {
+              "type": "list",
+              "items": [
+                "Position, counted from a stated end.",
+                "Outcome: kept, kept and rewrapped, replaced or added.",
+                "For a replacement: maker, model and size, or “unidentified” with measurements if the part has no markings.",
+                "Anything the customer asked for that was not done, and why."
+              ]
+            },
+            {
               "type": "p",
-              "text": "For a replacement, record the exact model, size and quantity where known. When using a Studio library item, select the specific component and size so the record reflects the part used. Keep custom or unidentified parts clear in the workshop notes."
+              "text": "Keep costs and margins in the workshop record, not the customer’s copy. Documenting the rod before work starts is covered in documenting a repair before starting, quoting in how to quote a rod repair, and the customer’s invoice in preparing a customer invoice for a custom rod."
             }
           ]
         },
         {
-          "heading": "Review the record at handover",
+          "heading": "In Studio",
           "blocks": [
             {
               "type": "p",
-              "text": "Compare planned replacements with what was actually fitted. Check the customer’s description against the finished rod and keep internal cost details on the workshop side of the record."
+              "text": "Select the specific component and size from the library for each replacement, so the build record names the part used; record unidentified parts in the workshop notes."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Business.govt.nz: how to prepare an invoice"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -10447,51 +10764,108 @@
       "id": "how-should-i-prepare-a-customer-facing-invoice",
       "category": "faqs",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Preparing a customer invoice for a custom rod",
-      "summary": "Check the customer, rod description, charges and payment details before issuing the invoice, then retain the issued document.",
+      "seoTitle": "Invoicing a Custom Rod in NZ: GST Requirements | K-Labs Studio",
+      "summary": "In New Zealand, what a GST-registered seller must show depends on the value: over $200, the GST number and amounts; over $1,000, the buyer’s details too.",
+      "metaDescription": "How to prepare a custom rod invoice in NZ: Inland Revenue’s taxable supply information tiers ($200 and $1,000), describing the rod, and keeping the issued copy.",
       "aliases": [
         "How should I prepare a customer-facing invoice?",
-        "prepare a customer-facing invoice",
-        "How to prepare a customer-facing invoice"
+        "tax invoice nz",
+        "GST invoice requirements",
+        "invoice custom rod",
+        "taxable supply information"
       ],
       "tags": [
-        "studio",
-        "workflow",
-        "records"
+        "business",
+        "invoicing",
+        "gst"
       ],
-      "source": "Business.govt.nz, How to prepare an invoice (https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-an-invoice) | Inland Revenue, How taxable supply information for GST works (https://www.ird.govt.nz/gst/tax-invoices-for-gst/how-tax-invoices-for-gst-work) | K-Labs Studio, Invoice issuance and Payment Statement (K-Labs Studio source dfa17b0: js/ui.js:15690,15722,15843,15899,15961; README.md:24)",
+      "source": "Inland Revenue: how taxable supply information for GST works (https://www.ird.govt.nz/gst/tax-invoices-for-gst/how-tax-invoices-for-gst-work) | Business.govt.nz: how to prepare an invoice (https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-an-invoice). Checked 27 Dec 2026.",
       "related": [
-        "what-information-should-i-collect-before-quoting-a-custom-rod",
-        "how-should-i-compare-component-cost-and-selling-price",
-        "what-should-a-rod-build-confirmation-include",
-        "how-should-i-record-a-customer-deposit"
+        "how-should-i-record-a-customer-deposit",
+        "how-to-price-a-custom-fishing-rod",
+        "what-is-the-difference-between-a-quote-and-a-completed-build-record",
+        "how-should-i-compare-component-cost-and-selling-price"
       ],
       "sections": [
         {
-          "heading": "Identify the work and the parties",
+          "heading": "What Inland Revenue requires",
           "blocks": [
             {
               "type": "p",
-              "text": "Check the business and customer details, invoice reference, issue date and due date. Describe the rod or repair in terms the customer recognises. If the order contains more than one rod, use the build references or descriptions to make the lines easy to match."
+              "text": "New Zealand calls the information on a GST invoice taxable supply information. Inland Revenue’s page sets out what it must show by the value of the supply. In summary, for a GST-registered seller:"
+            },
+            {
+              "type": "table",
+              "caption": "Taxable supply information by value, summarised from Inland Revenue",
+              "columns": [
+                "Supply value",
+                "Must show"
+              ],
+              "rows": [
+                [
+                  "$200 or less",
+                  "Seller’s name, date, description, and the amount"
+                ],
+                [
+                  "Over $200 to $1,000",
+                  "As above, plus the seller’s GST number and the GST amounts, or the GST-inclusive total with a statement that GST is included"
+                ],
+                [
+                  "Over $1,000",
+                  "As above, plus the buyer’s name and one identifier, such as an address, phone, email or NZBN, if the buyer is GST registered"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
+              "type": "p",
+              "text": "Inland Revenue also says taxable supply information must be provided to a GST-registered buyer within 28 days of a request for supplies over $200. This is a summary; check Inland Revenue’s taxable supply information guidance for your situation, or ask your accountant."
             }
           ]
         },
         {
-          "heading": "Review the amounts before issue",
+          "heading": "Making it clear to the customer",
           "blocks": [
             {
+              "type": "list",
+              "items": [
+                "Describe the rod in terms the customer recognises, with the build reference.",
+                "Show any deposit received and the balance due.",
+                "Give the due date and how to pay.",
+                "For more than one rod, one line per rod."
+              ]
+            },
+            {
               "type": "p",
-              "text": "Check the accepted scope, charges and currency against the document. For New Zealand GST records, consult Inland Revenue’s taxable supply information guidance for the type and value of supply. A workshop checklist and the applicable tax-record requirements serve different purposes."
+              "text": "Deposits are covered in recording a customer deposit, and pricing in how to price a custom fishing rod."
             }
           ]
         },
         {
-          "heading": "Keep the issued version",
+          "heading": "In Studio",
           "blocks": [
             {
               "type": "p",
-              "text": "In Studio, preview the invoice before issue. Issuing saves a customer-facing snapshot. Use the existing invoice for a reprint and the Payment Statement for later payments, so the customer can see which document records the charge and which reflects payment activity."
+              "text": "Preview the invoice before issuing it. Issuing saves a customer-facing copy; reprint that copy rather than issuing again, and use the Payment Statement to show later payments."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Inland Revenue: how taxable supply information for GST works"
+            },
+            {
+              "type": "p",
+              "text": "Business.govt.nz: how to prepare an invoice"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026. Inland Revenue requirements were summarised from the page as checked; they can change."
             }
           ]
         }
@@ -10501,52 +10875,118 @@
       "id": "how-should-i-record-a-customer-deposit",
       "category": "faqs",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Recording a customer deposit on a rod build",
-      "summary": "Keep the agreed deposit requirement separate from the payment received, then check the balance against the saved payment record.",
+      "seoTitle": "Taking and Recording a Deposit on a Custom Rod | K-Labs Studio",
+      "summary": "State the deposit and when it is due on the quote, record each payment against the build when it arrives, and keep the balance visible until it is paid.",
+      "metaDescription": "How to take and record a deposit on a custom rod: a simple deposit policy, what to record, a part-payment example, and matching payments to the build.",
       "aliases": [
         "How should I record a customer deposit?",
-        "record a customer deposit",
-        "How to record a customer deposit"
+        "deposit custom rod",
+        "rod build deposit",
+        "part payment record",
+        "deposit policy rod builder"
       ],
       "tags": [
-        "studio",
-        "workflow",
+        "business",
+        "payments",
         "records"
       ],
-      "source": "K-Labs Studio, Deposit and payment confirmation (K-Labs Studio source dfa17b0: js/ui.js:9941,15512,18478; README.md:22) | K-Labs Studio, Lifecycle and customer documents (K-Labs Studio source dfa17b0: js/ui.js:15426,15457,15484,15512; README.md:24)",
+      "source": "Business.govt.nz: how to prepare a quote (https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-a-quote) | Business.govt.nz: how to prepare an invoice (https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-an-invoice). Checked 27 Dec 2026.",
       "related": [
-        "what-information-should-i-collect-before-quoting-a-custom-rod",
-        "how-should-i-compare-component-cost-and-selling-price",
         "what-should-a-rod-build-confirmation-include",
         "how-should-i-prepare-a-customer-facing-invoice",
-        "how-to-price-a-custom-fishing-rod"
+        "how-to-price-a-custom-fishing-rod",
+        "what-is-the-difference-between-a-quote-and-a-completed-build-record"
       ],
       "sections": [
         {
-          "heading": "Distinguish the requirement from the receipt",
+          "heading": "A simple deposit policy",
           "blocks": [
             {
+              "type": "list",
+              "items": [
+                "The deposit amount, or a percentage of the quote.",
+                "When it is due, usually on acceptance and before parts are ordered.",
+                "What it covers, such as the blank and components ordered for the customer.",
+                "Whether it is refundable, and when."
+              ]
+            },
+            {
               "type": "p",
-              "text": "The quote can state the deposit expected before work starts. When money arrives, record the actual payment against the matching build. For example, if the customer sends only part of the deposit, keep both the agreed requirement and the received amount visible."
+              "text": "Put the policy on the quote, so the customer agrees to it when they accept."
             }
           ]
         },
         {
-          "heading": "Verify the saved payment",
+          "heading": "Recording payments",
           "blocks": [
             {
+              "type": "table",
+              "caption": "A part-payment example, illustrative figures",
+              "columns": [
+                "Date",
+                "Entry",
+                "Amount",
+                "Balance"
+              ],
+              "rows": [
+                [
+                  "1 March",
+                  "Quote accepted, deposit requested",
+                  "$150.00 requested",
+                  "$600.00"
+                ],
+                [
+                  "2 March",
+                  "Bank transfer received, ref. BUILD-1042",
+                  "$100.00",
+                  "$500.00"
+                ],
+                [
+                  "5 March",
+                  "Second transfer, ref. BUILD-1042",
+                  "$50.00",
+                  "$450.00"
+                ],
+                [
+                  "On completion",
+                  "Balance paid",
+                  "$450.00",
+                  "$0.00"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
               "type": "p",
-              "text": "Studio records a deposit or balance payment on a saved, synchronised build and waits for server confirmation. If that confirmation is interrupted, use Confirm Pending Transaction on that build before another attempt. Check the resulting payment status and balance."
+              "text": "Record what was asked for and what was received separately, so a short payment is visible. Ask the customer to use the build reference on transfers, and record it with each payment."
             }
           ]
         },
         {
-          "heading": "Match the customer’s paperwork",
+          "heading": "In Studio",
           "blocks": [
             {
               "type": "p",
-              "text": "Use the build reference when checking the payment against the customer’s transfer. Review the customer-facing document for the amount received and any balance owing. Keep the payment reference in the workshop’s payment record for follow-up."
+              "text": "Deposits and balance payments are recorded against a saved build. Check the payment status and balance after each one, and use the build reference to match the customer’s transfer. The build confirmation and invoice then show the amount received; see what a rod build confirmation should include and preparing a customer invoice for a custom rod."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Business.govt.nz: how to prepare a quote"
+            },
+            {
+              "type": "p",
+              "text": "Business.govt.nz: how to prepare an invoice"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -10661,50 +11101,100 @@
       "id": "what-is-the-difference-between-a-quote-and-a-completed-build-record",
       "category": "faqs",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "A rod quote versus a completed build record",
-      "summary": "Use the quote to record the proposed scope and price, and the completed record to document the rod and components actually delivered.",
+      "seoTitle": "Rod Build Quote vs Completed Build Record | K-Labs Studio",
+      "summary": "The quote is what was proposed and accepted; the build record is what was actually built. Keep both, and record every agreed change between them.",
+      "metaDescription": "A custom rod quote versus the completed build record: what each is for, an example of a changed guide between them, and how to keep the two traceable.",
       "aliases": [
         "What is the difference between a quote and a completed build record?",
-        "a quote and a completed build record"
+        "quote vs build record",
+        "build summary",
+        "rod build documentation",
+        "changes after quote"
       ],
       "tags": [
-        "studio",
-        "workflow",
-        "records"
+        "records",
+        "quoting",
+        "documents"
       ],
-      "source": "Business.govt.nz, How to prepare a quote (https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-a-quote) | K-Labs Studio, Lifecycle and customer documents (K-Labs Studio source dfa17b0: js/ui.js:15426,15457,15484,15512; README.md:24) | K-Labs Studio, Invoice issuance and Payment Statement (K-Labs Studio source dfa17b0: js/ui.js:15690,15722,15843,15899,15961; README.md:24)",
+      "source": "Business.govt.nz: how to prepare a quote (https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-a-quote). Checked 27 Dec 2026.",
       "related": [
-        "what-information-should-i-collect-before-quoting-a-custom-rod",
-        "how-should-i-compare-component-cost-and-selling-price",
         "what-should-a-rod-build-confirmation-include",
-        "what-should-be-included-in-a-rod-specification-sheet"
+        "what-should-be-included-in-a-rod-specification-sheet",
+        "how-do-i-quote-a-rod-repair",
+        "how-should-i-prepare-a-customer-facing-invoice"
       ],
       "sections": [
         {
-          "heading": "Keep the proposed build identifiable",
+          "heading": "Two documents, two jobs",
           "blocks": [
             {
-              "type": "p",
-              "text": "A quote sets out the work and price for the customer to consider. Keep the version the customer accepted with the job reference. If the specification later changes, retain the original and record the agreed change against it."
+              "type": "table",
+              "caption": "Quote and build record",
+              "columns": [
+                "",
+                "Quote",
+                "Completed build record"
+              ],
+              "rows": [
+                [
+                  "Purpose",
+                  "The proposal the customer accepts",
+                  "The rod as built and handed over"
+                ],
+                [
+                  "When",
+                  "Before work starts",
+                  "At handover"
+                ],
+                [
+                  "Parts",
+                  "The parts intended",
+                  "The parts actually fitted"
+                ],
+                [
+                  "Price",
+                  "The agreed price",
+                  "Not needed; the invoice carries it"
+                ]
+              ],
+              "layout": "stack"
             }
           ]
         },
         {
-          "heading": "Record the built rod at handover",
+          "heading": "An example change",
           "blocks": [
             {
               "type": "p",
-              "text": "Record the finished specification and components actually fitted. If a different guide was agreed because a part was unavailable, the completed record should identify the fitted model while the accepted quote still shows the initial plan."
+              "text": "The accepted quote lists a size 6 running guide. The model is out of stock, and the customer agrees by email to the same frame in size 7. The quote stays as accepted. The agreed change is recorded against it with the date and the customer’s approval. The completed build record lists the size 7 guide that was fitted. Anyone reading the three later can see what was planned, what was agreed and what was built."
+            },
+            {
+              "type": "p",
+              "text": "Business.govt.nz describes fixed-price quotes, fixed-price-plus quotes that allow for changes, and estimates that charge actual costs. Whichever you use, say on the quote how changes will be agreed."
             }
           ]
         },
         {
-          "heading": "Use the document for its stage",
+          "heading": "In Studio",
           "blocks": [
             {
               "type": "p",
-              "text": "Studio’s document progression for a rod build is Customer Quote, Build Confirmation and Build Summary. Check the current stage before sending a document, and use the Customer Invoice when issuing the charge."
+              "text": "Studio’s customer documents for a build run Customer Quote, Build Confirmation and Build Summary, with the Customer Invoice issued for the charge. Check which stage a build is at before sending a document. What each contains is covered in what a rod build confirmation should include and what to include on a rod specification sheet."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Business.govt.nz: how to prepare a quote"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -10714,50 +11204,115 @@
       "id": "what-should-a-rod-build-confirmation-include",
       "category": "faqs",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "What a rod build confirmation should include",
-      "summary": "Confirm the agreed rod, major parts, expected completion and payment position before the job proceeds through the workshop.",
+      "seoTitle": "Custom Rod Build Confirmation: What to Include | K-Labs Studio",
+      "summary": "Confirm the rod the customer approved: the main parts and choices, the expected completion, how it will be handed over, the total and any payment received.",
+      "metaDescription": "What a custom rod build confirmation should include, with a fictional example: rod and key components, timing, handover, price, deposit and agreed changes.",
       "aliases": [
         "What should a rod build confirmation include?",
-        "what should a fishing rod build confirmation include"
+        "build confirmation",
+        "order confirmation custom rod",
+        "confirm rod order",
+        "rod build order"
       ],
       "tags": [
-        "studio",
-        "workflow",
-        "records"
+        "records",
+        "documents",
+        "customers"
       ],
-      "source": "K-Labs Studio, Lifecycle and customer documents (K-Labs Studio source dfa17b0: js/ui.js:15426,15457,15484,15512; README.md:24) | K-Labs Studio, Deposit and payment confirmation (K-Labs Studio source dfa17b0: js/ui.js:9941,15512,18478; README.md:22) | Business.govt.nz, How to prepare a quote (https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-a-quote)",
+      "source": "Business.govt.nz: how to prepare a quote (https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-a-quote). Checked 27 Dec 2026.",
       "related": [
-        "what-information-should-i-collect-before-quoting-a-custom-rod",
-        "how-should-i-compare-component-cost-and-selling-price",
+        "what-is-the-difference-between-a-quote-and-a-completed-build-record",
         "how-should-i-record-a-customer-deposit",
-        "what-is-the-difference-between-a-quote-and-a-completed-build-record"
+        "what-information-should-i-collect-before-quoting-a-custom-rod",
+        "how-should-i-handle-delivery-charges-on-a-custom-rod"
       ],
       "sections": [
         {
-          "heading": "Show the rod the customer approved",
+          "heading": "What to include",
           "blocks": [
             {
+              "type": "table",
+              "caption": "A fictional build confirmation",
+              "columns": [
+                "Section",
+                "Example"
+              ],
+              "rows": [
+                [
+                  "Customer and reference",
+                  "J. Smith, build BUILD-1042"
+                ],
+                [
+                  "The rod",
+                  "7 ft 0 in two-piece softbait spinning rod, 6–15 g"
+                ],
+                [
+                  "Key choices",
+                  "Reel seat model and colour, guide set, grip material, thread colours"
+                ],
+                [
+                  "Timing",
+                  "Expected completion about four weeks after the deposit"
+                ],
+                [
+                  "Handover",
+                  "Collection, or courier to a stated address"
+                ],
+                [
+                  "Price",
+                  "Agreed total, deposit received and balance due"
+                ],
+                [
+                  "Changes",
+                  "Any change agreed since the quote, with the date"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
               "type": "p",
-              "text": "Identify the customer and build, describe the agreed rod, and list the major specifications and components that define the order. If the reel seat or finish colour was a decisive choice, make it easy for the customer to find that detail."
+              "text": "Put the choices the customer cared about where they will see them first. If they agonised over the thread colour, it belongs near the top."
             }
           ]
         },
         {
-          "heading": "Make timing and amounts easy to read",
+          "heading": "Before sending",
           "blocks": [
             {
+              "type": "list",
+              "items": [
+                "Compare it line by line with the accepted quote.",
+                "Check the deposit position, so the balance is right.",
+                "Check the delivery method and charge, if any."
+              ]
+            },
+            {
               "type": "p",
-              "text": "State the estimated completion date if known, how the rod is to be handed over, the agreed total and any actual payments. Check whether a deposit is still due before you send. In Studio, preview Build Confirmation from the active build."
+              "text": "How the quote and the final record differ is covered in a rod quote versus a completed build record, deposits in recording a customer deposit, and delivery in quoting delivery charges for a custom rod."
             }
           ]
         },
         {
-          "heading": "Review substitutions against the order",
+          "heading": "In Studio",
           "blocks": [
             {
               "type": "p",
-              "text": "Check the confirmation against the accepted quote before sending, especially if a part was changed or a delivery option was added. Keep the agreed change with the build so the confirmation and bench record can be traced back to the same decision."
+              "text": "Preview the Build Confirmation from the active build before sending it."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Business.govt.nz: how to prepare a quote"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026. The example is fictional."
             }
           ]
         }
@@ -10767,50 +11322,110 @@
       "id": "what-should-be-included-in-a-rod-specification-sheet",
       "category": "techniques",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "What to include on a rod specification sheet",
-      "summary": "Record the exact blank and fitted components, named measurement references and model-specific ratings so the finished layout can be understood later.",
+      "seoTitle": "Rod Specification Sheet: A Field-by-Field Template | K-Labs Studio",
+      "summary": "Enough to rebuild or repair the rod: blank, ratings, handle layout, every guide and its position, wraps and finish, with units and datum.",
+      "metaDescription": "A field-by-field rod specification sheet template: blank, ratings, handle and reel seat, guide positions with datum, wraps, finish and handover notes.",
       "aliases": [
         "What should be included in a rod specification sheet?",
-        "what should be included in a fishing rod specification sheet"
+        "rod spec sheet",
+        "rod build sheet template",
+        "custom rod specification",
+        "build record template"
       ],
       "tags": [
-        "workshop",
-        "measurement",
-        "calculators"
+        "records",
+        "templates",
+        "documents"
       ],
-      "source": "North Fork Composites, Freshwater Rod Blanks (https://northforkcomposites.com/freshwater-rod-blanks/) | K-Labs Studio, Build layout and component specification (K-Labs Studio source dfa17b0: js/ui.js:4284,4644,1448,17105,17153) | K-Labs Studio, Lifecycle and customer documents (K-Labs Studio source dfa17b0: js/ui.js:15426,15457,15484,15512; README.md:24)",
+      "source": "Business.govt.nz: how to prepare a quote (https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-a-quote). Checked 27 Dec 2026. K-Labs complete guide, first-build worksheet.",
       "related": [
-        "how-do-i-convert-circumference-to-diameter",
-        "how-do-i-measure-a-blank-s-diameter-accurately",
+        "what-is-the-difference-between-a-quote-and-a-completed-build-record",
+        "how-should-i-measure-guide-positions",
         "how-should-i-record-measurements-in-millimetres-and-inches",
-        "how-should-i-measure-guide-positions"
+        "how-should-i-test-a-completed-rod-before-delivery"
       ],
       "sections": [
         {
-          "heading": "Identify the rod before listing dimensions",
+          "heading": "A field-by-field template",
           "blocks": [
             {
+              "type": "table",
+              "caption": "Rod specification sheet",
+              "columns": [
+                "Field",
+                "What to record"
+              ],
+              "rows": [
+                [
+                  "Rod",
+                  "Reference, customer, build date"
+                ],
+                [
+                  "Blank",
+                  "Maker, model, length, pieces, colour"
+                ],
+                [
+                  "Ratings",
+                  "Lure and line ratings as the maker publishes them, with units"
+                ],
+                [
+                  "Handle",
+                  "Each part from the butt, its length and material; butt-to-seat dimension"
+                ],
+                [
+                  "Reel seat",
+                  "Model and size, position, reel used for fitting"
+                ],
+                [
+                  "Guides",
+                  "Each guide from the tip: model, ring size, frame, foot type, distance from the datum"
+                ],
+                [
+                  "Datum",
+                  "Where positions are measured from, such as the tip-top ring"
+                ],
+                [
+                  "Wraps",
+                  "Thread make and colour, decorative patterns"
+                ],
+                [
+                  "Finish",
+                  "Product and number of coats"
+                ],
+                [
+                  "Checks",
+                  "Static check, cast test and handover check, with the date"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
               "type": "p",
-              "text": "Record the maker and model of the blank, the finished length and the type of build. Label line and lure ratings separately and keep their published units. Distinguish the maker’s rating from a finished measurement taken at the bench."
+              "text": "State the datum and units on the sheet itself. A guide position without its datum cannot be reproduced; see how to measure guide positions and recording measurements in millimetres and inches."
             }
           ]
         },
         {
-          "heading": "Make the layout repeatable",
+          "heading": "Workshop and customer copies",
           "blocks": [
             {
               "type": "p",
-              "text": "Record the reel seat position and its reference point, the guide order, and the exact parts and sizes where known. State whether guide positions run from the tip or butt so another builder can interpret the sheet correctly."
+              "text": "The workshop copy can carry substitutions, measurements and notes; the customer’s copy needs the identity of the rod and its parts. Neither needs costs. The complete guide’s first-build worksheet is a blank version of this sheet for a first build. The difference from the quote is in a rod quote versus a completed build record, and the final checks in checking a completed rod before customer handover."
             }
           ]
         },
         {
-          "heading": "Separate work notes from customer details",
+          "heading": "Sources and further reading",
           "blocks": [
             {
               "type": "p",
-              "text": "Use the workshop record for measurement references, substitutions and other details needed to reproduce the layout. Review the customer document for the finished identity and agreed parts. Studio’s customer documents keep internal costs and margins out of the customer view."
+              "text": "Business.govt.nz: how to prepare a quote"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -14983,6 +15598,75 @@
   // Link the named primary guidance where readers need it to apply the article.
   // Inline links: each label is linked where it first appears in a paragraph of that article.
   const ARTICLE_LINKS=Object.freeze({
+    "how-should-i-list-components-used-in-a-refurbishment":[
+      ["documenting a repair before starting", "/knowledge/how-do-i-document-a-repair-before-starting/"],
+      ["how to quote a rod repair", "/knowledge/how-do-i-quote-a-rod-repair/"],
+      ["preparing a customer invoice for a custom rod", "/knowledge/how-should-i-prepare-a-customer-facing-invoice/"],
+      ["Business.govt.nz: how to prepare an invoice", "https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-an-invoice"],
+    ],
+    "how-should-i-handle-delivery-charges-on-a-custom-rod":[
+      ["choosing between one-piece and multi-piece rods", "/knowledge/how-does-the-number-of-blank-sections-affect-a-rod/"],
+      ["how to price a custom fishing rod", "/knowledge/how-to-price-a-custom-fishing-rod/"],
+      ["what to collect before quoting a custom rod", "/knowledge/what-information-should-i-collect-before-quoting-a-custom-rod/"],
+      ["published parcel limits", "https://www.nzpost.co.nz/business/shipping-in-nz/oversize-surcharge"],
+      ["NZ Post: complying with our sending standards", "https://www.nzpost.co.nz/business/shipping-in-nz/sending-standards"],
+    ],
+    "how-should-i-record-a-customer-deposit":[
+      ["what a rod build confirmation should include", "/knowledge/what-should-a-rod-build-confirmation-include/"],
+      ["preparing a customer invoice for a custom rod", "/knowledge/how-should-i-prepare-a-customer-facing-invoice/"],
+      ["Business.govt.nz: how to prepare a quote", "https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-a-quote"],
+      ["Business.govt.nz: how to prepare an invoice", "https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-an-invoice"],
+    ],
+    "what-is-the-difference-between-a-quote-and-a-completed-build-record":[
+      ["what a rod build confirmation should include", "/knowledge/what-should-a-rod-build-confirmation-include/"],
+      ["what to include on a rod specification sheet", "/knowledge/what-should-be-included-in-a-rod-specification-sheet/"],
+      ["Business.govt.nz describes", "https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-a-quote"],
+    ],
+    "what-should-a-rod-build-confirmation-include":[
+      ["a rod quote versus a completed build record", "/knowledge/what-is-the-difference-between-a-quote-and-a-completed-build-record/"],
+      ["recording a customer deposit", "/knowledge/how-should-i-record-a-customer-deposit/"],
+      ["quoting delivery charges for a custom rod", "/knowledge/how-should-i-handle-delivery-charges-on-a-custom-rod/"],
+      ["Business.govt.nz: how to prepare a quote", "https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-a-quote"],
+    ],
+    "how-do-i-quote-a-rod-repair":[
+      ["Business.govt.nz describes three kinds", "https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-a-quote"],
+      ["estimating time for a rod repair", "/knowledge/how-do-i-estimate-time-for-a-rod-repair/"],
+      ["how to price a custom fishing rod", "/knowledge/how-to-price-a-custom-fishing-rod/"],
+      ["documenting a repair before starting", "/knowledge/how-do-i-document-a-repair-before-starting/"],
+      ["when to replace a rod part instead of repairing it", "/knowledge/when-is-replacement-better-than-repair/"],
+    ],
+    "what-should-be-included-in-a-rod-specification-sheet":[
+      ["how to measure guide positions", "/knowledge/how-should-i-measure-guide-positions/"],
+      ["recording measurements in millimetres and inches", "/knowledge/how-should-i-record-measurements-in-millimetres-and-inches/"],
+      ["first-build worksheet", "/knowledge/complete-rod-building-guide/worksheet/"],
+      ["a rod quote versus a completed build record", "/knowledge/what-is-the-difference-between-a-quote-and-a-completed-build-record/"],
+      ["checking a completed rod before customer handover", "/knowledge/how-should-i-test-a-completed-rod-before-delivery/"],
+      ["Business.govt.nz: how to prepare a quote", "https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-a-quote"],
+    ],
+    "how-should-i-prepare-a-customer-facing-invoice":[
+      ["Inland Revenue’s taxable supply information guidance", "https://www.ird.govt.nz/gst/tax-invoices-for-gst/how-tax-invoices-for-gst-work"],
+      ["recording a customer deposit", "/knowledge/how-should-i-record-a-customer-deposit/"],
+      ["how to price a custom fishing rod", "/knowledge/how-to-price-a-custom-fishing-rod/"],
+      ["Business.govt.nz: how to prepare an invoice", "https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-an-invoice"],
+    ],
+    "how-should-i-organise-a-rod-building-bench":[
+      ["what tools are essential for a beginner rod builder", "/knowledge/what-tools-are-essential-for-a-beginner-rod-builder/"],
+      ["practising wrapping a rod guide", "/knowledge/how-to-practise-wrapping-a-rod-guide/"],
+      ["how long to wait before using a newly finished rod", "/knowledge/how-long-should-i-wait-before-using-a-newly-finished-rod/"],
+      ["storing spare rod-building components", "/knowledge/how-should-i-store-spare-rod-building-components/"],
+      ["getting-started chapter", "/knowledge/complete-rod-building-guide/getting-started/"],
+      ["CRB: HWS-1 hand wrapping system instructions (PDF, via Mud Hole)", "https://blog.mudhole.com/wp-content/uploads/2015/03/CRB-Hand-Wrapping-System.pdf"],
+      ["Fuji: hand rod wrapper specifications (PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_rodbuilding_03.pdf"],
+    ],
+    "recording-a-rod-tip-repair":[
+      ["choosing a tip-top guide", "/knowledge/how-do-i-select-a-tip-top-guide/"],
+      ["when to replace a rod part instead of repairing it", "/knowledge/when-is-replacement-better-than-repair/"],
+      ["what rod guide size numbers mean", "/knowledge/what-does-guide-size-numbering-mean/"],
+      ["documenting a repair before starting", "/knowledge/how-do-i-document-a-repair-before-starting/"],
+      ["K-Labs tip replacement guide", "https://klabs.co.nz/how-to-replace-a-damaged-rod-tip-step-by-step-guide/"],
+      ["Mud Hole: replacing a tip-top", "https://mudhole.com/blogs/tips-tricks/6-simple-steps-to-replace-a-tip-top"],
+      ["K-Labs: Rod Revival repair service", "https://klabs.co.nz/revival/"],
+    ],
     "how-do-i-inspect-a-custom-rod-before-a-fishing-trip":[
       ["why a ferrule joint loosens during fishing", "/knowledge/why-does-a-ferrule-joint-loosen-during-fishing/"],
       ["cleaning a fishing rod after saltwater use", "/knowledge/how-should-i-clean-saltwater-fishing-rods/"],
@@ -15671,13 +16355,6 @@
     ],
     'how-do-i-select-a-tip-top-guide':[
       ['K-Labs damaged tip-top insert guide','https://klabs.co.nz/how-to-replace-a-fishing-rod-tip/'],
-    ],
-    'recording-a-rod-tip-repair':[
-      ['K-Labs Rod Revival service','https://klabs.co.nz/revival/'],
-      ['K-Labs tip replacement guide','https://klabs.co.nz/how-to-replace-a-damaged-rod-tip-step-by-step-guide/'],
-    ],
-    'how-should-i-prepare-a-customer-facing-invoice':[
-      ['Inland Revenue’s taxable supply information guidance','https://www.ird.govt.nz/gst/tax-invoices-for-gst/how-tax-invoices-for-gst-work'],
     ],
     'how-to-price-a-custom-fishing-rod':[
       ['Margin and markup: what is the difference?','/knowledge/how-should-i-compare-component-cost-and-selling-price/'],
