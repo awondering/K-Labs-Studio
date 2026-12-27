@@ -2241,52 +2241,154 @@
       "id": "comparing-solid-and-tubular-carbon-blanks",
       "category": "components",
       "status": "verified",
-      "updated": "2026-12-02",
+      "updated": "2026-12-27",
       "title": "Comparing solid and tubular carbon blanks at the bench",
-      "summary": "Use maker specifications, a like-for-like dry fit and a controlled check to compare solid, tubular and solid-tip carbon blanks for a customer build.",
+      "seoTitle": "Solid vs Tubular (Hollow) Carbon Blanks Compared | K-Labs Studio",
+      "summary": "Solid carbon is heavier, thinner and tougher for its power but slower; tubular is lighter and quicker. Many rods pair a solid tip with a hollow butt.",
+      "metaDescription": "Solid vs tubular carbon rod blanks: weight, diameter, toughness, feel and typical uses, solid-tip designs, and how to compare two blanks at the bench.",
       "aliases": [
-        "hollow carbon blank",
-        "solid carbon blank",
-        "solid tip",
-        "tubular carbon"
+        "Comparing solid and tubular carbon blanks",
+        "solid carbon vs hollow carbon",
+        "solid tip rod",
+        "tubular blank",
+        "solid carbon blank pros and cons"
       ],
       "tags": [
-        "blank",
-        "carbon",
-        "action",
-        "taper"
+        "blanks",
+        "materials",
+        "carbon"
       ],
-      "source": "K-Labs solid and hollow carbon comparison (https://klabs.co.nz/solid-carbon-vs-hollow-carbon-nz/) | K-Labs carbon tonnage article (https://klabs.co.nz/carbon-tonnage-24t-30t-36t-explained-nz/)",
+      "source": "CTS: blank technology, internal ferrules and helix core (https://ctsfishing.com/technology/) | K-Labs: solid carbon vs hollow carbon (https://klabs.co.nz/solid-carbon-vs-hollow-carbon-nz/) | K-Labs: carbon tonnage explained (https://klabs.co.nz/carbon-tonnage-24t-30t-36t-explained-nz/). Checked 27 Dec 2026.",
       "related": [
         "what-is-the-difference-between-graphite-and-fibreglass-blanks",
-        "how-should-i-choose-a-blank-length",
-        "how-do-i-choose-a-rod-blank-for-a-particular-lure"
+        "what-does-blank-recovery-speed-mean",
+        "how-do-i-compare-fast-and-moderate-action-blanks",
+        "how-do-i-select-a-tip-top-guide"
       ],
       "sections": [
         {
-          "heading": "Identify the construction first",
+          "heading": "The trade-offs",
           "blocks": [
             {
               "type": "p",
-              "text": "Write down the exact model and which sections the maker describes as solid, tubular or a solid tip on a tubular body. Use the maker’s catalogue for length, taper and rated payload. See the K-Labs solid and hollow carbon comparison for the construction terms."
+              "text": "A tubular blank puts its fibre in a wall around a hollow core, where it does the most for stiffness. A solid blank fills the centre too. That gives each a set of general tendencies; individual designs vary."
+            },
+            {
+              "type": "table",
+              "caption": "Solid and tubular carbon, general tendencies",
+              "columns": [
+                "Factor",
+                "Solid",
+                "Tubular"
+              ],
+              "rows": [
+                [
+                  "Weight for a given power",
+                  "Heavier",
+                  "Lighter"
+                ],
+                [
+                  "Diameter for a given power",
+                  "Thinner",
+                  "Thicker"
+                ],
+                [
+                  "Toughness",
+                  "Very resistant to crushing and knocks",
+                  "Needs hoop strength to resist ovalising and crushing"
+                ],
+                [
+                  "Recovery",
+                  "Slower",
+                  "Faster"
+                ],
+                [
+                  "Typical uses",
+                  "Fine bite-detection tips, heavy jigging and boat rods",
+                  "Most casting and spinning blanks"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
+              "type": "p",
+              "text": "The toughness point is why tubular makers work on hoop strength. CTS describes its carbon helical core as the most effective way to keep a tubular blank’s cross-section stable under bending, and says hoop strength stops the blank creasing like a drinking straw or ovalising under load."
             }
           ]
         },
         {
-          "heading": "Compare the intended assemblies",
+          "heading": "Solid tips",
           "blocks": [
             {
               "type": "p",
-              "text": "Shortlist blanks rated for the same intended use. Dry fit the same reel and representative hardware, then record assembled balance and how the rod loads with the intended rig. Where the maker permits a controlled static check, compare the bend at the same load and support position. Check recovery in a matched casting trial. Construction alone cannot predict how a particular rod will feel."
+              "text": "Many light rods join a short solid tip to a tubular blank, giving a very fine, soft tip for bite detection with a light, responsive butt. The tip-top must then fit a very small tip diameter; see choosing a tip-top guide."
             }
           ]
         },
         {
-          "heading": "Keep the decision tied to the model",
+          "heading": "Comparing two blanks",
+          "blocks": [
+            {
+              "type": "table",
+              "caption": "A comparison sheet to fill in",
+              "columns": [
+                "Measure",
+                "Blank A",
+                "Blank B"
+              ],
+              "rows": [
+                [
+                  "Length and pieces",
+                  "",
+                  ""
+                ],
+                [
+                  "Weight",
+                  "",
+                  ""
+                ],
+                [
+                  "Tip and butt diameter",
+                  "",
+                  ""
+                ],
+                [
+                  "Rated lure and line",
+                  "",
+                  ""
+                ],
+                [
+                  "Flick test: return and settling",
+                  "",
+                  ""
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
+              "type": "p",
+              "text": "Recovery is explained in what blank recovery speed describes, materials in graphite versus fibreglass blanks, and bend profile in comparing fast and moderate rod blanks. K-Labs’ solid and hollow carbon article covers fishing use in New Zealand."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
           "blocks": [
             {
               "type": "p",
-              "text": "Record what mattered to the customer, such as low swing weight, a tip that works a light jighead or clearance in a transport rack. Keep published ratings separate from workshop observations. The K-Labs carbon tonnage article explains the material label. Prefer the actual build comparison when choosing between blanks with different fibre labels, tapers or layups."
+              "text": "CTS: blank technology, internal ferrules and helix core"
+            },
+            {
+              "type": "p",
+              "text": "K-Labs: solid carbon vs hollow carbon"
+            },
+            {
+              "type": "p",
+              "text": "K-Labs: carbon tonnage explained"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -5130,60 +5232,110 @@
       "id": "when-is-replacement-better-than-repair",
       "category": "faqs",
       "status": "verified",
-      "updated": "2026-12-02",
+      "updated": "2026-12-27",
       "title": "When to replace a rod part instead of repairing it",
-      "summary": "Compare component repair, a matching replacement section and a full replacement using the actual damage, parts availability and quote.",
+      "seoTitle": "Rod Repair or Replace? A Decision Guide | K-Labs Studio",
+      "summary": "Repair when parts exist and the cost is well below the rod’s value. Replace when the blank is badly damaged, or a warranty covers it.",
+      "metaDescription": "Repair or replace a fishing rod: a decision table covering cost against value, part availability, warranty and maker repair services such as CTS’s, and lost length.",
       "aliases": [
         "When is replacement better than repair?",
-        "replacement better than repair"
+        "repair or replace fishing rod",
+        "is my rod worth repairing",
+        "broken rod tip repair or replace",
+        "rod warranty repair"
       ],
       "tags": [
-        "maintenance",
-        "workshop",
-        "practice"
+        "repairs",
+        "warranty",
+        "decisions"
       ],
-      "source": "CTS Fishing, Rod Repairs & Warranty Support (https://ctsfishing.com/repairs/) | Tenkara Rod Co., Warranty and Repair Support (https://www.tenkararodco.com/pages/repairs) | K-Labs article on broken rod tips (https://klabs.co.nz/why-fishing-rod-tips-break-nz/)",
+      "source": "CTS: rod repairs and warranty support (https://ctsfishing.com/repairs/) | K-Labs: why fishing rod tips break (https://klabs.co.nz/why-fishing-rod-tips-break-nz/). Checked 27 Dec 2026.",
       "related": [
-        "how-do-i-document-a-repair-before-starting",
         "how-do-i-quote-a-rod-repair",
-        "how-should-i-clean-saltwater-fishing-rods",
-        "how-do-i-inspect-a-custom-rod-before-a-fishing-trip",
-        "recording-a-rod-tip-repair"
+        "recording-a-rod-tip-repair",
+        "how-do-i-estimate-time-for-a-rod-repair",
+        "how-do-i-document-a-repair-before-starting"
       ],
       "sections": [
         {
-          "heading": "Get an assessment at the right level",
+          "heading": "Check the warranty first",
           "blocks": [
             {
               "type": "p",
-              "text": "Start with the rod model, section and problem the customer reports. Ask whether a single fitted part, a complete section or the whole rod is being assessed. CTS and Tenkara Rod Co. offer different service routes, so check the maker before assuming the workshop is the only option."
+              "text": "Before quoting, ask where the rod came from. A maker’s warranty or repair service may be the better route. CTS’s warranty covers defects in workmanship and materials, limited to repair or replacement of the rod or blank, and excludes accidents, overloading, misuse and modification or customisation. CTS also offers a repair service for accidental breakage for a small administrative fee. Other makers differ, so check theirs."
             }
           ]
         },
         {
-          "heading": "Confirm that a section is an actual match",
+          "heading": "A decision table",
           "blocks": [
             {
-              "type": "p",
-              "text": "The replacement must be confirmed for the model and version. A similarly named current rod may use different section dimensions. Ask the supplier which part fits the remaining rod and whether it is available before promising the option."
+              "type": "table",
+              "caption": "Repair or replace",
+              "columns": [
+                "Question",
+                "Points to repair",
+                "Points to replace"
+              ],
+              "rows": [
+                [
+                  "Cost against value",
+                  "The repair costs well under the rod’s replacement cost",
+                  "The repair approaches the cost of a new rod"
+                ],
+                [
+                  "Parts",
+                  "Matching guides, tip-top or seat are available",
+                  "The part is discontinued and nothing close fits"
+                ],
+                [
+                  "Blank damage",
+                  "A broken guide, tip-top, seat or wrap; a tip break near the end",
+                  "A break mid-section, crush damage or a cracked join"
+                ],
+                [
+                  "Lost length",
+                  "A few centimetres off the tip is acceptable to the angler",
+                  "The shortened rod no longer suits its use"
+                ],
+                [
+                  "Warranty or maker repair",
+                  "Not available",
+                  "Available and quicker or cheaper"
+                ],
+                [
+                  "Sentiment",
+                  "The rod matters to the owner beyond its value",
+                  "It does not"
+                ]
+              ],
+              "layout": "stack"
             }
           ]
         },
         {
-          "heading": "Put practical choices side by side",
+          "heading": "Explain the choice",
           "blocks": [
             {
               "type": "p",
-              "text": "Compare the quoted cost, delivery time and any parts that would be retained. For example, a matching section may preserve the handle and the other sections. If the maker has no matching part, record that fact before comparing a rebuild assessment with a replacement rod."
+              "text": "Write the options down for the customer with the cost of each and what they will get back: a repaired rod that may fish a little differently, or a new one. Quoting is covered in how to quote a rod repair, time in estimating time for a rod repair, recording the work in documenting a repair before starting and recording a rod tip repair. K-Labs’ article on why rod tips break covers the common causes."
             }
           ]
         },
         {
-          "heading": "Treat a shortened blank as a changed layout",
+          "heading": "Sources and further reading",
           "blocks": [
             {
               "type": "p",
-              "text": "Missing blank length changes the distance between the tip-top and the next runner. Check the remaining structure before proposing a re-tip, and discuss the likely change in feel with the owner. The K-Labs article on broken rod tips explains common damage scenarios."
+              "text": "CTS: rod repairs and warranty support"
+            },
+            {
+              "type": "p",
+              "text": "K-Labs: why fishing rod tips break"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -6104,50 +6256,109 @@
       "id": "how-do-i-diagnose-an-unexplained-line-break",
       "category": "troubleshooting",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Diagnosing a break in fishing line",
-      "summary": "Keep the broken line and inspect the end, nearby braid and guide path before deciding whether the break began at a knot or a contact point.",
+      "seoTitle": "Why Did My Fishing Line Break? Diagnosis Guide | K-Labs Studio",
+      "summary": "Look at the broken end. A curled end points to the knot, a frayed or cut end to abrasion, often a damaged guide ring. Then check every ring with a cotton bud.",
+      "metaDescription": "Why fishing line breaks unexpectedly: reading the broken end, knot, abrasion and guide-ring causes, the cotton bud ring test, and when the rod needs a repair.",
       "aliases": [
         "How do I diagnose an unexplained line break?",
-        "diagnose an unexplained line break",
-        "How to diagnose an unexplained line break"
+        "why did my line break",
+        "braid keeps breaking",
+        "line breaking at guide",
+        "cracked guide cutting line"
       ],
       "tags": [
         "troubleshooting",
-        "performance"
+        "line",
+        "guides"
       ],
-      "source": "Shimano / PowerPro, Post-trip care for braided line (https://fishshop.shimano.com/blogs/powerpro/post-trip-care-and-maintenance-for-braided-line)",
+      "source": "Shimano / PowerPro: post-trip care for braided line (https://fishshop.shimano.com/blogs/powerpro/post-trip-care-and-maintenance-for-braided-line). Checked 27 Dec 2026.",
       "related": [
         "why-do-guides-crack-or-lose-inserts",
+        "can-i-replace-a-damaged-guide-ring",
         "how-do-i-select-guides-for-braid-and-leader-knots",
-        "why-does-my-rod-cast-poorly-despite-premium-components",
-        "what-causes-line-slap-during-a-cast"
+        "how-do-i-inspect-a-custom-rod-before-a-fishing-trip"
       ],
       "sections": [
         {
-          "heading": "Preserve what you can inspect",
+          "heading": "Read the broken end",
           "blocks": [
             {
-              "type": "p",
-              "text": "Lay the remaining pieces out in order and note where the leader connection was relative to the visible break. Take a photo before discarding anything. Mark whether nearby line is fuzzy, flattened or nicked, all signs Shimano’s PowerPro care guide includes in its braid inspection."
+              "type": "table",
+              "caption": "Clues from the break",
+              "columns": [
+                "What you see",
+                "Likely cause",
+                "Next step"
+              ],
+              "rows": [
+                [
+                  "A curly or pigtailed end at the knot",
+                  "The knot slipped or was poorly tied",
+                  "Retie, wet the knot, and test it"
+                ],
+                [
+                  "Fraying or fuzz just before the break",
+                  "Abrasion on structure, teeth or a damaged ring",
+                  "Check the rings, then the fishing location"
+                ],
+                [
+                  "A clean cut",
+                  "A sharp edge: a chipped ring, a reel part or teeth",
+                  "Check every ring and the reel’s line path"
+                ],
+                [
+                  "Repeated breaks near the same length from the end",
+                  "Something on the rod or reel at that point",
+                  "Check the ring the line sits in when fishing"
+                ],
+                [
+                  "No clear clue",
+                  "Overload, or an old line",
+                  "Check the drag and replace old line"
+                ]
+              ],
+              "layout": "stack"
             }
           ]
         },
         {
-          "heading": "Trace the surfaces the line touched",
+          "heading": "The ring test",
           "blocks": [
             {
-              "type": "p",
-              "text": "Inspect the relevant guide openings and any known contact points outside the rod. For example, if the angler saw the line pass a dock edge, record that alongside any mark found in a guide. Finding a rough-looking point is a reason to inspect it, rather than proof that it caused the break."
+              "type": "steps",
+              "items": [
+                "Push a cotton bud, or a scrap of nylon stocking, through each guide ring and the tip-top, and rotate it.",
+                "A snag or caught fibres show a crack, chip or rough spot.",
+                "Look at each ring under a bright light and a magnifier, and check the insert has not moved in its frame."
+              ]
+            },
+            {
+              "type": "caution",
+              "text": "Stop using a rod with a damaged ring. It will cut line again, especially braid. Replacing it is covered in can a damaged guide ring be replaced."
             }
           ]
         },
         {
-          "heading": "Record the result you can support",
+          "heading": "Line and knots",
           "blocks": [
             {
               "type": "p",
-              "text": "Keep the line type, leader, knot, where the break occurred and what you found in the guide train together. If the break point is missing, say so. A repairer can then compare the evidence with the rod without starting from an assumed cause."
+              "text": "PowerPro advises checking the first 20–30 feet of braid after each trip for frays, flat or shiny spots, nicks and colour loss, and cutting back and retying if any of these appear. If the leader knot is catching in the guides on the cast, see choosing guides for braid and leader knots. Ring damage and its causes are covered in why guides crack or lose inserts, and a full pre-trip check in inspecting a custom rod before a fishing trip."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Shimano / PowerPro: post-trip care for braided line"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -6724,50 +6935,116 @@
       "id": "how-do-i-compare-fast-and-moderate-action-blanks",
       "category": "components",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Comparing fast and moderate rod blanks",
-      "summary": "Compare blanks close in length and power, then choose the bend profile that suits the presentation and how the angler works the lure.",
+      "seoTitle": "Fast vs Moderate Action Rod Blanks Compared | K-Labs Studio",
+      "summary": "A fast blank bends mostly near the tip, a moderate one further down. Fast suits single hooks and firm sets; moderate suits trebles.",
+      "metaDescription": "Fast vs moderate action rod blanks: where each bends, with a diagram, which lures and hooks each suits, and why action labels cannot be compared across brands.",
       "aliases": [
         "How do I compare fast and moderate action blanks?",
-        "compare fast and moderate action blanks",
-        "How to compare fast and moderate action blanks"
+        "fast vs moderate action",
+        "rod action explained",
+        "fast action rod for softbaits",
+        "moderate action crankbait rod"
       ],
       "tags": [
         "blanks",
-        "rod",
-        "design"
+        "action",
+        "selection"
       ],
-      "source": "North Fork Composites, Freshwater Rod Blanks (https://northforkcomposites.com/freshwater-rod-blanks/) | Shimano Canada, Shimano FAQ: Rod Action (https://fishshopcanada.shimano.com/pages/shimano-faq)",
+      "source": "Shimano Canada: FAQ, rod action and reel rinsing (https://fishshopcanada.shimano.com/pages/shimano-faq) | CTS: Air blank series, models, lengths and pieces (https://ctsfishing.com/product/cts-air/) | CTS: TurboTaper (https://ctsfishing.com/turbotaper/). Checked 27 Dec 2026.",
       "related": [
         "what-is-the-difference-between-rod-power-and-action",
         "what-does-blank-recovery-speed-mean",
-        "how-do-i-choose-a-rod-blank-for-a-particular-lure"
+        "how-do-i-choose-a-rod-blank-for-a-particular-lure",
+        "comparing-solid-and-tubular-carbon-blanks"
       ],
       "sections": [
         {
-          "heading": "Make the comparison fair",
+          "heading": "Where the blank bends",
           "blocks": [
             {
               "type": "p",
-              "text": "Start with two blanks close in length, power and lure range. Record the model numbers and ratings in separate columns. If one candidate is also substantially more powerful, any difference the angler notices cannot be described as an action difference alone."
+              "text": "Shimano defines action as where a rod flexes during the cast and retrieve: an extra-fast rod flexes closest to the tip, and as the action moves through fast towards medium, the flex moves down the blank towards the butt."
+            },
+            {
+              "type": "figure",
+              "src": "/assets/knowledge/blank-action-curves.svg",
+              "alt": "Two blanks bent to the same tip deflection. The fast blank stays nearly straight and bends in the tip third; the moderate blank bends progressively from the middle third.",
+              "caption": "At the same tip deflection, a fast blank bends mostly in its tip third; a moderate blank bends further down. Illustration, not measured curves.",
+              "width": 720,
+              "height": 360
             }
           ]
         },
         {
-          "heading": "Ask what the angler wants to feel",
+          "heading": "What each suits",
           "blocks": [
             {
+              "type": "table",
+              "caption": "Fast and moderate, typical applications",
+              "columns": [
+                "",
+                "Fast",
+                "Moderate"
+              ],
+              "rows": [
+                [
+                  "Hooks",
+                  "Single hooks that need a firm set, such as jig heads with soft plastics",
+                  "Trebles, which hold better with a softer bend"
+                ],
+                [
+                  "Lures",
+                  "Softbaits, jigs, lures worked with the rod tip",
+                  "Crankbaits, lobbed baits and lures that need a slower load"
+                ],
+                [
+                  "Feel",
+                  "Crisp, quick to transmit bites",
+                  "Forgiving, absorbs lunges"
+                ],
+                [
+                  "Casting",
+                  "Quick, accurate casts with the right weight",
+                  "Smooth loading, kinder to soft natural baits"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
               "type": "p",
-              "text": "A fast action generally concentrates flex farther toward the tip. A moderate action brings more of the blank into the bend. If the angler wants a defined tip response when working a lure, compare that feel with the longer bend they might prefer when winding a moving bait. Those are preferences to evaluate with the intended technique."
+              "text": "These are conventions, not rules, and many anglers choose differently. Power, which is how much load it takes to bend the blank, is a separate rating; see rod power versus action."
             }
           ]
         },
         {
-          "heading": "Record the choice in fishing terms",
+          "heading": "Comparing across brands",
           "blocks": [
             {
               "type": "p",
-              "text": "Write the reason for choosing the model beside its action label. For instance, note whether the builder wanted flex concentrated nearer the tip or distributed farther down the blank. A replacement with the same action label can still have a different length or power."
+              "text": "There is no common scale for action. One maker’s fast can be another’s moderate-fast. CTS, for example, describes its Air series by tip power, butt power and load profile rather than one action label. Compare blanks of the same maker and series where you can, and flex them side by side when you cannot. Recovery is covered in what blank recovery speed describes, and matching a blank to a lure in choosing a rod blank for a particular lure."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Shimano Canada: FAQ, rod action and reel rinsing"
+            },
+            {
+              "type": "p",
+              "text": "CTS: Air blank series, models, lengths and pieces"
+            },
+            {
+              "type": "p",
+              "text": "CTS: TurboTaper"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026. The diagram is a K-Labs illustration."
             }
           ]
         }
@@ -6901,51 +7178,115 @@
       "id": "how-do-i-inspect-a-new-blank-before-building",
       "category": "components",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Inspecting a new fishing rod blank at intake",
-      "summary": "Confirm the blank against its model specifications and document any visible discrepancy before fitting custom components.",
+      "seoTitle": "How to Inspect a New Rod Blank Before Building | K-Labs Studio",
+      "summary": "Before gluing anything, check the label against the order, the length, join fit, straightness, tip diameter for the tip-top, and damage.",
+      "metaDescription": "How to inspect a new rod blank before building: label and order, length, join fit and gap, straightness, tip diameter, damage, and when to contact the maker.",
       "aliases": [
         "How do I inspect a new blank before building?",
-        "inspect a new blank before building",
-        "How to inspect a new blank before building"
+        "inspect rod blank",
+        "new blank checks",
+        "rod blank defects",
+        "check blank straightness"
       ],
       "tags": [
         "blanks",
-        "rod",
-        "design"
+        "inspection",
+        "intake"
       ],
-      "source": "North Fork Composites, Freshwater Rod Blanks (https://northforkcomposites.com/freshwater-rod-blanks/) | CTS Fishing, Rod Repairs & Warranty Support (https://ctsfishing.com/repairs/)",
+      "source": "CTS: Sensor Fit joins, fit gap and care (https://ctsfishing.com/sensor-fit/) | CTS: rod repairs and warranty support (https://ctsfishing.com/repairs/). Checked 27 Dec 2026.",
       "related": [
         "how-do-i-measure-a-blank-s-diameter-accurately",
-        "what-should-be-included-in-a-rod-specification-sheet",
-        "how-do-i-choose-a-rod-blank-for-a-particular-lure",
-        "what-is-the-difference-between-rod-power-and-action"
+        "should-guides-follow-the-blank-s-spine",
+        "how-do-i-select-a-tip-top-guide",
+        "why-does-a-ferrule-joint-loosen-during-fishing"
       ],
       "sections": [
         {
-          "heading": "Match what arrived to the order",
+          "heading": "Intake checks",
           "blocks": [
             {
-              "type": "p",
-              "text": "Read the model label, count the sections and compare the supplied blank with the maker’s specifications. Keep model, length, butt dimension and tip designation separate. If a dimension differs, confirm the units and where it was taken before asking the supplier to identify the blank."
+              "type": "table",
+              "caption": "New blank intake",
+              "columns": [
+                "Check",
+                "How",
+                "Record"
+              ],
+              "rows": [
+                [
+                  "Model",
+                  "Compare the label with the order and the maker’s specification",
+                  "Model, length, rating and pieces"
+                ],
+                [
+                  "Length",
+                  "Measure assembled, butt to tip",
+                  "Measured length"
+                ],
+                [
+                  "Joins",
+                  "Fit each join firmly and measure the gap left between the sections",
+                  "Gap at each join"
+                ],
+                [
+                  "Straightness",
+                  "Roll the blank on a flat bench and sight down it",
+                  "Any curve and where it sits"
+                ],
+                [
+                  "Tip diameter",
+                  "Measure where the tip-top will sit",
+                  "Diameter, for the tip-top tube size"
+                ],
+                [
+                  "Butt diameter",
+                  "Measure at the reel seat position",
+                  "Diameter, for the seat and arbor"
+                ],
+                [
+                  "Damage",
+                  "Inspect the whole length in good light",
+                  "Photograph any mark before work starts"
+                ]
+              ],
+              "layout": "stack"
             }
           ]
         },
         {
-          "heading": "Create a visual record before assembly",
+          "heading": "Joins",
           "blocks": [
             {
               "type": "p",
-              "text": "Look over each section in good light and keep separate notes for the surface, ends and joint areas. Photograph an apparent discrepancy with a label or named end in view. Describe what you can see, for example a mark beside the joint, without claiming you know its cause from appearance alone."
+              "text": "A join should seat firmly without rocking and leave a small gap. CTS says its technicians aim for a fit gap of 0.5–1 mm on its Sensor Fit joins, that the gap varies with how hard the sections are pushed together, and it gives methods to open or close the gap. Other makers set their own fit; check theirs."
             }
           ]
         },
         {
-          "heading": "Keep any supplier decision with the job",
+          "heading": "If something is wrong",
           "blocks": [
             {
               "type": "p",
-              "text": "If there is a question about the identity or condition, send the model number, photos and measurement reference to the supplier. Keep the response with the build record before fitting custom parts. CTS, for instance, addresses material and workmanship defects separately from modification in its service guidance."
+              "text": "Contact the seller or maker before you build. Fitting components can affect a warranty: CTS’s warranty excludes damage from modification or customisation, so a defect is easier to resolve on a bare blank. Measuring technique is covered in measuring a blank diameter accurately, straightness and spine in whether rod guides need to follow the blank spine, and the tip-top in choosing a tip-top guide."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "CTS: Sensor Fit joins, fit gap and care"
+            },
+            {
+              "type": "p",
+              "text": "CTS: rod repairs and warranty support"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -7066,50 +7407,111 @@
       "id": "what-does-blank-recovery-speed-mean",
       "category": "components",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "What rod blank recovery speed describes",
-      "summary": "Recovery describes how a blank settles after it has been deflected. Keep it separate from the action label and the finished rod’s balance.",
+      "seoTitle": "Rod Blank Recovery Speed Explained | K-Labs Studio",
+      "summary": "How quickly a bent blank springs back and settles. Stiffer, lighter material and a faster taper recover sooner; damping calms the tip.",
+      "metaDescription": "What rod blank recovery speed means, how modulus, mass, taper and damping affect it, what makers such as CTS say about their materials, and how to compare blanks.",
       "aliases": [
         "What does blank recovery speed mean?",
-        "blank recovery speed mean"
+        "rod recovery speed",
+        "blank recovery",
+        "fast recovery rod",
+        "rod dampening"
       ],
       "tags": [
         "blanks",
-        "rod",
-        "design"
+        "materials",
+        "action"
       ],
-      "source": "Scott Fly Rod Company, G Series manufacturer brochure (https://www.madriveroutfitters.com/images/productfiles/14061/2018GSeriesScott.pdf) | Lamiglas, Rod Education (https://www.lamiglas.com/pages/rod-education)",
+      "source": "CTS: materials and fibre systems (https://ctsfishing.com/materials/) | CTS: TurboTaper (https://ctsfishing.com/turbotaper/) | K-Labs: carbon tonnage explained (https://klabs.co.nz/carbon-tonnage-24t-30t-36t-explained-nz/). Checked 27 Dec 2026.",
       "related": [
+        "what-is-the-difference-between-graphite-and-fibreglass-blanks",
         "how-do-i-compare-fast-and-moderate-action-blanks",
-        "how-do-i-compare-guide-sets-by-total-weight",
-        "how-do-i-choose-a-rod-blank-for-a-particular-lure",
-        "what-is-the-difference-between-rod-power-and-action"
+        "what-is-the-difference-between-rod-power-and-action",
+        "comparing-solid-and-tubular-carbon-blanks"
       ],
       "sections": [
         {
-          "heading": "Describe the motion you see",
+          "heading": "Two parts of recovery",
           "blocks": [
             {
               "type": "p",
-              "text": "After the blank unloads, its tip can continue to move before settling. Recovery is about that response over time. The action label describes how the rod bends. Scott’s ReAct explanation treats residual vibration and recovery as design considerations alongside stiffness."
+              "text": "When a cast releases the load, a bent blank springs back towards straight, overshoots a little and vibrates before it settles. Recovery speed is how quickly it returns; damping is how quickly the vibration dies away. A blank that returns fast but keeps vibrating can still throw the line around at the tip."
+            },
+            {
+              "type": "table",
+              "caption": "What affects recovery, as a general tendency",
+              "columns": [
+                "Factor",
+                "Effect"
+              ],
+              "rows": [
+                [
+                  "Stiffness of the fibre (modulus)",
+                  "Stiffer material for the same mass returns faster"
+                ],
+                [
+                  "Mass, especially near the tip",
+                  "Less mass to move returns faster; heavy guides and tip-tops slow it"
+                ],
+                [
+                  "Taper",
+                  "A faster taper concentrates the bend near the tip, which returns quickly"
+                ],
+                [
+                  "Resin and construction",
+                  "Affect damping, how quickly the vibration stops"
+                ]
+              ],
+              "layout": "stack"
             }
           ]
         },
         {
-          "heading": "Compare the same state of assembly",
+          "heading": "How makers describe it",
           "blocks": [
             {
               "type": "p",
-              "text": "When comparing descriptions, check what was assessed: a bare blank or a finished rod. Record the guide set and other fitted parts when taking workshop notes. If one rod is bare and the other is finished, label that difference before attributing what you see to the blank design."
+              "text": "CTS rates its carbon systems by modulus: HM at 57 msi, IM at 44 msi and HS at 33 msi. It describes IM’s low-resin system as bringing its stiffness-to-weight ratio close to HM, and HS as softer but able to flex further and carry larger loads. Its TurboTaper design is described as speeding up a rod taper with more power in the butt and an agile tip. None of these is a recovery figure, and makers rarely publish one; treat “fast recovery” in a description as a comparison within that maker’s range."
             }
           ]
         },
         {
-          "heading": "Use a specific note instead of a rating",
+          "heading": "Comparing blanks yourself",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                "Hold each blank by the butt, horizontal, and flick the tip down with a finger.",
+                "Watch how quickly the tip returns and how many times it swings before stopping.",
+                "Compare blanks of similar length and power, with no guides fitted, or with the same guides taped on."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "This compares blanks; it does not rate them. Mass at the tip from the guides matters too, which is one reason light running guides are used. Materials are compared in graphite versus fibreglass blanks, bend profile in comparing fast and moderate rod blanks, and the terms in rod power versus action. K-Labs’ tonnage article explains how modulus figures are quoted."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
           "blocks": [
             {
               "type": "p",
-              "text": "Write down whether you mean the initial return toward straight or the movement that continues afterwards. If a manufacturer does not publish a measurement method, keep your observation as a qualitative comparison and avoid assigning a time or performance ranking from the action label."
+              "text": "CTS: materials and fibre systems"
+            },
+            {
+              "type": "p",
+              "text": "CTS: TurboTaper"
+            },
+            {
+              "type": "p",
+              "text": "K-Labs: carbon tonnage explained"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -8423,52 +8825,131 @@
       "id": "how-do-i-inspect-a-custom-rod-before-a-fishing-trip",
       "category": "faqs",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Inspecting a custom rod before a fishing trip",
-      "summary": "Look over the blank, guides, ferrules and handle before packing, and note exactly where any change from the last trip appears.",
+      "seoTitle": "Pre-Trip Fishing Rod Checklist: Go or No-Go | K-Labs Studio",
+      "summary": "A five-minute go/no-go check: reel seat, guide rings, tip-top, joins, wraps and line. Any crack, loose part or damaged ring means the rod stays home.",
+      "metaDescription": "A pre-trip fishing rod checklist: reel seat, guide rings and tip-top, ferrule joins, wraps, line and leader, and the faults that mean leaving the rod at home.",
       "aliases": [
         "How do I inspect a custom rod before a fishing trip?",
-        "inspect a custom rod before a fishing trip",
-        "inspect a custom fishing rod before a fishing trip",
-        "How to inspect a custom rod before a fishing trip"
+        "pre trip rod check",
+        "fishing rod checklist",
+        "check rod before fishing",
+        "rod inspection before use"
       ],
       "tags": [
-        "maintenance",
-        "workshop",
-        "practice"
+        "care",
+        "inspection",
+        "maintenance"
       ],
-      "source": "Orvis, Extending the Life of Your Fly Fishing Equipment (https://www.orvis.co.uk/blogs/explore-orvis/fly-fishing-gear-maintenance-extending-the-life-of-your-equipment) | ONE&ONE, Pack Rod Product Care (https://www.oneandonefishing.com/pages/pack-rod-product-care)",
+      "source": "ONE&ONE: pack rod product care (https://www.oneandonefishing.com/pages/pack-rod-product-care) | CTS: Sensor Fit joins, fit gap and care (https://ctsfishing.com/sensor-fit/) | Shimano / PowerPro: post-trip care for braided line (https://fishshop.shimano.com/blogs/powerpro/post-trip-care-and-maintenance-for-braided-line). Checked 27 Dec 2026.",
       "related": [
         "what-maintenance-should-customers-perform-on-custom-rods",
-        "how-should-i-clean-saltwater-fishing-rods",
-        "how-should-i-store-multi-piece-rods",
-        "what-tools-are-essential-for-a-beginner-rod-builder"
+        "why-do-guides-crack-or-lose-inserts",
+        "why-does-a-ferrule-joint-loosen-during-fishing",
+        "how-should-i-clean-saltwater-fishing-rods"
       ],
       "sections": [
         {
-          "heading": "Start with the sections out of the sleeve",
+          "heading": "The checklist",
           "blocks": [
             {
+              "type": "table",
+              "caption": "Pre-trip go or no-go",
+              "columns": [
+                "Check",
+                "How",
+                "Stay home if"
+              ],
+              "rows": [
+                [
+                  "Reel seat",
+                  "Lock the reel in and try to move it",
+                  "The reel or seat moves, or a hood is cracked"
+                ],
+                [
+                  "Guide rings",
+                  "Run a cotton bud or a scrap of nylon stocking through each ring",
+                  "It snags: a cracked or chipped ring cuts line"
+                ],
+                [
+                  "Tip-top",
+                  "As for the guides, and check it does not turn on the blank",
+                  "Loose, cracked or bent"
+                ],
+                [
+                  "Joins",
+                  "Fit the sections firmly with the guides aligned",
+                  "A join will not seat, or the blank near it is cracked"
+                ],
+                [
+                  "Wraps and finish",
+                  "Look along every guide wrap",
+                  "A guide is loose, or thread is cut through"
+                ],
+                [
+                  "Blank",
+                  "Look along it in good light",
+                  "Any crack, crush mark or deep scratch, especially after a knock"
+                ],
+                [
+                  "Line and leader",
+                  "Check the end of the braid that does the work",
+                  "Frayed, flattened or nicked: cut back and retie"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
               "type": "p",
-              "text": "Lay out the sections in order and inspect the blank and the outside of the joints. Work along the guide train in sequence. Examine the ring and frame under good light, then check that all the sections and any removable handle parts are accounted for."
+              "text": "PowerPro advises checking the first 20–30 feet of braid, the section that rubs on rocks, structure, guides and fish, for fraying, flat or shiny spots, nicks and colour loss, and cutting and retying if anything looks wrong. ONE&ONE’s care sheet gives the same rule for the rod: if you notice cracks, deformation, loose parts or anything unusual, stop and inspect before loading it."
             }
           ]
         },
         {
-          "heading": "Record anything that has changed",
+          "heading": "Joins",
           "blocks": [
             {
               "type": "p",
-              "text": "If a mark remains after cleaning, describe its position and take a photo. For example, note whether the mark is in the ring, on the frame, or on the wrap beside the foot. A close-up and a wider photo make it easier for a builder to identify the component."
+              "text": "Clean the male and female ends before fitting, push them together firmly with a slight twist and align the guides. CTS says its Sensor Fit joins should be firm and checked periodically during use, and that its technicians aim for a fit gap of 0.5–1 mm between sections. A join that works loose during the day will wear; see why a ferrule joint loosens during fishing."
             }
           ]
         },
         {
-          "heading": "Make the check repeatable",
+          "heading": "Packing",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Carry the rod in a tube or a padded sleeve, sections separate or the tip protected.",
+                "Somewhere remote, a spare tip-top and a stick of tip-top hot-melt glue can save the trip.",
+                "Never travel with the reel fitted and the line under tension through the tip."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "After the trip, follow cleaning a fishing rod after saltwater use. Wider care is in what maintenance customers should perform on custom rods, and cracked rings in why guides crack or lose inserts."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
           "blocks": [
             {
               "type": "p",
-              "text": "Use the same inspection order next time. Keep a note of items sent for inspection with the rod and the date, so a later bench visit starts with a useful description of when the change was first seen."
+              "text": "ONE&ONE: pack rod product care"
+            },
+            {
+              "type": "p",
+              "text": "CTS: Sensor Fit joins, fit gap and care"
+            },
+            {
+              "type": "p",
+              "text": "Shimano / PowerPro: post-trip care for braided line"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -8532,52 +9013,113 @@
       "id": "how-should-i-test-a-completed-rod-before-delivery",
       "category": "faqs",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Checking a completed rod before customer handover",
-      "summary": "Compare the finished rod with the agreed build, check visible fit and finish, and document the acceptance checks actually performed.",
+      "seoTitle": "Final Rod Check Before Handover: Checklist | K-Labs Studio",
+      "summary": "Six gates before a rod goes out: full cure, every part secure, guides aligned, joins fit, a static check and gentle casts, then a cosmetic check and the record.",
+      "metaDescription": "A handover checklist for a custom rod: cure, component security, alignment, joins, static check and test casts, cosmetic inspection and the build record to hand over.",
       "aliases": [
         "How should I test a completed rod before delivery?",
-        "test a completed rod before delivery",
-        "test a completed fishing rod before delivery",
-        "How to test a completed rod before delivery"
+        "rod handover checklist",
+        "final rod inspection",
+        "test a new custom rod",
+        "quality check custom rod"
       ],
       "tags": [
-        "maintenance",
-        "workshop",
-        "practice"
+        "testing",
+        "handover",
+        "inspection"
       ],
-      "source": "K-Labs Studio, Build Summary implementation (K-Labs Studio source dfa17b0: js/ui.js:1448,15461,15720 and index.html) | Orvis, Extending the Life of Your Fly Fishing Equipment (https://www.orvis.co.uk/blogs/explore-orvis/fly-fishing-gear-maintenance-extending-the-life-of-your-equipment)",
+      "source": "ONE&ONE: pack rod product care (https://www.oneandonefishing.com/pages/pack-rod-product-care). Checked 27 Dec 2026. K-Labs complete guide, ch. 10.",
       "related": [
-        "how-do-i-check-whether-a-guide-train-is-aligned",
-        "what-should-be-included-in-a-rod-specification-sheet",
-        "how-should-i-clean-saltwater-fishing-rods",
-        "how-do-i-inspect-a-custom-rod-before-a-fishing-trip"
+        "how-do-i-check-casting-performance-after-a-build",
+        "what-is-static-guide-testing",
+        "how-long-should-i-wait-before-using-a-newly-finished-rod",
+        "what-should-be-included-in-a-rod-specification-sheet"
       ],
       "sections": [
         {
-          "heading": "Check the finished rod against the record",
+          "heading": "Six gates",
           "blocks": [
             {
+              "type": "table",
+              "caption": "Handover gates",
+              "columns": [
+                "Gate",
+                "Check",
+                "Fail if"
+              ],
+              "rows": [
+                [
+                  "1. Cure",
+                  "Finish and adhesives fully cured to their makers’ times",
+                  "Any softness, tack or a print from a fingernail"
+                ],
+                [
+                  "2. Security",
+                  "Reel locks; seat, grips, checks, tip-top and every guide hold under hand pressure",
+                  "Anything moves or creaks"
+                ],
+                [
+                  "3. Alignment",
+                  "Sight from the butt with the reel fitted",
+                  "A guide sits visibly off line"
+                ],
+                [
+                  "4. Joins",
+                  "Each join seats firmly with the guides aligned",
+                  "A join rocks, will not seat or the alignment marks disagree"
+                ],
+                [
+                  "5. Static check and casts",
+                  "Two-line static check, then gentle casts within the blank’s rating",
+                  "Line touches the blank, slaps, or a knot catches"
+                ],
+                [
+                  "6. Cosmetic",
+                  "Wraps, finish edges, handle joins and blank in good light",
+                  "Bare thread, a lifted edge, a crack or a glue smear"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
+              "type": "caution",
+              "text": "Hold the butt in a padded fixture, bend the blank with a separate loading line under a slow, controlled pull, never by lifting a weight with the tip, and keep within the blank’s limits. Wear eye protection, keep people clear, and stop if you hear cracking or the bend kinks."
+            },
+            {
               "type": "p",
-              "text": "Start with the accepted specification, then review any substitutions. Check the rod identification, handle layout and the fitted guide sequence. If a different component was approved during the job, make sure the completed build record names the part actually fitted."
+              "text": "Test-cast only when the handle is fully cured, the tip-top is secured, every guide is taped firmly at both ends of each foot, and the casting weight is hookless and within the blank’s rating. Make gentle lobs, not full-power casts, in an open space clear of people and overhead power lines (carbon fibre conducts electricity), and wear eye protection. Stop as soon as any guide moves."
             }
           ]
         },
         {
-          "heading": "Review fit and finish on the bench",
+          "heading": "What goes with the rod",
           "blocks": [
             {
+              "type": "list",
+              "items": [
+                "The specification sheet: blank, components, guide positions and finish.",
+                "Care instructions: rinsing, drying and join care.",
+                "The cure date, and when the rod can first be fished hard."
+              ]
+            },
+            {
               "type": "p",
-              "text": "Inspect guide alignment and the visible condition of the wraps and finish. Fit the intended reel to check the handle arrangement with the customer’s specification in front of you. Record any outstanding fit or finish issue by position before preparing the handover."
+              "text": "The complete guide’s final chapter sets out the same checks with the method, and cure times are in how long to wait before using a newly finished rod. The static check is explained in what a static guide check tells you, casting in how to check casting performance after a build, and the sheet in what to include in a rod specification sheet."
             }
           ]
         },
         {
-          "heading": "Keep the handover evidence",
+          "heading": "Sources and further reading",
           "blocks": [
             {
               "type": "p",
-              "text": "Record the date and which checks were actually performed. List any separate casting or load evaluation by its own name and report a bench inspection as a bench inspection. In Studio, compare the Build Summary with what you intend to hand over."
+              "text": "ONE&ONE: pack rod product care"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -9689,48 +10231,105 @@
       "id": "how-should-i-clean-saltwater-fishing-rods",
       "category": "faqs",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Cleaning a fishing rod after saltwater use",
-      "summary": "Rinse the rod with fresh water, attend to the guides and grip, then wipe it down and let it dry before storage.",
+      "seoTitle": "How to Clean a Fishing Rod After Saltwater Use | K-Labs Studio",
+      "summary": "Rinse gently with fresh water, never a pressure jet, covering guides, seat threads and joins. Then wipe, dry fully and store unsealed.",
+      "metaDescription": "How to clean a rod after saltwater fishing: a gentle freshwater rinse, reel seat threads, guides, joins, cork and EVA grips, drying, and the checks to do while cleaning.",
       "aliases": [
         "How should I clean saltwater fishing rods?",
-        "clean saltwater fishing rods",
-        "How to clean saltwater fishing rods"
+        "clean rod after saltwater",
+        "rinse fishing rod",
+        "saltwater rod care",
+        "clean cork grip"
       ],
       "tags": [
-        "maintenance",
-        "workshop",
-        "practice"
+        "care",
+        "saltwater",
+        "maintenance"
       ],
-      "source": "ONE&ONE, Pack Rod Product Care (https://www.oneandonefishing.com/pages/pack-rod-product-care) | Orvis, Extending the Life of Your Fly Fishing Equipment (https://www.orvis.co.uk/blogs/explore-orvis/fly-fishing-gear-maintenance-extending-the-life-of-your-equipment)",
+      "source": "Orvis: extending the life of your fly fishing equipment (https://www.orvis.co.uk/blogs/explore-orvis/fly-fishing-gear-maintenance-extending-the-life-of-your-equipment) | ONE&ONE: pack rod product care (https://www.oneandonefishing.com/pages/pack-rod-product-care) | Shimano Canada: FAQ, rod action and reel rinsing (https://fishshopcanada.shimano.com/pages/shimano-faq). Checked 27 Dec 2026.",
       "related": [
+        "what-maintenance-should-customers-perform-on-custom-rods",
+        "why-do-guides-crack-or-lose-inserts",
+        "how-do-i-choose-between-cork-and-eva-grips",
         "how-should-i-store-multi-piece-rods"
       ],
       "sections": [
         {
-          "heading": "Rinse the areas that collect grit and salt",
+          "heading": "After every saltwater trip",
           "blocks": [
             {
-              "type": "p",
-              "text": "Use fresh water on the blank, guide frames, rings and the grip area. Work along the rod so the undersides of the guides get attention too. For periodic cleaning, follow the rod maker’s instructions for any cleaner and use a soft cloth."
+              "type": "steps",
+              "items": [
+                "Rinse the rod gently with fresh water from a tap or a hose on a light setting. Shimano says not to use high pressure to rinse reels, and the same caution makes sense for rods, since a jet can drive grit into seat threads and joins.",
+                "Run water over every guide and the tip-top, and through the reel seat threads with the nut wound back.",
+                "Separate multi-piece rods and rinse each join; do not force a gritty join apart or together.",
+                "Wipe the rod with a soft cloth. Orvis suggests mild soap and a soft cloth for a periodic deeper clean, paying attention to guides and joins.",
+                "Let every section dry fully before it goes into a bag or tube. ONE&ONE says to dry all sections thoroughly before storage, and to wax a join only once it is clean and completely dry."
+              ]
             }
           ]
         },
         {
-          "heading": "Dry before packing",
+          "heading": "Grips",
           "blocks": [
             {
-              "type": "p",
-              "text": "Wipe off the water with a clean cloth and give the rod time to air dry. Check around the frame feet and handle seams before slipping it into its sleeve. Deal with the reel separately under its own maintenance instructions."
+              "type": "table",
+              "caption": "Cleaning cork and EVA grips",
+              "columns": [
+                "Grip",
+                "How"
+              ],
+              "rows": [
+                [
+                  "Cork",
+                  "Rinse, then a mild soap and a soft brush if needed; let it dry naturally, away from direct heat"
+                ],
+                [
+                  "EVA",
+                  "Rinse and wipe; mild soap lifts most dirt"
+                ]
+              ],
+              "layout": "stack"
             }
           ]
         },
         {
-          "heading": "Take a second look at stubborn marks",
+          "heading": "Check while you clean",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Run a cotton bud through the rings: a snag means a cracked or chipped ring.",
+                "Look for rust or white salt deposits on guide frames, the seat and its hoods.",
+                "Check the reel seat nut still turns freely."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Cracked rings are covered in why guides crack or lose inserts, grips in choosing cork or EVA grips, storage in how to store multi-piece rods, and wider care in what maintenance customers should perform on custom rods."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
           "blocks": [
             {
               "type": "p",
-              "text": "Once the rod is clean, inspect the spot again. If it still looks chipped or corroded, record which guide or fitting it is and arrange an inspection. Keep suspected component damage separate from the cleaning job."
+              "text": "Orvis: extending the life of your fly fishing equipment"
+            },
+            {
+              "type": "p",
+              "text": "ONE&ONE: pack rod product care"
+            },
+            {
+              "type": "p",
+              "text": "Shimano Canada: FAQ, rod action and reel rinsing"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -10221,62 +10820,107 @@
       "id": "how-do-i-choose-a-rod-blank-for-a-particular-lure",
       "category": "components",
       "status": "verified",
-      "updated": "2026-12-02",
+      "updated": "2026-12-27",
       "title": "Choosing a rod blank for a particular lure",
-      "summary": "Start with the lure and rig you actually cast, then compare the blank maker’s rating, application, action and power for the exact model.",
+      "seoTitle": "Choosing a Rod Blank for Your Lure Weight | K-Labs Studio",
+      "summary": "Weigh the rig you will actually cast, then choose a blank whose lure range puts it in the middle rather than at either end, with the action the lure needs.",
+      "metaDescription": "How to choose a rod blank for a lure: weighing the whole rig, two worked examples against CTS Air ranges, why the middle of the range suits best, and action.",
       "aliases": [
         "How do I choose a rod blank for a particular lure?",
-        "choose a rod blank for a particular lure",
-        "choose a fishing rod blank for a particular lure",
-        "How to choose a rod blank for a particular lure"
+        "blank for softbaits",
+        "what rod for 1/2 oz lures",
+        "choose rod by lure weight",
+        "softbait rod blank"
       ],
       "tags": [
         "blanks",
-        "rod",
-        "design"
+        "selection",
+        "lures"
       ],
-      "source": "North Fork Composites, Freshwater Rod Blanks (https://northforkcomposites.com/freshwater-rod-blanks/) | K-Labs jighead weight guide (https://klabs.co.nz/softbait-rod-jighead-weight-nz/)",
+      "source": "CTS: Air blank series, models, lengths and pieces (https://ctsfishing.com/product/cts-air/) | Lamiglas: line rating, power and lure rating explained (https://www.lamiglas.com/pages/rod-education) | K-Labs: softbait rod jighead weight guide (https://klabs.co.nz/softbait-rod-jighead-weight-nz/). Checked 27 Dec 2026.",
       "related": [
-        "how-should-i-measure-guide-positions"
+        "what-does-a-rod-s-casting-weight-rating-tell-me",
+        "how-do-i-compare-fast-and-moderate-action-blanks",
+        "how-should-i-choose-a-blank-length",
+        "how-do-i-decide-whether-a-blank-suits-braid"
       ],
       "sections": [
         {
-          "heading": "Write down the outfit",
+          "heading": "Weigh the whole rig",
           "blocks": [
             {
               "type": "p",
-              "text": "Record the common lure and its fishing configuration. If a soft plastic is normally fished on a jig head, weigh the combination and note the units. That gives you one repeatable comparison when reading the manufacturer’s model table."
+              "text": "A lure-weight rating applies to everything hanging from the tip when you cast: jig head, soft plastic, any sinker or trace. Weigh the rig you will actually fish on kitchen scales, in grams."
             }
           ]
         },
         {
-          "heading": "Shortlist by application",
+          "heading": "Two worked examples",
           "blocks": [
             {
-              "type": "p",
-              "text": "Compare candidates listed for that style of fishing. A catalogue can show the same overall length on blanks with different action, power and lure ranges. If two candidates cover the everyday lure, compare those remaining specifications and the maker’s intended application before choosing the handle or guides."
-            }
-          ]
-        },
-        {
-          "heading": "Keep the model on the build sheet",
-          "blocks": [
-            {
-              "type": "p",
-              "text": "Record the exact model and its listed range beside the actual rig you used to make the decision. If the customer changes from small jigs to larger swimbaits, revisit that shortlist with the new rig in hand."
-            }
-          ]
-        },
-        {
-          "heading": "Weigh the rig the customer will cast",
-          "blocks": [
-            {
-              "type": "p",
-              "text": "Record the jighead, hook if separate, plastic and any other terminal tackle as one casting load. Where the customer changes jighead weight with wind, depth or current, weigh the light and heavy combinations separately and compare both with the blank maker’s casting range."
+              "type": "table",
+              "caption": "Example rigs against CTS Air lure ranges",
+              "columns": [
+                "Rig",
+                "Total weight",
+                "CTS Air range that suits"
+              ],
+              "rows": [
+                [
+                  "1/4 oz jig head (7 g) with a 4 in soft plastic (about 3 g)",
+                  "About 10 g",
+                  "A04, 6–15 g"
+                ],
+                [
+                  "5/8 oz jig head (18 g) with a 5 in soft plastic (about 6 g)",
+                  "About 24 g",
+                  "A06, 10–30 g"
+                ]
+              ],
+              "layout": "stack"
             },
             {
               "type": "p",
-              "text": "On the water, note which combination allows the customer to maintain line contact at the intended depth. Separate that result from how readily the rod loads during the cast. The K-Labs jighead weight guide explains the fishing conditions behind those changes."
+              "text": "The soft-plastic weights are illustrative; weigh your own. The ranges are those CTS lists for its Air models."
+            }
+          ]
+        },
+        {
+          "heading": "Aim for the middle of the range",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A common convention is to choose a blank whose range puts your usual rig in the middle, not at either end. Near the bottom, the blank will not load well; Lamiglas notes that too light a lure gives a shorter cast. Near the top, the cast becomes sluggish and the rod is closer to its limit. This is a rule of thumb, not a published specification."
+            }
+          ]
+        },
+        {
+          "heading": "Then the action",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A fast blank suits single-hook softbaits and jigs; a moderate one suits trebles and slower lures. See comparing fast and moderate rod blanks and reading a rod’s casting-weight rating. Length is covered in choosing a blank length. K-Labs’ jighead weight guide gives New Zealand softbait rigs and depths."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "CTS: Air blank series, models, lengths and pieces"
+            },
+            {
+              "type": "p",
+              "text": "Lamiglas: line rating, power and lure rating explained"
+            },
+            {
+              "type": "p",
+              "text": "K-Labs: softbait rod jighead weight guide"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026. CTS models are examples, not endorsements."
             }
           ]
         }
@@ -10900,47 +11544,138 @@
       "id": "how-does-the-number-of-blank-sections-affect-a-rod",
       "category": "components",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Choosing between one-piece and multi-piece rods",
-      "summary": "Compare assembled length, packed sections and the exact model ratings when deciding whether a rod needs to break down for transport.",
+      "seoTitle": "One-Piece vs Multi-Piece Rods: What Changes | K-Labs Studio",
+      "summary": "Modern joins let multi-piece rods fish close to one-piece rods. Each join adds a little weight and stiffness, needs care, and eases travel.",
+      "metaDescription": "One-piece vs two- and three-piece rods: what a join changes, how makers such as CTS build and fit them, packed lengths, care, and how to choose for travel.",
       "aliases": [
-        "How does the number of blank sections affect a rod?"
+        "How does the number of blank sections affect a rod?",
+        "one piece vs two piece rod",
+        "multi piece rod performance",
+        "travel rod sections",
+        "is a 2 piece rod as good as 1 piece"
       ],
       "tags": [
         "blanks",
-        "rod",
-        "design"
+        "ferrules",
+        "travel"
       ],
-      "source": "St. Croix Rod, Premier model specifications (https://stcroixrods.com/products/premier)",
+      "source": "CTS: blank technology, internal ferrules and helix core (https://ctsfishing.com/technology/) | CTS: Sensor Fit joins, fit gap and care (https://ctsfishing.com/sensor-fit/) | CTS: Air blank series, models, lengths and pieces (https://ctsfishing.com/product/cts-air/) | ONE&ONE: pack rod product care (https://www.oneandonefishing.com/pages/pack-rod-product-care). Checked 27 Dec 2026.",
       "related": [
-        "how-do-i-choose-a-rod-blank-for-a-particular-lure",
-        "how-should-i-measure-guide-positions"
+        "why-does-a-ferrule-joint-loosen-during-fishing",
+        "how-should-i-store-multi-piece-rods",
+        "how-do-i-approach-guide-spacing-for-a-multi-piece-surf-rod",
+        "how-should-i-choose-a-blank-length"
       ],
       "sections": [
         {
-          "heading": "Start with the packed rod",
+          "heading": "What a join changes",
           "blocks": [
             {
+              "type": "table",
+              "caption": "Effects of a join",
+              "columns": [
+                "Factor",
+                "What changes"
+              ],
+              "rows": [
+                [
+                  "Weight",
+                  "Overlapping walls or an internal ferrule add a little material at each join"
+                ],
+                [
+                  "Bend",
+                  "The join is stiffer than the blank either side; a well-made join keeps that short"
+                ],
+                [
+                  "Care",
+                  "Joins must be kept clean, fitted firmly and checked during use"
+                ],
+                [
+                  "Travel",
+                  "Packed length drops to about half or a third of the rod length"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
               "type": "p",
-              "text": "Measure the space where the rod will travel and compare it with the longest section and its case. Use the maker’s assembled length for the fishing layout. Ask for the longest actual section if the catalogue lists only assembled length and piece count."
+              "text": "Makers work to reduce the first two. CTS places an internal high-strength ferrule at each join for crush and split resistance, and says the builder does not need a ferrule wrap there. Its CNC-shaped Sensor Fit joins, it says, give a lower step and a shorter join, which improves the flex through the join area."
             }
           ]
         },
         {
-          "heading": "Compare like models",
+          "heading": "Matched options from one maker",
           "blocks": [
             {
               "type": "p",
-              "text": "St. Croix’s Premier table shows examples where one- and two-piece options share listed length, action, power and lure range. Compare the exact models rather than inferring their rating from the number of pieces."
+              "text": "Some blanks are offered in the same model with different numbers of pieces, which makes the choice easy to compare. CTS lists its Air A06 model, rated 10–30 g, at 7 ft 0 in in one, two and three pieces."
+            },
+            {
+              "type": "table",
+              "caption": "A 7 ft 0 in rod in one, two and three pieces, approximate packed length",
+              "columns": [
+                "Pieces",
+                "Longest section"
+              ],
+              "rows": [
+                [
+                  "1",
+                  "About 2.13 m"
+                ],
+                [
+                  "2",
+                  "About 1.07 m, plus the join overlap"
+                ],
+                [
+                  "3",
+                  "About 0.71 m, plus the join overlaps"
+                ]
+              ],
+              "layout": "stack"
             }
           ]
         },
         {
-          "heading": "Keep the joint positions on the layout",
+          "heading": "Choosing",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "One piece: a rod that stays rigged in a boat or a car rack, and the cleanest bend.",
+                "Two pieces: the usual choice where the rod must fit a car or a tube for flights.",
+                "Three or more: travel and walking in; join care matters more."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Joins that work loose are covered in why a ferrule joint loosens during fishing, storage in how to store multi-piece rods, and spacing across a join in guide spacing for a multi-piece surf rod."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
           "blocks": [
             {
               "type": "p",
-              "text": "For a multi-piece custom build, record the joints on the blank sketch while the rod is assembled. Store the assembled layout and the section lengths as separate measurements so a transport requirement remains visible when planning the build."
+              "text": "CTS: blank technology, internal ferrules and helix core"
+            },
+            {
+              "type": "p",
+              "text": "CTS: Sensor Fit joins, fit gap and care"
+            },
+            {
+              "type": "p",
+              "text": "CTS: Air blank series, models, lengths and pieces"
+            },
+            {
+              "type": "p",
+              "text": "ONE&ONE: pack rod product care"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -14248,6 +14983,95 @@
   // Link the named primary guidance where readers need it to apply the article.
   // Inline links: each label is linked where it first appears in a paragraph of that article.
   const ARTICLE_LINKS=Object.freeze({
+    "how-do-i-inspect-a-custom-rod-before-a-fishing-trip":[
+      ["why a ferrule joint loosens during fishing", "/knowledge/why-does-a-ferrule-joint-loosen-during-fishing/"],
+      ["cleaning a fishing rod after saltwater use", "/knowledge/how-should-i-clean-saltwater-fishing-rods/"],
+      ["what maintenance customers should perform on custom rods", "/knowledge/what-maintenance-should-customers-perform-on-custom-rods/"],
+      ["why guides crack or lose inserts", "/knowledge/why-do-guides-crack-or-lose-inserts/"],
+      ["ONE&ONE: pack rod product care", "https://www.oneandonefishing.com/pages/pack-rod-product-care"],
+      ["CTS: Sensor Fit joins, fit gap and care", "https://ctsfishing.com/sensor-fit/"],
+      ["Shimano / PowerPro: post-trip care for braided line", "https://fishshop.shimano.com/blogs/powerpro/post-trip-care-and-maintenance-for-braided-line"],
+    ],
+    "how-does-the-number-of-blank-sections-affect-a-rod":[
+      ["why a ferrule joint loosens during fishing", "/knowledge/why-does-a-ferrule-joint-loosen-during-fishing/"],
+      ["how to store multi-piece rods", "/knowledge/how-should-i-store-multi-piece-rods/"],
+      ["guide spacing for a multi-piece surf rod", "/knowledge/how-do-i-approach-guide-spacing-for-a-multi-piece-surf-rod/"],
+      ["Sensor Fit joins", "https://ctsfishing.com/sensor-fit/"],
+      ["CTS: blank technology, internal ferrules and helix core", "https://ctsfishing.com/technology/"],
+      ["CTS: Air blank series, models, lengths and pieces", "https://ctsfishing.com/product/cts-air/"],
+      ["ONE&ONE: pack rod product care", "https://www.oneandonefishing.com/pages/pack-rod-product-care"],
+    ],
+    "how-do-i-diagnose-an-unexplained-line-break":[
+      ["choosing guides for braid and leader knots", "/knowledge/how-do-i-select-guides-for-braid-and-leader-knots/"],
+      ["why guides crack or lose inserts", "/knowledge/why-do-guides-crack-or-lose-inserts/"],
+      ["inspecting a custom rod before a fishing trip", "/knowledge/how-do-i-inspect-a-custom-rod-before-a-fishing-trip/"],
+      ["Shimano / PowerPro: post-trip care for braided line", "https://fishshop.shimano.com/blogs/powerpro/post-trip-care-and-maintenance-for-braided-line"],
+    ],
+    "how-should-i-test-a-completed-rod-before-delivery":[
+      ["complete guide’s final chapter", "/knowledge/complete-rod-building-guide/final-inspection-and-testing/"],
+      ["how long to wait before using a newly finished rod", "/knowledge/how-long-should-i-wait-before-using-a-newly-finished-rod/"],
+      ["what a static guide check tells you", "/knowledge/what-is-static-guide-testing/"],
+      ["how to check casting performance after a build", "/knowledge/how-do-i-check-casting-performance-after-a-build/"],
+      ["what to include in a rod specification sheet", "/knowledge/what-should-be-included-in-a-rod-specification-sheet/"],
+      ["ONE&ONE: pack rod product care", "https://www.oneandonefishing.com/pages/pack-rod-product-care"],
+    ],
+    "what-does-blank-recovery-speed-mean":[
+      ["graphite versus fibreglass blanks", "/knowledge/what-is-the-difference-between-graphite-and-fibreglass-blanks/"],
+      ["comparing fast and moderate rod blanks", "/knowledge/how-do-i-compare-fast-and-moderate-action-blanks/"],
+      ["rod power versus action", "/knowledge/what-is-the-difference-between-rod-power-and-action/"],
+      ["tonnage article", "https://klabs.co.nz/carbon-tonnage-24t-30t-36t-explained-nz/"],
+      ["CTS: materials and fibre systems", "https://ctsfishing.com/materials/"],
+      ["CTS: TurboTaper", "https://ctsfishing.com/turbotaper/"],
+    ],
+    "comparing-solid-and-tubular-carbon-blanks":[
+      ["choosing a tip-top guide", "/knowledge/how-do-i-select-a-tip-top-guide/"],
+      ["what blank recovery speed describes", "/knowledge/what-does-blank-recovery-speed-mean/"],
+      ["graphite versus fibreglass blanks", "/knowledge/what-is-the-difference-between-graphite-and-fibreglass-blanks/"],
+      ["comparing fast and moderate rod blanks", "/knowledge/how-do-i-compare-fast-and-moderate-action-blanks/"],
+      ["solid and hollow carbon article", "https://klabs.co.nz/solid-carbon-vs-hollow-carbon-nz/"],
+      ["CTS: blank technology, internal ferrules and helix core", "https://ctsfishing.com/technology/"],
+      ["K-Labs: carbon tonnage explained", "https://klabs.co.nz/carbon-tonnage-24t-30t-36t-explained-nz/"],
+    ],
+    "how-do-i-compare-fast-and-moderate-action-blanks":[
+      ["rod power versus action", "/knowledge/what-is-the-difference-between-rod-power-and-action/"],
+      ["what blank recovery speed describes", "/knowledge/what-does-blank-recovery-speed-mean/"],
+      ["choosing a rod blank for a particular lure", "/knowledge/how-do-i-choose-a-rod-blank-for-a-particular-lure/"],
+      ["Shimano Canada: FAQ, rod action and reel rinsing", "https://fishshopcanada.shimano.com/pages/shimano-faq"],
+      ["CTS: Air blank series, models, lengths and pieces", "https://ctsfishing.com/product/cts-air/"],
+      ["CTS: TurboTaper", "https://ctsfishing.com/turbotaper/"],
+    ],
+    "how-do-i-inspect-a-new-blank-before-building":[
+      ["measuring a blank diameter accurately", "/knowledge/how-do-i-measure-a-blank-s-diameter-accurately/"],
+      ["whether rod guides need to follow the blank spine", "/knowledge/should-guides-follow-the-blank-s-spine/"],
+      ["choosing a tip-top guide", "/knowledge/how-do-i-select-a-tip-top-guide/"],
+      ["CTS: Sensor Fit joins, fit gap and care", "https://ctsfishing.com/sensor-fit/"],
+      ["CTS: rod repairs and warranty support", "https://ctsfishing.com/repairs/"],
+    ],
+    "how-do-i-choose-a-rod-blank-for-a-particular-lure":[
+      ["comparing fast and moderate rod blanks", "/knowledge/how-do-i-compare-fast-and-moderate-action-blanks/"],
+      ["reading a rod’s casting-weight rating", "/knowledge/what-does-a-rod-s-casting-weight-rating-tell-me/"],
+      ["choosing a blank length", "/knowledge/how-should-i-choose-a-blank-length/"],
+      ["jighead weight guide", "https://klabs.co.nz/softbait-rod-jighead-weight-nz/"],
+      ["CTS: Air blank series, models, lengths and pieces", "https://ctsfishing.com/product/cts-air/"],
+      ["Lamiglas: line rating, power and lure rating explained", "https://www.lamiglas.com/pages/rod-education"],
+    ],
+    "how-should-i-clean-saltwater-fishing-rods":[
+      ["why guides crack or lose inserts", "/knowledge/why-do-guides-crack-or-lose-inserts/"],
+      ["choosing cork or EVA grips", "/knowledge/how-do-i-choose-between-cork-and-eva-grips/"],
+      ["how to store multi-piece rods", "/knowledge/how-should-i-store-multi-piece-rods/"],
+      ["what maintenance customers should perform on custom rods", "/knowledge/what-maintenance-should-customers-perform-on-custom-rods/"],
+      ["Orvis: extending the life of your fly fishing equipment", "https://www.orvis.co.uk/blogs/explore-orvis/fly-fishing-gear-maintenance-extending-the-life-of-your-equipment"],
+      ["ONE&ONE: pack rod product care", "https://www.oneandonefishing.com/pages/pack-rod-product-care"],
+      ["Shimano Canada: FAQ, rod action and reel rinsing", "https://fishshopcanada.shimano.com/pages/shimano-faq"],
+    ],
+    "when-is-replacement-better-than-repair":[
+      ["how to quote a rod repair", "/knowledge/how-do-i-quote-a-rod-repair/"],
+      ["estimating time for a rod repair", "/knowledge/how-do-i-estimate-time-for-a-rod-repair/"],
+      ["documenting a repair before starting", "/knowledge/how-do-i-document-a-repair-before-starting/"],
+      ["recording a rod tip repair", "/knowledge/recording-a-rod-tip-repair/"],
+      ["article on why rod tips break", "https://klabs.co.nz/why-fishing-rod-tips-break-nz/"],
+      ["CTS: rod repairs and warranty support", "https://ctsfishing.com/repairs/"],
+    ],
     "what-is-a-winding-check":[
       ["where checks and trim rings fit on a rod handle", "/knowledge/what-are-checks-and-trim-rings-used-for/"],
       ["Measuring a blank diameter accurately", "/knowledge/how-do-i-measure-a-blank-s-diameter-accurately/"],
@@ -14828,9 +15652,6 @@
     'how-should-i-choose-a-blank-length':[
       ['K-Labs softbait rod length guide','https://klabs.co.nz/softbait-rod-length-nz/'],
     ],
-    'how-do-i-choose-a-rod-blank-for-a-particular-lure':[
-      ['K-Labs jighead weight guide','https://klabs.co.nz/softbait-rod-jighead-weight-nz/'],
-    ],
     'what-is-the-kr-concept-guide-system':[
       ['Fuji MC and KW frames','/knowledge/fuji-mc-guides/'],
       ['Fuji guide layout reference','https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf'],
@@ -14851,16 +15672,9 @@
     'how-do-i-select-a-tip-top-guide':[
       ['K-Labs damaged tip-top insert guide','https://klabs.co.nz/how-to-replace-a-fishing-rod-tip/'],
     ],
-    'when-is-replacement-better-than-repair':[
-      ['K-Labs article on broken rod tips','https://klabs.co.nz/why-fishing-rod-tips-break-nz/'],
-    ],
     'recording-a-rod-tip-repair':[
       ['K-Labs Rod Revival service','https://klabs.co.nz/revival/'],
       ['K-Labs tip replacement guide','https://klabs.co.nz/how-to-replace-a-damaged-rod-tip-step-by-step-guide/'],
-    ],
-    'comparing-solid-and-tubular-carbon-blanks':[
-      ['K-Labs solid and hollow carbon comparison','https://klabs.co.nz/solid-carbon-vs-hollow-carbon-nz/'],
-      ['K-Labs carbon tonnage article','https://klabs.co.nz/carbon-tonnage-24t-30t-36t-explained-nz/'],
     ],
     'how-should-i-prepare-a-customer-facing-invoice':[
       ['Inland Revenue’s taxable supply information guidance','https://www.ird.govt.nz/gst/tax-invoices-for-gst/how-tax-invoices-for-gst-work'],
