@@ -4339,17 +4339,23 @@
       "id": "how-many-running-guides-should-i-use",
       "category": "techniques",
       "status": "verified",
-      "updated": "2026-11-28",
-      "title": "Choosing the number of running guides on a rod",
-      "summary": "Start with a layout for the actual blank and guide system, then review the running section where the line path and blank curve differ.",
+      "updated": "2026-12-27",
+      "title": "How many running guides a rod needs",
+      "seoTitle": "How Many Guides Should a Fishing Rod Have? | K-Labs Studio",
+      "summary": "Enough that the line follows the bent blank without touching it between guides. Published charts give 7 to 13 for casting rods; the static check decides.",
+      "metaDescription": "How many guides a rod needs: what published charts give by length and rod type, why casting rods take more, and how to check the count with a static line test.",
       "aliases": [
-        "How many running guides should I use?"
+        "How many running guides should I use?",
+        "how many guides on a fishing rod",
+        "number of guides on a rod",
+        "how many guides for a 7 foot rod",
+        "rod guide count"
       ],
       "tags": [
         "guides",
         "spacing"
       ],
-      "source": "Fuji Kogyo, 2023 reference guide specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf)",
+      "source": "American Tackle: TiForged double-foot casting and micro casting spacing charts (PDF) | Fuji: 2023 reference guide specifications. Checked 27 Dec 2026.",
       "related": [
         "what-is-static-guide-testing",
         "what-is-the-difference-between-reduction-guides-and-running-guides",
@@ -4358,29 +4364,123 @@
       ],
       "sections": [
         {
-          "heading": "Define which guides you are counting",
+          "heading": "The rule that decides the count",
           "blocks": [
             {
               "type": "p",
-              "text": "On the bench sheet, separate the reduction or entry guides, the transition, the runners and the top. A count copied from a chart is useful only when you know which of those pieces it includes. Fuji’s reference drawings describe the guide roles as well as their stations."
+              "text": "A rod has enough guides when, under load, the line follows the blank’s curve and does not touch the blank between any two guides. Fewer guides make a lighter, slightly faster tip; too few let the line cut across the bend, which flattens the curve and can rub the blank. Every chart is a starting point for that test."
             }
           ]
         },
         {
-          "heading": "Look at the shape of the running section",
+          "heading": "What published charts give",
           "blocks": [
             {
+              "type": "table",
+              "caption": "Guide counts, excluding the tip-top, from two American Tackle casting charts",
+              "columns": [
+                "Rod length",
+                "Double-foot casting kit",
+                "Micro casting kit"
+              ],
+              "rows": [
+                [
+                  "6 ft 0 in (1.83 m)",
+                  "Not listed",
+                  "9"
+                ],
+                [
+                  "6 ft 6 in (1.98 m)",
+                  "7",
+                  "10"
+                ],
+                [
+                  "7 ft 0 in (2.13 m)",
+                  "8",
+                  "11"
+                ],
+                [
+                  "7 ft 6 in (2.29 m)",
+                  "9",
+                  "12"
+                ],
+                [
+                  "8 ft 0 in (2.44 m)",
+                  "8",
+                  "13"
+                ],
+                [
+                  "9 ft 0 in (2.74 m)",
+                  "10",
+                  "Not listed"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
               "type": "p",
-              "text": "Compare the guide stations with the assembled blank and the recorded line path from the layout check. Mark long spans where the line takes a different path from the bend. Before adding a runner, consider which neighbouring guide positions were actually checked and what the proposed change is meant to address."
+              "text": "The two charts show what changes a count. Micro guides are small and low, so the line sits close to the blank and needs more support points; the same 8 ft rod takes 8 standard double-foot guides or 13 micro guides. Length matters less than you might expect: the double-foot chart gives 9 guides at 7 ft 6 in but 8 at 8 ft, because each length is set for a different blank and action."
+            },
+            {
+              "type": "p",
+              "text": "Fuji’s 2023 reference sheets show a similar pattern. Its example spinning set for a 5 ft 6 in rod has seven guides plus the top. For PE line, Fuji says not to add guides first when moving them towards the reel: adjust spacing with the same number, and add a guide only in the light tip section if one is still needed."
             }
           ]
         },
         {
-          "heading": "Record the reason for the final count",
+          "heading": "Why casting rods carry more guides",
           "blocks": [
             {
               "type": "p",
-              "text": "If a runner was added near the tip, identify the span it divided and keep both versions of the layout in the job notes. The same nominal rod length can take a different arrangement when the blank or the guide heights change."
+              "text": "On a casting rod the guides sit on top of the blank, on the outside of the bend, so the line is pulled down towards the blank between every pair. More guides are needed to keep it off. On a spinning rod the guides hang below, on the inside of the bend, and the line is held away from the blank. That is also why a casting rod spun into a spiral wrap can often use the same positions without adding guides."
+            }
+          ]
+        },
+        {
+          "heading": "Checking the count on your blank",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                "Tape the guides at your chart positions and fit the reel.",
+                "Thread the line through all guides and tie it off past the tip, then load the rod gradually through the line.",
+                "Look for any span where the line touches the blank or cuts a straight chord across the curve.",
+                "Close the gap by moving the neighbouring guides first; add a guide only if the span is still too long.",
+                "Remove a guide only if the line still follows the curve with it taken off."
+              ]
+            },
+            {
+              "type": "caution",
+              "text": "Load the rod through the line and reel, never by lifting a weight with the tip, and wear eye protection."
+            },
+            {
+              "type": "p",
+              "text": "Most extra guides end up in the tip section, where the bend is tightest. Record which span you changed in the build notes. For the full layout method see the guide spacing pages for spinning and casting rods, what static guide testing checks, and the guide placement chapter of the complete guide."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "American Tackle: TiForged double-foot casting kit spacing (PDF)"
+            },
+            {
+              "type": "p",
+              "text": "American Tackle: TiForged micro casting kit spacing (PDF)"
+            },
+            {
+              "type": "p",
+              "text": "American Tackle: guide spacing charts"
+            },
+            {
+              "type": "p",
+              "text": "Fuji: reference guide specifications 2023 (Japanese, PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026. Counts read from the published charts; kits are examples, not endorsements."
             }
           ]
         }
@@ -5298,49 +5398,163 @@
       "id": "how-do-i-determine-guide-spacing-on-a-casting-rod",
       "category": "techniques",
       "status": "verified",
-      "updated": "2026-11-28",
-      "title": "Planning guide spacing on a level-wind casting rod",
-      "summary": "Use the fitted casting reel and its level-wind entry path to choose a starting layout, then record each guide’s station and role.",
+      "updated": "2026-12-27",
+      "title": "Guide spacing on a casting rod",
+      "seoTitle": "Casting Rod Guide Spacing: Chart and Method | K-Labs Studio",
+      "summary": "Fix the reel seat, set the butt guide about 500 mm from the level-wind as Fuji does, space the rest closer towards the tip, then adjust in a static check.",
+      "metaDescription": "How to space guides on a level-wind casting rod: Fuji’s butt-guide method, a worked example from a published chart, and a static check to finish the layout.",
       "aliases": [
         "How do I determine guide spacing on a casting rod?",
-        "determine guide spacing on a casting rod",
-        "How to determine guide spacing on a casting rod"
+        "casting rod guide spacing",
+        "baitcaster guide spacing chart",
+        "guide spacing for a 7 foot casting rod",
+        "level-wind rod guide placement"
       ],
       "tags": [
         "guides",
-        "spacing"
+        "spacing",
+        "casting"
       ],
-      "source": "Fuji Kogyo, 2023 reference guide specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf)",
+      "source": "Fuji: 2023 reference guide specifications, baitcasting KR concept procedure | American Tackle: TiForged double-foot casting kit spacing (PDF). Checked 27 Dec 2026.",
       "related": [
         "how-do-i-determine-guide-spacing-on-a-spinning-rod",
         "how-should-i-measure-guide-positions",
-        "where-should-the-stripper-guide-sit-on-a-spinning-rod"
+        "how-many-running-guides-should-i-use",
+        "what-is-static-guide-testing"
       ],
       "sections": [
         {
-          "heading": "Fit the reel before copying a chart",
+          "heading": "A casting rod starts from the level-wind",
           "blocks": [
             {
               "type": "p",
-              "text": "Mark the reel-seat position and identify the line exit from the intended reel. Fuji’s baitcasting documentation uses the level wind as an entry reference. Use the casting section for this setup, since a fixed-spool spinning layout starts from a different line path."
+              "text": "Line leaves a level-wind reel in a nearly straight line from a fixed height, not in the wide coils a spinning spool throws. The first guide, called the butt guide, only has to collect that line and start lowering it towards the blank. So the reel seat position comes first, then the butt guide, then the rest spaced progressively closer towards the tip."
             }
           ]
         },
         {
-          "heading": "Draw the height changes as well as the gaps",
+          "heading": "Fuji’s procedure for its KR casting layout",
           "blocks": [
             {
+              "type": "steps",
+              "items": [
+                "Set the grip lengths and the reel seat position first. Fuji says the most important distance is from the reel to the butt guide, so this has to be fixed before anything else.",
+                "Draw a straight line from the top of the level-wind to the top of the butt guide ring. Fuji’s example places a KW10 butt guide on this line about 500 mm from the level-wind, and notes the position moves with the blank’s length, taper and the lures used.",
+                "Extend that line, at the same angle, and place the second guide and the first running guide so the line passes through the centre of their rings.",
+                "Choose the tip-section ring size for the rod’s action, and place the remaining guides at gradually shorter spacing towards the tip-top.",
+                "Thread line through, bend the rod and check that the spacing looks even and the line does not touch the blank. If it does, adjust the spacing a little and test again; if it still touches, add a tip-section guide."
+              ]
+            },
+            {
               "type": "p",
-              "text": "Place each candidate guide on the bench plan with its ring height and distance from your chosen reference. Inspect the path through the first group from the fitted reel. If a frame substitution changes the height, review the adjacent positions before treating an old spacing figure as settled."
+              "text": "Fuji’s level-wind rule is that the line should fall smoothly in height from the level-wind to the running guides, through rings at least as large as the level-wind opening."
             }
           ]
         },
         {
-          "heading": "Document the starting layout clearly",
+          "heading": "A worked starting layout from a published chart",
+          "blocks": [
+            {
+              "type": "table",
+              "caption": "American Tackle’s TiForged double-foot casting chart for a 7 ft 0 in rod, measured from the tip-top ring to each guide ring",
+              "columns": [
+                "Guide (from the tip)",
+                "Inches",
+                "Millimetres (converted)"
+              ],
+              "rows": [
+                [
+                  "1",
+                  "4",
+                  "102"
+                ],
+                [
+                  "2",
+                  "8¼",
+                  "210"
+                ],
+                [
+                  "3",
+                  "12⅝",
+                  "321"
+                ],
+                [
+                  "4",
+                  "17¼",
+                  "438"
+                ],
+                [
+                  "5",
+                  "22",
+                  "559"
+                ],
+                [
+                  "6",
+                  "27¾",
+                  "705"
+                ],
+                [
+                  "7",
+                  "35",
+                  "889"
+                ],
+                [
+                  "8 (butt guide)",
+                  "44¼",
+                  "1124"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
+              "type": "p",
+              "text": "The chart assumes a 10 in (254 mm) rear grip, measured from the butt to the rear of the reel seat. If your handle is longer or shorter, the butt guide’s distance from the reel changes, so check it against the level-wind before you trust the chart. Chart spacing is measured from the tip, so mark the positions with the tip-top fitted. How to measure guide positions explains the marking."
+            }
+          ]
+        },
+        {
+          "heading": "Finish with a static check",
           "blocks": [
             {
               "type": "p",
-              "text": "Record whether the plan is guides-on-top or spiral and list the tip top separately from numbered guides if that is your convention. Mark which figures came from the reference and which describe your own temporary layout, so later verification can be traced to the actual build."
+              "text": "The static check: tape the guides on, thread the line through them to the reel, and load the rod gradually through the line while you watch whether the line follows the blank’s curve without touching it between guides."
+            },
+            {
+              "type": "list",
+              "items": [
+                "The line should not touch the blank between any two guides.",
+                "Each span should shorten gradually towards the tip, without a sudden long gap.",
+                "The rod should not twist in your hand under load. A casting rod with guides on top can try to roll over at heavy load; a spiral wrap is one remedy."
+              ]
+            },
+            {
+              "type": "caution",
+              "text": "Load the rod through the line and reel, never by lifting a weight with the tip, and wear eye protection."
+            },
+            {
+              "type": "p",
+              "text": "Mark the final positions on the blank and record them. For the number of guides, see how many running guides a rod needs; for the spinning equivalent, see guide spacing on a spinning rod."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Fuji: reference guide specifications 2023 (Japanese, PDF)"
+            },
+            {
+              "type": "p",
+              "text": "American Tackle: TiForged double-foot casting kit spacing (PDF)"
+            },
+            {
+              "type": "p",
+              "text": "American Tackle: guide spacing charts"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026. Chart values are read from the published PDF; the kit is an example, not an endorsement."
             }
           ]
         }
@@ -5434,49 +5648,126 @@
       "id": "what-guides-work-for-a-spiral-wrapped-rod",
       "category": "techniques",
       "status": "verified",
-      "updated": "2026-11-28",
-      "title": "Choosing guide frames for a spiral-wrapped rod",
-      "summary": "Select guide frames by their job at the reel entry, around the blank and along the underside running section.",
+      "updated": "2026-12-27",
+      "title": "Choosing guides for a spiral-wrapped rod",
+      "seoTitle": "Best Guides for a Spiral Wrap Casting Rod | K-Labs Studio",
+      "summary": "Ordinary casting guides: a normal butt guide on top and running guides of one size underneath. A side guide, if fitted, needs a very low frame.",
+      "metaDescription": "Which guides to use on a spiral-wrapped casting rod: the butt guide, matched running guides underneath, low-frame side or rub guides, and the tip-top.",
       "aliases": [
-        "What guides work for a spiral-wrapped rod?"
+        "What guides work for a spiral-wrapped rod?",
+        "guides for spiral wrap",
+        "spiral wrap guide sizes",
+        "spiral wrap casting guides",
+        "guides for acid wrap"
       ],
       "tags": [
         "spiral",
-        "wraps",
         "casting",
-        "orientations"
+        "guides"
       ],
-      "source": "Fuji Kogyo, 2023 reference guide specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf) | Ralph O’Quinn, RodMaker Magazine, Spiral Wrap for Casting Rods (https://www.u-40.com/Userfiles/PDF-Articles/RodMaker/Finishing%20tips.pdf) | Tom Kirkman, RodMaker Magazine, Simple Spiral Revisited (https://www.rodmakermagazine.com/wp-content/uploads/2025/06/simplespiral.pdf)",
+      "source": "Tom Kirkman, RodMaker Magazine: The Simple Spiral revisited (PDF) | Fuji: 2023 reference guide specifications. Checked 27 Dec 2026.",
       "related": [
         "what-is-a-spiral-wrapped-casting-rod",
         "what-is-an-offset-stripper-guide",
-        "how-do-i-choose-left-or-right-spiral-orientation"
+        "how-do-i-choose-left-or-right-spiral-orientation",
+        "how-many-running-guides-should-i-use"
       ],
       "sections": [
         {
-          "heading": "Choose the entry frame for the fitted reel",
+          "heading": "No special guides are needed",
           "blocks": [
             {
               "type": "p",
-              "text": "Compare the guide near the reel with the line exit and proposed route into the wrap. Write down the frame, height and clear opening. A familiar ring number alone does not tell you where the centre of that opening will sit."
+              "text": "Nothing about a spiral wrap needs a special guide; what changes is where each one points. The first guide stays on top and does its usual job with the level-wind, and everything past it hangs underneath, as on a spinning rod. Only a guide on the side of the blank, if you use one, calls for a particular frame."
             }
           ]
         },
         {
-          "heading": "Specify a side guide by its purpose",
+          "heading": "Guide by guide",
           "blocks": [
             {
+              "type": "table",
+              "caption": "Guide choices for a spiral wrap, following Kirkman’s Simple Spiral",
+              "columns": [
+                "Position",
+                "What to fit",
+                "Why"
+              ],
+              "rows": [
+                [
+                  "Butt guide (on top)",
+                  "Your normal casting butt guide, sized for the level-wind",
+                  "It does the same job as on a guides-on-top rod"
+                ],
+                [
+                  "Running guides (underneath)",
+                  "All the same size",
+                  "Kirkman says there is no reason for a range of sizes past the butt guide"
+                ],
+                [
+                  "Side or rub guide (optional)",
+                  "A very low frame, or one bent low",
+                  "Only to keep the line off the blank; a tall frame would lift the line"
+                ],
+                [
+                  "Tip-top",
+                  "Turned to the bottom with the running guides",
+                  "It is in line with the running guides"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
               "type": "p",
-              "text": "Some spiral designs place guides around the side as part of a gradual transition. Kirkman’s Simple Spiral uses a different division of jobs: its optional low side guide exists to keep line off the blank. Identify which design you are building before selecting that piece."
+              "text": "Kirkman’s method keeps the spacing exactly as you would set it for a guides-on-top rod after a static check. The side guide is an addition between the butt and second guides, usually at about 90° and halfway along, and it does not change the spacing. As an alternative to the side guide, he suggests a size A thread wrap with a few coats of finish where the line touches the blank."
             }
           ]
         },
         {
-          "heading": "Plan the underside parts as a group",
+          "heading": "Frame type and ring material",
           "blocks": [
             {
               "type": "p",
-              "text": "List the running guides and top, and compare the openings to the actual rig. In Kirkman’s method the underside runners are matched in size. Record that as a choice for that particular method rather than borrowing only one piece of the design for an otherwise different layout."
+              "text": "Use one ring material and frame family through the running guides, so the ring openings and heights match. Choose single- or double-foot frames as you would for the same rod with guides on top. Fuji’s KR casting layout uses a similar idea underneath: tip-section guides of one ring size, the same as the tip-top. Whichever system you follow, keep the running guides consistent."
+            }
+          ]
+        },
+        {
+          "heading": "Before you wrap",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                "Set the rod up as a guides-on-top casting rod, with guides taped, and do a static check.",
+                "Without moving any guide along the blank, turn every guide past the butt guide, and the tip-top, to the underside.",
+                "Thread line from the reel and load the rod gradually through the line; note where, if anywhere, the line touches the blank between the first two guides.",
+                "Fit a low side guide or a protective thread wrap at that spot only if you want to."
+              ]
+            },
+            {
+              "type": "caution",
+              "text": "Load the rod through the line and reel, never by lifting a weight with the tip, and wear eye protection."
+            },
+            {
+              "type": "p",
+              "text": "For the reason a spiral wrap works, see what a spiral-wrapped casting rod is. For a layout that turns the first guide too, see what builders mean by an offset stripper guide, and for which side to choose, see left or right spiral orientation."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Tom Kirkman, RodMaker Magazine: The Simple Spiral revisited (PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Fuji: reference guide specifications 2023 (Japanese, PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -5571,50 +5862,104 @@
       "id": "what-is-an-offset-stripper-guide",
       "category": "techniques",
       "status": "verified",
-      "updated": "2026-11-28",
-      "title": "What an offset stripper guide does",
-      "summary": "An offset stripper is the first guide rotated away from the reel-up reference. Its position and the line approach must be considered together.",
+      "updated": "2026-12-27",
+      "title": "What builders mean by an offset stripper guide",
+      "seoTitle": "Offset Stripper Guide on a Spiral Rod, Explained | K-Labs Studio",
+      "summary": "A first guide turned part-way round the blank, used in some spiral wraps. Many spirals, including Kirkman’s Simple Spiral, keep it on top.",
+      "metaDescription": "What an offset stripper guide is, where it is used in spiral-wrapped casting rods, how it differs from transition and rub guides, and how to record it.",
       "aliases": [
         "What is an offset stripper guide?",
-        "an offset stripper guide"
+        "an offset stripper guide",
+        "offset butt guide",
+        "offset first guide spiral",
+        "rotated stripper guide"
       ],
       "tags": [
         "spiral",
-        "wraps",
         "casting",
-        "orientations"
+        "guides"
       ],
-      "source": "Karl Sandborg, Guide spacing and placement patent application US20050034352A1 (https://patents.google.com/patent/US20050034352A1/en) | Tom Kirkman, RodMaker Magazine, Simple Spiral Revisited (https://www.rodmakermagazine.com/wp-content/uploads/2025/06/simplespiral.pdf) | K-Labs Studio, Guide Setup implementation (K-Labs Studio source dfa17b0: js/ui.js:1093,1190,1340,1359 and README.md:55)",
+      "source": "Tom Kirkman, RodMaker Magazine: The Simple Spiral revisited (PDF). Checked 27 Dec 2026. The term is builder usage, not a manufacturer definition.",
       "related": [
         "what-guides-work-for-a-spiral-wrapped-rod",
+        "what-is-a-spiral-wrapped-casting-rod",
         "how-do-i-choose-left-or-right-spiral-orientation",
-        "what-is-a-spiral-wrapped-casting-rod"
+        "how-do-i-determine-guide-spacing-on-a-casting-rod"
       ],
       "sections": [
         {
-          "heading": "Identify which guide is offset",
+          "heading": "The term",
           "blocks": [
             {
               "type": "p",
-              "text": "The stripper is the first guide after the reel. In some spiral designs this guide is rotated around the blank, so its ring centre sits away from the reel-up line. A small side guide farther along the train is another component. Check the drawing before calling both guides a stripper."
+              "text": "“Offset stripper” is rod builders’ shorthand rather than a manufacturer’s product name. The guide nearest the reel is mounted at an angle round the blank instead of straight up, so the line starts its move to the underside of a casting rod at the first guide. It is one way to set up a spiral wrap. It is not a different kind of guide; any suitable casting butt guide can be mounted that way."
             }
           ]
         },
         {
-          "heading": "Draw the approach from the reel",
+          "heading": "How it differs from other spiral layouts",
           "blocks": [
             {
+              "type": "table",
+              "caption": "Three ways a spiral wrap handles its first guides",
+              "columns": [
+                "Layout",
+                "First guide",
+                "How line reaches the underside"
+              ],
+              "rows": [
+                [
+                  "Offset first guide",
+                  "Rotated away from the top",
+                  "Starts turning at the first guide, then through any transition guides"
+                ],
+                [
+                  "Transition spiral",
+                  "On top",
+                  "Through one or more guides rotated part-way, often about 90°"
+                ],
+                [
+                  "Kirkman’s Simple Spiral",
+                  "On top, set as normal",
+                  "No transition guides; all guides past the first are spun straight to the bottom"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
               "type": "p",
-              "text": "Record the angle of the first guide as well as its distance from the line exit. Inspect the path from the fitted reel to that guide and into the next one. Moving the first ring around the blank changes the approach from the reel, so compare the path with the reel you intend to use."
+              "text": "Kirkman describes the Simple Spiral as: set the rod up as a standard guides-on-top casting rod, keep the butt guide on top, and turn every guide past it, including the tip-top, to the bottom without changing any spacing. He says the line moves to the underside naturally. An optional low-frame guide on the side, which he calls a rub prevention guide, only stops the line touching the blank between the first two guides; it is not a transition guide and does not change the spacing."
             }
           ]
         },
         {
-          "heading": "Keep the model choice explicit",
+          "heading": "If you are copying an offset layout",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Record the angle of the first guide, the side it is rotated to, and the viewpoint (looking from the butt towards the tip).",
+                "Record the angle and position of every guide before the first fully underslung one.",
+                "Keep the reel and its handle side with the notes; the side the line runs to matters with an offset first guide.",
+                "Tape the layout, thread line from the reel, and check under load that the line runs into each ring without pressing on the side of the frame."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "If you only want the rod to stop rolling over in the hand, the Simple Spiral is the simplest arrangement to set up and to explain. For guide choice in spiral wraps, see what guides work for a spiral-wrapped rod; for choosing the side, see choosing left or right spiral orientation."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
           "blocks": [
             {
               "type": "p",
-              "text": "Kirkman’s Simple Spiral keeps the first guide on top, while the published offset example uses a rotated first guide. If you are following someone else’s layout, record which arrangement you copied and distinguish its entry-guide angle from any general rotation labels in your bench notes."
+              "text": "Tom Kirkman, RodMaker Magazine: The Simple Spiral revisited (PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -8552,41 +8897,97 @@
       "id": "how-does-reel-size-influence-spinning-guide-placement",
       "category": "components",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "How reel size affects spinning guide placement",
-      "summary": "Measure the reel in its seat and use the spool position and height when comparing reduction layouts for a spinning rod.",
+      "seoTitle": "How Reel Size Affects Spinning Rod Guides | K-Labs Studio",
+      "summary": "A bigger reel throws wider coils from higher off the blank, so the first guide needs a larger ring and sits farther up. Measure the reel in its seat.",
+      "metaDescription": "How spinning reel size changes guide placement: spool diameter and height, how the first guide moves, why a box size is not enough, and how to measure the reel.",
       "aliases": [
-        "How does reel size influence spinning-guide placement?"
+        "How does reel size influence spinning-guide placement?",
+        "reel size and guide placement",
+        "spinning reel size butt guide",
+        "does reel size matter for guide spacing",
+        "bigger reel bigger guides"
       ],
       "tags": [
-        "casting",
-        "lines",
+        "guides",
         "reel",
-        "matching"
+        "spinning"
       ],
-      "source": "Fuji Kogyo, 2023 Reference Guide Specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf) | K-Labs Studio, Guide Train Designer geometry (K-Labs Studio v295 source dfa17b0: js/guide-train.js:61,170–175,597–598; README.md:62)",
+      "source": "Fuji: 2023 reference guide specifications, spinning procedures (new guide concept and KR concept). Checked 27 Dec 2026.",
       "related": [
-        "how-do-i-select-guides-for-braid-and-leader-knots",
-        "what-is-the-difference-between-spinning-and-casting-guide-trains",
+        "where-should-the-stripper-guide-sit-on-a-spinning-rod",
+        "how-do-i-determine-guide-spacing-on-a-spinning-rod",
         "can-a-rod-be-designed-for-more-than-one-reel",
         "how-should-i-measure-guide-positions"
       ],
       "sections": [
         {
-          "heading": "Measure the fitted reel",
+          "heading": "Two measurements matter",
           "blocks": [
             {
               "type": "p",
-              "text": "Fit the reel you will build around and note the spool diameter, its position relative to the seat and its height above the blank. Use the same reference when comparing another reel. A size label on the box does not tell you where that reel puts the spool on your particular handle assembly."
+              "text": "Two dimensions of the reel decide where the first guides go: the spool lip diameter, which sets how wide the line spirals as it leaves, and the spool’s height above the blank, which sets where that spiral starts. Fuji’s spinning procedures are built on both, and both grow with the reel."
             }
           ]
         },
         {
-          "heading": "Compare the reduction guides together",
+          "heading": "Why the butt guide moves",
           "blocks": [
             {
               "type": "p",
-              "text": "Position the first guide as part of the reduction group and look through to the transition into the runners. If a taller reel changes the line approach, compare frame height as well as ring size. Treat a spacing calculator as a starting layout for the reel and guide system it describes."
+              "text": "Fuji describes the line leaving a spinning spool as a spiral that forms a cone, with the spool as its base. The reel’s centre line slopes towards the rod at about 4°, so it eventually crosses the blank. In its KR concept, the butt guide sits where the top of its ring meets that centre line. Raise the spool, and the centre line meets a given ring height farther up the blank. The stripper guide page shows this with a diagram."
+            },
+            {
+              "type": "p",
+              "text": "In Fuji’s older new guide concept, the final reduction guide sits near the point where the centre line meets the rod, and the guides before it are sized to fit the cone. A larger spool makes a wider cone, so those guides need larger rings too."
+            }
+          ]
+        },
+        {
+          "heading": "Measure the reel, not the box",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                "Fit the reel in the seat at the position it will be fished, with the seat locked.",
+                "Measure the spool lip diameter.",
+                "Measure from the blank to the centre of the spool lip, square to the blank.",
+                "Record both, with the reel model and spool, because two reels with the same size number can differ."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "A size number such as 2500 or 4000 is a maker’s own scale, not a dimension. Reels with the same number from different makers, or deep and shallow spools on the same reel, put the line in different places."
+            }
+          ]
+        },
+        {
+          "heading": "Changing reel on an existing rod",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "A smaller reel on a rod set for a larger one usually casts acceptably, but the line meets the butt guide low in the ring.",
+                "A larger reel on a rod set for a smaller one is more likely to cause line slap and lost distance, because the coils hit a ring that is too small and too close."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "If a rod must suit two reels, lay it out for the larger and check it with both; see whether a rod can be designed for more than one reel. For the full spinning layout, see guide spacing on a spinning rod and where the stripper guide should sit on a spinning rod."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Fuji: reference guide specifications 2023 (Japanese, PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
             }
           ]
         }
@@ -9190,44 +9591,147 @@
       "id": "how-should-i-select-a-surf-rod-stripper-guide",
       "category": "components",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Choosing a surf-rod stripper guide",
-      "summary": "Match the first guide to the fitted surf reel and line path, then review it with the rest of the reduction group.",
+      "seoTitle": "How to Choose a Surf Rod Stripper Guide | K-Labs Studio",
+      "summary": "Size it for the spool and the leader knot, on a frame tall enough for the reel. Fuji’s surf sets start at ring 20 to 30, or 40 for sport casting.",
+      "metaDescription": "Choosing a stripper guide for a surf rod: ring size for the spool and shock-leader knot, frame height and style, Fuji’s published surf specs, and how to check.",
       "aliases": [
         "How should I select a surf-rod stripper guide?",
         "select a surf-rod stripper guide",
-        "select a surf-fishing rod stripper guide",
-        "How to select a surf-rod stripper guide"
+        "surf rod butt guide size",
+        "surf rod first guide",
+        "stripper guide for surfcasting"
       ],
       "tags": [
+        "guides",
+        "surf",
         "casting",
-        "lines",
-        "reel",
-        "matching"
+        "reel"
       ],
-      "source": "Fuji Kogyo, Surf and sport-casting reference guide specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/17_nage.pdf) | Fuji Kogyo, 2023 Reference Guide Specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf)",
+      "source": "Fuji: surf and sport-casting reference specifications 2023 (PDF) | Fuji: 2023 reference guide specifications, spinning procedure. Checked 27 Dec 2026.",
       "related": [
-        "how-does-reel-size-influence-spinning-guide-placement",
+        "where-should-the-stripper-guide-sit-on-a-spinning-rod",
         "how-do-i-select-guides-for-braid-and-leader-knots",
-        "what-is-the-difference-between-spinning-and-casting-guide-trains",
-        "how-should-i-measure-guide-positions"
+        "how-does-reel-size-influence-spinning-guide-placement",
+        "what-is-the-difference-between-spinning-and-casting-guide-trains"
       ],
       "sections": [
         {
-          "heading": "Identify the outfit",
+          "heading": "What sets the stripper on a surf rod",
           "blocks": [
             {
               "type": "p",
-              "text": "Record whether the rod is for a spinning or casting reel and fit the reel the customer plans to use. On a spinning surf build, compare spool position and frame height alongside the ring opening. Casting reel layouts start from a more direct line path."
+              "text": "A surf rod’s stripper has three jobs: accept the wide coils from a large spinning spool, start reducing them without slapping the blank, and pass a shock-leader knot without a catch. Ring size, frame height and frame style each follow from those jobs, so decide them in that order and check them on the taped rod with the reel you will fish."
             }
           ]
         },
         {
-          "heading": "Check the intended line system",
+          "heading": "What Fuji publishes for surf rods",
           "blocks": [
             {
               "type": "p",
-              "text": "Use the actual main line and leader to check the setup. If a bulky leader knot catches farther up the rod, isolate that guide before selecting a larger stripper. Consult a guide system reference for the intended surf application and record the frame model as well as its size."
+              "text": "Fuji’s 2023 surf and sport-casting reference sheets (in Japanese) list example guide sets for surf rods of about 2.0 to 4.25 m. Most examples have seven guides including the tip-top. The first ring ranges from a 20 on the lighter tournament sets to 25 or 30 on the power-class sets, and 40 on the sport-casting sets, with the frame types named for each."
+            },
+            {
+              "type": "table",
+              "caption": "First-guide sizes in Fuji’s 2023 surf reference sets (examples, not prescriptions)",
+              "columns": [
+                "Fuji set class",
+                "First ring in the examples",
+                "Guides, including the tip-top"
+              ],
+              "rows": [
+                [
+                  "Tournament, light and medium-light",
+                  "20",
+                  "7"
+                ],
+                [
+                  "Tournament, power class",
+                  "25 or 30",
+                  "7"
+                ],
+                [
+                  "Sport casting",
+                  "40",
+                  "6"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
+              "type": "p",
+              "text": "These are Fuji’s starting points for its own frames and its typical rods. They are not a rule that every surf rod needs a 30 ring. A lighter rod with a smaller reel, fished with a lighter leader, can work well with a smaller first guide; a big reel and heavy shock leader may need the larger sizes."
+            }
+          ]
+        },
+        {
+          "heading": "Ring size: the spool and the knot",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Fit the reel in the seat and look at the spool lip. A very small first ring on a large spool chokes the coils too early.",
+                "Tie the actual shock-leader knot and pull it through the taped guides by hand. If it catches, find which guide catches before you buy a larger stripper; often it is a running guide or the tip, not the first one.",
+                "Note the ring material. Fuji’s sheets give SiC and Torzite versions of many sets, and its Torzite downsizing examples replace SiC rings of size 12 and under with Torzite one size smaller."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Frame height and style",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The frame lifts the ring to the height the line approaches from. With a large spinning spool, a frame that is too low pulls the line down against the edge of the ring. Fuji’s spinning procedure finds the first guide by sliding it along the blank until the top of the ring meets the reel’s centre line, so a taller frame naturally sits farther from the reel. The stripper guide page explains that procedure with a diagram."
+            },
+            {
+              "type": "p",
+              "text": "Fuji’s surf sheets name the frame for each position, so take the frame and ring from the same set rather than pairing a chart ring size with a different frame of another height."
+            }
+          ]
+        },
+        {
+          "heading": "Check it on the taped rod",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                "Tape the first guide and the reduction guides at their chart starting positions.",
+                "Pull line off the reel by hand and watch it enter the first ring: the coils should enter cleanly, without the line rubbing the ring edge on one side.",
+                "Pull the leader knot through by hand, both ways.",
+                "Do a static check, then adjust the first guide in small steps if the line is crowded or slaps the blank."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "The static check: tape the guides on, thread the line through them to the reel, and load the rod gradually through the line while you watch whether the line follows the blank’s curve without touching it between guides."
+            },
+            {
+              "type": "caution",
+              "text": "Test-cast only when the handle is fully cured, the tip-top is secured, every guide is taped firmly at both ends of each foot, and the casting weight is hookless and within the blank’s rating. Make gentle lobs, not full-power casts, in an open space clear of people and overhead power lines (carbon fibre conducts electricity), and wear eye protection. Stop as soon as any guide moves."
+            },
+            {
+              "type": "p",
+              "text": "The stripper guide page covers the placement procedure in detail, and how to select guides for braid and leader knots covers knot clearance through the running guides."
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Fuji: surf and sport-casting reference specifications 2023 (Japanese, PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Fuji: reference guide specifications 2023 (Japanese, PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026. Fuji part numbers are given as published; ring sizes are nominal ring numbers."
             }
           ]
         }
@@ -9912,6 +10416,46 @@
   // Link the named primary guidance where readers need it to apply the article.
   // Inline links: each label is linked where it first appears in a paragraph of that article.
   const ARTICLE_LINKS=Object.freeze({
+    "how-should-i-select-a-surf-rod-stripper-guide":[
+      ["The stripper guide page", "/knowledge/where-should-the-stripper-guide-sit-on-a-spinning-rod/"],
+      ["how to select guides for braid and leader knots", "/knowledge/how-do-i-select-guides-for-braid-and-leader-knots/"],
+      ["Fuji: surf and sport-casting reference specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/17_nage.pdf"],
+      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
+    ],
+    "how-many-running-guides-should-i-use":[
+      ["what static guide testing checks", "/knowledge/what-is-static-guide-testing/"],
+      ["guide placement chapter of the complete guide", "/knowledge/complete-rod-building-guide/guide-selection-and-placement/"],
+      ["American Tackle: TiForged double-foot casting kit spacing (PDF)", "https://www.americantackle.us/_files/ugd/8bdd64_7d4c307b983948e3a3bbfe6ddc2d52c9.pdf"],
+      ["American Tackle: TiForged micro casting kit spacing (PDF)", "https://www.americantackle.us/_files/ugd/8bdd64_1d8929709ed140278af7e0ad69284041.pdf"],
+      ["American Tackle: guide spacing charts", "https://www.americantackle.us/guide-spacing"],
+      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
+    ],
+    "how-do-i-determine-guide-spacing-on-a-casting-rod":[
+      ["How to measure guide positions", "/knowledge/how-should-i-measure-guide-positions/"],
+      ["how many running guides a rod needs", "/knowledge/how-many-running-guides-should-i-use/"],
+      ["guide spacing on a spinning rod", "/knowledge/how-do-i-determine-guide-spacing-on-a-spinning-rod/"],
+      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
+      ["American Tackle: TiForged double-foot casting kit spacing (PDF)", "https://www.americantackle.us/_files/ugd/8bdd64_7d4c307b983948e3a3bbfe6ddc2d52c9.pdf"],
+      ["American Tackle: guide spacing charts", "https://www.americantackle.us/guide-spacing"],
+    ],
+    "how-does-reel-size-influence-spinning-guide-placement":[
+      ["The stripper guide page", "/knowledge/where-should-the-stripper-guide-sit-on-a-spinning-rod/"],
+      ["whether a rod can be designed for more than one reel", "/knowledge/can-a-rod-be-designed-for-more-than-one-reel/"],
+      ["guide spacing on a spinning rod", "/knowledge/how-do-i-determine-guide-spacing-on-a-spinning-rod/"],
+      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
+    ],
+    "what-is-an-offset-stripper-guide":[
+      ["what guides work for a spiral-wrapped rod", "/knowledge/what-guides-work-for-a-spiral-wrapped-rod/"],
+      ["choosing left or right spiral orientation", "/knowledge/how-do-i-choose-left-or-right-spiral-orientation/"],
+      ["Tom Kirkman, RodMaker Magazine: The Simple Spiral revisited (PDF)", "https://www.rodmakermagazine.com/wp-content/uploads/2025/06/simplespiral.pdf"],
+    ],
+    "what-guides-work-for-a-spiral-wrapped-rod":[
+      ["what a spiral-wrapped casting rod is", "/knowledge/what-is-a-spiral-wrapped-casting-rod/"],
+      ["what builders mean by an offset stripper guide", "/knowledge/what-is-an-offset-stripper-guide/"],
+      ["left or right spiral orientation", "/knowledge/how-do-i-choose-left-or-right-spiral-orientation/"],
+      ["Tom Kirkman, RodMaker Magazine: The Simple Spiral revisited (PDF)", "https://www.rodmakermagazine.com/wp-content/uploads/2025/06/simplespiral.pdf"],
+      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
+    ],
     "how-much-epoxy-finish-should-i-use":[
       ["what causes finish sagging on guide wraps", "/knowledge/what-causes-finish-sagging-on-guide-wraps/"],
       ["thread finish chapter of the complete guide", "/knowledge/complete-rod-building-guide/thread-finish/"],
