@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-label="Side view of a join on a two-piece blank, tip to the left. A guide sits just tip-side of the join; its wrapped foot reaches almost to the end of the female section, leaving too little bare blank to grip and to see the join. A ghost position further towards the tip leaves a clear zone.">
+<title>A guide wrap too close to a join</title>
+<rect width="720" height="300" fill="#f1f2f3" rx="12"/>
+<g font-family="system-ui,sans-serif" fill="#29333b">
+<text x="360.0" y="34" font-size="20" text-anchor="middle">Keep guide wraps clear of the join</text>
+<text x="40" y="70" font-size="13" fill="#53636d">◀ tip</text><text x="680" y="70" font-size="13" text-anchor="end" fill="#53636d">butt ▶</text>
+<path d="M40 143L470 141L470 159L40 157z" fill="#53636d" stroke="#29333b" stroke-width="1.5"/>
+<path d="M470 136L680 134L680 166L470 164z" fill="#62737e" stroke="#29333b" stroke-width="1.5"/>
+<path d="M470 141L520 140" stroke="#29333b" stroke-width="1" stroke-dasharray="3 3"/><path d="M470 159L520 160" stroke="#29333b" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="470" y="190" font-size="13" text-anchor="middle">end of female section</text><path d="M470 168L470 176" stroke="#29333b" stroke-width="1.5"/>
+<g opacity="1"><path d="M428 141L456 141L462 104" fill="none" stroke="#982e40" stroke-width="3"/>
+<circle cx="462" cy="94" r="10" fill="#f1f2f3" stroke="#982e40" stroke-width="3"/>
+<rect x="424" y="138" width="44" height="24" rx="3" fill="#982e40" fill-opacity="0.35" stroke="#982e40" stroke-width="1.5"/></g>
+<g opacity="0.55"><path d="M358 141L386 141L392 104" fill="none" stroke="#53636d" stroke-width="3"/>
+<circle cx="392" cy="94" r="10" fill="#f1f2f3" stroke="#53636d" stroke-width="3"/>
+<rect x="354" y="138" width="44" height="24" rx="3" fill="#53636d" fill-opacity="0.35" stroke="#53636d" stroke-width="1.5"/></g>
+<circle cx="469" cy="150" r="16" fill="none" stroke="#982e40" stroke-width="2" stroke-dasharray="3 3"/>
+<text x="500" y="94" font-size="14" fill="#982e40">Wrap ends 2 mm from</text><text x="500" y="112" font-size="14" fill="#982e40">the join: move it</text>
+<text x="392" y="225" font-size="14" text-anchor="middle" fill="#53636d">Moved towards the tip: clear zone to</text><text x="392" y="243" font-size="14" text-anchor="middle" fill="#53636d">grip, seat and inspect the join</text>
+<path d="M430 202L470 202" stroke="#53636d" stroke-width="2"/><path d="M430 197v10M470 197v10" stroke="#53636d" stroke-width="2"/>
+<text x="696" y="286" font-size="11" text-anchor="end" fill="#53636d">K-Labs schematic, illustrative. Not to scale.</text>
+</g></svg>

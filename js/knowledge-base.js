@@ -6935,7 +6935,7 @@
       "id": "how-do-i-approach-guide-spacing-for-a-multi-piece-surf-rod",
       "category": "components",
       "status": "verified",
-      "updated": "2026-12-02",
+      "updated": "2026-12-27",
       "title": "Laying out guides on a multi-piece surf rod",
       "summary": "Plot the actual joint positions and reel reference before adapting a surf guide chart to the assembled blank.",
       "aliases": [
@@ -6949,7 +6949,7 @@
         "reel",
         "matching"
       ],
-      "source": "St. Croix Rod, Seage specifications (https://stcroixrods.com/collections/surf/products/seage-surf) | Fuji Kogyo, 2023 reference guide specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf) | K-Labs surf guide count discussion (https://klabs.co.nz/surf-rod-guide-count-spacing/) | K-Labs progressive spacing guide (https://klabs.co.nz/progressive-guide-spacing-explained/)",
+      "source": "St. Croix Rod, Seage specifications (https://stcroixrods.com/collections/surf/products/seage-surf) | Fuji Kogyo, 2023 reference guide specifications (https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf) | K-Labs surf guide count discussion (https://klabs.co.nz/surf-rod-guide-count-spacing/) | K-Labs progressive spacing guide (https://klabs.co.nz/progressive-guide-spacing-explained/) | CTS: S7 surf blanks, equal and unequal section splits (https://ctsfishing.com/product/cts-s7-surf/). Checked 27 Dec 2026.",
       "related": [
         "how-do-i-determine-guide-spacing-on-a-spinning-rod",
         "how-should-i-measure-guide-positions",
@@ -6996,8 +6996,71 @@
               "text": "Record both layouts before making a controlled casting comparison. The K-Labs surf guide count discussion and K-Labs progressive spacing guide provide starting points for the comparison."
             }
           ]
+        },
+        {
+          "heading": "A worked station conflict",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The join’s position depends on the blank, not only its length. CTS offers its S7 surf blanks at 12 and 13 ft in equal or unequal section splits, so the join of two 13 ft rods can fall in different places."
+            },
+            {
+              "type": "figure",
+              "src": "/assets/knowledge/guide-near-join.svg",
+              "alt": "A guide wrap ending 2 mm short of the end of the female section, and the same guide moved towards the tip leaving clear blank before the join.",
+              "caption": "A chart position can put a wrap right against the join. Move the guide and leave room to grip, seat and inspect the join.",
+              "width": 720,
+              "height": 300
+            },
+            {
+              "type": "table",
+              "caption": "Worked example, illustrative figures, measured from the tip",
+              "columns": [
+                "Item",
+                "Position"
+              ],
+              "rows": [
+                [
+                  "Chart position of guide 6, ring centre",
+                  "1,950 mm"
+                ],
+                [
+                  "Rear end of its foot wrap",
+                  "1,978 mm"
+                ],
+                [
+                  "End of the female section",
+                  "1,980 mm"
+                ],
+                [
+                  "Result",
+                  "Only 2 mm of bare blank before the join: too close"
+                ],
+                [
+                  "Fix",
+                  "Move guide 6 to 1,915 mm, then recheck the spans to guides 5 and 7 in a static check"
+                ]
+              ],
+              "layout": "stack"
+            }
+          ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "CTS: S7 surf blanks, equal and unequal section splits"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
+            }
+          ]
         }
-      ]
+      ],
+      "seoTitle": "Guide Spacing on a Two-Piece Surf Rod | K-Labs Studio",
+      "metaDescription": "Laying out guides on a multi-piece surf rod: where the join falls, equal and unequal splits, keeping wraps clear of the join, and a worked station conflict."
     },
     {
       "id": "how-do-i-compare-fast-and-moderate-action-blanks",
@@ -7589,9 +7652,9 @@
       "id": "can-spiral-wrapping-reduce-rod-twist-under-load",
       "category": "techniques",
       "status": "verified",
-      "updated": "2026-11-28",
-      "title": "How spiral wrapping changes rod twist",
-      "summary": "Moving the working guides beneath a casting rod changes the leverage of line force around the blank and can reduce its tendency to roll.",
+      "updated": "2026-12-27",
+      "title": "Can spiral wrapping reduce rod twist under load?",
+      "summary": "Yes. Guides on top let the line’s pull roll the rod over; a spiral moves the running guides underneath, where the same pull holds the rod steady.",
       "aliases": [
         "Can spiral wrapping reduce rod twist under load?",
         "can spiral wrapping reduce fishing rod twist under load"
@@ -7602,12 +7665,29 @@
         "casting",
         "orientations"
       ],
-      "source": "OpenStax, University Physics Volume 1, 10.6 Torque (https://openstax.org/books/university-physics-volume-1/pages/10-6-torque) | Tom Kirkman, RodMaker Magazine, Rod Spine (https://www.rodmakermagazine.com/wp-content/uploads/2024/05/rodspine.pdf)",
+      "source": "OpenStax, University Physics Volume 1, 10.6 Torque (https://openstax.org/books/university-physics-volume-1/pages/10-6-torque) | Tom Kirkman, RodMaker Magazine, Rod Spine (https://www.rodmakermagazine.com/wp-content/uploads/2024/05/rodspine.pdf) | Tom Kirkman, RodMaker Magazine: The Simple Spiral revisited (PDF) (https://www.rodmakermagazine.com/wp-content/uploads/2025/06/simplespiral.pdf). Checked 27 Dec 2026.",
       "related": [
         "what-is-a-spiral-wrapped-casting-rod",
         "how-do-i-choose-left-or-right-spiral-orientation"
       ],
       "sections": [
+        {
+          "heading": "The short answer",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Yes. On a casting rod with guides on top, the line pulls from above the blank, so any slight tilt lets the pull roll the rod further over. A spiral wrap moves the running guides underneath, where a tilt is pulled back upright. Kirkman explains the lever-arm effect in RodMaker Magazine, and his Simple Spiral is one widely used layout."
+            },
+            {
+              "type": "figure",
+              "src": "/assets/knowledge/spiral-twist-end-on.svg",
+              "alt": "End-on views of a tilted blank. With the guide on top, the downward line pull passes beside the centre and rolls the rod further over. With the guide underneath, the same pull swings the rod back upright.",
+              "caption": "Seen from the butt: the same downward pull rolls a guide on top further over, but brings a guide underneath back upright.",
+              "width": 720,
+              "height": 400
+            }
+          ]
+        },
         {
           "heading": "Look at the force across the blank",
           "blocks": [
@@ -7634,8 +7714,23 @@
               "text": "The result depends on where the force acts, the direction of pull and the guide geometry. The first guide and any side guides still contribute their own forces. A spiral layout does not make every possible line pull pass through the blank axis."
             }
           ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Tom Kirkman, RodMaker Magazine: The Simple Spiral revisited (PDF)"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
+            }
+          ]
         }
-      ]
+      ],
+      "seoTitle": "Can Spiral Wrapping Reduce Rod Twist? | K-Labs Studio",
+      "metaDescription": "Why a casting rod with guides on top rolls under load, how a spiral wrap stops it, with an end-on diagram of the lever arm, after Kirkman."
     },
     {
       "id": "how-do-i-choose-left-or-right-spiral-orientation",
@@ -8741,7 +8836,7 @@
       "id": "how-do-i-choose-a-butt-cap",
       "category": "components",
       "status": "verified",
-      "updated": "2026-12-02",
+      "updated": "2026-12-27",
       "title": "Choosing a butt cap for a custom fishing rod",
       "summary": "Match the cap to its mating surface and grip profile, then dry fit it to confirm the finished butt length and transition.",
       "aliases": [
@@ -8766,6 +8861,47 @@
             {
               "type": "p",
               "text": "Find the mating surface, then compare its outside diameter with the bore of a cap that fits over it. Fuji’s BRC sheet lists the bore, outside profile and length separately."
+            }
+          ]
+        },
+        {
+          "heading": "Cap types",
+          "blocks": [
+            {
+              "type": "table",
+              "caption": "Butt cap types",
+              "columns": [
+                "Type",
+                "Suits",
+                "Watch for"
+              ],
+              "rows": [
+                [
+                  "Rubber or composite cap",
+                  "Light and medium rods; comfortable against the body",
+                  "Wear on rough ground"
+                ],
+                [
+                  "Metal cap (aluminium)",
+                  "A durable, decorative finish",
+                  "Cold and hard against the body"
+                ],
+                [
+                  "Gimbal",
+                  "Rods fought from a belt or gimbal holder",
+                  "Slot alignment with the reel"
+                ],
+                [
+                  "Fighting butt",
+                  "Extra length to brace against the body",
+                  "Adds length to the handle dimension"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
+              "type": "p",
+              "text": "Fuji’s BRC sheet lists bore, outside diameter and length for each cap, which you need to match the grip and to keep the handle dimension right; a longer cap moves the seat, as shown in measuring reel seat position on a rod blank."
             }
           ]
         },
@@ -8800,7 +8936,9 @@
             }
           ]
         }
-      ]
+      ],
+      "seoTitle": "Choosing a Butt Cap for a Fishing Rod | K-Labs Studio",
+      "metaDescription": "Choosing a rod butt cap: rubber, metal, gimbal and fighting butts compared, when each suits, Fuji BRC dimensions, and how the cap changes handle length."
     },
     {
       "id": "how-do-i-select-a-hook-keeper",
@@ -10297,7 +10435,7 @@
       "id": "how-do-i-document-a-repair-before-starting",
       "category": "faqs",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "Documenting a rod repair at intake",
       "summary": "Record the rod’s identity, its visible condition and the customer’s account before preparing a repair estimate or accepting work.",
       "aliases": [
@@ -10343,8 +10481,58 @@
               "text": "Use the intake record to agree which part is being assessed and whether the customer wants an estimate first. Keep the photos and the date with the job so the estimate and finished record refer to the same rod."
             }
           ]
+        },
+        {
+          "heading": "A reusable intake line",
+          "blocks": [
+            {
+              "type": "table",
+              "caption": "Repair intake record, illustrative entry",
+              "columns": [
+                "Field",
+                "Example"
+              ],
+              "rows": [
+                [
+                  "Date and job reference",
+                  "12 March, REP-0317"
+                ],
+                [
+                  "Rod",
+                  "Maker, model and serial if legible; two-piece; tube and sock supplied"
+                ],
+                [
+                  "Condition observed",
+                  "Insert missing from second guide from the tip; frame intact"
+                ],
+                [
+                  "Owner’s account",
+                  "Noticed after transport"
+                ],
+                [
+                  "Photos",
+                  "Overall, close-up with position reference"
+                ],
+                [
+                  "Requested",
+                  "Estimate before work"
+                ],
+                [
+                  "Next step",
+                  "Quote replacement of one guide and rewrap"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
+              "type": "p",
+              "text": "The intake record then feeds the time estimate and the quote; see estimating time for a rod repair and how to quote a rod repair."
+            }
+          ]
         }
-      ]
+      ],
+      "seoTitle": "Rod Repair Intake Record: What to Write Down | K-Labs Studio",
+      "metaDescription": "A rod repair intake record: identifying the rod, photographing the damage, separating observation from the owner’s account, and a reusable intake line."
     },
     {
       "id": "how-do-i-estimate-time-for-a-rod-repair",
@@ -11300,7 +11488,7 @@
       "id": "what-information-should-i-collect-before-quoting-a-custom-rod",
       "category": "faqs",
       "status": "verified",
-      "updated": "2026-11-28",
+      "updated": "2026-12-27",
       "title": "What to ask before quoting a custom rod",
       "summary": "Gather the intended fishing setup, fit preferences, scope and delivery details before pricing the custom build.",
       "aliases": [
@@ -11346,8 +11534,76 @@
               "text": "Record the customer details, estimated timing, delivery method and any deposit arrangement to include in the quote. Read back the key scope and assumptions before treating the document as ready for the customer."
             }
           ]
+        },
+        {
+          "heading": "An intake form",
+          "blocks": [
+            {
+              "type": "table",
+              "caption": "Custom rod intake",
+              "columns": [
+                "Field",
+                "Required before quoting?",
+                "Example"
+              ],
+              "rows": [
+                [
+                  "Customer and contact",
+                  "Yes",
+                  "Name, phone, email"
+                ],
+                [
+                  "Fishing job",
+                  "Yes",
+                  "Softbaits from a boat, 5–10 m of water"
+                ],
+                [
+                  "Reel, line and leader",
+                  "Yes",
+                  "Reel model, braid strength, leader and knot"
+                ],
+                [
+                  "Lures or rig, weighed",
+                  "Yes",
+                  "Jig heads 1/4–3/8 oz with 4 in plastics"
+                ],
+                [
+                  "Length and pieces",
+                  "Yes",
+                  "7 ft, two-piece for the car"
+                ],
+                [
+                  "Handle and seat",
+                  "Preferred",
+                  "Split grip, butt-to-seat as an existing rod"
+                ],
+                [
+                  "Guides and finish",
+                  "Can be undecided",
+                  "Titanium or stainless frames, thread colours"
+                ],
+                [
+                  "Budget",
+                  "Preferred",
+                  "A range, to steer component choices"
+                ],
+                [
+                  "Timing and delivery",
+                  "Yes",
+                  "Needed by a date; collection or courier"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
+              "type": "p",
+              "text": "Mark anything still open as undecided on the quote, with the options and their prices, so the accepted quote shows what was chosen. Business.govt.nz suggests quoting a provisional amount where details are not yet final."
+            }
+          ]
         }
-      ]
+      ],
+      "seoTitle": "Custom Rod Quote Intake: What to Ask the Customer | K-Labs Studio",
+      "metaDescription": "An intake form for quoting a custom rod: required details, preferences, and undecided choices to resolve before the price is sent."
     },
     {
       "id": "what-is-the-difference-between-a-quote-and-a-completed-build-record",
@@ -12626,7 +12882,7 @@
       "id": "how-should-i-choose-a-blank-length",
       "category": "components",
       "status": "verified",
-      "updated": "2026-12-02",
+      "updated": "2026-12-27",
       "title": "Choosing a rod blank length for the fishing job",
       "summary": "Choose length around how the angler fishes and transports the rod, then compare models of that length by their application and ratings.",
       "aliases": [
@@ -12639,7 +12895,7 @@
         "rod",
         "design"
       ],
-      "source": "St. Croix Rod, Choosing the Best Bass Rods – Part One (https://stcroixrods.com/blogs/news/choosing-the-best-bass-rods-part-one) | North Fork Composites, Freshwater Rod Blanks (https://northforkcomposites.com/freshwater-rod-blanks/) | Flex Coat, Cork Ring Clamp and handle assembly instructions (https://flexcoat.com/wp-content/uploads/CorkRingClamp2023.pdf) | K-Labs, Studio Build Details and Guide Setup (K-Labs Studio: index.html:719,987; js/ui.js:17105) | K-Labs softbait rod length guide (https://klabs.co.nz/softbait-rod-length-nz/)",
+      "source": "St. Croix Rod, Choosing the Best Bass Rods – Part One (https://stcroixrods.com/blogs/news/choosing-the-best-bass-rods-part-one) | North Fork Composites, Freshwater Rod Blanks (https://northforkcomposites.com/freshwater-rod-blanks/) | Flex Coat, Cork Ring Clamp and handle assembly instructions (https://flexcoat.com/wp-content/uploads/CorkRingClamp2023.pdf) | K-Labs, Studio Build Details and Guide Setup (K-Labs Studio: index.html:719,987; js/ui.js:17105) | K-Labs softbait rod length guide (https://klabs.co.nz/softbait-rod-length-nz/) | CTS: Air blank series, models, lengths and pieces (https://ctsfishing.com/product/cts-air/) | CTS: BayCaster spin blanks (https://ctsfishing.com/product/cts-baycaster-spin-blank/) | CTS: S7 surf blanks, equal and unequal section splits (https://ctsfishing.com/product/cts-s7-surf/). Checked 27 Dec 2026.",
       "related": [
         "how-do-i-choose-a-rod-blank-for-a-particular-lure",
         "how-should-i-measure-guide-positions"
@@ -12651,6 +12907,46 @@
             {
               "type": "p",
               "text": "Ask where the rod will be used and how much room the angler has to move it. For example, a small boat and an open bank are different places to swing a rod and bring a fish alongside. Use a familiar rod as a reference for both overall reach and handle length."
+            }
+          ]
+        },
+        {
+          "heading": "Typical lengths as starting points",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The lengths a maker offers in a series show where its designers think each kind of rod works. From CTS’s current range, as examples:"
+            },
+            {
+              "type": "table",
+              "caption": "Lengths offered in three CTS series",
+              "columns": [
+                "Use",
+                "CTS series",
+                "Lengths offered"
+              ],
+              "rows": [
+                [
+                  "Light softbait and lure fishing",
+                  "Air",
+                  "6 ft 6 in to 8 ft 0 in"
+                ],
+                [
+                  "Heavier spinning from the shore or a bay",
+                  "BayCaster",
+                  "9 ft 0 in to 10 ft 0 in"
+                ],
+                [
+                  "Surf casting",
+                  "S7 surf",
+                  "12 ft 0 in and 13 ft 0 in"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
+              "type": "p",
+              "text": "These are the lengths available, not recommendations for any one angler. A kayak angler often wants the shorter end of a range, and a shore angler the longer end; the kayak and bank checks below decide it."
             }
           ]
         },
@@ -12684,8 +12980,31 @@
               "text": "Use the K-Labs softbait rod length guide for the fishing context, then compare the actual blank models and their working action."
             }
           ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "CTS: Air blank series, models, lengths and pieces"
+            },
+            {
+              "type": "p",
+              "text": "CTS: BayCaster spin blanks"
+            },
+            {
+              "type": "p",
+              "text": "CTS: S7 surf blanks, equal and unequal section splits"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
+            }
+          ]
         }
-      ]
+      ],
+      "seoTitle": "Choosing a Rod Blank Length for NZ Fishing | K-Labs Studio",
+      "metaDescription": "How to choose a rod blank length: the working space, typical lengths CTS offers for softbait, bay and surf blanks, kayak and bank checks, and the handle."
     },
     {
       "id": "how-should-i-measure-a-tapered-grip",
@@ -15924,6 +16243,27 @@
   // Link the named primary guidance where readers need it to apply the article.
   // Inline links: each label is linked where it first appears in a paragraph of that article.
   const ARTICLE_LINKS=Object.freeze({
+    "what-information-should-i-collect-before-quoting-a-custom-rod":[
+      ["Business.govt.nz suggests", "https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-a-quote"],
+    ],
+    "how-do-i-document-a-repair-before-starting":[
+      ["estimating time for a rod repair", "/knowledge/how-do-i-estimate-time-for-a-rod-repair/"],
+      ["how to quote a rod repair", "/knowledge/how-do-i-quote-a-rod-repair/"],
+    ],
+    "how-should-i-choose-a-blank-length":[
+      ["K-Labs softbait rod length guide", "https://klabs.co.nz/softbait-rod-length-nz/"],
+    ],
+    "can-spiral-wrapping-reduce-rod-twist-under-load":[
+      ["his Simple Spiral", "https://www.rodmakermagazine.com/wp-content/uploads/2025/06/simplespiral.pdf"],
+    ],
+    "how-do-i-approach-guide-spacing-for-a-multi-piece-surf-rod":[
+      ["K-Labs surf guide count discussion", "https://klabs.co.nz/surf-rod-guide-count-spacing/"],
+      ["K-Labs progressive spacing guide", "https://klabs.co.nz/progressive-guide-spacing-explained/"],
+    ],
+    "how-do-i-choose-a-butt-cap":[
+      ["K-Labs rod butt guide", "https://klabs.co.nz/which-rod-butt/"],
+      ["measuring reel seat position on a rod blank", "/knowledge/how-do-i-measure-reel-seat-position/"],
+    ],
     "how-should-i-store-multi-piece-rods":[
       ["why a ferrule joint loosens during fishing", "/knowledge/why-does-a-ferrule-joint-loosen-during-fishing/"],
       ["cleaning a fishing rod after saltwater use", "/knowledge/how-should-i-clean-saltwater-fishing-rods/"],
@@ -16684,25 +17024,15 @@
     'keeping-glue-where-it-belongs-on-a-rod-handle': [['complete rod-building guide','/knowledge/complete-rod-building-guide/handle-assembly/']],
     'how-to-practise-wrapping-a-rod-guide': [['complete rod-building guide','/knowledge/complete-rod-building-guide/guide-thread-wrapping/']],
 
-    'how-should-i-choose-a-blank-length':[
-      ['K-Labs softbait rod length guide','https://klabs.co.nz/softbait-rod-length-nz/'],
-    ],
     'what-is-the-kr-concept-guide-system':[
       ['Fuji MC and KW frames','/knowledge/fuji-mc-guides/'],
       ['Fuji guide layout reference','https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf'],
     ],
     'how-do-i-use-a-grip-wrap-calculator': [['checking a printed wrap template','/knowledge/how-do-i-verify-a-printed-wrap-template-is-to-scale/']],
-    'how-do-i-approach-guide-spacing-for-a-multi-piece-surf-rod':[
-      ['K-Labs surf guide count discussion','https://klabs.co.nz/surf-rod-guide-count-spacing/'],
-      ['K-Labs progressive spacing guide','https://klabs.co.nz/progressive-guide-spacing-explained/'],
-    ],
     'how-do-i-check-casting-performance-after-a-build':[
       ['K-Labs surf rod length comparison','https://klabs.co.nz/12ft-vs-13ft-vs-14ft-surf-rod-casting-distance/'],
       ['K-Labs guide to surfcasting distance','https://klabs.co.nz/why-surfcasting-rods-dont-cast-farther-nz/'],
       ['K-Labs glass and carbon surf rod comparison','https://klabs.co.nz/glass-vs-carbon-surf-rods-the-real-difference-isnt-what-most-people-think/'],
-    ],
-    'how-do-i-choose-a-butt-cap':[
-      ['K-Labs rod butt guide','https://klabs.co.nz/which-rod-butt/'],
     ],
     'how-do-i-select-a-tip-top-guide':[
       ['K-Labs damaged tip-top insert guide','https://klabs.co.nz/how-to-replace-a-fishing-rod-tip/'],
