@@ -2136,7 +2136,10 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-12-08",
+      "metaDescription": "An A–Z glossary of custom fishing rod building terms: blanks, guides, reel seats, grips, wraps and finishes, with links to the articles that explain each.",
+      "seoTitle": "Rod Building Glossary: Fishing Rod Terms A–Z | K-Labs Studio"
     },
     {
       "id": "how-to-remove-dents-from-eva-fishing-rod-grips",
@@ -2228,7 +2231,8 @@
         }
       ],
       "seoTitle": "How to Remove Dents from EVA Rod Grips | K-Labs Studio",
-      "metaDescription": "Removing dents from EVA rod grips: rest the grip first, what Mud Hole says about compression, a cautious steam method with its risks, and when a grip needs replacing."
+      "metaDescription": "Removing dents from EVA rod grips: rest the grip first, what Mud Hole says about compression, a cautious steam method, and when a grip needs replacing.",
+      "published": "2026-12-06"
     },
     {
       "id": "keeping-glue-where-it-belongs-on-a-rod-handle",
@@ -2316,7 +2320,8 @@
         }
       ],
       "seoTitle": "Gluing Rod Grips and Reel Seats Without a Mess | K-Labs Studio",
-      "metaDescription": "How to glue rod grips and reel seats cleanly: coating the bore and blank, why glue only at the mark starves the joint, seat band spacing, seals and clean-up."
+      "metaDescription": "How to glue rod grips and reel seats cleanly: coating the bore and blank, why glue only at the mark starves the joint, seat band spacing, seals and clean-up.",
+      "published": "2026-12-06"
     },
     {
       "id": "how-to-practise-wrapping-a-rod-guide",
@@ -2392,7 +2397,8 @@
         }
       ],
       "seoTitle": "How to Practise Wrapping a Rod Guide | K-Labs Studio",
-      "metaDescription": "Practise rod guide wrapping on scrap blank: setting tension, starting the wrap, climbing the foot, the pull-through tie-off, and testing your practice wrap."
+      "metaDescription": "Practise rod guide wrapping on scrap blank: setting tension, starting the wrap, climbing the foot, the pull-through tie-off, and testing your practice wrap.",
+      "published": "2026-12-06"
     },
     {
       "id": "comparing-solid-and-tubular-carbon-blanks",
@@ -2549,7 +2555,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-12-02"
     },
     {
       "id": "recording-a-rod-tip-repair",
@@ -2559,7 +2566,7 @@
       "title": "What to record when a rod tip breaks",
       "seoTitle": "Rod Tip Repair: Re-Tipping Method and Records | K-Labs Studio",
       "summary": "Record what failed and how much length was lost, size the new tip-top tube at the new tip, and re-check the guide spacing near the tip after fitting.",
-      "metaDescription": "Rod tip repair: what to record at intake, the re-tip method summary (tube size in 64ths, tip-top adhesive, alignment), before-and-after records and spacing checks.",
+      "metaDescription": "Rod tip repair: what to record at intake, the re-tip method (tube size in 64ths, tip-top adhesive, alignment), before-and-after records and spacing checks.",
       "aliases": [
         "Recording a rod tip repair",
         "broken rod tip repair",
@@ -2675,7 +2682,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-12-02"
     },
     {
       "id": "how-do-i-prevent-a-reel-seat-from-rotating",
@@ -2685,7 +2693,7 @@
       "title": "How to stop a reel seat rotating",
       "seoTitle": "How to Stop a Reel Seat Rotating on the Blank | K-Labs Studio",
       "summary": "Bond the seat to the blank, not to the tape: fitted arbors, bare-blank gaps for the epoxy, structural rod-building epoxy and a full seal at each end.",
-      "metaDescription": "How to stop a reel seat turning on the blank: why seats rotate, how to fit arbors with bare-blank bond areas, the right epoxy, end seals, and what to do if one moves.",
+      "metaDescription": "How to stop a reel seat turning on the blank: why seats rotate, arbors with bare-blank bond areas, the right epoxy, end seals, and what to do if one moves.",
       "aliases": [
         "How do I prevent a reel seat from rotating?",
         "prevent a reel seat from rotating",
@@ -2794,7 +2802,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "can-i-reuse-a-reel-seat-after-removal",
@@ -2946,7 +2955,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "how-do-i-prepare-a-blank-before-bonding-a-grip",
@@ -2956,7 +2966,7 @@
       "title": "Preparing a blank before bonding a rod grip",
       "seoTitle": "How to Prepare a Rod Blank Before Gluing a Grip | K-Labs Studio",
       "summary": "Dry-fit the grip, lightly abrade the bond area where the finish allows, clean it with the cleaner the adhesive maker names, then glue promptly.",
-      "metaDescription": "How to prepare a rod blank before gluing a grip: dry fit, light abrasion where the finish allows, cleaning to the adhesive maker’s instructions, and blank coating cautions.",
+      "metaDescription": "Preparing a rod blank before gluing a grip: dry fit, light abrasion where the finish allows, cleaning to the adhesive maker’s instructions, coating cautions.",
       "aliases": [
         "How do I prepare a blank before bonding a grip?",
         "prepare blank for gluing grip",
@@ -3038,7 +3048,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "why-does-a-rod-bend-unevenly",
@@ -3185,7 +3196,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "why-does-thread-finish-crack-near-a-guide-foot",
@@ -3195,7 +3207,7 @@
       "title": "Why thread finish cracks near a guide foot",
       "seoTitle": "Why Rod Finish Cracks Near a Guide Foot | K-Labs Studio",
       "summary": "Usually the finish, not the blank: colour preserver on guide wraps, an unequal mix or a heavy coat over the foot end. See if the crack follows the foot.",
-      "metaDescription": "Why rod wrap finish cracks at guide feet: colour preserver, unequal mixing, heavy coats and moving feet, how to tell a coating crack from blank damage, and the repair.",
+      "metaDescription": "Why rod wrap finish cracks at guide feet: colour preserver, poor mixing, heavy coats and moving feet, telling a coating crack from blank damage, and the repair.",
       "aliases": [
         "Why does thread finish crack near a guide foot?",
         "thread finish crack near a guide foot",
@@ -3319,7 +3331,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "diamond-cross-wrap-layout",
@@ -3425,7 +3438,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "how-do-i-avoid-bubbles-in-thread-finish",
@@ -3677,7 +3691,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "how-do-i-troubleshoot-an-uneven-guide-wrap-finish",
@@ -4054,7 +4069,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "how-much-epoxy-finish-should-i-use",
@@ -4064,7 +4080,7 @@
       "title": "How much rod wrap finish to mix",
       "seoTitle": "How Much Epoxy Finish to Mix for Rod Wraps | K-Labs Studio",
       "summary": "Mix the smallest batch you can measure accurately, not the smallest the wraps need: for Flex Coat, at least 2 cc of each part by syringe or 5 cc by cup.",
-      "metaDescription": "How much rod wrap finish to mix: the minimum batch your measuring method allows, a sourced estimate per rod, and why leftover finish is cheaper than a soft coat.",
+      "metaDescription": "How much rod wrap finish to mix: the smallest batch your measuring method allows, a sourced estimate per rod, and why leftover finish beats a soft coat.",
       "aliases": [
         "How much epoxy finish should I use?",
         "how much rod finish per rod",
@@ -4217,7 +4233,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "how-tight-should-rod-wrapping-thread-be",
@@ -4359,7 +4376,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "what-causes-finish-sagging-on-guide-wraps",
@@ -4490,7 +4508,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "what-causes-fisheyes-in-rod-finish",
@@ -4593,7 +4612,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "what-causes-thread-tunnels-beside-guide-feet",
@@ -4717,7 +4737,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "why-do-thread-wraps-have-gaps",
@@ -4842,7 +4863,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "why-does-line-touch-the-blank-in-a-spiral-layout",
@@ -4852,7 +4874,7 @@
       "title": "Why line touches the blank on a spiral rod",
       "seoTitle": "Line Touching the Blank on a Spiral Wrap Rod | K-Labs Studio",
       "summary": "Usually as the line passes the side of the blank after the butt guide. Fix it with a low rub guide, a transition adjustment or a protective wrap.",
-      "metaDescription": "Why line touches the blank on a spiral-wrapped rod, where it happens, and the fixes: a low rub guide, adjusting a transition guide, frame height or a protective wrap.",
+      "metaDescription": "Why line touches the blank on a spiral-wrapped rod, where it happens, and the fixes: a low rub guide, moving a transition guide, frame height or a guard wrap.",
       "aliases": [
         "Why does line touch the blank in a spiral layout?",
         "spiral wrap line rubbing blank",
@@ -4957,7 +4979,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "why-does-rod-finish-remain-tacky",
@@ -5105,7 +5128,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "why-does-thread-finish-turn-cloudy",
@@ -5232,7 +5256,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "how-do-i-check-casting-performance-after-a-build",
@@ -5363,7 +5388,8 @@
         }
       ],
       "seoTitle": "How to Test Cast a New Custom Rod | K-Labs Studio",
-      "metaDescription": "How to check casting performance after a build: when to cast, a repeatable trial, an empty trial log, and comparing surf rod lengths fairly."
+      "metaDescription": "How to check casting performance after a build: when to cast, a repeatable trial, an empty trial log, and comparing surf rod lengths fairly.",
+      "published": "2026-11-28"
     },
     {
       "id": "what-are-checks-and-trim-rings-used-for",
@@ -5373,7 +5399,7 @@
       "title": "Where checks and trim rings fit on a rod handle",
       "seoTitle": "Reel Seat Trim Rings and Seat Front Rings | K-Labs Studio",
       "summary": "Trim rings and seat-front rings finish the joins between a reel seat and its grips. Each is sized to a seat, not to the blank, so match it to the seat model.",
-      "metaDescription": "Reel seat trim rings, seat-front rings and nut rings: what each does, how Fuji sizes them to the seat, the two diameters to check, and where winding checks fit instead.",
+      "metaDescription": "Reel seat trim rings, seat-front rings and nut rings: what each does, how Fuji sizes them to the seat, the two diameters to check, and where checks fit instead.",
       "aliases": [
         "What are checks and trim rings used for?",
         "reel seat trim ring",
@@ -5514,7 +5540,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "when-is-replacement-better-than-repair",
@@ -5524,7 +5551,7 @@
       "title": "When to replace a rod part instead of repairing it",
       "seoTitle": "Rod Repair or Replace? A Decision Guide | K-Labs Studio",
       "summary": "Repair when parts exist and the cost is well below the rod’s value. Replace when the blank is badly damaged, or a warranty covers it.",
-      "metaDescription": "Repair or replace a fishing rod: a decision table covering cost against value, part availability, warranty and maker repair services such as CTS’s, and lost length.",
+      "metaDescription": "Repair or replace a fishing rod: a decision table on cost against value, part availability, warranty, maker repair services such as CTS’s, and lost length.",
       "aliases": [
         "When is replacement better than repair?",
         "repair or replace fishing rod",
@@ -5627,7 +5654,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "can-i-replace-a-damaged-guide-ring",
@@ -5761,7 +5789,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "why-does-a-ferrule-joint-loosen-during-fishing",
@@ -5895,7 +5924,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "how-many-running-guides-should-i-use",
@@ -6046,7 +6076,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "what-is-static-guide-testing",
@@ -6181,7 +6212,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "what-is-the-difference-between-rod-building-epoxy-adhesive-and-thread-finish",
@@ -6191,7 +6223,7 @@
       "title": "Rod-building epoxy adhesive and thread finish",
       "seoTitle": "Rod Building Epoxy Glue vs Thread Finish | K-Labs Studio",
       "summary": "Glue is thick and gap-filling, made to bond the handle and seat. Finish is thin, clear and self-levelling, made to coat thread. Do not swap them.",
-      "metaDescription": "The difference between rod-building epoxy glue and thread finish: what each is made for, why they cannot be swapped, quick-set epoxy risks, and a wrong-product example.",
+      "metaDescription": "Rod-building epoxy glue vs thread finish: what each is made for, why they cannot be swapped, quick-set epoxy risks, and a wrong-product example.",
       "aliases": [
         "What is the difference between rod-building epoxy adhesive and thread finish?",
         "epoxy glue vs rod finish",
@@ -6322,7 +6354,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "where-should-a-spiral-wrap-transition-finish",
@@ -6332,7 +6365,7 @@
       "title": "Where a spiral guide transition finishes",
       "seoTitle": "Where Should a Spiral Wrap Transition End? | K-Labs Studio",
       "summary": "At the first guide that lines up with the underside guides. Set it with the line loaded: the line should reach the underside without touching the blank.",
-      "metaDescription": "Where a progressive spiral wrap transition should finish, how to find the first underside guide with the line loaded, and how the Simple Spiral avoids the question.",
+      "metaDescription": "Where a progressive spiral transition should finish, finding the first underside guide with the line loaded, and how the Simple Spiral avoids the question.",
       "aliases": [
         "Where should a spiral wrap transition finish?",
         "a spiral wrap transition finish",
@@ -6412,7 +6445,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "why-do-decorative-wraps-wander-off-alignment",
@@ -6538,7 +6572,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "how-do-i-diagnose-an-unexplained-line-break",
@@ -6650,7 +6685,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "what-causes-line-slap-during-a-cast",
@@ -6781,7 +6817,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "why-do-guides-crack-or-lose-inserts",
@@ -6915,7 +6952,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "why-does-my-reel-loosen-in-the-seat",
@@ -7017,7 +7055,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "why-does-my-rod-cast-poorly-despite-premium-components",
@@ -7149,7 +7188,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "how-do-i-approach-guide-spacing-for-a-multi-piece-surf-rod",
@@ -7280,7 +7320,8 @@
         }
       ],
       "seoTitle": "Guide Spacing on a Two-Piece Surf Rod | K-Labs Studio",
-      "metaDescription": "Laying out guides on a multi-piece surf rod: where the join falls, equal and unequal splits, keeping wraps clear of the join, and a worked station conflict."
+      "metaDescription": "Laying out guides on a multi-piece surf rod: where the join falls, equal and unequal splits, keeping wraps clear of the join, and a worked station conflict.",
+      "published": "2026-11-28"
     },
     {
       "id": "how-do-i-compare-fast-and-moderate-action-blanks",
@@ -7399,7 +7440,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "how-do-i-decide-whether-a-blank-suits-braid",
@@ -7409,7 +7451,7 @@
       "title": "Checking whether a rod blank suits braid",
       "seoTitle": "Can I Use Braid on My Rod Blank? What to Check | K-Labs Studio",
       "summary": "Most modern carbon blanks are fished with braid. Check how the line rating was set, the shock braid passes on, and the guides and leader knot.",
-      "metaDescription": "Does a rod blank suit braid? How mono-based line ratings translate to braid, why low stretch matters, guide rings and leader knots, and what to ask the blank maker.",
+      "metaDescription": "Does a rod blank suit braid? How mono-based line ratings translate to braid, why low stretch matters, guide rings, leader knots, and what to ask the maker.",
       "aliases": [
         "How do I decide whether a blank suits braid?",
         "can I use braid on my rod",
@@ -7523,7 +7565,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "how-do-i-inspect-a-new-blank-before-building",
@@ -7641,7 +7684,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "should-guides-follow-the-blank-s-spine",
@@ -7651,7 +7695,7 @@
       "title": "Do rod guides need to follow the blank spine?",
       "seoTitle": "Rod Spine: Do Guides Need to Follow It? | K-Labs Studio",
       "summary": "Builders disagree. Some align the guides with the spine; Kirkman argues it has no practical effect and recommends building on the straightest axis instead.",
-      "metaDescription": "Does rod spine matter? The positions builders take, Kirkman’s case for the straightest axis, how to find spine and straightness, and what to do when they differ.",
+      "metaDescription": "Does rod spine matter? The positions builders take, Kirkman’s case for the straightest axis, finding spine and straightness, and what to do when they differ.",
       "aliases": [
         "Should guides follow the blank’s spine?",
         "rod spine",
@@ -7752,7 +7796,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "what-does-blank-recovery-speed-mean",
@@ -7762,7 +7807,7 @@
       "title": "What rod blank recovery speed describes",
       "seoTitle": "Rod Blank Recovery Speed Explained | K-Labs Studio",
       "summary": "How quickly a bent blank springs back and settles. Stiffer, lighter material and a faster taper recover sooner; damping calms the tip.",
-      "metaDescription": "What rod blank recovery speed means, how modulus, mass, taper and damping affect it, what makers such as CTS say about their materials, and how to compare blanks.",
+      "metaDescription": "What rod blank recovery speed means: how modulus, mass, taper and damping affect it, what makers such as CTS say about their materials, and comparing blanks.",
       "aliases": [
         "What does blank recovery speed mean?",
         "rod recovery speed",
@@ -7866,7 +7911,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "can-spiral-wrapping-reduce-rod-twist-under-load",
@@ -7950,7 +7996,8 @@
         }
       ],
       "seoTitle": "Can Spiral Wrapping Reduce Rod Twist? | K-Labs Studio",
-      "metaDescription": "Why a casting rod with guides on top rolls under load, how a spiral wrap stops it, with an end-on diagram of the lever arm, after Kirkman."
+      "metaDescription": "Why a casting rod with guides on top rolls under load, how a spiral wrap stops it, with an end-on diagram of the lever arm, after Kirkman.",
+      "published": "2026-11-28"
     },
     {
       "id": "how-do-i-choose-left-or-right-spiral-orientation",
@@ -8056,7 +8103,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "how-do-i-determine-guide-spacing-on-a-casting-rod",
@@ -8222,7 +8270,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "how-do-i-determine-guide-spacing-on-a-spinning-rod",
@@ -8232,7 +8281,7 @@
       "title": "Guide spacing on a spinning rod",
       "seoTitle": "Spinning Rod Guide Spacing: Layout Method | K-Labs Studio",
       "summary": "Fit the reel, place the first guide from the spool’s line path, reduce the coils over a few guides, then space the running guides closer towards the tip.",
-      "metaDescription": "How to lay out guides on a spinning rod: first guide, reduction and choke, running guides and tip, using Fuji’s methods, with a static check and a spacing record.",
+      "metaDescription": "Laying out guides on a spinning rod: first guide, reduction and choke, running guides and tip, using Fuji’s methods, with a static check and spacing record.",
       "aliases": [
         "How do I determine guide spacing on a spinning rod?",
         "determine guide spacing on a spinning rod",
@@ -8356,7 +8405,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "what-guides-work-for-a-spiral-wrapped-rod",
@@ -8485,7 +8535,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "what-is-a-spiral-wrapped-casting-rod",
@@ -8624,7 +8675,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "what-is-an-offset-stripper-guide",
@@ -8731,7 +8783,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "why-does-my-rod-feel-tip-heavy",
@@ -8825,7 +8878,8 @@
         }
       ],
       "seoTitle": "Why Does My Rod Feel Tip-Heavy? Causes and Fixes | K-Labs Studio",
-      "metaDescription": "Why a fishing rod feels tip-heavy and how to fix it: butt weight, reel choice, seat position or lighter tip-side guides, with a worked balance comparison."
+      "metaDescription": "Why a fishing rod feels tip-heavy and how to fix it: butt weight, reel choice, seat position or lighter tip-side guides, with a worked balance comparison.",
+      "published": "2026-11-28"
     },
     {
       "id": "why-does-my-rod-s-handle-feel-uncomfortable",
@@ -8930,7 +8984,8 @@
         }
       ],
       "seoTitle": "Why Does My Rod Handle Feel Uncomfortable? | K-Labs Studio",
-      "metaDescription": "Diagnosing an uncomfortable rod handle: where it presses, comparing with a rod that fits, typical rear-grip lengths as starting points, and briefing the builder."
+      "metaDescription": "Diagnosing an uncomfortable rod handle: where it presses, comparing with a rod that fits, typical rear-grip lengths as starting points, and briefing a builder.",
+      "published": "2026-11-28"
     },
     {
       "id": "how-do-i-check-rod-balance-before-bonding-grips",
@@ -9050,7 +9105,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "how-do-i-choose-a-butt-cap",
@@ -9158,7 +9214,8 @@
         }
       ],
       "seoTitle": "Choosing a Butt Cap for a Fishing Rod | K-Labs Studio",
-      "metaDescription": "Choosing a rod butt cap: rubber, metal, gimbal and fighting butts compared, when each suits, Fuji BRC dimensions, and how the cap changes handle length."
+      "metaDescription": "Choosing a rod butt cap: rubber, metal, gimbal and fighting butts compared, when each suits, Fuji BRC dimensions, and how the cap changes handle length.",
+      "published": "2026-11-28"
     },
     {
       "id": "how-do-i-select-a-hook-keeper",
@@ -9290,7 +9347,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "how-should-i-store-spare-rod-building-components",
@@ -9391,7 +9449,8 @@
         }
       ],
       "seoTitle": "Storing Rod Building Components and Supplies | K-Labs Studio",
-      "metaDescription": "How to store spare rod-building parts: labelling guides and tip-tops, keeping thread out of sunlight, epoxy and finish shelf life, and cork in dry, airy storage."
+      "metaDescription": "Storing spare rod-building parts: labelling guides and tip-tops, keeping thread out of sunlight, epoxy and finish shelf life, and cork in dry, airy storage.",
+      "published": "2026-11-28"
     },
     {
       "id": "how-do-i-inspect-a-custom-rod-before-a-fishing-trip",
@@ -9525,7 +9584,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "how-should-i-organise-a-rod-building-bench",
@@ -9641,7 +9701,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "how-should-i-test-a-completed-rod-before-delivery",
@@ -9651,7 +9712,7 @@
       "title": "Checking a completed rod before customer handover",
       "seoTitle": "Final Rod Check Before Handover: Checklist | K-Labs Studio",
       "summary": "Six gates before a rod goes out: full cure, every part secure, guides aligned, joins fit, a static check and gentle casts, then a cosmetic check and the record.",
-      "metaDescription": "A handover checklist for a custom rod: cure, component security, alignment, joins, static check and test casts, cosmetic inspection and the build record to hand over.",
+      "metaDescription": "A custom rod handover checklist: cure, component security, alignment, joins, static check and test casts, cosmetic inspection and the build record.",
       "aliases": [
         "How should I test a completed rod before delivery?",
         "rod handover checklist",
@@ -9757,7 +9818,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "what-maintenance-should-customers-perform-on-custom-rods",
@@ -9904,7 +9966,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "what-tools-are-essential-for-a-beginner-rod-builder",
@@ -10102,7 +10165,7 @@
       "title": "Checking rod guide alignment at the bench",
       "seoTitle": "How to Check Rod Guide Alignment | K-Labs Studio",
       "summary": "Sight from behind the butt along the rings to the tip-top. Correct any guide while the thread is dry, and check again just before finishing.",
-      "metaDescription": "How to check rod guides are aligned: sighting down the blank, a reference mark or thread line, Fuji’s alignment card, what is acceptable, and correcting a wrapped guide.",
+      "metaDescription": "Checking rod guide alignment: sighting down the blank, a reference mark or thread line, Fuji’s alignment card, what is acceptable, and fixing a wrapped guide.",
       "aliases": [
         "How do I check whether a guide train is aligned?",
         "rod guide alignment",
@@ -10186,7 +10249,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "how-do-i-use-a-grip-wrap-calculator",
@@ -10282,7 +10346,8 @@
         }
       ],
       "seoTitle": "Using Studio’s Grip Wrap Calculator | K-Labs Studio",
-      "metaDescription": "Using the Studio grip wrap calculator: entering a straight or tapered grip, reading the outputs, a worked 25 mm example and checking the printed template."
+      "metaDescription": "Using the Studio grip wrap calculator: entering a straight or tapered grip, reading the outputs, a worked 25 mm example and checking the printed template.",
+      "published": "2026-11-28"
     },
     {
       "id": "how-should-i-number-guides-in-a-spiral-layout",
@@ -10431,7 +10496,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "what-is-the-difference-between-rod-power-and-action",
@@ -10551,7 +10617,8 @@
         }
       ],
       "seoTitle": "Rod Power vs Action Explained | K-Labs Studio",
-      "metaDescription": "Rod power vs action: what each describes, a two-blank comparison of same power and different action, and the Common Cents System used to measure power."
+      "metaDescription": "Rod power vs action: what each describes, a two-blank comparison of same power and different action, and the Common Cents System used to measure power.",
+      "published": "2026-11-28"
     },
     {
       "id": "what-is-the-difference-between-single-foot-and-double-foot-guides",
@@ -10561,7 +10628,7 @@
       "title": "Single-foot and double-foot rod guides",
       "seoTitle": "Single Foot vs Double Foot Rod Guides | K-Labs Studio",
       "summary": "A double-foot guide is wrapped at both ends and held firmly; a single-foot guide is lighter and lets more of the blank bend.",
-      "metaDescription": "Single-foot vs double-foot rod guides: mass, blank flex, strength, where each is used, Fuji KL and KW examples, and what to check when replacing one with the other.",
+      "metaDescription": "Single-foot vs double-foot rod guides: mass, blank flex, strength, where each is used, Fuji KL and KW examples, and what to check when swapping them.",
       "aliases": [
         "What is the difference between single-foot and double-foot guides?",
         "single foot vs double foot guides",
@@ -10674,7 +10741,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "how-do-i-document-a-repair-before-starting",
@@ -10777,7 +10845,8 @@
         }
       ],
       "seoTitle": "Rod Repair Intake Record: What to Write Down | K-Labs Studio",
-      "metaDescription": "A rod repair intake record: identifying the rod, photographing the damage, separating observation from the owner’s account, and a reusable intake line."
+      "metaDescription": "A rod repair intake record: identifying the rod, photographing the damage, separating observation from the owner’s account, and a reusable intake line.",
+      "published": "2026-11-28"
     },
     {
       "id": "how-do-i-estimate-time-for-a-rod-repair",
@@ -10787,7 +10856,7 @@
       "title": "Estimating bench time for a rod repair",
       "seoTitle": "How Long Does a Rod Repair Take? Estimating Time | K-Labs Studio",
       "summary": "Add up the hands-on stages, then the cure waits, which usually set the return date. A single guide is often under an hour of work but two or more days elapsed.",
-      "metaDescription": "How to estimate time for a fishing rod repair: hands-on stages, cure waits that set the return date, an illustrative guide and tip-top breakdown, and contingency.",
+      "metaDescription": "Estimating time for a fishing rod repair: hands-on stages, cure waits that set the return date, an illustrative guide and tip-top breakdown, and contingency.",
       "aliases": [
         "How do I estimate time for a rod repair?",
         "estimate time for a rod repair",
@@ -10948,7 +11017,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "how-do-i-quote-a-rod-repair",
@@ -11050,7 +11120,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "how-should-i-clean-saltwater-fishing-rods",
@@ -11060,7 +11131,7 @@
       "title": "Cleaning a fishing rod after saltwater use",
       "seoTitle": "How to Clean a Fishing Rod After Saltwater Use | K-Labs Studio",
       "summary": "Rinse gently with fresh water, never a pressure jet, covering guides, seat threads and joins. Then wipe, dry fully and store unsealed.",
-      "metaDescription": "How to clean a rod after saltwater fishing: a gentle freshwater rinse, reel seat threads, guides, joins, cork and EVA grips, drying, and the checks to do while cleaning.",
+      "metaDescription": "Cleaning a rod after saltwater fishing: a gentle freshwater rinse, reel seat threads, guides, joins, cork and EVA grips, drying, and checks while you clean.",
       "aliases": [
         "How should I clean saltwater fishing rods?",
         "clean rod after saltwater",
@@ -11158,7 +11229,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "how-should-i-handle-delivery-charges-on-a-custom-rod",
@@ -11168,7 +11240,7 @@
       "title": "Quoting delivery charges for a custom rod",
       "seoTitle": "Shipping a Fishing Rod in NZ: Quoting Delivery | K-Labs Studio",
       "summary": "Price the packed rod, not the rod. A one-piece rod in a tube is usually longer than NZ Post’s 1.5 m parcel limit, so check the carrier’s long-item rules first.",
-      "metaDescription": "How to quote delivery for a custom rod in NZ: packing in a tube, NZ Post’s 1.5 m length limit and oversize surcharge, collection vs courier, and recording the charge.",
+      "metaDescription": "Quoting delivery for a custom rod in NZ: packing in a tube, NZ Post’s 1.5 m length limit and oversize surcharge, collection vs courier, and the record.",
       "aliases": [
         "How should I handle delivery charges on a custom rod?",
         "shipping a fishing rod nz",
@@ -11277,7 +11349,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "how-should-i-list-components-used-in-a-refurbishment",
@@ -11406,7 +11479,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "how-should-i-prepare-a-customer-facing-invoice",
@@ -11517,7 +11591,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "how-should-i-record-a-customer-deposit",
@@ -11638,7 +11713,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "how-should-i-store-multi-piece-rods",
@@ -11727,7 +11803,8 @@
         }
       ],
       "seoTitle": "How to Store Multi-Piece Fishing Rods | K-Labs Studio",
-      "metaDescription": "How to store a multi-piece fishing rod: drying sections and sleeves, racks, heat in cars, protecting the joins, and checks before the next trip."
+      "metaDescription": "How to store a multi-piece fishing rod: drying sections and sleeves, racks, heat in cars, protecting the joins, and checks before the next trip.",
+      "published": "2026-11-28"
     },
     {
       "id": "what-information-should-i-collect-before-quoting-a-custom-rod",
@@ -11848,7 +11925,8 @@
         }
       ],
       "seoTitle": "Custom Rod Quote Intake: What to Ask the Customer | K-Labs Studio",
-      "metaDescription": "An intake form for quoting a custom rod: required details, preferences, and undecided choices to resolve before the price is sent."
+      "metaDescription": "An intake form for quoting a custom rod: required details, preferences, and undecided choices to resolve before the price is sent.",
+      "published": "2026-11-28"
     },
     {
       "id": "what-is-the-difference-between-a-quote-and-a-completed-build-record",
@@ -11951,7 +12029,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "what-should-a-rod-build-confirmation-include",
@@ -12069,7 +12148,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "what-should-be-included-in-a-rod-specification-sheet",
@@ -12182,7 +12262,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "how-do-i-choose-a-rod-blank-for-a-particular-lure",
@@ -12292,7 +12373,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "how-do-i-choose-between-cork-and-eva-grips",
@@ -12482,7 +12564,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "how-do-i-choose-the-correct-reel-seat-size",
@@ -12637,7 +12720,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "how-do-i-compare-guide-sets-by-total-weight",
@@ -12731,7 +12815,8 @@
         }
       ],
       "seoTitle": "Comparing Rod Guide Sets by Weight | K-Labs Studio",
-      "metaDescription": "Why the weight of guides near the tip matters more than a set’s total, with two sets of equal total weight compared, and how to weigh and record a guide set."
+      "metaDescription": "Why the weight of guides near the tip matters more than a set’s total, with two sets of equal total weight compared, and how to weigh and record a guide set.",
+      "published": "2026-11-28"
     },
     {
       "id": "how-do-i-measure-reel-seat-position",
@@ -12818,7 +12903,8 @@
         }
       ],
       "seoTitle": "How to Measure Reel Seat Position on a Rod | K-Labs Studio",
-      "metaDescription": "How to measure reel seat position: butt to a named seat edge, typical lengths by rod length as starting points, and how a different butt cap changes a copied dimension."
+      "metaDescription": "Measuring reel seat position: butt to a named seat edge, typical lengths by rod length as starting points, and how a different butt cap changes the figure.",
+      "published": "2026-11-28"
     },
     {
       "id": "how-do-i-plan-a-split-grip-layout",
@@ -12828,7 +12914,7 @@
       "title": "Planning a split-grip rod handle",
       "seoTitle": "Split Grip Rod Handle Layout: How to Plan It | K-Labs Studio",
       "summary": "A split grip replaces a full rear grip with a short butt grip and an exposed section. Fix the seat and hand positions, then add up the lengths to find the gap.",
-      "metaDescription": "How to plan a split-grip handle: why builders choose one, a dimensioned length sum for the exposed gap, typical rear-grip lengths as starting points, and dry fitting.",
+      "metaDescription": "Planning a split-grip handle: why builders choose one, a dimensioned length sum for the exposed gap, typical rear-grip lengths as starting points, dry fitting.",
       "aliases": [
         "How do I plan a split grip layout?",
         "split grip rod handle",
@@ -12980,7 +13066,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "how-does-the-number-of-blank-sections-affect-a-rod",
@@ -13121,7 +13208,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "how-should-i-choose-a-blank-length",
@@ -13249,7 +13337,8 @@
         }
       ],
       "seoTitle": "Choosing a Rod Blank Length for NZ Fishing | K-Labs Studio",
-      "metaDescription": "How to choose a rod blank length: the working space, typical lengths CTS offers for softbait, bay and surf blanks, kayak and bank checks, and the handle."
+      "metaDescription": "How to choose a rod blank length: the working space, typical lengths CTS offers for softbait, bay and surf blanks, kayak and bank checks, and the handle.",
+      "published": "2026-11-28"
     },
     {
       "id": "how-should-i-measure-a-tapered-grip",
@@ -13259,7 +13348,7 @@
       "title": "Measuring a tapered fishing rod grip",
       "seoTitle": "How to Measure a Tapered Rod Grip | K-Labs Studio",
       "summary": "Measure the length, then the outside diameter at both ends and at any swell, each from a named end. A simple cone needs two diameters; a swell needs sections.",
-      "metaDescription": "How to measure a tapered rod grip: which points to measure, keeping bore and outside separate, calliper technique, and how the figures go into the grip wrap calculator.",
+      "metaDescription": "Measuring a tapered rod grip: which points to measure, keeping bore and outside apart, calliper technique, and entering the figures in the grip wrap calculator.",
       "aliases": [
         "How should I measure a tapered grip?",
         "measure tapered grip",
@@ -13360,7 +13449,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "should-i-use-an-exposed-blank-reel-seat",
@@ -13370,7 +13460,7 @@
       "title": "Choosing an exposed-blank reel seat",
       "seoTitle": "Exposed Blank (Skeleton) Reel Seats: Pros and Cons | K-Labs Studio",
       "summary": "Exposed-blank seats let fingers touch the blank and save weight, but the separate parts must be spaced to the reel foot. They suit light spinning and lure rods.",
-      "metaDescription": "Exposed-blank and skeleton reel seats compared with full seats: feel, weight and fit, Fuji SKSS and SKTS details, and the spacing the reel foot sets before bonding.",
+      "metaDescription": "Exposed-blank and skeleton reel seats vs full seats: feel, weight and fit, Fuji SKSS and SKTS details, and the spacing the reel foot sets before bonding.",
       "aliases": [
         "Should I use an exposed-blank reel seat?",
         "skeleton reel seat",
@@ -13476,7 +13566,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "what-are-reel-seat-arbors-and-why-are-they-used",
@@ -13582,7 +13673,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "what-does-a-rod-s-casting-weight-rating-tell-me",
@@ -13702,7 +13794,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "what-is-a-winding-check",
@@ -13809,7 +13902,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "what-is-the-difference-between-graphite-and-fibreglass-blanks",
@@ -13956,7 +14050,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "how-do-i-measure-a-blank-s-diameter-accurately",
@@ -14055,7 +14150,8 @@
         }
       ],
       "seoTitle": "How to Measure a Rod Blank’s Diameter Accurately | K-Labs Studio",
-      "metaDescription": "How to measure a rod blank diameter with callipers: setting the station, repeatable readings, and recording two axes where the blank is slightly oval."
+      "metaDescription": "How to measure a rod blank diameter with callipers: setting the station, repeatable readings, and recording two axes where the blank is slightly oval.",
+      "published": "2026-11-28"
     },
     {
       "id": "can-a-rod-be-designed-for-more-than-one-reel",
@@ -14065,7 +14161,7 @@
       "title": "Designing a rod for more than one reel",
       "seoTitle": "Can One Rod Suit Two Reels? Guide Layout Checks | K-Labs Studio",
       "summary": "Yes, within limits: lay the guides out for the main reel and check the other against five points. A different reel type needs a second rod.",
-      "metaDescription": "Can one rod suit two reels? Build around the primary reel, then check spool size and height, line exit, knot passage, seat fit and balance. When two rods are better.",
+      "metaDescription": "Can one rod suit two reels? Build for the main reel, then check spool size and height, line exit, knot passage, seat fit and balance; when two rods are better.",
       "aliases": [
         "Can a rod be designed for more than one reel?",
         "one rod two reels",
@@ -14175,7 +14271,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "how-do-i-choose-guide-ring-material",
@@ -14506,7 +14603,8 @@
         }
       ],
       "seoTitle": "Choosing a Tip-Top Guide: Tube and Ring Sizes | K-Labs Studio",
-      "metaDescription": "How to choose a rod tip-top: tube sizes in 64ths of an inch and millimetres, ring size, Fuji LG figures, and fitting with hot-melt or epoxy."
+      "metaDescription": "How to choose a rod tip-top: tube sizes in 64ths of an inch and millimetres, ring size, Fuji LG figures, and fitting with hot-melt or epoxy.",
+      "published": "2026-11-28"
     },
     {
       "id": "how-do-i-select-guides-for-braid-and-leader-knots",
@@ -14516,7 +14614,7 @@
       "title": "Choosing guides for braid and leader knots",
       "seoTitle": "Guides for Braid and Leader Knots: Ring Sizes | K-Labs Studio",
       "summary": "The knot, not the braid, sets the smallest running ring. Measure the knot you tie, compare it with the ring’s inside diameter, and pull it through every guide.",
-      "metaDescription": "Choosing rod guides for braid and leader knots: why the knot sets ring size, comparing knot size with Fuji’s inside diameters, the tip-top, and a test to do first.",
+      "metaDescription": "Choosing rod guides for braid and leader knots: why the knot sets ring size, comparing knots with Fuji’s inside diameters, the tip-top, and a test first.",
       "aliases": [
         "How do I select guides for braid and leader knots?",
         "leader knot through guides",
@@ -14643,7 +14741,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "how-does-line-diameter-affect-a-guide-train",
@@ -14748,7 +14847,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "how-does-reel-size-influence-spinning-guide-placement",
@@ -14848,7 +14948,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "should-i-position-the-reel-seat-before-spacing-guides",
@@ -14937,7 +15038,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "should-i-use-titanium-guide-frames",
@@ -15106,7 +15208,7 @@
       "title": "What fishing rod guide size numbers mean",
       "seoTitle": "Rod Guide Sizes Explained: What the Numbers Mean | K-Labs Studio",
       "summary": "The size is close to the ring’s outside diameter in millimetres. The opening is smaller: a Fuji size 10 SiC ring is 7.6 mm inside.",
-      "metaDescription": "What rod guide size numbers mean: ring outside diameter vs inside opening, Fuji’s ring dimension table, tip-top tube sizes, and what to record for a replacement.",
+      "metaDescription": "What rod guide size numbers mean: ring outside diameter vs inside opening, Fuji’s ring dimension table, tip-top tube sizes, and what to record to replace one.",
       "aliases": [
         "What does guide size numbering mean?",
         "rod guide sizes explained",
@@ -15238,7 +15340,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "what-is-the-difference-between-spinning-and-casting-guide-trains",
@@ -15349,7 +15452,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "what-is-a-choke-point-in-spinning-guide-layouts",
@@ -15463,7 +15567,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "what-is-the-difference-between-reduction-guides-and-running-guides",
@@ -15573,7 +15678,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "what-is-the-kr-concept-guide-system",
@@ -15689,7 +15795,8 @@
         }
       ],
       "seoTitle": "Fuji KR Concept Guides: How the Layout Works | K-Labs Studio",
-      "metaDescription": "Fuji’s KR Concept for spinning rods: the five-step layout from Fuji’s reference guide, finding the butt guide, how it differs from the New Guide Concept."
+      "metaDescription": "Fuji’s KR Concept for spinning rods: the five-step layout from Fuji’s reference guide, finding the butt guide, how it differs from the New Guide Concept.",
+      "published": "2026-11-28"
     },
     {
       "id": "where-should-the-stripper-guide-sit-on-a-spinning-rod",
@@ -15991,7 +16098,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-11-28"
     },
     {
       "id": "how-do-i-convert-circumference-to-diameter",
@@ -16090,7 +16198,8 @@
         }
       ],
       "seoTitle": "Diameter to Circumference: Formula and Examples | K-Labs Studio",
-      "metaDescription": "Convert between diameter and circumference: the formulas, worked examples, rounding, and why an oval blank can pass the maths but not a rigid part."
+      "metaDescription": "Convert between diameter and circumference: the formulas, worked examples, rounding, and why an oval blank can pass the maths but not a rigid part.",
+      "published": "2026-11-27"
     },
     {
       "id": "how-should-i-record-measurements-in-millimetres-and-inches",
@@ -16190,7 +16299,8 @@
         }
       ],
       "seoTitle": "Rod Measurements in Millimetres and Inches | K-Labs Studio",
-      "metaDescription": "Recording rod measurements in mm and inches: the exact 25.4 conversion, worked examples, rounding to fractions, and labelling the reference point."
+      "metaDescription": "Recording rod measurements in mm and inches: the exact 25.4 conversion, worked examples, rounding to fractions, and labelling the reference point.",
+      "published": "2026-11-27"
     },
     {
       "id": "how-should-i-measure-guide-positions",
@@ -16287,7 +16397,8 @@
         }
       ],
       "seoTitle": "How to Measure Rod Guide Positions and Spacing | K-Labs Studio",
-      "metaDescription": "Measuring rod guide positions: one reference end, one point on every guide, the foot-versus-ring-centre error shown, and tip-to-butt conversion."
+      "metaDescription": "Measuring rod guide positions: one reference end, one point on every guide, the foot-versus-ring-centre error shown, and tip-to-butt conversion.",
+      "published": "2026-11-27"
     },
     {
       "id": "how-do-i-verify-a-printed-wrap-template-is-to-scale",
@@ -16371,7 +16482,8 @@
         }
       ],
       "seoTitle": "How to Check a Printed Wrap Template Is to Scale | K-Labs Studio",
-      "metaDescription": "Check a printed rod wrap template: measure a full-circumference pattern’s width, work out the scale, and use the grip template’s 50 mm check line."
+      "metaDescription": "Check a printed rod wrap template: measure a full-circumference pattern’s width, work out the scale, and use the grip template’s 50 mm check line.",
+      "published": "2026-11-27"
     },
     {
       "id": "why-do-calculations-differ-from-measurements-on-the-rod",
@@ -16486,7 +16598,8 @@
         }
       ],
       "seoTitle": "Why Rod Calculations Differ From Measurements | K-Labs Studio",
-      "metaDescription": "Why a correct rod calculation can disagree with the rod: input error, mixed units, reference points, and telling a constant offset from a scale error."
+      "metaDescription": "Why a correct rod calculation can disagree with the rod: input error, mixed units, reference points, and telling a constant offset from a scale error.",
+      "published": "2026-11-27"
     },
     {
       "id": "how-should-i-compare-component-cost-and-selling-price",
@@ -16588,7 +16701,8 @@
         }
       ],
       "seoTitle": "Margin and Markup: Component Cost vs Selling Price | K-Labs Studio",
-      "metaDescription": "Compare component cost and selling price: margin and markup formulas, a worked example, converting between them, edge cases and taking GST out first."
+      "metaDescription": "Compare component cost and selling price: margin and markup formulas, a worked example, converting between them, edge cases and taking GST out first.",
+      "published": "2026-11-27"
     },
     // Verified 29 Nov 2026 (SEO guide 1): every figure is recalculated by tests/knowledge-articles.test.cjs.
     {
@@ -16890,7 +17004,8 @@
           ]
         }
       ],
-      "seoTitle": "How to Price a Custom Fishing Rod — Costs, Labour & Your Return | K-Labs Studio"
+      "seoTitle": "How to Price a Custom Fishing Rod — Costs, Labour & Your Return | K-Labs Studio",
+      "published": "2026-11-29"
     }
   ]);
 
@@ -17087,216 +17202,21 @@
   // Link the named primary guidance where readers need it to apply the article.
   // Inline links: each label is linked where it first appears in a paragraph of that article.
   const ARTICLE_LINKS=Object.freeze({
-    "what-is-the-kr-concept-guide-system":[
-      ["Fuji MC and KW frames", "/knowledge/fuji-mc-guides/"],
-      ["Fuji guide layout reference", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
-    ],
-    "how-do-i-verify-a-printed-wrap-template-is-to-scale":[
-      ["Studio demonstration", "/?demo"],
-    ],
-    "why-do-calculations-differ-from-measurements-on-the-rod":[
-      ["measuring a blank’s diameter", "/knowledge/how-do-i-measure-a-blank-s-diameter-accurately/"],
-    ],
-    "how-should-i-compare-component-cost-and-selling-price":[
+    "rod-building-glossary":[
 
-    ],
-    "how-to-practise-wrapping-a-rod-guide":[
-      ["complete rod-building guide", "/knowledge/complete-rod-building-guide/guide-thread-wrapping/"],
-      ["chapter 8 of the complete guide", "/knowledge/complete-rod-building-guide/guide-thread-wrapping/"],
-    ],
-    "how-do-i-use-a-grip-wrap-calculator":[
-      ["checking a printed wrap template", "/knowledge/how-do-i-verify-a-printed-wrap-template-is-to-scale/"],
-    ],
-    "how-should-i-record-measurements-in-millimetres-and-inches":[
-
-    ],
-    "how-do-i-convert-circumference-to-diameter":[
-      ["measuring a blank’s diameter", "/knowledge/how-do-i-measure-a-blank-s-diameter-accurately/"],
-    ],
-    "how-should-i-measure-guide-positions":[
-      ["guide spacing on a spinning rod", "/knowledge/how-do-i-determine-guide-spacing-on-a-spinning-rod/"],
-      ["Studio demonstration", "/?demo"],
-    ],
-    "how-to-price-a-custom-fishing-rod":[
-      ["Margin and markup: what is the difference?", "/knowledge/how-should-i-compare-component-cost-and-selling-price/"],
-      ["What to ask before quoting a custom rod", "/knowledge/what-information-should-i-collect-before-quoting-a-custom-rod/"],
-      ["Recording a customer deposit on a rod build", "/knowledge/how-should-i-record-a-customer-deposit/"],
-      ["Open the demonstration", "/?demo"],
-    ],
-    "how-do-i-select-a-tip-top-guide":[
-      ["K-Labs damaged tip-top insert guide", "https://klabs.co.nz/how-to-replace-a-fishing-rod-tip/"],
-    ],
-    "keeping-glue-where-it-belongs-on-a-rod-handle":[
-      ["complete rod-building guide", "/knowledge/complete-rod-building-guide/handle-assembly/"],
-      ["what reel-seat arbors do", "/knowledge/what-are-reel-seat-arbors-and-why-are-they-used/"],
-    ],
-    "how-do-i-measure-a-blank-s-diameter-accurately":[
-
-    ],
-    "how-do-i-check-casting-performance-after-a-build":[
-      ["K-Labs surf rod length comparison", "https://klabs.co.nz/12ft-vs-13ft-vs-14ft-surf-rod-casting-distance/"],
-      ["K-Labs guide to surfcasting distance", "https://klabs.co.nz/why-surfcasting-rods-dont-cast-farther-nz/"],
-      ["K-Labs glass and carbon surf rod comparison", "https://klabs.co.nz/glass-vs-carbon-surf-rods-the-real-difference-isnt-what-most-people-think/"],
     ],
     "how-to-remove-dents-from-eva-fishing-rod-grips":[
       ["complete rod-building guide", "/knowledge/complete-rod-building-guide/final-inspection-and-testing/"],
       ["guidance on grip materials", "https://help.mudhole.com/en-US/choosing-the-right-grip-material-5014503"],
       ["published a steam trial on EVA", "https://tomozoufreedom.com/post-1610/"],
     ],
-    "what-information-should-i-collect-before-quoting-a-custom-rod":[
-      ["Business.govt.nz suggests", "https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-a-quote"],
+    "keeping-glue-where-it-belongs-on-a-rod-handle":[
+      ["complete rod-building guide", "/knowledge/complete-rod-building-guide/handle-assembly/"],
+      ["what reel-seat arbors do", "/knowledge/what-are-reel-seat-arbors-and-why-are-they-used/"],
     ],
-    "how-do-i-document-a-repair-before-starting":[
-      ["estimating time for a rod repair", "/knowledge/how-do-i-estimate-time-for-a-rod-repair/"],
-      ["how to quote a rod repair", "/knowledge/how-do-i-quote-a-rod-repair/"],
-    ],
-    "how-should-i-choose-a-blank-length":[
-      ["K-Labs softbait rod length guide", "https://klabs.co.nz/softbait-rod-length-nz/"],
-    ],
-    "can-spiral-wrapping-reduce-rod-twist-under-load":[
-      ["his Simple Spiral", "https://www.rodmakermagazine.com/wp-content/uploads/2025/06/simplespiral.pdf"],
-    ],
-    "how-do-i-approach-guide-spacing-for-a-multi-piece-surf-rod":[
-      ["K-Labs surf guide count discussion", "https://klabs.co.nz/surf-rod-guide-count-spacing/"],
-      ["K-Labs progressive spacing guide", "https://klabs.co.nz/progressive-guide-spacing-explained/"],
-    ],
-    "how-do-i-choose-a-butt-cap":[
-      ["K-Labs rod butt guide", "https://klabs.co.nz/which-rod-butt/"],
-      ["measuring reel seat position on a rod blank", "/knowledge/how-do-i-measure-reel-seat-position/"],
-    ],
-    "how-should-i-store-multi-piece-rods":[
-      ["why a ferrule joint loosens during fishing", "/knowledge/why-does-a-ferrule-joint-loosen-during-fishing/"],
-      ["cleaning a fishing rod after saltwater use", "/knowledge/how-should-i-clean-saltwater-fishing-rods/"],
-    ],
-    "how-should-i-store-spare-rod-building-components":[
-      ["why rod finish can stay tacky", "/knowledge/why-does-rod-finish-remain-tacky/"],
-    ],
-    "how-do-i-compare-guide-sets-by-total-weight":[
-      ["what blank recovery speed describes", "/knowledge/what-does-blank-recovery-speed-mean/"],
-    ],
-    "what-is-the-difference-between-rod-power-and-action":[
-      ["comparing fast and moderate rod blanks", "/knowledge/how-do-i-compare-fast-and-moderate-action-blanks/"],
-      ["reading a rod’s casting-weight rating", "/knowledge/what-does-a-rod-s-casting-weight-rating-tell-me/"],
-      ["Batson publishes CCS data", "https://batsonenterprises.com/rainshadow-rod-blank-ccs-data"],
-      ["Common Cents System", "https://common-cents.info/wp-content/uploads/2024/07/CCS-Process.pdf"],
-    ],
-    "why-does-my-rod-feel-tip-heavy":[
-      ["checking rod balance during a handle dry fit", "/knowledge/how-do-i-check-rod-balance-before-bonding-grips/"],
-    ],
-    "why-does-my-rod-s-handle-feel-uncomfortable":[
-      ["measuring reel seat position on a rod blank", "/knowledge/how-do-i-measure-reel-seat-position/"],
-    ],
-    "how-do-i-measure-reel-seat-position":[
-
-    ],
-    "how-should-i-list-components-used-in-a-refurbishment":[
-      ["documenting a repair before starting", "/knowledge/how-do-i-document-a-repair-before-starting/"],
-      ["how to quote a rod repair", "/knowledge/how-do-i-quote-a-rod-repair/"],
-      ["preparing a customer invoice for a custom rod", "/knowledge/how-should-i-prepare-a-customer-facing-invoice/"],
-      ["Business.govt.nz: how to prepare an invoice", "https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-an-invoice"],
-    ],
-    "how-should-i-handle-delivery-charges-on-a-custom-rod":[
-      ["choosing between one-piece and multi-piece rods", "/knowledge/how-does-the-number-of-blank-sections-affect-a-rod/"],
-      ["how to price a custom fishing rod", "/knowledge/how-to-price-a-custom-fishing-rod/"],
-      ["what to collect before quoting a custom rod", "/knowledge/what-information-should-i-collect-before-quoting-a-custom-rod/"],
-      ["published parcel limits", "https://www.nzpost.co.nz/business/shipping-in-nz/oversize-surcharge"],
-      ["NZ Post: complying with our sending standards", "https://www.nzpost.co.nz/business/shipping-in-nz/sending-standards"],
-    ],
-    "how-should-i-record-a-customer-deposit":[
-      ["what a rod build confirmation should include", "/knowledge/what-should-a-rod-build-confirmation-include/"],
-      ["preparing a customer invoice for a custom rod", "/knowledge/how-should-i-prepare-a-customer-facing-invoice/"],
-      ["Business.govt.nz: how to prepare a quote", "https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-a-quote"],
-      ["Business.govt.nz: how to prepare an invoice", "https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-an-invoice"],
-    ],
-    "what-is-the-difference-between-a-quote-and-a-completed-build-record":[
-      ["what a rod build confirmation should include", "/knowledge/what-should-a-rod-build-confirmation-include/"],
-      ["what to include on a rod specification sheet", "/knowledge/what-should-be-included-in-a-rod-specification-sheet/"],
-      ["Business.govt.nz describes", "https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-a-quote"],
-    ],
-    "what-should-a-rod-build-confirmation-include":[
-      ["a rod quote versus a completed build record", "/knowledge/what-is-the-difference-between-a-quote-and-a-completed-build-record/"],
-      ["recording a customer deposit", "/knowledge/how-should-i-record-a-customer-deposit/"],
-      ["quoting delivery charges for a custom rod", "/knowledge/how-should-i-handle-delivery-charges-on-a-custom-rod/"],
-      ["Business.govt.nz: how to prepare a quote", "https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-a-quote"],
-    ],
-    "how-do-i-quote-a-rod-repair":[
-      ["Business.govt.nz describes three kinds", "https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-a-quote"],
-      ["estimating time for a rod repair", "/knowledge/how-do-i-estimate-time-for-a-rod-repair/"],
-      ["how to price a custom fishing rod", "/knowledge/how-to-price-a-custom-fishing-rod/"],
-      ["documenting a repair before starting", "/knowledge/how-do-i-document-a-repair-before-starting/"],
-      ["when to replace a rod part instead of repairing it", "/knowledge/when-is-replacement-better-than-repair/"],
-    ],
-    "what-should-be-included-in-a-rod-specification-sheet":[
-      ["how to measure guide positions", "/knowledge/how-should-i-measure-guide-positions/"],
-      ["recording measurements in millimetres and inches", "/knowledge/how-should-i-record-measurements-in-millimetres-and-inches/"],
-      ["first-build worksheet", "/knowledge/complete-rod-building-guide/worksheet/"],
-      ["a rod quote versus a completed build record", "/knowledge/what-is-the-difference-between-a-quote-and-a-completed-build-record/"],
-      ["checking a completed rod before customer handover", "/knowledge/how-should-i-test-a-completed-rod-before-delivery/"],
-      ["Business.govt.nz: how to prepare a quote", "https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-a-quote"],
-    ],
-    "how-should-i-prepare-a-customer-facing-invoice":[
-      ["Inland Revenue’s taxable supply information guidance", "https://www.ird.govt.nz/gst/tax-invoices-for-gst/how-tax-invoices-for-gst-work"],
-      ["recording a customer deposit", "/knowledge/how-should-i-record-a-customer-deposit/"],
-      ["how to price a custom fishing rod", "/knowledge/how-to-price-a-custom-fishing-rod/"],
-      ["Business.govt.nz: how to prepare an invoice", "https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-an-invoice"],
-    ],
-    "how-should-i-organise-a-rod-building-bench":[
-      ["what tools are essential for a beginner rod builder", "/knowledge/what-tools-are-essential-for-a-beginner-rod-builder/"],
-      ["practising wrapping a rod guide", "/knowledge/how-to-practise-wrapping-a-rod-guide/"],
-      ["how long to wait before using a newly finished rod", "/knowledge/how-long-should-i-wait-before-using-a-newly-finished-rod/"],
-      ["storing spare rod-building components", "/knowledge/how-should-i-store-spare-rod-building-components/"],
-      ["getting-started chapter", "/knowledge/complete-rod-building-guide/getting-started/"],
-      ["CRB: HWS-1 hand wrapping system instructions (PDF, via Mud Hole)", "https://blog.mudhole.com/wp-content/uploads/2015/03/CRB-Hand-Wrapping-System.pdf"],
-      ["Fuji: hand rod wrapper specifications (PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_rodbuilding_03.pdf"],
-    ],
-    "recording-a-rod-tip-repair":[
-      ["choosing a tip-top guide", "/knowledge/how-do-i-select-a-tip-top-guide/"],
-      ["when to replace a rod part instead of repairing it", "/knowledge/when-is-replacement-better-than-repair/"],
-      ["what rod guide size numbers mean", "/knowledge/what-does-guide-size-numbering-mean/"],
-      ["documenting a repair before starting", "/knowledge/how-do-i-document-a-repair-before-starting/"],
-      ["K-Labs tip replacement guide", "https://klabs.co.nz/how-to-replace-a-damaged-rod-tip-step-by-step-guide/"],
-      ["Mud Hole: replacing a tip-top", "https://mudhole.com/blogs/tips-tricks/6-simple-steps-to-replace-a-tip-top"],
-      ["K-Labs: Rod Revival repair service", "https://klabs.co.nz/revival/"],
-    ],
-    "how-do-i-inspect-a-custom-rod-before-a-fishing-trip":[
-      ["why a ferrule joint loosens during fishing", "/knowledge/why-does-a-ferrule-joint-loosen-during-fishing/"],
-      ["cleaning a fishing rod after saltwater use", "/knowledge/how-should-i-clean-saltwater-fishing-rods/"],
-      ["what maintenance customers should perform on custom rods", "/knowledge/what-maintenance-should-customers-perform-on-custom-rods/"],
-      ["why guides crack or lose inserts", "/knowledge/why-do-guides-crack-or-lose-inserts/"],
-      ["ONE&ONE: pack rod product care", "https://www.oneandonefishing.com/pages/pack-rod-product-care"],
-      ["CTS: Sensor Fit joins, fit gap and care", "https://ctsfishing.com/sensor-fit/"],
-      ["Shimano / PowerPro: post-trip care for braided line", "https://fishshop.shimano.com/blogs/powerpro/post-trip-care-and-maintenance-for-braided-line"],
-    ],
-    "how-does-the-number-of-blank-sections-affect-a-rod":[
-      ["why a ferrule joint loosens during fishing", "/knowledge/why-does-a-ferrule-joint-loosen-during-fishing/"],
-      ["how to store multi-piece rods", "/knowledge/how-should-i-store-multi-piece-rods/"],
-      ["guide spacing for a multi-piece surf rod", "/knowledge/how-do-i-approach-guide-spacing-for-a-multi-piece-surf-rod/"],
-      ["Sensor Fit joins", "https://ctsfishing.com/sensor-fit/"],
-      ["CTS: blank technology, internal ferrules and helix core", "https://ctsfishing.com/technology/"],
-      ["CTS: Air blank series, models, lengths and pieces", "https://ctsfishing.com/product/cts-air/"],
-      ["ONE&ONE: pack rod product care", "https://www.oneandonefishing.com/pages/pack-rod-product-care"],
-    ],
-    "how-do-i-diagnose-an-unexplained-line-break":[
-      ["choosing guides for braid and leader knots", "/knowledge/how-do-i-select-guides-for-braid-and-leader-knots/"],
-      ["why guides crack or lose inserts", "/knowledge/why-do-guides-crack-or-lose-inserts/"],
-      ["inspecting a custom rod before a fishing trip", "/knowledge/how-do-i-inspect-a-custom-rod-before-a-fishing-trip/"],
-      ["Shimano / PowerPro: post-trip care for braided line", "https://fishshop.shimano.com/blogs/powerpro/post-trip-care-and-maintenance-for-braided-line"],
-    ],
-    "how-should-i-test-a-completed-rod-before-delivery":[
-      ["complete guide’s final chapter", "/knowledge/complete-rod-building-guide/final-inspection-and-testing/"],
-      ["how long to wait before using a newly finished rod", "/knowledge/how-long-should-i-wait-before-using-a-newly-finished-rod/"],
-      ["what a static guide check tells you", "/knowledge/what-is-static-guide-testing/"],
-      ["how to check casting performance after a build", "/knowledge/how-do-i-check-casting-performance-after-a-build/"],
-      ["what to include in a rod specification sheet", "/knowledge/what-should-be-included-in-a-rod-specification-sheet/"],
-      ["ONE&ONE: pack rod product care", "https://www.oneandonefishing.com/pages/pack-rod-product-care"],
-    ],
-    "what-does-blank-recovery-speed-mean":[
-      ["graphite versus fibreglass blanks", "/knowledge/what-is-the-difference-between-graphite-and-fibreglass-blanks/"],
-      ["comparing fast and moderate rod blanks", "/knowledge/how-do-i-compare-fast-and-moderate-action-blanks/"],
-      ["rod power versus action", "/knowledge/what-is-the-difference-between-rod-power-and-action/"],
-      ["tonnage article", "https://klabs.co.nz/carbon-tonnage-24t-30t-36t-explained-nz/"],
-      ["CTS: materials and fibre systems", "https://ctsfishing.com/materials/"],
-      ["CTS: TurboTaper", "https://ctsfishing.com/turbotaper/"],
+    "how-to-practise-wrapping-a-rod-guide":[
+      ["complete rod-building guide", "/knowledge/complete-rod-building-guide/guide-thread-wrapping/"],
+      ["chapter 8 of the complete guide", "/knowledge/complete-rod-building-guide/guide-thread-wrapping/"],
     ],
     "comparing-solid-and-tubular-carbon-blanks":[
       ["choosing a tip-top guide", "/knowledge/how-do-i-select-a-tip-top-guide/"],
@@ -17307,332 +17227,14 @@
       ["CTS: blank technology, internal ferrules and helix core", "https://ctsfishing.com/technology/"],
       ["K-Labs: carbon tonnage explained", "https://klabs.co.nz/carbon-tonnage-24t-30t-36t-explained-nz/"],
     ],
-    "how-do-i-compare-fast-and-moderate-action-blanks":[
-      ["rod power versus action", "/knowledge/what-is-the-difference-between-rod-power-and-action/"],
-      ["what blank recovery speed describes", "/knowledge/what-does-blank-recovery-speed-mean/"],
-      ["choosing a rod blank for a particular lure", "/knowledge/how-do-i-choose-a-rod-blank-for-a-particular-lure/"],
-      ["Shimano Canada: FAQ, rod action and reel rinsing", "https://fishshopcanada.shimano.com/pages/shimano-faq"],
-      ["CTS: Air blank series, models, lengths and pieces", "https://ctsfishing.com/product/cts-air/"],
-      ["CTS: TurboTaper", "https://ctsfishing.com/turbotaper/"],
-    ],
-    "how-do-i-inspect-a-new-blank-before-building":[
-      ["measuring a blank diameter accurately", "/knowledge/how-do-i-measure-a-blank-s-diameter-accurately/"],
-      ["whether rod guides need to follow the blank spine", "/knowledge/should-guides-follow-the-blank-s-spine/"],
+    "recording-a-rod-tip-repair":[
       ["choosing a tip-top guide", "/knowledge/how-do-i-select-a-tip-top-guide/"],
-      ["CTS: Sensor Fit joins, fit gap and care", "https://ctsfishing.com/sensor-fit/"],
-      ["CTS: rod repairs and warranty support", "https://ctsfishing.com/repairs/"],
-    ],
-    "how-do-i-choose-a-rod-blank-for-a-particular-lure":[
-      ["comparing fast and moderate rod blanks", "/knowledge/how-do-i-compare-fast-and-moderate-action-blanks/"],
-      ["reading a rod’s casting-weight rating", "/knowledge/what-does-a-rod-s-casting-weight-rating-tell-me/"],
-      ["choosing a blank length", "/knowledge/how-should-i-choose-a-blank-length/"],
-      ["jighead weight guide", "https://klabs.co.nz/softbait-rod-jighead-weight-nz/"],
-      ["CTS: Air blank series, models, lengths and pieces", "https://ctsfishing.com/product/cts-air/"],
-      ["Lamiglas: line rating, power and lure rating explained", "https://www.lamiglas.com/pages/rod-education"],
-    ],
-    "how-should-i-clean-saltwater-fishing-rods":[
-      ["why guides crack or lose inserts", "/knowledge/why-do-guides-crack-or-lose-inserts/"],
-      ["choosing cork or EVA grips", "/knowledge/how-do-i-choose-between-cork-and-eva-grips/"],
-      ["how to store multi-piece rods", "/knowledge/how-should-i-store-multi-piece-rods/"],
-      ["what maintenance customers should perform on custom rods", "/knowledge/what-maintenance-should-customers-perform-on-custom-rods/"],
-      ["Orvis: extending the life of your fly fishing equipment", "https://www.orvis.co.uk/blogs/explore-orvis/fly-fishing-gear-maintenance-extending-the-life-of-your-equipment"],
-      ["ONE&ONE: pack rod product care", "https://www.oneandonefishing.com/pages/pack-rod-product-care"],
-      ["Shimano Canada: FAQ, rod action and reel rinsing", "https://fishshopcanada.shimano.com/pages/shimano-faq"],
-    ],
-    "when-is-replacement-better-than-repair":[
-      ["how to quote a rod repair", "/knowledge/how-do-i-quote-a-rod-repair/"],
-      ["estimating time for a rod repair", "/knowledge/how-do-i-estimate-time-for-a-rod-repair/"],
+      ["when to replace a rod part instead of repairing it", "/knowledge/when-is-replacement-better-than-repair/"],
+      ["what rod guide size numbers mean", "/knowledge/what-does-guide-size-numbering-mean/"],
       ["documenting a repair before starting", "/knowledge/how-do-i-document-a-repair-before-starting/"],
-      ["recording a rod tip repair", "/knowledge/recording-a-rod-tip-repair/"],
-      ["article on why rod tips break", "https://klabs.co.nz/why-fishing-rod-tips-break-nz/"],
-      ["CTS: rod repairs and warranty support", "https://ctsfishing.com/repairs/"],
-    ],
-    "what-is-a-winding-check":[
-      ["where checks and trim rings fit on a rod handle", "/knowledge/what-are-checks-and-trim-rings-used-for/"],
-      ["Measuring a blank diameter accurately", "/knowledge/how-do-i-measure-a-blank-s-diameter-accurately/"],
-      ["planning a split-grip rod handle", "/knowledge/how-do-i-plan-a-split-grip-layout/"],
-      ["keeping glue where it belongs on a rod handle", "/knowledge/keeping-glue-where-it-belongs-on-a-rod-handle/"],
-      ["Fuji: metal parts, winding checks and seat rings (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_metalparts.pdf"],
-    ],
-    "what-are-checks-and-trim-rings-used-for":[
-      ["what a winding check does on a fishing rod", "/knowledge/what-is-a-winding-check/"],
-      ["choosing the correct reel seat size", "/knowledge/how-do-i-choose-the-correct-reel-seat-size/"],
-      ["what reel-seat arbors do", "/knowledge/what-are-reel-seat-arbors-and-why-are-they-used/"],
-      ["planning a split-grip rod handle", "/knowledge/how-do-i-plan-a-split-grip-layout/"],
-      ["Fuji: metal parts, winding checks and seat rings (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_metalparts.pdf"],
-      ["Fuji: DPS spinning pipe seat specifications (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_DPS.pdf"],
-    ],
-    "how-do-i-choose-the-correct-reel-seat-size":[
-      ["what reel-seat arbors do", "/knowledge/what-are-reel-seat-arbors-and-why-are-they-used/"],
-      ["measuring a blank diameter accurately", "/knowledge/how-do-i-measure-a-blank-s-diameter-accurately/"],
-      ["choosing an exposed-blank reel seat", "/knowledge/should-i-use-an-exposed-blank-reel-seat/"],
-      ["why a reel loosens in its seat", "/knowledge/why-does-my-reel-loosen-in-the-seat/"],
-      ["Fuji: DPS spinning pipe seat specifications (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_DPS.pdf"],
-      ["Fuji: SKSS and SKTS skeleton reel seats (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_SKSS_SKTS.pdf"],
-    ],
-    "what-are-reel-seat-arbors-and-why-are-they-used":[
-      ["reel seat chapter", "/knowledge/complete-rod-building-guide/reel-seat-arbors/"],
-      ["choosing the correct reel seat size", "/knowledge/how-do-i-choose-the-correct-reel-seat-size/"],
-      ["preventing a reel seat from rotating", "/knowledge/how-do-i-prevent-a-reel-seat-from-rotating/"],
-      ["keeping glue where it belongs on a rod handle", "/knowledge/keeping-glue-where-it-belongs-on-a-rod-handle/"],
-      ["Flex Coat: custom fitting reel seat arbors", "https://flexcoat.com/blogs/rod-building-resources/custom-fitting-reel-seat-arbors"],
-      ["Fuji: DPS spinning pipe seat specifications (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_DPS.pdf"],
-    ],
-    "why-does-my-reel-loosen-in-the-seat":[
-      ["preventing a reel seat from rotating", "/knowledge/how-do-i-prevent-a-reel-seat-from-rotating/"],
-      ["whether an old reel seat can be reused", "/knowledge/can-i-reuse-a-reel-seat-after-removal/"],
-      ["choosing the correct reel seat size", "/knowledge/how-do-i-choose-the-correct-reel-seat-size/"],
-      ["Fuji: DPS spinning pipe seat specifications (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_DPS.pdf"],
-    ],
-    "should-i-use-an-exposed-blank-reel-seat":[
-      ["choosing the correct reel seat size", "/knowledge/how-do-i-choose-the-correct-reel-seat-size/"],
-      ["planning a split-grip rod handle", "/knowledge/how-do-i-plan-a-split-grip-layout/"],
-      ["why a reel loosens in its seat", "/knowledge/why-does-my-reel-loosen-in-the-seat/"],
-      ["Fuji: SKSS and SKTS skeleton reel seats (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_SKSS_SKTS.pdf"],
-      ["Fuji: DPS spinning pipe seat specifications (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_DPS.pdf"],
-    ],
-    "how-do-i-check-rod-balance-before-bonding-grips":[
-      ["why a rod feels tip-heavy", "/knowledge/why-does-my-rod-feel-tip-heavy/"],
-      ["how to measure reel seat position", "/knowledge/how-do-i-measure-reel-seat-position/"],
-      ["choosing a butt cap", "/knowledge/how-do-i-choose-a-butt-cap/"],
-      ["Fuji: BRC and BRC-GC butt caps (PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2022/10/2022_BRC_BRC-GC.pdf"],
-      ["Flex Coat: cork ring clamp instructions (PDF)", "https://flexcoat.com/wp-content/uploads/CorkRingClamp2023.pdf"],
-    ],
-    "how-do-i-plan-a-split-grip-layout":[
-      ["what a winding check does on a fishing rod", "/knowledge/what-is-a-winding-check/"],
-      ["checking rod balance during a handle dry fit", "/knowledge/how-do-i-check-rod-balance-before-bonding-grips/"],
-      ["how to measure reel seat position", "/knowledge/how-do-i-measure-reel-seat-position/"],
-      ["American Tackle: TiForged double-foot spinning kit spacing, with rear-grip lengths (PDF)", "https://www.americantackle.us/_files/ugd/8bdd64_871a674de70a463c885ee58f01551c87.pdf"],
-      ["Fuji: metal parts, winding checks and seat rings (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_metalparts.pdf"],
-      ["Flex Coat: cork ring clamp instructions (PDF)", "https://flexcoat.com/wp-content/uploads/CorkRingClamp2023.pdf"],
-    ],
-    "how-should-i-measure-a-tapered-grip":[
-      ["how to use a grip wrap calculator", "/knowledge/how-do-i-use-a-grip-wrap-calculator/"],
-      ["converting circumference to diameter", "/knowledge/how-do-i-convert-circumference-to-diameter/"],
-      ["recording measurements in millimetres and inches", "/knowledge/how-should-i-record-measurements-in-millimetres-and-inches/"],
-      ["Mitutoyo: check points for measuring instruments (PDF)", "https://www.mitutoyo.com/Images/E12024_Check_Points_for_Measuring_Instruments.pdf"],
-    ],
-    "how-do-i-prepare-a-blank-before-bonding-a-grip":[
-      ["handle chapter", "/knowledge/complete-rod-building-guide/handle-assembly/"],
-      ["keeping glue where it belongs on a rod handle", "/knowledge/keeping-glue-where-it-belongs-on-a-rod-handle/"],
-      ["what reel-seat arbors do", "/knowledge/what-are-reel-seat-arbors-and-why-are-they-used/"],
-      ["WEST SYSTEM: epoxy problem solver", "https://www.westsystem.com/instruction/epoxy-problem-solver-faq/"],
-      ["Flex Coat: Rod Builders Epoxy Glue", "https://flexcoat.com/products/rod-builders-epoxy-glue"],
-      ["Flex Coat: cork ring clamp instructions (PDF)", "https://flexcoat.com/wp-content/uploads/CorkRingClamp2023.pdf"],
-    ],
-    "how-do-i-decide-whether-a-blank-suits-braid":[
-      ["how line diameter affects a guide train", "/knowledge/how-does-line-diameter-affect-a-guide-train/"],
-      ["choosing guide ring material", "/knowledge/how-do-i-choose-guide-ring-material/"],
-      ["choosing guides for braid and leader knots", "/knowledge/how-do-i-select-guides-for-braid-and-leader-knots/"],
-      ["reading a rod’s casting-weight rating", "/knowledge/what-does-a-rod-s-casting-weight-rating-tell-me/"],
-      ["Lamiglas: line rating, power and lure rating explained", "https://www.lamiglas.com/pages/rod-education"],
-      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
-      ["Fuji: how to read product codes, with ring dimension table (Japanese)", "https://www.fujitackle.com/fujitackle/productcode/"],
-    ],
-    "what-is-the-difference-between-single-foot-and-double-foot-guides":[
-      ["casting spacing worked example", "/knowledge/how-do-i-determine-guide-spacing-on-a-casting-rod/"],
-      ["what rod guide size numbers mean", "/knowledge/what-does-guide-size-numbering-mean/"],
-      ["whether to use titanium guide frames", "/knowledge/should-i-use-titanium-guide-frames/"],
-      ["can a damaged guide ring be replaced", "/knowledge/can-i-replace-a-damaged-guide-ring/"],
-      ["Fuji: KW stainless guide specifications (PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_KW_stain.pdf"],
-      ["Fuji: KL titanium guide specifications (PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2022/11/2022_KL_titanium.pdf"],
-      ["Fuji: area-rod spinning reference specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/05_ariarod_spinning.pdf"],
-      ["American Tackle: TiForged double-foot casting kit spacing (PDF)", "https://www.americantackle.us/_files/ugd/8bdd64_7d4c307b983948e3a3bbfe6ddc2d52c9.pdf"],
-    ],
-    "what-is-the-difference-between-spinning-and-casting-guide-trains":[
-      ["K-Labs casting spacing page", "/knowledge/how-do-i-determine-guide-spacing-on-a-casting-rod/"],
-      ["guide spacing on a spinning rod", "/knowledge/how-do-i-determine-guide-spacing-on-a-spinning-rod/"],
-      ["reduction guides versus running guides", "/knowledge/what-is-the-difference-between-reduction-guides-and-running-guides/"],
-      ["what a spiral-wrapped casting rod is", "/knowledge/what-is-a-spiral-wrapped-casting-rod/"],
-      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
-      ["Fuji: area-rod spinning reference specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/05_ariarod_spinning.pdf"],
-      ["American Tackle: TiForged double-foot casting kit spacing (PDF)", "https://www.americantackle.us/_files/ugd/8bdd64_7d4c307b983948e3a3bbfe6ddc2d52c9.pdf"],
-    ],
-    "can-a-rod-be-designed-for-more-than-one-reel":[
-      ["how reel size affects spinning guide placement", "/knowledge/how-does-reel-size-influence-spinning-guide-placement/"],
-      ["static check", "/knowledge/what-is-static-guide-testing/"],
-      ["where the stripper guide should sit on a spinning rod", "/knowledge/where-should-the-stripper-guide-sit-on-a-spinning-rod/"],
-      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
-    ],
-    "should-guides-follow-the-blank-s-spine":[
-      ["spinning and casting guide trains compared", "/knowledge/what-is-the-difference-between-spinning-and-casting-guide-trains/"],
-      ["what a spiral-wrapped casting rod is", "/knowledge/what-is-a-spiral-wrapped-casting-rod/"],
-      ["checking rod guide alignment at the bench", "/knowledge/how-do-i-check-whether-a-guide-train-is-aligned/"],
-      ["print spine marks", "https://ctsfishing.com/product/cts-air/"],
-      ["Tom Kirkman, RodMaker Magazine: About rod “spine” (PDF)", "https://www.rodmakermagazine.com/wp-content/uploads/2024/05/rodspine.pdf"],
-    ],
-    "how-do-i-select-guides-for-braid-and-leader-knots":[
-      ["how line diameter affects a guide train", "/knowledge/how-does-line-diameter-affect-a-guide-train/"],
-      ["ring dimension table", "https://www.fujitackle.com/fujitackle/productcode/"],
-      ["Choosing a tip-top guide", "/knowledge/how-do-i-select-a-tip-top-guide/"],
-      ["what rod guide size numbers mean", "/knowledge/what-does-guide-size-numbering-mean/"],
-      ["checking whether a rod blank suits braid", "/knowledge/how-do-i-decide-whether-a-blank-suits-braid/"],
-      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
-      ["Fuji: LG tip-top specifications (PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_LG_stain.pdf"],
-    ],
-    "what-does-a-rod-s-casting-weight-rating-tell-me":[
-      ["checking whether a rod blank suits braid", "/knowledge/how-do-i-decide-whether-a-blank-suits-braid/"],
-      ["how many running guides a rod needs", "/knowledge/how-many-running-guides-should-i-use/"],
-      ["how to check casting performance after a build", "/knowledge/how-do-i-check-casting-performance-after-a-build/"],
-      ["Lamiglas: line rating, power and lure rating explained", "https://www.lamiglas.com/pages/rod-education"],
-      ["CTS: Air blank series, model and lure-weight options", "https://ctsfishing.com/product/cts-air/"],
-    ],
-    "what-causes-line-slap-during-a-cast":[
-      ["why premium components can still cast poorly", "/knowledge/why-does-my-rod-cast-poorly-despite-premium-components/"],
-      ["stripper guide page", "/knowledge/where-should-the-stripper-guide-sit-on-a-spinning-rod/"],
-      ["choke point page", "/knowledge/what-is-a-choke-point-in-spinning-guide-layouts/"],
-      ["how reel size affects spinning guide placement", "/knowledge/how-does-reel-size-influence-spinning-guide-placement/"],
-      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
-    ],
-    "what-does-guide-size-numbering-mean":[
-      ["ring dimension table", "https://www.fujitackle.com/fujitackle/productcode/"],
-      ["guides for braid and leader knots", "/knowledge/how-do-i-select-guides-for-braid-and-leader-knots/"],
-      ["can a damaged guide ring be replaced", "/knowledge/can-i-replace-a-damaged-guide-ring/"],
-      ["choosing a tip-top guide", "/knowledge/how-do-i-select-a-tip-top-guide/"],
-      ["choosing guide ring material", "/knowledge/how-do-i-choose-guide-ring-material/"],
-      ["Fuji: surf and sport-casting reference specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/17_nage.pdf"],
-      ["Fuji: LG tip-top specifications (PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_LG_stain.pdf"],
+      ["K-Labs tip replacement guide", "https://klabs.co.nz/how-to-replace-a-damaged-rod-tip-step-by-step-guide/"],
       ["Mud Hole: replacing a tip-top", "https://mudhole.com/blogs/tips-tricks/6-simple-steps-to-replace-a-tip-top"],
-    ],
-    "why-does-line-touch-the-blank-in-a-spiral-layout":[
-      ["what a spiral-wrapped casting rod is", "/knowledge/what-is-a-spiral-wrapped-casting-rod/"],
-      ["where a spiral transition finishes", "/knowledge/where-should-a-spiral-wrap-transition-finish/"],
-      ["what guides work for a spiral-wrapped rod", "/knowledge/what-guides-work-for-a-spiral-wrapped-rod/"],
-      ["Tom Kirkman, RodMaker Magazine: The Simple Spiral revisited (PDF)", "https://www.rodmakermagazine.com/wp-content/uploads/2025/06/simplespiral.pdf"],
-    ],
-    "how-do-i-choose-left-or-right-spiral-orientation":[
-      ["how to number guides in a spiral layout", "/knowledge/how-should-i-number-guides-in-a-spiral-layout/"],
-      ["why line touches the blank on a spiral rod", "/knowledge/why-does-line-touch-the-blank-in-a-spiral-layout/"],
-      ["what a spiral-wrapped casting rod is", "/knowledge/what-is-a-spiral-wrapped-casting-rod/"],
-      ["Tom Kirkman, RodMaker Magazine: The Simple Spiral revisited (PDF)", "https://www.rodmakermagazine.com/wp-content/uploads/2025/06/simplespiral.pdf"],
-    ],
-    "how-do-i-check-whether-a-guide-train-is-aligned":[
-      ["how to number guides in a spiral layout", "/knowledge/how-should-i-number-guides-in-a-spiral-layout/"],
-      ["how to measure guide positions", "/knowledge/how-should-i-measure-guide-positions/"],
-      ["how tight rod wrapping thread should be", "/knowledge/how-tight-should-rod-wrapping-thread-be/"],
-      ["Fuji: SKSS and SKTS skeleton reel seats (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_SKSS_SKTS.pdf"],
-    ],
-    "what-is-static-guide-testing":[
-      ["how to check casting performance after a build", "/knowledge/how-do-i-check-casting-performance-after-a-build/"],
-      ["complete guide’s layout chapter", "/knowledge/complete-rod-building-guide/guide-selection-and-placement/"],
-      ["static load tutorial", "https://anglersresource.net/our-resources/static-load-tutorial/"],
-      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
-    ],
-    "what-is-the-difference-between-reduction-guides-and-running-guides":[
-      ["What the KR concept guide system is", "/knowledge/what-is-the-kr-concept-guide-system/"],
-      ["The choke point", "/knowledge/what-is-a-choke-point-in-spinning-guide-layouts/"],
-      ["stripper guide page", "/knowledge/where-should-the-stripper-guide-sit-on-a-spinning-rod/"],
-      ["can a damaged guide ring be replaced", "/knowledge/can-i-replace-a-damaged-guide-ring/"],
-      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
-      ["Fuji: area-rod spinning reference specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/05_ariarod_spinning.pdf"],
-    ],
-    "what-maintenance-should-customers-perform-on-custom-rods":[
-      ["how to clean saltwater fishing rods", "/knowledge/how-should-i-clean-saltwater-fishing-rods/"],
-      ["how to inspect a custom rod before a fishing trip", "/knowledge/how-do-i-inspect-a-custom-rod-before-a-fishing-trip/"],
-      ["why a ferrule works loose", "/knowledge/why-does-a-ferrule-joint-loosen-during-fishing/"],
-      ["how to store multi-piece rods", "/knowledge/how-should-i-store-multi-piece-rods/"],
-      ["Orvis UK: extending the life of your fly fishing equipment", "https://www.orvis.co.uk/blogs/explore-orvis/fly-fishing-gear-maintenance-extending-the-life-of-your-equipment"],
-      ["Orvis: how not to break your fly rod", "https://news.orvis.com/fly-fishing/classic-pro-tips-how-not-to-break-your-fly-rod"],
-      ["ONE&ONE: pack rod product care", "https://www.oneandonefishing.com/pages/pack-rod-product-care"],
-      ["Scott Fly Rods: care and maintenance (via Flyfish Europe)", "https://flyfisheurope.com/flyfisheurope/care-and-maintenance/2785"],
-    ],
-    "how-do-i-determine-guide-spacing-on-a-spinning-rod":[
-      ["What the KR concept guide system is", "/knowledge/what-is-the-kr-concept-guide-system/"],
-      ["how reel size affects spinning guide placement", "/knowledge/how-does-reel-size-influence-spinning-guide-placement/"],
-      ["guides for braid and leader knots", "/knowledge/how-do-i-select-guides-for-braid-and-leader-knots/"],
-      ["K-Labs’ softbait guide layout", "https://klabs.co.nz/softbait-guide-layout-nz/"],
-      ["guide spacing articles", "https://klabs.co.nz/fishing-rod-guide-spacing-nz/"],
-      ["How to measure guide positions", "/knowledge/how-should-i-measure-guide-positions/"],
-      ["guide placement chapter", "/knowledge/complete-rod-building-guide/guide-selection-and-placement/"],
-      ["Fuji’s MC chart", "/knowledge/fuji-mc-guides/"],
-      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
-    ],
-    "what-is-a-spiral-wrapped-casting-rod":[
-      ["K-Labs’ acid-wrap article", "https://klabs.co.nz/acid-wrap-jig-rods-the-pros-cons-and-why-theyre-still-around/"],
-      ["Where a spiral wrap transition should finish", "/knowledge/where-should-a-spiral-wrap-transition-finish/"],
-      ["How to number guides in a spiral layout", "/knowledge/how-should-i-number-guides-in-a-spiral-layout/"],
-      ["what guides work for a spiral-wrapped rod", "/knowledge/what-guides-work-for-a-spiral-wrapped-rod/"],
-      ["left or right spiral orientation", "/knowledge/how-do-i-choose-left-or-right-spiral-orientation/"],
-      ["whether spiral wrapping reduces rod twist under load", "/knowledge/can-spiral-wrapping-reduce-rod-twist-under-load/"],
-      ["Tom Kirkman, RodMaker Magazine: The Simple Spiral revisited (PDF)", "https://www.rodmakermagazine.com/wp-content/uploads/2025/06/simplespiral.pdf"],
-    ],
-    "what-causes-finish-sagging-on-guide-wraps":[
-      ["The finish fault page", "/knowledge/how-do-i-troubleshoot-an-uneven-guide-wrap-finish/"],
-      ["how much rod wrap finish to mix", "/knowledge/how-much-epoxy-finish-should-i-use/"],
-      ["troubleshooting page for uneven wrap finish", "/knowledge/how-do-i-troubleshoot-an-uneven-guide-wrap-finish/"],
-      ["Flex Coat: rod wrapping finish tips", "https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips"],
-      ["Flex Coat: measuring and mixing", "https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing"],
-      ["ProKöte instructions (PDF)", "https://cdn.shopify.com/s/files/1/0275/1342/1957/files/PROKOTE.pdf"],
-      ["Mud Hole: heat on thread finish", "https://mudhole.com/blogs/tips-tricks/heat-on-thread-finish-smart-tool-or-recipe-for-failure"],
-    ],
-    "how-does-line-diameter-affect-a-guide-train":[
-      ["guides for braid and leader knots", "/knowledge/how-do-i-select-guides-for-braid-and-leader-knots/"],
-      ["whether a blank suits braid", "/knowledge/how-do-i-decide-whether-a-blank-suits-braid/"],
-      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
-      ["Fuji: area-rod spinning reference specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/05_ariarod_spinning.pdf"],
-    ],
-    "where-should-a-spiral-wrap-transition-finish":[
-      ["The spiral-wrapped casting rod page", "/knowledge/what-is-a-spiral-wrapped-casting-rod/"],
-      ["Why line touches the blank in a spiral layout", "/knowledge/why-does-line-touch-the-blank-in-a-spiral-layout/"],
-      ["how to number guides in a spiral layout", "/knowledge/how-should-i-number-guides-in-a-spiral-layout/"],
-      ["Tom Kirkman, RodMaker Magazine: The Simple Spiral revisited (PDF)", "https://www.rodmakermagazine.com/wp-content/uploads/2025/06/simplespiral.pdf"],
-    ],
-    "how-should-i-number-guides-in-a-spiral-layout":[
-      ["how to measure guide positions", "/knowledge/how-should-i-measure-guide-positions/"],
-      ["how to check a guide train is aligned", "/knowledge/how-do-i-check-whether-a-guide-train-is-aligned/"],
-      ["The spiral-wrapped casting rod page", "/knowledge/what-is-a-spiral-wrapped-casting-rod/"],
-      ["Tom Kirkman, RodMaker Magazine: The Simple Spiral revisited (PDF)", "https://www.rodmakermagazine.com/wp-content/uploads/2025/06/simplespiral.pdf"],
-    ],
-    "what-is-a-choke-point-in-spinning-guide-layouts":[
-      ["stripper guide page", "/knowledge/where-should-the-stripper-guide-sit-on-a-spinning-rod/"],
-      ["How the reduction guides differ from running guides", "/knowledge/what-is-the-difference-between-reduction-guides-and-running-guides/"],
-      ["what the KR concept guide system is", "/knowledge/what-is-the-kr-concept-guide-system/"],
-      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
-      ["Fuji: area-rod spinning reference specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/05_ariarod_spinning.pdf"],
-    ],
-    "should-i-position-the-reel-seat-before-spacing-guides":[
-      ["how to measure reel seat position", "/knowledge/how-do-i-measure-reel-seat-position/"],
-      ["guide spacing on a casting rod", "/knowledge/how-do-i-determine-guide-spacing-on-a-casting-rod/"],
-      ["how reel size affects spinning guide placement", "/knowledge/how-does-reel-size-influence-spinning-guide-placement/"],
-      ["how to measure guide positions", "/knowledge/how-should-i-measure-guide-positions/"],
-      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
-    ],
-    "why-does-a-rod-bend-unevenly":[
-      ["power and action", "/knowledge/what-is-the-difference-between-rod-power-and-action/"],
-      ["what static guide testing checks", "/knowledge/what-is-static-guide-testing/"],
-      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
-      ["Orvis: how not to break your fly rod", "https://news.orvis.com/fly-fishing/classic-pro-tips-how-not-to-break-your-fly-rod"],
-      ["Scott Fly Rods: care and maintenance (via Flyfish Europe)", "https://flyfisheurope.com/flyfisheurope/care-and-maintenance/2785"],
-      ["CTS Fishing: rod repairs and warranty support", "https://ctsfishing.com/repairs/"],
-    ],
-    "why-do-guides-crack-or-lose-inserts":[
-      ["how to diagnose an unexplained line break", "/knowledge/how-do-i-diagnose-an-unexplained-line-break/"],
-      ["Can a damaged guide ring be replaced", "/knowledge/can-i-replace-a-damaged-guide-ring/"],
-      ["Scott Fly Rods: care and maintenance (via Flyfish Europe)", "https://flyfisheurope.com/flyfisheurope/care-and-maintenance/2785"],
-      ["Shimano Canada: FAQ (guide repairs)", "https://fishshopcanada.shimano.com/pages/shimano-faq"],
-      ["Fuji: how to read product codes", "https://www.fujitackle.com/fujitackle/productcode/"],
-    ],
-    "why-does-a-ferrule-joint-loosen-during-fishing":[
-      ["how to store multi-piece rods", "/knowledge/how-should-i-store-multi-piece-rods/"],
-      ["how to inspect a custom rod before a fishing trip", "/knowledge/how-do-i-inspect-a-custom-rod-before-a-fishing-trip/"],
-      ["Scott Fly Rods: care and maintenance (via Flyfish Europe)", "https://flyfisheurope.com/flyfisheurope/care-and-maintenance/2785"],
-      ["Orvis: how not to break your fly rod", "https://news.orvis.com/fly-fishing/classic-pro-tips-how-not-to-break-your-fly-rod"],
-    ],
-    "can-i-replace-a-damaged-guide-ring":[
-      ["what guide size numbers mean", "/knowledge/what-does-guide-size-numbering-mean/"],
-      ["how tight rod wrapping thread should be", "/knowledge/how-tight-should-rod-wrapping-thread-be/"],
-      ["why thread finish cracks near a guide foot", "/knowledge/why-does-thread-finish-crack-near-a-guide-foot/"],
-      ["Shimano Canada: FAQ (guide repairs)", "https://fishshopcanada.shimano.com/pages/shimano-faq"],
-      ["Fuji: how to read product codes", "https://www.fujitackle.com/fujitackle/productcode/"],
-      ["Flex Coat: rod wrapping finish tips", "https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips"],
-      ["Mud Hole: removing saltwater rod guides", "https://mudhole.com/blogs/tips-tricks/5-steps-to-remove-saltwater-fishing-rod-guides"],
-      ["Mud Hole: replacing a tip-top", "https://mudhole.com/blogs/tips-tricks/6-simple-steps-to-replace-a-tip-top"],
-    ],
-    "can-i-reuse-a-reel-seat-after-removal":[
-      ["complete guide’s reel seat chapter", "/knowledge/complete-rod-building-guide/reel-seat-arbors/"],
-      ["handle assembly chapter", "/knowledge/complete-rod-building-guide/handle-assembly/"],
-      ["choosing the correct reel seat size", "/knowledge/how-do-i-choose-the-correct-reel-seat-size/"],
-      ["Fuji: DPS reel seat specifications (PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_DPS.pdf"],
+      ["K-Labs: Rod Revival repair service", "https://klabs.co.nz/revival/"],
     ],
     "how-do-i-prevent-a-reel-seat-from-rotating":[
       ["complete guide’s reel seat chapter", "/knowledge/complete-rod-building-guide/reel-seat-arbors/"],
@@ -17642,76 +17244,40 @@
       ["Flex Coat: rod builders epoxy glue", "https://flexcoat.com/products/rod-builders-epoxy-glue"],
       ["Fuji: DPS reel seat specifications (PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_DPS.pdf"],
     ],
-    "how-should-i-select-a-surf-rod-stripper-guide":[
-      ["The stripper guide page", "/knowledge/where-should-the-stripper-guide-sit-on-a-spinning-rod/"],
-      ["how to select guides for braid and leader knots", "/knowledge/how-do-i-select-guides-for-braid-and-leader-knots/"],
-      ["Fuji: surf and sport-casting reference specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/17_nage.pdf"],
-      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
+    "can-i-reuse-a-reel-seat-after-removal":[
+      ["complete guide’s reel seat chapter", "/knowledge/complete-rod-building-guide/reel-seat-arbors/"],
+      ["handle assembly chapter", "/knowledge/complete-rod-building-guide/handle-assembly/"],
+      ["choosing the correct reel seat size", "/knowledge/how-do-i-choose-the-correct-reel-seat-size/"],
+      ["Fuji: DPS reel seat specifications (PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_DPS.pdf"],
     ],
-    "how-many-running-guides-should-i-use":[
+    "how-do-i-prepare-a-blank-before-bonding-a-grip":[
+      ["handle chapter", "/knowledge/complete-rod-building-guide/handle-assembly/"],
+      ["keeping glue where it belongs on a rod handle", "/knowledge/keeping-glue-where-it-belongs-on-a-rod-handle/"],
+      ["what reel-seat arbors do", "/knowledge/what-are-reel-seat-arbors-and-why-are-they-used/"],
+      ["WEST SYSTEM: epoxy problem solver", "https://www.westsystem.com/instruction/epoxy-problem-solver-faq/"],
+      ["Flex Coat: Rod Builders Epoxy Glue", "https://flexcoat.com/products/rod-builders-epoxy-glue"],
+      ["Flex Coat: cork ring clamp instructions (PDF)", "https://flexcoat.com/wp-content/uploads/CorkRingClamp2023.pdf"],
+    ],
+    "why-does-a-rod-bend-unevenly":[
+      ["power and action", "/knowledge/what-is-the-difference-between-rod-power-and-action/"],
       ["what static guide testing checks", "/knowledge/what-is-static-guide-testing/"],
-      ["guide placement chapter of the complete guide", "/knowledge/complete-rod-building-guide/guide-selection-and-placement/"],
-      ["American Tackle: TiForged double-foot casting kit spacing (PDF)", "https://www.americantackle.us/_files/ugd/8bdd64_7d4c307b983948e3a3bbfe6ddc2d52c9.pdf"],
-      ["American Tackle: TiForged micro casting kit spacing (PDF)", "https://www.americantackle.us/_files/ugd/8bdd64_1d8929709ed140278af7e0ad69284041.pdf"],
-      ["American Tackle: guide spacing charts", "https://www.americantackle.us/guide-spacing"],
       ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
+      ["Orvis: how not to break your fly rod", "https://news.orvis.com/fly-fishing/classic-pro-tips-how-not-to-break-your-fly-rod"],
+      ["Scott Fly Rods: care and maintenance (via Flyfish Europe)", "https://flyfisheurope.com/flyfisheurope/care-and-maintenance/2785"],
+      ["CTS Fishing: rod repairs and warranty support", "https://ctsfishing.com/repairs/"],
     ],
-    "how-do-i-determine-guide-spacing-on-a-casting-rod":[
-      ["How to measure guide positions", "/knowledge/how-should-i-measure-guide-positions/"],
-      ["how many running guides a rod needs", "/knowledge/how-many-running-guides-should-i-use/"],
-      ["guide spacing on a spinning rod", "/knowledge/how-do-i-determine-guide-spacing-on-a-spinning-rod/"],
-      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
-      ["American Tackle: TiForged double-foot casting kit spacing (PDF)", "https://www.americantackle.us/_files/ugd/8bdd64_7d4c307b983948e3a3bbfe6ddc2d52c9.pdf"],
-      ["American Tackle: guide spacing charts", "https://www.americantackle.us/guide-spacing"],
-    ],
-    "how-does-reel-size-influence-spinning-guide-placement":[
-      ["The stripper guide page", "/knowledge/where-should-the-stripper-guide-sit-on-a-spinning-rod/"],
-      ["whether a rod can be designed for more than one reel", "/knowledge/can-a-rod-be-designed-for-more-than-one-reel/"],
-      ["guide spacing on a spinning rod", "/knowledge/how-do-i-determine-guide-spacing-on-a-spinning-rod/"],
-      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
-    ],
-    "what-is-an-offset-stripper-guide":[
-      ["what guides work for a spiral-wrapped rod", "/knowledge/what-guides-work-for-a-spiral-wrapped-rod/"],
-      ["choosing left or right spiral orientation", "/knowledge/how-do-i-choose-left-or-right-spiral-orientation/"],
-      ["Tom Kirkman, RodMaker Magazine: The Simple Spiral revisited (PDF)", "https://www.rodmakermagazine.com/wp-content/uploads/2025/06/simplespiral.pdf"],
-    ],
-    "what-guides-work-for-a-spiral-wrapped-rod":[
-      ["what a spiral-wrapped casting rod is", "/knowledge/what-is-a-spiral-wrapped-casting-rod/"],
-      ["what builders mean by an offset stripper guide", "/knowledge/what-is-an-offset-stripper-guide/"],
-      ["left or right spiral orientation", "/knowledge/how-do-i-choose-left-or-right-spiral-orientation/"],
-      ["Tom Kirkman, RodMaker Magazine: The Simple Spiral revisited (PDF)", "https://www.rodmakermagazine.com/wp-content/uploads/2025/06/simplespiral.pdf"],
-      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
-    ],
-    "why-do-thread-wraps-have-gaps":[
-      ["how tight rod wrapping thread should be", "/knowledge/how-tight-should-rod-wrapping-thread-be/"],
-      ["what causes thread tunnels beside guide feet", "/knowledge/what-causes-thread-tunnels-beside-guide-feet/"],
-      ["how to practise wrapping a rod guide", "/knowledge/how-to-practise-wrapping-a-rod-guide/"],
-      ["Fuji: EZ thread (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2022/11/2022_ez_01.pdf"],
+    "why-does-thread-finish-crack-near-a-guide-foot":[
+      ["Flex Coat’s tips page", "https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips"],
+      ["replace a damaged guide ring", "/knowledge/can-i-replace-a-damaged-guide-ring/"],
+      ["why guides crack or lose inserts", "/knowledge/why-do-guides-crack-or-lose-inserts/"],
+      ["Flex Coat: rod wrapping finish tips", "https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips"],
       ["Flex Coat: measuring and mixing", "https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing"],
     ],
-    "why-do-decorative-wraps-wander-off-alignment":[
-      ["CRB butt wrap alignment tool", "https://mudhole.com/products/crb-butt-wrap-alignment-tool"],
+    "diamond-cross-wrap-layout":[
+      ["Rod Builders glossary", "https://rodbuilding.org/glossary"],
+      ["why decorative wraps drift off alignment", "/knowledge/why-do-decorative-wraps-wander-off-alignment/"],
       ["how to verify a printed wrap template is to scale", "/knowledge/how-do-i-verify-a-printed-wrap-template-is-to-scale/"],
-      ["The diamond wrap layout page", "/knowledge/diamond-cross-wrap-layout/"],
-      ["Rod Builders glossary: cross wrap, diamond wrap, chevron", "https://rodbuilding.org/glossary"],
-    ],
-    "why-does-thread-finish-turn-cloudy":[
-      ["why rod finish stays tacky", "/knowledge/why-does-rod-finish-remain-tacky/"],
-      ["how to avoid bubbles in thread finish", "/knowledge/how-do-i-avoid-bubbles-in-thread-finish/"],
-      ["uneven wrap finish troubleshooting page", "/knowledge/how-do-i-troubleshoot-an-uneven-guide-wrap-finish/"],
-      ["Flex Coat: measuring and mixing", "https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing"],
-      ["Flex Coat: rod wrapping finish tips", "https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips"],
-      ["WEST SYSTEM: epoxy problem solver", "https://www.westsystem.com/instruction/epoxy-problem-solver-faq/"],
-      ["WEST SYSTEM: surface preparation", "https://www.westsystem.com/instruction/epoxy-basics/surface-preparation/"],
-    ],
-    "why-does-rod-finish-remain-tacky":[
-      ["how much rod wrap finish to mix", "/knowledge/how-much-epoxy-finish-should-i-use/"],
-      ["how long to wait before fishing a newly finished rod", "/knowledge/how-long-should-i-wait-before-using-a-newly-finished-rod/"],
-      ["Flex Coat: rod wrapping finish tips", "https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips"],
-      ["Flex Coat: measuring and mixing", "https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing"],
-      ["Mud Hole: epoxy finish mixing, applying and curing", "https://help.mudhole.com/en-US/epoxy-finish-5014516"],
-      ["ProKöte instructions (PDF)", "https://cdn.shopify.com/s/files/1/0275/1342/1957/files/PROKOTE.pdf"],
-      ["WEST SYSTEM: epoxy problem solver", "https://www.westsystem.com/instruction/epoxy-problem-solver-faq/"],
+      ["open the demonstration", "/?demo"],
     ],
     "how-do-i-prevent-guide-feet-showing-through-thread-wraps":[
       ["why thread wraps have gaps", "/knowledge/why-do-thread-wraps-have-gaps/"],
@@ -17720,70 +17286,16 @@
       ["Flex Coat: measuring and mixing", "https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing"],
       ["Mud Hole: epoxy finish mixing, applying and curing", "https://help.mudhole.com/en-US/epoxy-finish-5014516"],
     ],
-    "what-causes-fisheyes-in-rod-finish":[
-      ["uneven wrap finish troubleshooting page", "/knowledge/how-do-i-troubleshoot-an-uneven-guide-wrap-finish/"],
-      ["how to organise a rod-building bench", "/knowledge/how-should-i-organise-a-rod-building-bench/"],
-      ["Flex Coat: rod wrapping finish tips", "https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips"],
-      ["WEST SYSTEM: epoxy problem solver", "https://www.westsystem.com/instruction/epoxy-problem-solver-faq/"],
-      ["WEST SYSTEM: surface preparation", "https://www.westsystem.com/instruction/epoxy-basics/surface-preparation/"],
-    ],
-    "what-is-the-difference-between-rod-building-epoxy-adhesive-and-thread-finish":[
-      ["how to stop a reel seat rotating", "/knowledge/how-do-i-prevent-a-reel-seat-from-rotating/"],
-      ["how long to wait before fishing a newly finished rod", "/knowledge/how-long-should-i-wait-before-using-a-newly-finished-rod/"],
-      ["keeping glue where it belongs on a rod handle", "/knowledge/keeping-glue-where-it-belongs-on-a-rod-handle/"],
-      ["Flex Coat: rod builders epoxy glue", "https://flexcoat.com/products/rod-builders-epoxy-glue"],
-      ["Flex Coat: rod wrapping finish", "https://flexcoat.com/products/flex-coat-rod-wrapping-finish"],
-      ["Flex Coat: rod wrapping finish tips", "https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips"],
+    "how-long-should-i-wait-before-using-a-newly-finished-rod":[
+      ["why rod finish stays tacky", "/knowledge/why-does-rod-finish-remain-tacky/"],
+      ["the difference between rod-building epoxy adhesive and thread finish", "/knowledge/what-is-the-difference-between-rod-building-epoxy-adhesive-and-thread-finish/"],
+      ["ProKöte instructions (PDF)", "https://cdn.shopify.com/s/files/1/0275/1342/1957/files/PROKOTE.pdf"],
+      ["ProKöte High Build instructions (PDF)", "https://cdn.shopify.com/s/files/1/0275/1342/1957/files/PROKOTE-highbuild.pdf"],
       ["Mud Hole: epoxy finish mixing, applying and curing", "https://help.mudhole.com/en-US/epoxy-finish-5014516"],
-      ["ProKöte instructions (PDF)", "https://cdn.shopify.com/s/files/1/0275/1342/1957/files/PROKOTE.pdf"],
-    ],
-    "diamond-cross-wrap-layout":[
-      ["Rod Builders glossary", "https://rodbuilding.org/glossary"],
-      ["why decorative wraps drift off alignment", "/knowledge/why-do-decorative-wraps-wander-off-alignment/"],
-      ["how to verify a printed wrap template is to scale", "/knowledge/how-do-i-verify-a-printed-wrap-template-is-to-scale/"],
-      ["open the demonstration", "/?demo"],
-    ],
-    "how-do-i-estimate-time-for-a-rod-repair":[
-      ["how to quote a rod repair", "/knowledge/how-do-i-quote-a-rod-repair/"],
-      ["how to document a repair before starting", "/knowledge/how-do-i-document-a-repair-before-starting/"],
-      ["can a damaged guide ring be replaced", "/knowledge/can-i-replace-a-damaged-guide-ring/"],
-      ["how long to wait before fishing a newly finished rod", "/knowledge/how-long-should-i-wait-before-using-a-newly-finished-rod/"],
-      ["ProKöte instructions (PDF)", "https://cdn.shopify.com/s/files/1/0275/1342/1957/files/PROKOTE.pdf"],
+      ["Flex Coat: measuring and mixing", "https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing"],
+      ["Flex Coat: rod builders epoxy glue", "https://flexcoat.com/products/rod-builders-epoxy-glue"],
       ["Flex Coat: tip top adhesive", "https://flexcoat.com/products/tip-top-adhesive"],
-      ["business.govt.nz: how to prepare a quote", "https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-a-quote"],
-    ],
-    "what-is-the-difference-between-graphite-and-fibreglass-blanks":[
-      ["solid and tubular carbon blanks compared", "/knowledge/comparing-solid-and-tubular-carbon-blanks/"],
-      ["choosing a blank for a particular lure", "/knowledge/how-do-i-choose-a-rod-blank-for-a-particular-lure/"],
-      ["power and action", "/knowledge/what-is-the-difference-between-rod-power-and-action/"],
-      ["K-Labs’ glass vs carbon surf rods article", "https://klabs.co.nz/glass-vs-carbon-surf-rods-the-real-difference-isnt-what-most-people-think/"],
-      ["CTS Fishing: materials and build systems", "https://ctsfishing.com/materials/"],
-      ["St. Croix: Legend Glass model specifications", "https://stcroixrods.com/products/legend-glass"],
-      ["K-Labs: understanding blank action", "https://klabs.co.nz/understanding-the-action-of-fishing-rod-blanks-why-it-matters/"],
-    ],
-    "how-do-i-select-a-hook-keeper":[
-      ["complete guide’s wrapping chapter", "/knowledge/complete-rod-building-guide/guide-thread-wrapping/"],
-      ["whether a damaged guide ring can be replaced", "/knowledge/can-i-replace-a-damaged-guide-ring/"],
-      ["Fuji: MHKM multi hook keeper (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_MHKM.pdf"],
-      ["Batson catalogue: ALPS drop shot hook keeper", "https://storage.westernbass.com/brochures/2015_batson/page190/index.html"],
-      ["Mud Hole: the evolution of hook keepers", "https://mudhole.com/blogs/product-reviews/the-evolution-of-hook-keepers-in-rod-building"],
-    ],
-    "why-does-my-rod-cast-poorly-despite-premium-components":[
-      ["what causes line slap during a cast", "/knowledge/what-causes-line-slap-during-a-cast/"],
-      ["how to check casting performance after a build", "/knowledge/how-do-i-check-casting-performance-after-a-build/"],
-      ["what a rod’s casting weight rating tells you", "/knowledge/what-does-a-rod-s-casting-weight-rating-tell-me/"],
-      ["guides for braid and leader knots", "/knowledge/how-do-i-select-guides-for-braid-and-leader-knots/"],
-      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
-      ["Shimano: Curado DC 150A", "https://fish.shimano.com/en-US/product/reels/baitcast/a075f00004dfpuqat.html"],
-    ],
-    "how-do-i-choose-between-cork-and-eva-grips":[
-      ["how to check rod balance before bonding grips", "/knowledge/how-do-i-check-rod-balance-before-bonding-grips/"],
-      ["grip reamers chapter", "/knowledge/complete-rod-building-guide/grip-reamers/"],
-      ["handle assembly chapter", "/knowledge/complete-rod-building-guide/handle-assembly/"],
-      ["K-Labs’ article on fitting grips to a reel seat", "https://klabs.co.nz/how-to-fit-fishing-rod-grips-correctly-building-a-seamless-connection-between-grip-and-reel-seat/"],
-      ["K-Labs’ grips article", "https://klabs.co.nz/getting-a-grip-on-grips/"],
-      ["American Tackle: EVA foam foregrips", "https://www.americantackle.us/product-page/eva-foam-foregrips"],
-      ["American Tackle: cork foregrips", "https://www.americantackle.us/product-page/cork-foregrip"],
+      ["WEST SYSTEM: epoxy problem solver", "https://www.westsystem.com/instruction/epoxy-problem-solver-faq/"],
     ],
     "how-much-epoxy-finish-should-i-use":[
       ["what causes finish sagging on guide wraps", "/knowledge/what-causes-finish-sagging-on-guide-wraps/"],
@@ -17804,12 +17316,21 @@
       ["Flex Coat: measuring and mixing", "https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing"],
       ["Mud Hole: epoxy finish mixing, applying and curing", "https://help.mudhole.com/en-US/epoxy-finish-5014516"],
     ],
-    "why-does-thread-finish-crack-near-a-guide-foot":[
-      ["Flex Coat’s tips page", "https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips"],
-      ["replace a damaged guide ring", "/knowledge/can-i-replace-a-damaged-guide-ring/"],
-      ["why guides crack or lose inserts", "/knowledge/why-do-guides-crack-or-lose-inserts/"],
+    "what-causes-finish-sagging-on-guide-wraps":[
+      ["The finish fault page", "/knowledge/how-do-i-troubleshoot-an-uneven-guide-wrap-finish/"],
+      ["how much rod wrap finish to mix", "/knowledge/how-much-epoxy-finish-should-i-use/"],
+      ["troubleshooting page for uneven wrap finish", "/knowledge/how-do-i-troubleshoot-an-uneven-guide-wrap-finish/"],
       ["Flex Coat: rod wrapping finish tips", "https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips"],
       ["Flex Coat: measuring and mixing", "https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing"],
+      ["ProKöte instructions (PDF)", "https://cdn.shopify.com/s/files/1/0275/1342/1957/files/PROKOTE.pdf"],
+      ["Mud Hole: heat on thread finish", "https://mudhole.com/blogs/tips-tricks/heat-on-thread-finish-smart-tool-or-recipe-for-failure"],
+    ],
+    "what-causes-fisheyes-in-rod-finish":[
+      ["uneven wrap finish troubleshooting page", "/knowledge/how-do-i-troubleshoot-an-uneven-guide-wrap-finish/"],
+      ["how to organise a rod-building bench", "/knowledge/how-should-i-organise-a-rod-building-bench/"],
+      ["Flex Coat: rod wrapping finish tips", "https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips"],
+      ["WEST SYSTEM: epoxy problem solver", "https://www.westsystem.com/instruction/epoxy-problem-solver-faq/"],
+      ["WEST SYSTEM: surface preparation", "https://www.westsystem.com/instruction/epoxy-basics/surface-preparation/"],
     ],
     "what-causes-thread-tunnels-beside-guide-feet":[
       ["complete guide’s wrapping chapter", "/knowledge/complete-rod-building-guide/guide-thread-wrapping/"],
@@ -17819,16 +17340,613 @@
       ["Flex Coat: measuring and mixing", "https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing"],
       ["Fuji: EZ thread (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2022/11/2022_ez_01.pdf"],
     ],
-    "how-long-should-i-wait-before-using-a-newly-finished-rod":[
-      ["why rod finish stays tacky", "/knowledge/why-does-rod-finish-remain-tacky/"],
-      ["the difference between rod-building epoxy adhesive and thread finish", "/knowledge/what-is-the-difference-between-rod-building-epoxy-adhesive-and-thread-finish/"],
-      ["ProKöte instructions (PDF)", "https://cdn.shopify.com/s/files/1/0275/1342/1957/files/PROKOTE.pdf"],
-      ["ProKöte High Build instructions (PDF)", "https://cdn.shopify.com/s/files/1/0275/1342/1957/files/PROKOTE-highbuild.pdf"],
-      ["Mud Hole: epoxy finish mixing, applying and curing", "https://help.mudhole.com/en-US/epoxy-finish-5014516"],
+    "why-do-thread-wraps-have-gaps":[
+      ["how tight rod wrapping thread should be", "/knowledge/how-tight-should-rod-wrapping-thread-be/"],
+      ["what causes thread tunnels beside guide feet", "/knowledge/what-causes-thread-tunnels-beside-guide-feet/"],
+      ["how to practise wrapping a rod guide", "/knowledge/how-to-practise-wrapping-a-rod-guide/"],
+      ["Fuji: EZ thread (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2022/11/2022_ez_01.pdf"],
       ["Flex Coat: measuring and mixing", "https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing"],
-      ["Flex Coat: rod builders epoxy glue", "https://flexcoat.com/products/rod-builders-epoxy-glue"],
-      ["Flex Coat: tip top adhesive", "https://flexcoat.com/products/tip-top-adhesive"],
+    ],
+    "why-does-line-touch-the-blank-in-a-spiral-layout":[
+      ["what a spiral-wrapped casting rod is", "/knowledge/what-is-a-spiral-wrapped-casting-rod/"],
+      ["where a spiral transition finishes", "/knowledge/where-should-a-spiral-wrap-transition-finish/"],
+      ["what guides work for a spiral-wrapped rod", "/knowledge/what-guides-work-for-a-spiral-wrapped-rod/"],
+      ["Tom Kirkman, RodMaker Magazine: The Simple Spiral revisited (PDF)", "https://www.rodmakermagazine.com/wp-content/uploads/2025/06/simplespiral.pdf"],
+    ],
+    "why-does-rod-finish-remain-tacky":[
+      ["how much rod wrap finish to mix", "/knowledge/how-much-epoxy-finish-should-i-use/"],
+      ["how long to wait before fishing a newly finished rod", "/knowledge/how-long-should-i-wait-before-using-a-newly-finished-rod/"],
+      ["Flex Coat: rod wrapping finish tips", "https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips"],
+      ["Flex Coat: measuring and mixing", "https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing"],
+      ["Mud Hole: epoxy finish mixing, applying and curing", "https://help.mudhole.com/en-US/epoxy-finish-5014516"],
+      ["ProKöte instructions (PDF)", "https://cdn.shopify.com/s/files/1/0275/1342/1957/files/PROKOTE.pdf"],
       ["WEST SYSTEM: epoxy problem solver", "https://www.westsystem.com/instruction/epoxy-problem-solver-faq/"],
+    ],
+    "why-does-thread-finish-turn-cloudy":[
+      ["why rod finish stays tacky", "/knowledge/why-does-rod-finish-remain-tacky/"],
+      ["how to avoid bubbles in thread finish", "/knowledge/how-do-i-avoid-bubbles-in-thread-finish/"],
+      ["uneven wrap finish troubleshooting page", "/knowledge/how-do-i-troubleshoot-an-uneven-guide-wrap-finish/"],
+      ["Flex Coat: measuring and mixing", "https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing"],
+      ["Flex Coat: rod wrapping finish tips", "https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips"],
+      ["WEST SYSTEM: epoxy problem solver", "https://www.westsystem.com/instruction/epoxy-problem-solver-faq/"],
+      ["WEST SYSTEM: surface preparation", "https://www.westsystem.com/instruction/epoxy-basics/surface-preparation/"],
+    ],
+    "how-do-i-check-casting-performance-after-a-build":[
+      ["K-Labs surf rod length comparison", "https://klabs.co.nz/12ft-vs-13ft-vs-14ft-surf-rod-casting-distance/"],
+      ["K-Labs guide to surfcasting distance", "https://klabs.co.nz/why-surfcasting-rods-dont-cast-farther-nz/"],
+      ["K-Labs glass and carbon surf rod comparison", "https://klabs.co.nz/glass-vs-carbon-surf-rods-the-real-difference-isnt-what-most-people-think/"],
+    ],
+    "what-are-checks-and-trim-rings-used-for":[
+      ["what a winding check does on a fishing rod", "/knowledge/what-is-a-winding-check/"],
+      ["choosing the correct reel seat size", "/knowledge/how-do-i-choose-the-correct-reel-seat-size/"],
+      ["what reel-seat arbors do", "/knowledge/what-are-reel-seat-arbors-and-why-are-they-used/"],
+      ["planning a split-grip rod handle", "/knowledge/how-do-i-plan-a-split-grip-layout/"],
+      ["Fuji: metal parts, winding checks and seat rings (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_metalparts.pdf"],
+      ["Fuji: DPS spinning pipe seat specifications (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_DPS.pdf"],
+    ],
+    "when-is-replacement-better-than-repair":[
+      ["how to quote a rod repair", "/knowledge/how-do-i-quote-a-rod-repair/"],
+      ["estimating time for a rod repair", "/knowledge/how-do-i-estimate-time-for-a-rod-repair/"],
+      ["documenting a repair before starting", "/knowledge/how-do-i-document-a-repair-before-starting/"],
+      ["recording a rod tip repair", "/knowledge/recording-a-rod-tip-repair/"],
+      ["article on why rod tips break", "https://klabs.co.nz/why-fishing-rod-tips-break-nz/"],
+      ["CTS: rod repairs and warranty support", "https://ctsfishing.com/repairs/"],
+    ],
+    "can-i-replace-a-damaged-guide-ring":[
+      ["what guide size numbers mean", "/knowledge/what-does-guide-size-numbering-mean/"],
+      ["how tight rod wrapping thread should be", "/knowledge/how-tight-should-rod-wrapping-thread-be/"],
+      ["why thread finish cracks near a guide foot", "/knowledge/why-does-thread-finish-crack-near-a-guide-foot/"],
+      ["Shimano Canada: FAQ (guide repairs)", "https://fishshopcanada.shimano.com/pages/shimano-faq"],
+      ["Fuji: how to read product codes", "https://www.fujitackle.com/fujitackle/productcode/"],
+      ["Flex Coat: rod wrapping finish tips", "https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips"],
+      ["Mud Hole: removing saltwater rod guides", "https://mudhole.com/blogs/tips-tricks/5-steps-to-remove-saltwater-fishing-rod-guides"],
+      ["Mud Hole: replacing a tip-top", "https://mudhole.com/blogs/tips-tricks/6-simple-steps-to-replace-a-tip-top"],
+    ],
+    "why-does-a-ferrule-joint-loosen-during-fishing":[
+      ["how to store multi-piece rods", "/knowledge/how-should-i-store-multi-piece-rods/"],
+      ["how to inspect a custom rod before a fishing trip", "/knowledge/how-do-i-inspect-a-custom-rod-before-a-fishing-trip/"],
+      ["Scott Fly Rods: care and maintenance (via Flyfish Europe)", "https://flyfisheurope.com/flyfisheurope/care-and-maintenance/2785"],
+      ["Orvis: how not to break your fly rod", "https://news.orvis.com/fly-fishing/classic-pro-tips-how-not-to-break-your-fly-rod"],
+    ],
+    "how-many-running-guides-should-i-use":[
+      ["what static guide testing checks", "/knowledge/what-is-static-guide-testing/"],
+      ["guide placement chapter of the complete guide", "/knowledge/complete-rod-building-guide/guide-selection-and-placement/"],
+      ["American Tackle: TiForged double-foot casting kit spacing (PDF)", "https://www.americantackle.us/_files/ugd/8bdd64_7d4c307b983948e3a3bbfe6ddc2d52c9.pdf"],
+      ["American Tackle: TiForged micro casting kit spacing (PDF)", "https://www.americantackle.us/_files/ugd/8bdd64_1d8929709ed140278af7e0ad69284041.pdf"],
+      ["American Tackle: guide spacing charts", "https://www.americantackle.us/guide-spacing"],
+      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
+    ],
+    "what-is-static-guide-testing":[
+      ["how to check casting performance after a build", "/knowledge/how-do-i-check-casting-performance-after-a-build/"],
+      ["complete guide’s layout chapter", "/knowledge/complete-rod-building-guide/guide-selection-and-placement/"],
+      ["static load tutorial", "https://anglersresource.net/our-resources/static-load-tutorial/"],
+      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
+    ],
+    "what-is-the-difference-between-rod-building-epoxy-adhesive-and-thread-finish":[
+      ["how to stop a reel seat rotating", "/knowledge/how-do-i-prevent-a-reel-seat-from-rotating/"],
+      ["how long to wait before fishing a newly finished rod", "/knowledge/how-long-should-i-wait-before-using-a-newly-finished-rod/"],
+      ["keeping glue where it belongs on a rod handle", "/knowledge/keeping-glue-where-it-belongs-on-a-rod-handle/"],
+      ["Flex Coat: rod builders epoxy glue", "https://flexcoat.com/products/rod-builders-epoxy-glue"],
+      ["Flex Coat: rod wrapping finish", "https://flexcoat.com/products/flex-coat-rod-wrapping-finish"],
+      ["Flex Coat: rod wrapping finish tips", "https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips"],
+      ["Mud Hole: epoxy finish mixing, applying and curing", "https://help.mudhole.com/en-US/epoxy-finish-5014516"],
+      ["ProKöte instructions (PDF)", "https://cdn.shopify.com/s/files/1/0275/1342/1957/files/PROKOTE.pdf"],
+    ],
+    "where-should-a-spiral-wrap-transition-finish":[
+      ["The spiral-wrapped casting rod page", "/knowledge/what-is-a-spiral-wrapped-casting-rod/"],
+      ["Why line touches the blank in a spiral layout", "/knowledge/why-does-line-touch-the-blank-in-a-spiral-layout/"],
+      ["how to number guides in a spiral layout", "/knowledge/how-should-i-number-guides-in-a-spiral-layout/"],
+      ["Tom Kirkman, RodMaker Magazine: The Simple Spiral revisited (PDF)", "https://www.rodmakermagazine.com/wp-content/uploads/2025/06/simplespiral.pdf"],
+    ],
+    "why-do-decorative-wraps-wander-off-alignment":[
+      ["CRB butt wrap alignment tool", "https://mudhole.com/products/crb-butt-wrap-alignment-tool"],
+      ["how to verify a printed wrap template is to scale", "/knowledge/how-do-i-verify-a-printed-wrap-template-is-to-scale/"],
+      ["The diamond wrap layout page", "/knowledge/diamond-cross-wrap-layout/"],
+      ["Rod Builders glossary: cross wrap, diamond wrap, chevron", "https://rodbuilding.org/glossary"],
+    ],
+    "how-do-i-diagnose-an-unexplained-line-break":[
+      ["choosing guides for braid and leader knots", "/knowledge/how-do-i-select-guides-for-braid-and-leader-knots/"],
+      ["why guides crack or lose inserts", "/knowledge/why-do-guides-crack-or-lose-inserts/"],
+      ["inspecting a custom rod before a fishing trip", "/knowledge/how-do-i-inspect-a-custom-rod-before-a-fishing-trip/"],
+      ["Shimano / PowerPro: post-trip care for braided line", "https://fishshop.shimano.com/blogs/powerpro/post-trip-care-and-maintenance-for-braided-line"],
+    ],
+    "what-causes-line-slap-during-a-cast":[
+      ["why premium components can still cast poorly", "/knowledge/why-does-my-rod-cast-poorly-despite-premium-components/"],
+      ["stripper guide page", "/knowledge/where-should-the-stripper-guide-sit-on-a-spinning-rod/"],
+      ["choke point page", "/knowledge/what-is-a-choke-point-in-spinning-guide-layouts/"],
+      ["how reel size affects spinning guide placement", "/knowledge/how-does-reel-size-influence-spinning-guide-placement/"],
+      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
+    ],
+    "why-do-guides-crack-or-lose-inserts":[
+      ["how to diagnose an unexplained line break", "/knowledge/how-do-i-diagnose-an-unexplained-line-break/"],
+      ["Can a damaged guide ring be replaced", "/knowledge/can-i-replace-a-damaged-guide-ring/"],
+      ["Scott Fly Rods: care and maintenance (via Flyfish Europe)", "https://flyfisheurope.com/flyfisheurope/care-and-maintenance/2785"],
+      ["Shimano Canada: FAQ (guide repairs)", "https://fishshopcanada.shimano.com/pages/shimano-faq"],
+      ["Fuji: how to read product codes", "https://www.fujitackle.com/fujitackle/productcode/"],
+    ],
+    "why-does-my-reel-loosen-in-the-seat":[
+      ["preventing a reel seat from rotating", "/knowledge/how-do-i-prevent-a-reel-seat-from-rotating/"],
+      ["whether an old reel seat can be reused", "/knowledge/can-i-reuse-a-reel-seat-after-removal/"],
+      ["choosing the correct reel seat size", "/knowledge/how-do-i-choose-the-correct-reel-seat-size/"],
+      ["Fuji: DPS spinning pipe seat specifications (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_DPS.pdf"],
+    ],
+    "why-does-my-rod-cast-poorly-despite-premium-components":[
+      ["what causes line slap during a cast", "/knowledge/what-causes-line-slap-during-a-cast/"],
+      ["how to check casting performance after a build", "/knowledge/how-do-i-check-casting-performance-after-a-build/"],
+      ["what a rod’s casting weight rating tells you", "/knowledge/what-does-a-rod-s-casting-weight-rating-tell-me/"],
+      ["guides for braid and leader knots", "/knowledge/how-do-i-select-guides-for-braid-and-leader-knots/"],
+      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
+      ["Shimano: Curado DC 150A", "https://fish.shimano.com/en-US/product/reels/baitcast/a075f00004dfpuqat.html"],
+    ],
+    "how-do-i-approach-guide-spacing-for-a-multi-piece-surf-rod":[
+      ["K-Labs surf guide count discussion", "https://klabs.co.nz/surf-rod-guide-count-spacing/"],
+      ["K-Labs progressive spacing guide", "https://klabs.co.nz/progressive-guide-spacing-explained/"],
+    ],
+    "how-do-i-compare-fast-and-moderate-action-blanks":[
+      ["rod power versus action", "/knowledge/what-is-the-difference-between-rod-power-and-action/"],
+      ["what blank recovery speed describes", "/knowledge/what-does-blank-recovery-speed-mean/"],
+      ["choosing a rod blank for a particular lure", "/knowledge/how-do-i-choose-a-rod-blank-for-a-particular-lure/"],
+      ["Shimano Canada: FAQ, rod action and reel rinsing", "https://fishshopcanada.shimano.com/pages/shimano-faq"],
+      ["CTS: Air blank series, models, lengths and pieces", "https://ctsfishing.com/product/cts-air/"],
+      ["CTS: TurboTaper", "https://ctsfishing.com/turbotaper/"],
+    ],
+    "how-do-i-decide-whether-a-blank-suits-braid":[
+      ["how line diameter affects a guide train", "/knowledge/how-does-line-diameter-affect-a-guide-train/"],
+      ["choosing guide ring material", "/knowledge/how-do-i-choose-guide-ring-material/"],
+      ["choosing guides for braid and leader knots", "/knowledge/how-do-i-select-guides-for-braid-and-leader-knots/"],
+      ["reading a rod’s casting-weight rating", "/knowledge/what-does-a-rod-s-casting-weight-rating-tell-me/"],
+      ["Lamiglas: line rating, power and lure rating explained", "https://www.lamiglas.com/pages/rod-education"],
+      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
+      ["Fuji: how to read product codes, with ring dimension table (Japanese)", "https://www.fujitackle.com/fujitackle/productcode/"],
+    ],
+    "how-do-i-inspect-a-new-blank-before-building":[
+      ["measuring a blank diameter accurately", "/knowledge/how-do-i-measure-a-blank-s-diameter-accurately/"],
+      ["whether rod guides need to follow the blank spine", "/knowledge/should-guides-follow-the-blank-s-spine/"],
+      ["choosing a tip-top guide", "/knowledge/how-do-i-select-a-tip-top-guide/"],
+      ["CTS: Sensor Fit joins, fit gap and care", "https://ctsfishing.com/sensor-fit/"],
+      ["CTS: rod repairs and warranty support", "https://ctsfishing.com/repairs/"],
+    ],
+    "should-guides-follow-the-blank-s-spine":[
+      ["spinning and casting guide trains compared", "/knowledge/what-is-the-difference-between-spinning-and-casting-guide-trains/"],
+      ["what a spiral-wrapped casting rod is", "/knowledge/what-is-a-spiral-wrapped-casting-rod/"],
+      ["checking rod guide alignment at the bench", "/knowledge/how-do-i-check-whether-a-guide-train-is-aligned/"],
+      ["print spine marks", "https://ctsfishing.com/product/cts-air/"],
+      ["Tom Kirkman, RodMaker Magazine: About rod “spine” (PDF)", "https://www.rodmakermagazine.com/wp-content/uploads/2024/05/rodspine.pdf"],
+    ],
+    "what-does-blank-recovery-speed-mean":[
+      ["graphite versus fibreglass blanks", "/knowledge/what-is-the-difference-between-graphite-and-fibreglass-blanks/"],
+      ["comparing fast and moderate rod blanks", "/knowledge/how-do-i-compare-fast-and-moderate-action-blanks/"],
+      ["rod power versus action", "/knowledge/what-is-the-difference-between-rod-power-and-action/"],
+      ["tonnage article", "https://klabs.co.nz/carbon-tonnage-24t-30t-36t-explained-nz/"],
+      ["CTS: materials and fibre systems", "https://ctsfishing.com/materials/"],
+      ["CTS: TurboTaper", "https://ctsfishing.com/turbotaper/"],
+    ],
+    "can-spiral-wrapping-reduce-rod-twist-under-load":[
+      ["his Simple Spiral", "https://www.rodmakermagazine.com/wp-content/uploads/2025/06/simplespiral.pdf"],
+    ],
+    "how-do-i-choose-left-or-right-spiral-orientation":[
+      ["how to number guides in a spiral layout", "/knowledge/how-should-i-number-guides-in-a-spiral-layout/"],
+      ["why line touches the blank on a spiral rod", "/knowledge/why-does-line-touch-the-blank-in-a-spiral-layout/"],
+      ["what a spiral-wrapped casting rod is", "/knowledge/what-is-a-spiral-wrapped-casting-rod/"],
+      ["Tom Kirkman, RodMaker Magazine: The Simple Spiral revisited (PDF)", "https://www.rodmakermagazine.com/wp-content/uploads/2025/06/simplespiral.pdf"],
+    ],
+    "how-do-i-determine-guide-spacing-on-a-casting-rod":[
+      ["How to measure guide positions", "/knowledge/how-should-i-measure-guide-positions/"],
+      ["how many running guides a rod needs", "/knowledge/how-many-running-guides-should-i-use/"],
+      ["guide spacing on a spinning rod", "/knowledge/how-do-i-determine-guide-spacing-on-a-spinning-rod/"],
+      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
+      ["American Tackle: TiForged double-foot casting kit spacing (PDF)", "https://www.americantackle.us/_files/ugd/8bdd64_7d4c307b983948e3a3bbfe6ddc2d52c9.pdf"],
+      ["American Tackle: guide spacing charts", "https://www.americantackle.us/guide-spacing"],
+    ],
+    "how-do-i-determine-guide-spacing-on-a-spinning-rod":[
+      ["What the KR concept guide system is", "/knowledge/what-is-the-kr-concept-guide-system/"],
+      ["how reel size affects spinning guide placement", "/knowledge/how-does-reel-size-influence-spinning-guide-placement/"],
+      ["guides for braid and leader knots", "/knowledge/how-do-i-select-guides-for-braid-and-leader-knots/"],
+      ["K-Labs’ softbait guide layout", "https://klabs.co.nz/softbait-guide-layout-nz/"],
+      ["guide spacing articles", "https://klabs.co.nz/fishing-rod-guide-spacing-nz/"],
+      ["How to measure guide positions", "/knowledge/how-should-i-measure-guide-positions/"],
+      ["guide placement chapter", "/knowledge/complete-rod-building-guide/guide-selection-and-placement/"],
+      ["Fuji’s MC chart", "/knowledge/fuji-mc-guides/"],
+      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
+    ],
+    "what-guides-work-for-a-spiral-wrapped-rod":[
+      ["what a spiral-wrapped casting rod is", "/knowledge/what-is-a-spiral-wrapped-casting-rod/"],
+      ["what builders mean by an offset stripper guide", "/knowledge/what-is-an-offset-stripper-guide/"],
+      ["left or right spiral orientation", "/knowledge/how-do-i-choose-left-or-right-spiral-orientation/"],
+      ["Tom Kirkman, RodMaker Magazine: The Simple Spiral revisited (PDF)", "https://www.rodmakermagazine.com/wp-content/uploads/2025/06/simplespiral.pdf"],
+      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
+    ],
+    "what-is-a-spiral-wrapped-casting-rod":[
+      ["K-Labs’ acid-wrap article", "https://klabs.co.nz/acid-wrap-jig-rods-the-pros-cons-and-why-theyre-still-around/"],
+      ["Where a spiral wrap transition should finish", "/knowledge/where-should-a-spiral-wrap-transition-finish/"],
+      ["How to number guides in a spiral layout", "/knowledge/how-should-i-number-guides-in-a-spiral-layout/"],
+      ["what guides work for a spiral-wrapped rod", "/knowledge/what-guides-work-for-a-spiral-wrapped-rod/"],
+      ["left or right spiral orientation", "/knowledge/how-do-i-choose-left-or-right-spiral-orientation/"],
+      ["whether spiral wrapping reduces rod twist under load", "/knowledge/can-spiral-wrapping-reduce-rod-twist-under-load/"],
+      ["Tom Kirkman, RodMaker Magazine: The Simple Spiral revisited (PDF)", "https://www.rodmakermagazine.com/wp-content/uploads/2025/06/simplespiral.pdf"],
+    ],
+    "what-is-an-offset-stripper-guide":[
+      ["what guides work for a spiral-wrapped rod", "/knowledge/what-guides-work-for-a-spiral-wrapped-rod/"],
+      ["choosing left or right spiral orientation", "/knowledge/how-do-i-choose-left-or-right-spiral-orientation/"],
+      ["Tom Kirkman, RodMaker Magazine: The Simple Spiral revisited (PDF)", "https://www.rodmakermagazine.com/wp-content/uploads/2025/06/simplespiral.pdf"],
+    ],
+    "why-does-my-rod-feel-tip-heavy":[
+      ["checking rod balance during a handle dry fit", "/knowledge/how-do-i-check-rod-balance-before-bonding-grips/"],
+    ],
+    "why-does-my-rod-s-handle-feel-uncomfortable":[
+      ["measuring reel seat position on a rod blank", "/knowledge/how-do-i-measure-reel-seat-position/"],
+    ],
+    "how-do-i-check-rod-balance-before-bonding-grips":[
+      ["why a rod feels tip-heavy", "/knowledge/why-does-my-rod-feel-tip-heavy/"],
+      ["how to measure reel seat position", "/knowledge/how-do-i-measure-reel-seat-position/"],
+      ["choosing a butt cap", "/knowledge/how-do-i-choose-a-butt-cap/"],
+      ["Fuji: BRC and BRC-GC butt caps (PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2022/10/2022_BRC_BRC-GC.pdf"],
+      ["Flex Coat: cork ring clamp instructions (PDF)", "https://flexcoat.com/wp-content/uploads/CorkRingClamp2023.pdf"],
+    ],
+    "how-do-i-choose-a-butt-cap":[
+      ["K-Labs rod butt guide", "https://klabs.co.nz/which-rod-butt/"],
+      ["measuring reel seat position on a rod blank", "/knowledge/how-do-i-measure-reel-seat-position/"],
+    ],
+    "how-do-i-select-a-hook-keeper":[
+      ["complete guide’s wrapping chapter", "/knowledge/complete-rod-building-guide/guide-thread-wrapping/"],
+      ["whether a damaged guide ring can be replaced", "/knowledge/can-i-replace-a-damaged-guide-ring/"],
+      ["Fuji: MHKM multi hook keeper (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_MHKM.pdf"],
+      ["Batson catalogue: ALPS drop shot hook keeper", "https://storage.westernbass.com/brochures/2015_batson/page190/index.html"],
+      ["Mud Hole: the evolution of hook keepers", "https://mudhole.com/blogs/product-reviews/the-evolution-of-hook-keepers-in-rod-building"],
+    ],
+    "how-should-i-store-spare-rod-building-components":[
+      ["why rod finish can stay tacky", "/knowledge/why-does-rod-finish-remain-tacky/"],
+    ],
+    "how-do-i-inspect-a-custom-rod-before-a-fishing-trip":[
+      ["why a ferrule joint loosens during fishing", "/knowledge/why-does-a-ferrule-joint-loosen-during-fishing/"],
+      ["cleaning a fishing rod after saltwater use", "/knowledge/how-should-i-clean-saltwater-fishing-rods/"],
+      ["what maintenance customers should perform on custom rods", "/knowledge/what-maintenance-should-customers-perform-on-custom-rods/"],
+      ["why guides crack or lose inserts", "/knowledge/why-do-guides-crack-or-lose-inserts/"],
+      ["ONE&ONE: pack rod product care", "https://www.oneandonefishing.com/pages/pack-rod-product-care"],
+      ["CTS: Sensor Fit joins, fit gap and care", "https://ctsfishing.com/sensor-fit/"],
+      ["Shimano / PowerPro: post-trip care for braided line", "https://fishshop.shimano.com/blogs/powerpro/post-trip-care-and-maintenance-for-braided-line"],
+    ],
+    "how-should-i-organise-a-rod-building-bench":[
+      ["what tools are essential for a beginner rod builder", "/knowledge/what-tools-are-essential-for-a-beginner-rod-builder/"],
+      ["practising wrapping a rod guide", "/knowledge/how-to-practise-wrapping-a-rod-guide/"],
+      ["how long to wait before using a newly finished rod", "/knowledge/how-long-should-i-wait-before-using-a-newly-finished-rod/"],
+      ["storing spare rod-building components", "/knowledge/how-should-i-store-spare-rod-building-components/"],
+      ["getting-started chapter", "/knowledge/complete-rod-building-guide/getting-started/"],
+      ["CRB: HWS-1 hand wrapping system instructions (PDF, via Mud Hole)", "https://blog.mudhole.com/wp-content/uploads/2015/03/CRB-Hand-Wrapping-System.pdf"],
+      ["Fuji: hand rod wrapper specifications (PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_rodbuilding_03.pdf"],
+    ],
+    "how-should-i-test-a-completed-rod-before-delivery":[
+      ["complete guide’s final chapter", "/knowledge/complete-rod-building-guide/final-inspection-and-testing/"],
+      ["how long to wait before using a newly finished rod", "/knowledge/how-long-should-i-wait-before-using-a-newly-finished-rod/"],
+      ["what a static guide check tells you", "/knowledge/what-is-static-guide-testing/"],
+      ["how to check casting performance after a build", "/knowledge/how-do-i-check-casting-performance-after-a-build/"],
+      ["what to include in a rod specification sheet", "/knowledge/what-should-be-included-in-a-rod-specification-sheet/"],
+      ["ONE&ONE: pack rod product care", "https://www.oneandonefishing.com/pages/pack-rod-product-care"],
+    ],
+    "what-maintenance-should-customers-perform-on-custom-rods":[
+      ["how to clean saltwater fishing rods", "/knowledge/how-should-i-clean-saltwater-fishing-rods/"],
+      ["how to inspect a custom rod before a fishing trip", "/knowledge/how-do-i-inspect-a-custom-rod-before-a-fishing-trip/"],
+      ["why a ferrule works loose", "/knowledge/why-does-a-ferrule-joint-loosen-during-fishing/"],
+      ["how to store multi-piece rods", "/knowledge/how-should-i-store-multi-piece-rods/"],
+      ["Orvis UK: extending the life of your fly fishing equipment", "https://www.orvis.co.uk/blogs/explore-orvis/fly-fishing-gear-maintenance-extending-the-life-of-your-equipment"],
+      ["Orvis: how not to break your fly rod", "https://news.orvis.com/fly-fishing/classic-pro-tips-how-not-to-break-your-fly-rod"],
+      ["ONE&ONE: pack rod product care", "https://www.oneandonefishing.com/pages/pack-rod-product-care"],
+      ["Scott Fly Rods: care and maintenance (via Flyfish Europe)", "https://flyfisheurope.com/flyfisheurope/care-and-maintenance/2785"],
+    ],
+    "how-do-i-check-whether-a-guide-train-is-aligned":[
+      ["how to number guides in a spiral layout", "/knowledge/how-should-i-number-guides-in-a-spiral-layout/"],
+      ["how to measure guide positions", "/knowledge/how-should-i-measure-guide-positions/"],
+      ["how tight rod wrapping thread should be", "/knowledge/how-tight-should-rod-wrapping-thread-be/"],
+      ["Fuji: SKSS and SKTS skeleton reel seats (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_SKSS_SKTS.pdf"],
+    ],
+    "how-do-i-use-a-grip-wrap-calculator":[
+      ["checking a printed wrap template", "/knowledge/how-do-i-verify-a-printed-wrap-template-is-to-scale/"],
+    ],
+    "how-should-i-number-guides-in-a-spiral-layout":[
+      ["how to measure guide positions", "/knowledge/how-should-i-measure-guide-positions/"],
+      ["how to check a guide train is aligned", "/knowledge/how-do-i-check-whether-a-guide-train-is-aligned/"],
+      ["The spiral-wrapped casting rod page", "/knowledge/what-is-a-spiral-wrapped-casting-rod/"],
+      ["Tom Kirkman, RodMaker Magazine: The Simple Spiral revisited (PDF)", "https://www.rodmakermagazine.com/wp-content/uploads/2025/06/simplespiral.pdf"],
+    ],
+    "what-is-the-difference-between-rod-power-and-action":[
+      ["comparing fast and moderate rod blanks", "/knowledge/how-do-i-compare-fast-and-moderate-action-blanks/"],
+      ["reading a rod’s casting-weight rating", "/knowledge/what-does-a-rod-s-casting-weight-rating-tell-me/"],
+      ["Batson publishes CCS data", "https://batsonenterprises.com/rainshadow-rod-blank-ccs-data"],
+      ["Common Cents System", "https://common-cents.info/wp-content/uploads/2024/07/CCS-Process.pdf"],
+    ],
+    "what-is-the-difference-between-single-foot-and-double-foot-guides":[
+      ["casting spacing worked example", "/knowledge/how-do-i-determine-guide-spacing-on-a-casting-rod/"],
+      ["what rod guide size numbers mean", "/knowledge/what-does-guide-size-numbering-mean/"],
+      ["whether to use titanium guide frames", "/knowledge/should-i-use-titanium-guide-frames/"],
+      ["can a damaged guide ring be replaced", "/knowledge/can-i-replace-a-damaged-guide-ring/"],
+      ["Fuji: KW stainless guide specifications (PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_KW_stain.pdf"],
+      ["Fuji: KL titanium guide specifications (PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2022/11/2022_KL_titanium.pdf"],
+      ["Fuji: area-rod spinning reference specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/05_ariarod_spinning.pdf"],
+      ["American Tackle: TiForged double-foot casting kit spacing (PDF)", "https://www.americantackle.us/_files/ugd/8bdd64_7d4c307b983948e3a3bbfe6ddc2d52c9.pdf"],
+    ],
+    "how-do-i-document-a-repair-before-starting":[
+      ["estimating time for a rod repair", "/knowledge/how-do-i-estimate-time-for-a-rod-repair/"],
+      ["how to quote a rod repair", "/knowledge/how-do-i-quote-a-rod-repair/"],
+    ],
+    "how-do-i-estimate-time-for-a-rod-repair":[
+      ["how to quote a rod repair", "/knowledge/how-do-i-quote-a-rod-repair/"],
+      ["how to document a repair before starting", "/knowledge/how-do-i-document-a-repair-before-starting/"],
+      ["can a damaged guide ring be replaced", "/knowledge/can-i-replace-a-damaged-guide-ring/"],
+      ["how long to wait before fishing a newly finished rod", "/knowledge/how-long-should-i-wait-before-using-a-newly-finished-rod/"],
+      ["ProKöte instructions (PDF)", "https://cdn.shopify.com/s/files/1/0275/1342/1957/files/PROKOTE.pdf"],
+      ["Flex Coat: tip top adhesive", "https://flexcoat.com/products/tip-top-adhesive"],
+      ["business.govt.nz: how to prepare a quote", "https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-a-quote"],
+    ],
+    "how-do-i-quote-a-rod-repair":[
+      ["Business.govt.nz describes three kinds", "https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-a-quote"],
+      ["estimating time for a rod repair", "/knowledge/how-do-i-estimate-time-for-a-rod-repair/"],
+      ["how to price a custom fishing rod", "/knowledge/how-to-price-a-custom-fishing-rod/"],
+      ["documenting a repair before starting", "/knowledge/how-do-i-document-a-repair-before-starting/"],
+      ["when to replace a rod part instead of repairing it", "/knowledge/when-is-replacement-better-than-repair/"],
+    ],
+    "how-should-i-clean-saltwater-fishing-rods":[
+      ["why guides crack or lose inserts", "/knowledge/why-do-guides-crack-or-lose-inserts/"],
+      ["choosing cork or EVA grips", "/knowledge/how-do-i-choose-between-cork-and-eva-grips/"],
+      ["how to store multi-piece rods", "/knowledge/how-should-i-store-multi-piece-rods/"],
+      ["what maintenance customers should perform on custom rods", "/knowledge/what-maintenance-should-customers-perform-on-custom-rods/"],
+      ["Orvis: extending the life of your fly fishing equipment", "https://www.orvis.co.uk/blogs/explore-orvis/fly-fishing-gear-maintenance-extending-the-life-of-your-equipment"],
+      ["ONE&ONE: pack rod product care", "https://www.oneandonefishing.com/pages/pack-rod-product-care"],
+      ["Shimano Canada: FAQ, rod action and reel rinsing", "https://fishshopcanada.shimano.com/pages/shimano-faq"],
+    ],
+    "how-should-i-handle-delivery-charges-on-a-custom-rod":[
+      ["choosing between one-piece and multi-piece rods", "/knowledge/how-does-the-number-of-blank-sections-affect-a-rod/"],
+      ["how to price a custom fishing rod", "/knowledge/how-to-price-a-custom-fishing-rod/"],
+      ["what to collect before quoting a custom rod", "/knowledge/what-information-should-i-collect-before-quoting-a-custom-rod/"],
+      ["published parcel limits", "https://www.nzpost.co.nz/business/shipping-in-nz/oversize-surcharge"],
+      ["NZ Post: complying with our sending standards", "https://www.nzpost.co.nz/business/shipping-in-nz/sending-standards"],
+    ],
+    "how-should-i-list-components-used-in-a-refurbishment":[
+      ["documenting a repair before starting", "/knowledge/how-do-i-document-a-repair-before-starting/"],
+      ["how to quote a rod repair", "/knowledge/how-do-i-quote-a-rod-repair/"],
+      ["preparing a customer invoice for a custom rod", "/knowledge/how-should-i-prepare-a-customer-facing-invoice/"],
+      ["Business.govt.nz: how to prepare an invoice", "https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-an-invoice"],
+    ],
+    "how-should-i-prepare-a-customer-facing-invoice":[
+      ["Inland Revenue’s taxable supply information guidance", "https://www.ird.govt.nz/gst/tax-invoices-for-gst/how-tax-invoices-for-gst-work"],
+      ["recording a customer deposit", "/knowledge/how-should-i-record-a-customer-deposit/"],
+      ["how to price a custom fishing rod", "/knowledge/how-to-price-a-custom-fishing-rod/"],
+      ["Business.govt.nz: how to prepare an invoice", "https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-an-invoice"],
+    ],
+    "how-should-i-record-a-customer-deposit":[
+      ["what a rod build confirmation should include", "/knowledge/what-should-a-rod-build-confirmation-include/"],
+      ["preparing a customer invoice for a custom rod", "/knowledge/how-should-i-prepare-a-customer-facing-invoice/"],
+      ["Business.govt.nz: how to prepare a quote", "https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-a-quote"],
+      ["Business.govt.nz: how to prepare an invoice", "https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-an-invoice"],
+    ],
+    "how-should-i-store-multi-piece-rods":[
+      ["why a ferrule joint loosens during fishing", "/knowledge/why-does-a-ferrule-joint-loosen-during-fishing/"],
+      ["cleaning a fishing rod after saltwater use", "/knowledge/how-should-i-clean-saltwater-fishing-rods/"],
+    ],
+    "what-information-should-i-collect-before-quoting-a-custom-rod":[
+      ["Business.govt.nz suggests", "https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-a-quote"],
+    ],
+    "what-is-the-difference-between-a-quote-and-a-completed-build-record":[
+      ["what a rod build confirmation should include", "/knowledge/what-should-a-rod-build-confirmation-include/"],
+      ["what to include on a rod specification sheet", "/knowledge/what-should-be-included-in-a-rod-specification-sheet/"],
+      ["Business.govt.nz describes", "https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-a-quote"],
+    ],
+    "what-should-a-rod-build-confirmation-include":[
+      ["a rod quote versus a completed build record", "/knowledge/what-is-the-difference-between-a-quote-and-a-completed-build-record/"],
+      ["recording a customer deposit", "/knowledge/how-should-i-record-a-customer-deposit/"],
+      ["quoting delivery charges for a custom rod", "/knowledge/how-should-i-handle-delivery-charges-on-a-custom-rod/"],
+      ["Business.govt.nz: how to prepare a quote", "https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-a-quote"],
+    ],
+    "what-should-be-included-in-a-rod-specification-sheet":[
+      ["how to measure guide positions", "/knowledge/how-should-i-measure-guide-positions/"],
+      ["recording measurements in millimetres and inches", "/knowledge/how-should-i-record-measurements-in-millimetres-and-inches/"],
+      ["first-build worksheet", "/knowledge/complete-rod-building-guide/worksheet/"],
+      ["a rod quote versus a completed build record", "/knowledge/what-is-the-difference-between-a-quote-and-a-completed-build-record/"],
+      ["checking a completed rod before customer handover", "/knowledge/how-should-i-test-a-completed-rod-before-delivery/"],
+      ["Business.govt.nz: how to prepare a quote", "https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-a-quote"],
+    ],
+    "how-do-i-choose-a-rod-blank-for-a-particular-lure":[
+      ["comparing fast and moderate rod blanks", "/knowledge/how-do-i-compare-fast-and-moderate-action-blanks/"],
+      ["reading a rod’s casting-weight rating", "/knowledge/what-does-a-rod-s-casting-weight-rating-tell-me/"],
+      ["choosing a blank length", "/knowledge/how-should-i-choose-a-blank-length/"],
+      ["jighead weight guide", "https://klabs.co.nz/softbait-rod-jighead-weight-nz/"],
+      ["CTS: Air blank series, models, lengths and pieces", "https://ctsfishing.com/product/cts-air/"],
+      ["Lamiglas: line rating, power and lure rating explained", "https://www.lamiglas.com/pages/rod-education"],
+    ],
+    "how-do-i-choose-between-cork-and-eva-grips":[
+      ["how to check rod balance before bonding grips", "/knowledge/how-do-i-check-rod-balance-before-bonding-grips/"],
+      ["grip reamers chapter", "/knowledge/complete-rod-building-guide/grip-reamers/"],
+      ["handle assembly chapter", "/knowledge/complete-rod-building-guide/handle-assembly/"],
+      ["K-Labs’ article on fitting grips to a reel seat", "https://klabs.co.nz/how-to-fit-fishing-rod-grips-correctly-building-a-seamless-connection-between-grip-and-reel-seat/"],
+      ["K-Labs’ grips article", "https://klabs.co.nz/getting-a-grip-on-grips/"],
+      ["American Tackle: EVA foam foregrips", "https://www.americantackle.us/product-page/eva-foam-foregrips"],
+      ["American Tackle: cork foregrips", "https://www.americantackle.us/product-page/cork-foregrip"],
+    ],
+    "how-do-i-choose-the-correct-reel-seat-size":[
+      ["what reel-seat arbors do", "/knowledge/what-are-reel-seat-arbors-and-why-are-they-used/"],
+      ["measuring a blank diameter accurately", "/knowledge/how-do-i-measure-a-blank-s-diameter-accurately/"],
+      ["choosing an exposed-blank reel seat", "/knowledge/should-i-use-an-exposed-blank-reel-seat/"],
+      ["why a reel loosens in its seat", "/knowledge/why-does-my-reel-loosen-in-the-seat/"],
+      ["Fuji: DPS spinning pipe seat specifications (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_DPS.pdf"],
+      ["Fuji: SKSS and SKTS skeleton reel seats (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_SKSS_SKTS.pdf"],
+    ],
+    "how-do-i-compare-guide-sets-by-total-weight":[
+      ["what blank recovery speed describes", "/knowledge/what-does-blank-recovery-speed-mean/"],
+    ],
+    "how-do-i-measure-reel-seat-position":[
+
+    ],
+    "how-do-i-plan-a-split-grip-layout":[
+      ["what a winding check does on a fishing rod", "/knowledge/what-is-a-winding-check/"],
+      ["checking rod balance during a handle dry fit", "/knowledge/how-do-i-check-rod-balance-before-bonding-grips/"],
+      ["how to measure reel seat position", "/knowledge/how-do-i-measure-reel-seat-position/"],
+      ["American Tackle: TiForged double-foot spinning kit spacing, with rear-grip lengths (PDF)", "https://www.americantackle.us/_files/ugd/8bdd64_871a674de70a463c885ee58f01551c87.pdf"],
+      ["Fuji: metal parts, winding checks and seat rings (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_metalparts.pdf"],
+      ["Flex Coat: cork ring clamp instructions (PDF)", "https://flexcoat.com/wp-content/uploads/CorkRingClamp2023.pdf"],
+    ],
+    "how-does-the-number-of-blank-sections-affect-a-rod":[
+      ["why a ferrule joint loosens during fishing", "/knowledge/why-does-a-ferrule-joint-loosen-during-fishing/"],
+      ["how to store multi-piece rods", "/knowledge/how-should-i-store-multi-piece-rods/"],
+      ["guide spacing for a multi-piece surf rod", "/knowledge/how-do-i-approach-guide-spacing-for-a-multi-piece-surf-rod/"],
+      ["Sensor Fit joins", "https://ctsfishing.com/sensor-fit/"],
+      ["CTS: blank technology, internal ferrules and helix core", "https://ctsfishing.com/technology/"],
+      ["CTS: Air blank series, models, lengths and pieces", "https://ctsfishing.com/product/cts-air/"],
+      ["ONE&ONE: pack rod product care", "https://www.oneandonefishing.com/pages/pack-rod-product-care"],
+    ],
+    "how-should-i-choose-a-blank-length":[
+      ["K-Labs softbait rod length guide", "https://klabs.co.nz/softbait-rod-length-nz/"],
+    ],
+    "how-should-i-measure-a-tapered-grip":[
+      ["how to use a grip wrap calculator", "/knowledge/how-do-i-use-a-grip-wrap-calculator/"],
+      ["converting circumference to diameter", "/knowledge/how-do-i-convert-circumference-to-diameter/"],
+      ["recording measurements in millimetres and inches", "/knowledge/how-should-i-record-measurements-in-millimetres-and-inches/"],
+      ["Mitutoyo: check points for measuring instruments (PDF)", "https://www.mitutoyo.com/Images/E12024_Check_Points_for_Measuring_Instruments.pdf"],
+    ],
+    "should-i-use-an-exposed-blank-reel-seat":[
+      ["choosing the correct reel seat size", "/knowledge/how-do-i-choose-the-correct-reel-seat-size/"],
+      ["planning a split-grip rod handle", "/knowledge/how-do-i-plan-a-split-grip-layout/"],
+      ["why a reel loosens in its seat", "/knowledge/why-does-my-reel-loosen-in-the-seat/"],
+      ["Fuji: SKSS and SKTS skeleton reel seats (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_SKSS_SKTS.pdf"],
+      ["Fuji: DPS spinning pipe seat specifications (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_DPS.pdf"],
+    ],
+    "what-are-reel-seat-arbors-and-why-are-they-used":[
+      ["reel seat chapter", "/knowledge/complete-rod-building-guide/reel-seat-arbors/"],
+      ["choosing the correct reel seat size", "/knowledge/how-do-i-choose-the-correct-reel-seat-size/"],
+      ["preventing a reel seat from rotating", "/knowledge/how-do-i-prevent-a-reel-seat-from-rotating/"],
+      ["keeping glue where it belongs on a rod handle", "/knowledge/keeping-glue-where-it-belongs-on-a-rod-handle/"],
+      ["Flex Coat: custom fitting reel seat arbors", "https://flexcoat.com/blogs/rod-building-resources/custom-fitting-reel-seat-arbors"],
+      ["Fuji: DPS spinning pipe seat specifications (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_DPS.pdf"],
+    ],
+    "what-does-a-rod-s-casting-weight-rating-tell-me":[
+      ["checking whether a rod blank suits braid", "/knowledge/how-do-i-decide-whether-a-blank-suits-braid/"],
+      ["how many running guides a rod needs", "/knowledge/how-many-running-guides-should-i-use/"],
+      ["how to check casting performance after a build", "/knowledge/how-do-i-check-casting-performance-after-a-build/"],
+      ["Lamiglas: line rating, power and lure rating explained", "https://www.lamiglas.com/pages/rod-education"],
+      ["CTS: Air blank series, model and lure-weight options", "https://ctsfishing.com/product/cts-air/"],
+    ],
+    "what-is-a-winding-check":[
+      ["where checks and trim rings fit on a rod handle", "/knowledge/what-are-checks-and-trim-rings-used-for/"],
+      ["Measuring a blank diameter accurately", "/knowledge/how-do-i-measure-a-blank-s-diameter-accurately/"],
+      ["planning a split-grip rod handle", "/knowledge/how-do-i-plan-a-split-grip-layout/"],
+      ["keeping glue where it belongs on a rod handle", "/knowledge/keeping-glue-where-it-belongs-on-a-rod-handle/"],
+      ["Fuji: metal parts, winding checks and seat rings (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_metalparts.pdf"],
+    ],
+    "what-is-the-difference-between-graphite-and-fibreglass-blanks":[
+      ["solid and tubular carbon blanks compared", "/knowledge/comparing-solid-and-tubular-carbon-blanks/"],
+      ["choosing a blank for a particular lure", "/knowledge/how-do-i-choose-a-rod-blank-for-a-particular-lure/"],
+      ["power and action", "/knowledge/what-is-the-difference-between-rod-power-and-action/"],
+      ["K-Labs’ glass vs carbon surf rods article", "https://klabs.co.nz/glass-vs-carbon-surf-rods-the-real-difference-isnt-what-most-people-think/"],
+      ["CTS Fishing: materials and build systems", "https://ctsfishing.com/materials/"],
+      ["St. Croix: Legend Glass model specifications", "https://stcroixrods.com/products/legend-glass"],
+      ["K-Labs: understanding blank action", "https://klabs.co.nz/understanding-the-action-of-fishing-rod-blanks-why-it-matters/"],
+    ],
+    "how-do-i-measure-a-blank-s-diameter-accurately":[
+
+    ],
+    "can-a-rod-be-designed-for-more-than-one-reel":[
+      ["how reel size affects spinning guide placement", "/knowledge/how-does-reel-size-influence-spinning-guide-placement/"],
+      ["static check", "/knowledge/what-is-static-guide-testing/"],
+      ["where the stripper guide should sit on a spinning rod", "/knowledge/where-should-the-stripper-guide-sit-on-a-spinning-rod/"],
+      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
+    ],
+    "how-do-i-select-a-tip-top-guide":[
+      ["K-Labs damaged tip-top insert guide", "https://klabs.co.nz/how-to-replace-a-fishing-rod-tip/"],
+    ],
+    "how-do-i-select-guides-for-braid-and-leader-knots":[
+      ["how line diameter affects a guide train", "/knowledge/how-does-line-diameter-affect-a-guide-train/"],
+      ["ring dimension table", "https://www.fujitackle.com/fujitackle/productcode/"],
+      ["Choosing a tip-top guide", "/knowledge/how-do-i-select-a-tip-top-guide/"],
+      ["what rod guide size numbers mean", "/knowledge/what-does-guide-size-numbering-mean/"],
+      ["checking whether a rod blank suits braid", "/knowledge/how-do-i-decide-whether-a-blank-suits-braid/"],
+      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
+      ["Fuji: LG tip-top specifications (PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_LG_stain.pdf"],
+    ],
+    "how-does-line-diameter-affect-a-guide-train":[
+      ["guides for braid and leader knots", "/knowledge/how-do-i-select-guides-for-braid-and-leader-knots/"],
+      ["whether a blank suits braid", "/knowledge/how-do-i-decide-whether-a-blank-suits-braid/"],
+      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
+      ["Fuji: area-rod spinning reference specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/05_ariarod_spinning.pdf"],
+    ],
+    "how-does-reel-size-influence-spinning-guide-placement":[
+      ["The stripper guide page", "/knowledge/where-should-the-stripper-guide-sit-on-a-spinning-rod/"],
+      ["whether a rod can be designed for more than one reel", "/knowledge/can-a-rod-be-designed-for-more-than-one-reel/"],
+      ["guide spacing on a spinning rod", "/knowledge/how-do-i-determine-guide-spacing-on-a-spinning-rod/"],
+      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
+    ],
+    "should-i-position-the-reel-seat-before-spacing-guides":[
+      ["how to measure reel seat position", "/knowledge/how-do-i-measure-reel-seat-position/"],
+      ["guide spacing on a casting rod", "/knowledge/how-do-i-determine-guide-spacing-on-a-casting-rod/"],
+      ["how reel size affects spinning guide placement", "/knowledge/how-does-reel-size-influence-spinning-guide-placement/"],
+      ["how to measure guide positions", "/knowledge/how-should-i-measure-guide-positions/"],
+      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
+    ],
+    "what-does-guide-size-numbering-mean":[
+      ["ring dimension table", "https://www.fujitackle.com/fujitackle/productcode/"],
+      ["guides for braid and leader knots", "/knowledge/how-do-i-select-guides-for-braid-and-leader-knots/"],
+      ["can a damaged guide ring be replaced", "/knowledge/can-i-replace-a-damaged-guide-ring/"],
+      ["choosing a tip-top guide", "/knowledge/how-do-i-select-a-tip-top-guide/"],
+      ["choosing guide ring material", "/knowledge/how-do-i-choose-guide-ring-material/"],
+      ["Fuji: surf and sport-casting reference specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/17_nage.pdf"],
+      ["Fuji: LG tip-top specifications (PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_LG_stain.pdf"],
+      ["Mud Hole: replacing a tip-top", "https://mudhole.com/blogs/tips-tricks/6-simple-steps-to-replace-a-tip-top"],
+    ],
+    "what-is-the-difference-between-spinning-and-casting-guide-trains":[
+      ["K-Labs casting spacing page", "/knowledge/how-do-i-determine-guide-spacing-on-a-casting-rod/"],
+      ["guide spacing on a spinning rod", "/knowledge/how-do-i-determine-guide-spacing-on-a-spinning-rod/"],
+      ["reduction guides versus running guides", "/knowledge/what-is-the-difference-between-reduction-guides-and-running-guides/"],
+      ["what a spiral-wrapped casting rod is", "/knowledge/what-is-a-spiral-wrapped-casting-rod/"],
+      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
+      ["Fuji: area-rod spinning reference specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/05_ariarod_spinning.pdf"],
+      ["American Tackle: TiForged double-foot casting kit spacing (PDF)", "https://www.americantackle.us/_files/ugd/8bdd64_7d4c307b983948e3a3bbfe6ddc2d52c9.pdf"],
+    ],
+    "what-is-a-choke-point-in-spinning-guide-layouts":[
+      ["stripper guide page", "/knowledge/where-should-the-stripper-guide-sit-on-a-spinning-rod/"],
+      ["How the reduction guides differ from running guides", "/knowledge/what-is-the-difference-between-reduction-guides-and-running-guides/"],
+      ["what the KR concept guide system is", "/knowledge/what-is-the-kr-concept-guide-system/"],
+      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
+      ["Fuji: area-rod spinning reference specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/05_ariarod_spinning.pdf"],
+    ],
+    "what-is-the-difference-between-reduction-guides-and-running-guides":[
+      ["What the KR concept guide system is", "/knowledge/what-is-the-kr-concept-guide-system/"],
+      ["The choke point", "/knowledge/what-is-a-choke-point-in-spinning-guide-layouts/"],
+      ["stripper guide page", "/knowledge/where-should-the-stripper-guide-sit-on-a-spinning-rod/"],
+      ["can a damaged guide ring be replaced", "/knowledge/can-i-replace-a-damaged-guide-ring/"],
+      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
+      ["Fuji: area-rod spinning reference specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/05_ariarod_spinning.pdf"],
+    ],
+    "what-is-the-kr-concept-guide-system":[
+      ["Fuji MC and KW frames", "/knowledge/fuji-mc-guides/"],
+      ["Fuji guide layout reference", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
+    ],
+    "how-should-i-select-a-surf-rod-stripper-guide":[
+      ["The stripper guide page", "/knowledge/where-should-the-stripper-guide-sit-on-a-spinning-rod/"],
+      ["how to select guides for braid and leader knots", "/knowledge/how-do-i-select-guides-for-braid-and-leader-knots/"],
+      ["Fuji: surf and sport-casting reference specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/17_nage.pdf"],
+      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
+    ],
+    "how-do-i-convert-circumference-to-diameter":[
+      ["measuring a blank’s diameter", "/knowledge/how-do-i-measure-a-blank-s-diameter-accurately/"],
+    ],
+    "how-should-i-record-measurements-in-millimetres-and-inches":[
+
+    ],
+    "how-should-i-measure-guide-positions":[
+      ["guide spacing on a spinning rod", "/knowledge/how-do-i-determine-guide-spacing-on-a-spinning-rod/"],
+      ["Studio demonstration", "/?demo"],
+    ],
+    "how-do-i-verify-a-printed-wrap-template-is-to-scale":[
+      ["Studio demonstration", "/?demo"],
+    ],
+    "why-do-calculations-differ-from-measurements-on-the-rod":[
+      ["measuring a blank’s diameter", "/knowledge/how-do-i-measure-a-blank-s-diameter-accurately/"],
+    ],
+    "how-should-i-compare-component-cost-and-selling-price":[
+
+    ],
+    "how-to-price-a-custom-fishing-rod":[
+      ["Margin and markup: what is the difference?", "/knowledge/how-should-i-compare-component-cost-and-selling-price/"],
+      ["What to ask before quoting a custom rod", "/knowledge/what-information-should-i-collect-before-quoting-a-custom-rod/"],
+      ["Recording a customer deposit on a rod build", "/knowledge/how-should-i-record-a-customer-deposit/"],
+      ["Open the demonstration", "/?demo"],
     ],
     "how-do-i-choose-guide-ring-material":[
       ["titanium guide frames", "/knowledge/should-i-use-titanium-guide-frames/"],
