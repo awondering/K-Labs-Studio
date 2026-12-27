@@ -2772,13 +2772,17 @@
             {
               "type": "steps",
               "items": [
-                "Fit the reel, thread the line through all the guides and tie it off past the tip.",
-                "Load the rod gradually through the line, never by lifting a weight with the tip, and look at the blank and the line separately.",
+                "Fit the reel and thread a line from it through every guide and the tip-top, with just enough tension to show its path.",
+                "Bend the blank as in the static check, with a separate loading line, and look at the blank and the guide line separately.",
                 "If the line is straight but the blank curves smoothly under it, the fault is guide spacing.",
                 "If the blank itself changes curve at one point, note whether that point is a ferrule.",
                 "Compare with a photograph of the rod under the same load when new, if you have one.",
                 "Sight along the unloaded blank while turning it; look and feel for any mark, crack or soft spot at the point of change."
               ]
+            },
+            {
+              "type": "caution",
+              "text": "Hold the butt in a padded fixture, bend the blank with a separate loading line under a slow, controlled pull, never by lifting a weight with the tip, and keep within the blank’s limits. Wear eye protection, keep people clear, and stop if you hear cracking or the bend kinks."
             },
             {
               "type": "caution",
@@ -5361,7 +5365,7 @@
               "type": "steps",
               "items": [
                 "Tape the guides at your chart positions and fit the reel.",
-                "Thread the line through all guides and tie it off past the tip, then load the rod gradually through the line.",
+                "Thread a line from the reel through all the guides, then bend the blank with a separate loading line, as in the static check.",
                 "Look for any span where the line touches the blank or cuts a straight chord across the curve.",
                 "Close the gap by moving the neighbouring guides first; add a guide only if the span is still too long.",
                 "Remove a guide only if the line still follows the curve with it taken off."
@@ -5369,7 +5373,7 @@
             },
             {
               "type": "caution",
-              "text": "Load the rod through the line and reel, never by lifting a weight with the tip, and wear eye protection."
+              "text": "Hold the butt in a padded fixture, bend the blank with a separate loading line under a slow, controlled pull, never by lifting a weight with the tip, and keep within the blank’s limits. Wear eye protection, keep people clear, and stop if you hear cracking or the bend kinks."
             },
             {
               "type": "p",
@@ -5644,14 +5648,14 @@
               "items": [
                 "Tape the butt guide on top and the running guides underneath at the positions from your static check.",
                 "Tape the transition guides at your starting angles, for example 60° and 120° from the top, viewed from the butt.",
-                "Thread line from the reel and load the rod gradually through the line.",
+                "Thread line from the reel through the guides and bend the blank as in the static check.",
                 "Watch the line between each pair of guides. It should run into each ring without pressing on the side of the frame and without touching the blank.",
                 "Adjust the angle of one transition guide at a time. The first guide at which the line already runs straight to the next underside guide is the end of the transition."
               ]
             },
             {
               "type": "caution",
-              "text": "Load the rod through the line and reel, never by lifting a weight with the tip, and wear eye protection."
+              "text": "Hold the butt in a padded fixture, bend the blank with a separate loading line under a slow, controlled pull, never by lifting a weight with the tip, and keep within the blank’s limits. Wear eye protection, keep people clear, and stop if you hear cracking or the bend kinks."
             }
           ]
         },
@@ -6799,7 +6803,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "The static check: tape the guides on, thread the line through them to the reel, and load the rod gradually through the line while you watch whether the line follows the blank’s curve without touching it between guides."
+              "text": "The static check, as set out in the complete guide’s layout chapter, uses two lines: a loading line tied to the tip bends the blank under a controlled pull, and a second line runs from the reel through every guide with just enough tension to show its path. The guide train passes when that second line follows the bend smoothly without touching the blank or cutting a straight chord across it."
             },
             {
               "type": "list",
@@ -6811,7 +6815,7 @@
             },
             {
               "type": "caution",
-              "text": "Load the rod through the line and reel, never by lifting a weight with the tip, and wear eye protection."
+              "text": "Hold the butt in a padded fixture, bend the blank with a separate loading line under a slow, controlled pull, never by lifting a weight with the tip, and keep within the blank’s limits. Wear eye protection, keep people clear, and stop if you hear cracking or the bend kinks."
             },
             {
               "type": "p",
@@ -6936,7 +6940,7 @@
             },
             {
               "type": "caution",
-              "text": "Load the rod through the line and reel, never by lifting a weight with the tip, and wear eye protection."
+              "text": "Hold the butt in a padded fixture, bend the blank with a separate loading line under a slow, controlled pull, never by lifting a weight with the tip, and keep within the blank’s limits. Wear eye protection, keep people clear, and stop if you hear cracking or the bend kinks."
             }
           ]
         },
@@ -7072,13 +7076,13 @@
               "items": [
                 "Set the rod up as a guides-on-top casting rod, with guides taped, and do a static check.",
                 "Without moving any guide along the blank, turn every guide past the butt guide, and the tip-top, to the underside.",
-                "Thread line from the reel and load the rod gradually through the line; note where, if anywhere, the line touches the blank between the first two guides.",
+                "Thread line from the reel through the guides, bend the blank as in the static check, and note where, if anywhere, the line touches the blank between the first two guides.",
                 "Fit a low side guide or a protective thread wrap at that spot only if you want to."
               ]
             },
             {
               "type": "caution",
-              "text": "Load the rod through the line and reel, never by lifting a weight with the tip, and wear eye protection."
+              "text": "Hold the butt in a padded fixture, bend the blank with a separate loading line under a slow, controlled pull, never by lifting a weight with the tip, and keep within the blank’s limits. Wear eye protection, keep people clear, and stop if you hear cracking or the bend kinks."
             },
             {
               "type": "p",
@@ -11865,7 +11869,7 @@
             },
             {
               "type": "p",
-              "text": "The static check: tape the guides on, thread the line through them to the reel, and load the rod gradually through the line while you watch whether the line follows the blank’s curve without touching it between guides."
+              "text": "The static check, as set out in the complete guide’s layout chapter, uses two lines: a loading line tied to the tip bends the blank under a controlled pull, and a second line runs from the reel through every guide with just enough tension to show its path. The guide train passes when that second line follows the bend smoothly without touching the blank or cutting a straight chord across it."
             },
             {
               "type": "caution",
@@ -12575,67 +12579,6 @@
   // Link the named primary guidance where readers need it to apply the article.
   // Inline links: each label is linked where it first appears in a paragraph of that article.
   const ARTICLE_LINKS=Object.freeze({
-    "why-do-thread-wraps-have-gaps":[
-      ["how tight rod wrapping thread should be", "/knowledge/how-tight-should-rod-wrapping-thread-be/"],
-      ["what causes thread tunnels beside guide feet", "/knowledge/what-causes-thread-tunnels-beside-guide-feet/"],
-      ["how to practise wrapping a rod guide", "/knowledge/how-to-practise-wrapping-a-rod-guide/"],
-      ["Fuji: EZ thread (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2022/11/2022_ez_01.pdf"],
-      ["Flex Coat: measuring and mixing", "https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing"],
-    ],
-    "why-do-decorative-wraps-wander-off-alignment":[
-      ["CRB butt wrap alignment tool", "https://mudhole.com/products/crb-butt-wrap-alignment-tool"],
-      ["how to verify a printed wrap template is to scale", "/knowledge/how-do-i-verify-a-printed-wrap-template-is-to-scale/"],
-      ["The diamond wrap layout page", "/knowledge/diamond-cross-wrap-layout/"],
-      ["Rod Builders glossary: cross wrap, diamond wrap, chevron", "https://rodbuilding.org/glossary"],
-    ],
-    "why-does-thread-finish-turn-cloudy":[
-      ["why rod finish stays tacky", "/knowledge/why-does-rod-finish-remain-tacky/"],
-      ["how to avoid bubbles in thread finish", "/knowledge/how-do-i-avoid-bubbles-in-thread-finish/"],
-      ["uneven wrap finish troubleshooting page", "/knowledge/how-do-i-troubleshoot-an-uneven-guide-wrap-finish/"],
-      ["Flex Coat: measuring and mixing", "https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing"],
-      ["Flex Coat: rod wrapping finish tips", "https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips"],
-      ["WEST SYSTEM: epoxy problem solver", "https://www.westsystem.com/instruction/epoxy-problem-solver-faq/"],
-      ["WEST SYSTEM: surface preparation", "https://www.westsystem.com/instruction/epoxy-basics/surface-preparation/"],
-    ],
-    "why-does-rod-finish-remain-tacky":[
-      ["how much rod wrap finish to mix", "/knowledge/how-much-epoxy-finish-should-i-use/"],
-      ["how long to wait before fishing a newly finished rod", "/knowledge/how-long-should-i-wait-before-using-a-newly-finished-rod/"],
-      ["Flex Coat: rod wrapping finish tips", "https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips"],
-      ["Flex Coat: measuring and mixing", "https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing"],
-      ["Mud Hole: epoxy finish mixing, applying and curing", "https://help.mudhole.com/en-US/epoxy-finish-5014516"],
-      ["ProKöte instructions (PDF)", "https://cdn.shopify.com/s/files/1/0275/1342/1957/files/PROKOTE.pdf"],
-      ["WEST SYSTEM: epoxy problem solver", "https://www.westsystem.com/instruction/epoxy-problem-solver-faq/"],
-    ],
-    "how-do-i-prevent-guide-feet-showing-through-thread-wraps":[
-      ["why thread wraps have gaps", "/knowledge/why-do-thread-wraps-have-gaps/"],
-      ["how tight rod wrapping thread should be", "/knowledge/how-tight-should-rod-wrapping-thread-be/"],
-      ["Fuji: EZ thread (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2022/11/2022_ez_01.pdf"],
-      ["Flex Coat: measuring and mixing", "https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing"],
-      ["Mud Hole: epoxy finish mixing, applying and curing", "https://help.mudhole.com/en-US/epoxy-finish-5014516"],
-    ],
-    "what-causes-fisheyes-in-rod-finish":[
-      ["uneven wrap finish troubleshooting page", "/knowledge/how-do-i-troubleshoot-an-uneven-guide-wrap-finish/"],
-      ["how to organise a rod-building bench", "/knowledge/how-should-i-organise-a-rod-building-bench/"],
-      ["Flex Coat: rod wrapping finish tips", "https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips"],
-      ["WEST SYSTEM: epoxy problem solver", "https://www.westsystem.com/instruction/epoxy-problem-solver-faq/"],
-      ["WEST SYSTEM: surface preparation", "https://www.westsystem.com/instruction/epoxy-basics/surface-preparation/"],
-    ],
-    "what-is-the-difference-between-rod-building-epoxy-adhesive-and-thread-finish":[
-      ["how to stop a reel seat rotating", "/knowledge/how-do-i-prevent-a-reel-seat-from-rotating/"],
-      ["how long to wait before fishing a newly finished rod", "/knowledge/how-long-should-i-wait-before-using-a-newly-finished-rod/"],
-      ["keeping glue where it belongs on a rod handle", "/knowledge/keeping-glue-where-it-belongs-on-a-rod-handle/"],
-      ["Flex Coat: rod builders epoxy glue", "https://flexcoat.com/products/rod-builders-epoxy-glue"],
-      ["Flex Coat: rod wrapping finish", "https://flexcoat.com/products/flex-coat-rod-wrapping-finish"],
-      ["Flex Coat: rod wrapping finish tips", "https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips"],
-      ["Mud Hole: epoxy finish mixing, applying and curing", "https://help.mudhole.com/en-US/epoxy-finish-5014516"],
-      ["ProKöte instructions (PDF)", "https://cdn.shopify.com/s/files/1/0275/1342/1957/files/PROKOTE.pdf"],
-    ],
-    "diamond-cross-wrap-layout":[
-      ["Rod Builders glossary", "https://rodbuilding.org/glossary"],
-      ["why decorative wraps drift off alignment", "/knowledge/why-do-decorative-wraps-wander-off-alignment/"],
-      ["how to verify a printed wrap template is to scale", "/knowledge/how-do-i-verify-a-printed-wrap-template-is-to-scale/"],
-      ["open the demonstration", "/?demo"],
-    ],
     "what-maintenance-should-customers-perform-on-custom-rods":[
       ["how to clean saltwater fishing rods", "/knowledge/how-should-i-clean-saltwater-fishing-rods/"],
       ["how to inspect a custom rod before a fishing trip", "/knowledge/how-do-i-inspect-a-custom-rod-before-a-fishing-trip/"],
@@ -12706,48 +12649,6 @@
       ["how reel size affects spinning guide placement", "/knowledge/how-does-reel-size-influence-spinning-guide-placement/"],
       ["how to measure guide positions", "/knowledge/how-should-i-measure-guide-positions/"],
       ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
-    ],
-    "how-do-i-estimate-time-for-a-rod-repair":[
-      ["how to quote a rod repair", "/knowledge/how-do-i-quote-a-rod-repair/"],
-      ["how to document a repair before starting", "/knowledge/how-do-i-document-a-repair-before-starting/"],
-      ["can a damaged guide ring be replaced", "/knowledge/can-i-replace-a-damaged-guide-ring/"],
-      ["how long to wait before fishing a newly finished rod", "/knowledge/how-long-should-i-wait-before-using-a-newly-finished-rod/"],
-      ["ProKöte instructions (PDF)", "https://cdn.shopify.com/s/files/1/0275/1342/1957/files/PROKOTE.pdf"],
-      ["Flex Coat: tip top adhesive", "https://flexcoat.com/products/tip-top-adhesive"],
-      ["business.govt.nz: how to prepare a quote", "https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-a-quote"],
-    ],
-    "what-is-the-difference-between-graphite-and-fibreglass-blanks":[
-      ["solid and tubular carbon blanks compared", "/knowledge/comparing-solid-and-tubular-carbon-blanks/"],
-      ["choosing a blank for a particular lure", "/knowledge/how-do-i-choose-a-rod-blank-for-a-particular-lure/"],
-      ["power and action", "/knowledge/what-is-the-difference-between-rod-power-and-action/"],
-      ["K-Labs’ glass vs carbon surf rods article", "https://klabs.co.nz/glass-vs-carbon-surf-rods-the-real-difference-isnt-what-most-people-think/"],
-      ["CTS Fishing: materials and build systems", "https://ctsfishing.com/materials/"],
-      ["St. Croix: Legend Glass model specifications", "https://stcroixrods.com/products/legend-glass"],
-      ["K-Labs: understanding blank action", "https://klabs.co.nz/understanding-the-action-of-fishing-rod-blanks-why-it-matters/"],
-    ],
-    "how-do-i-select-a-hook-keeper":[
-      ["complete guide’s wrapping chapter", "/knowledge/complete-rod-building-guide/guide-thread-wrapping/"],
-      ["whether a damaged guide ring can be replaced", "/knowledge/can-i-replace-a-damaged-guide-ring/"],
-      ["Fuji: MHKM multi hook keeper (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_MHKM.pdf"],
-      ["Batson catalogue: ALPS drop shot hook keeper", "https://storage.westernbass.com/brochures/2015_batson/page190/index.html"],
-      ["Mud Hole: the evolution of hook keepers", "https://mudhole.com/blogs/product-reviews/the-evolution-of-hook-keepers-in-rod-building"],
-    ],
-    "why-does-my-rod-cast-poorly-despite-premium-components":[
-      ["what causes line slap during a cast", "/knowledge/what-causes-line-slap-during-a-cast/"],
-      ["how to check casting performance after a build", "/knowledge/how-do-i-check-casting-performance-after-a-build/"],
-      ["what a rod’s casting weight rating tells you", "/knowledge/what-does-a-rod-s-casting-weight-rating-tell-me/"],
-      ["guides for braid and leader knots", "/knowledge/how-do-i-select-guides-for-braid-and-leader-knots/"],
-      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
-      ["Shimano: Curado DC 150A", "https://fish.shimano.com/en-US/product/reels/baitcast/a075f00004dfpuqat.html"],
-    ],
-    "how-do-i-choose-between-cork-and-eva-grips":[
-      ["how to check rod balance before bonding grips", "/knowledge/how-do-i-check-rod-balance-before-bonding-grips/"],
-      ["grip reamers chapter", "/knowledge/complete-rod-building-guide/grip-reamers/"],
-      ["handle assembly chapter", "/knowledge/complete-rod-building-guide/handle-assembly/"],
-      ["K-Labs’ article on fitting grips to a reel seat", "https://klabs.co.nz/how-to-fit-fishing-rod-grips-correctly-building-a-seamless-connection-between-grip-and-reel-seat/"],
-      ["K-Labs’ grips article", "https://klabs.co.nz/getting-a-grip-on-grips/"],
-      ["American Tackle: EVA foam foregrips", "https://www.americantackle.us/product-page/eva-foam-foregrips"],
-      ["American Tackle: cork foregrips", "https://www.americantackle.us/product-page/cork-foregrip"],
     ],
     "why-does-a-rod-bend-unevenly":[
       ["power and action", "/knowledge/what-is-the-difference-between-rod-power-and-action/"],
@@ -12833,6 +12734,109 @@
       ["left or right spiral orientation", "/knowledge/how-do-i-choose-left-or-right-spiral-orientation/"],
       ["Tom Kirkman, RodMaker Magazine: The Simple Spiral revisited (PDF)", "https://www.rodmakermagazine.com/wp-content/uploads/2025/06/simplespiral.pdf"],
       ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
+    ],
+    "why-do-thread-wraps-have-gaps":[
+      ["how tight rod wrapping thread should be", "/knowledge/how-tight-should-rod-wrapping-thread-be/"],
+      ["what causes thread tunnels beside guide feet", "/knowledge/what-causes-thread-tunnels-beside-guide-feet/"],
+      ["how to practise wrapping a rod guide", "/knowledge/how-to-practise-wrapping-a-rod-guide/"],
+      ["Fuji: EZ thread (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2022/11/2022_ez_01.pdf"],
+      ["Flex Coat: measuring and mixing", "https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing"],
+    ],
+    "why-do-decorative-wraps-wander-off-alignment":[
+      ["CRB butt wrap alignment tool", "https://mudhole.com/products/crb-butt-wrap-alignment-tool"],
+      ["how to verify a printed wrap template is to scale", "/knowledge/how-do-i-verify-a-printed-wrap-template-is-to-scale/"],
+      ["The diamond wrap layout page", "/knowledge/diamond-cross-wrap-layout/"],
+      ["Rod Builders glossary: cross wrap, diamond wrap, chevron", "https://rodbuilding.org/glossary"],
+    ],
+    "why-does-thread-finish-turn-cloudy":[
+      ["why rod finish stays tacky", "/knowledge/why-does-rod-finish-remain-tacky/"],
+      ["how to avoid bubbles in thread finish", "/knowledge/how-do-i-avoid-bubbles-in-thread-finish/"],
+      ["uneven wrap finish troubleshooting page", "/knowledge/how-do-i-troubleshoot-an-uneven-guide-wrap-finish/"],
+      ["Flex Coat: measuring and mixing", "https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing"],
+      ["Flex Coat: rod wrapping finish tips", "https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips"],
+      ["WEST SYSTEM: epoxy problem solver", "https://www.westsystem.com/instruction/epoxy-problem-solver-faq/"],
+      ["WEST SYSTEM: surface preparation", "https://www.westsystem.com/instruction/epoxy-basics/surface-preparation/"],
+    ],
+    "why-does-rod-finish-remain-tacky":[
+      ["how much rod wrap finish to mix", "/knowledge/how-much-epoxy-finish-should-i-use/"],
+      ["how long to wait before fishing a newly finished rod", "/knowledge/how-long-should-i-wait-before-using-a-newly-finished-rod/"],
+      ["Flex Coat: rod wrapping finish tips", "https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips"],
+      ["Flex Coat: measuring and mixing", "https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing"],
+      ["Mud Hole: epoxy finish mixing, applying and curing", "https://help.mudhole.com/en-US/epoxy-finish-5014516"],
+      ["ProKöte instructions (PDF)", "https://cdn.shopify.com/s/files/1/0275/1342/1957/files/PROKOTE.pdf"],
+      ["WEST SYSTEM: epoxy problem solver", "https://www.westsystem.com/instruction/epoxy-problem-solver-faq/"],
+    ],
+    "how-do-i-prevent-guide-feet-showing-through-thread-wraps":[
+      ["why thread wraps have gaps", "/knowledge/why-do-thread-wraps-have-gaps/"],
+      ["how tight rod wrapping thread should be", "/knowledge/how-tight-should-rod-wrapping-thread-be/"],
+      ["Fuji: EZ thread (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2022/11/2022_ez_01.pdf"],
+      ["Flex Coat: measuring and mixing", "https://flexcoat.com/blogs/using-flex-coat-finish/measuring-and-mixing"],
+      ["Mud Hole: epoxy finish mixing, applying and curing", "https://help.mudhole.com/en-US/epoxy-finish-5014516"],
+    ],
+    "what-causes-fisheyes-in-rod-finish":[
+      ["uneven wrap finish troubleshooting page", "/knowledge/how-do-i-troubleshoot-an-uneven-guide-wrap-finish/"],
+      ["how to organise a rod-building bench", "/knowledge/how-should-i-organise-a-rod-building-bench/"],
+      ["Flex Coat: rod wrapping finish tips", "https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips"],
+      ["WEST SYSTEM: epoxy problem solver", "https://www.westsystem.com/instruction/epoxy-problem-solver-faq/"],
+      ["WEST SYSTEM: surface preparation", "https://www.westsystem.com/instruction/epoxy-basics/surface-preparation/"],
+    ],
+    "what-is-the-difference-between-rod-building-epoxy-adhesive-and-thread-finish":[
+      ["how to stop a reel seat rotating", "/knowledge/how-do-i-prevent-a-reel-seat-from-rotating/"],
+      ["how long to wait before fishing a newly finished rod", "/knowledge/how-long-should-i-wait-before-using-a-newly-finished-rod/"],
+      ["keeping glue where it belongs on a rod handle", "/knowledge/keeping-glue-where-it-belongs-on-a-rod-handle/"],
+      ["Flex Coat: rod builders epoxy glue", "https://flexcoat.com/products/rod-builders-epoxy-glue"],
+      ["Flex Coat: rod wrapping finish", "https://flexcoat.com/products/flex-coat-rod-wrapping-finish"],
+      ["Flex Coat: rod wrapping finish tips", "https://flexcoat.com/blogs/using-flex-coat-finish/rod-wrapping-finish-tips"],
+      ["Mud Hole: epoxy finish mixing, applying and curing", "https://help.mudhole.com/en-US/epoxy-finish-5014516"],
+      ["ProKöte instructions (PDF)", "https://cdn.shopify.com/s/files/1/0275/1342/1957/files/PROKOTE.pdf"],
+    ],
+    "diamond-cross-wrap-layout":[
+      ["Rod Builders glossary", "https://rodbuilding.org/glossary"],
+      ["why decorative wraps drift off alignment", "/knowledge/why-do-decorative-wraps-wander-off-alignment/"],
+      ["how to verify a printed wrap template is to scale", "/knowledge/how-do-i-verify-a-printed-wrap-template-is-to-scale/"],
+      ["open the demonstration", "/?demo"],
+    ],
+    "how-do-i-estimate-time-for-a-rod-repair":[
+      ["how to quote a rod repair", "/knowledge/how-do-i-quote-a-rod-repair/"],
+      ["how to document a repair before starting", "/knowledge/how-do-i-document-a-repair-before-starting/"],
+      ["can a damaged guide ring be replaced", "/knowledge/can-i-replace-a-damaged-guide-ring/"],
+      ["how long to wait before fishing a newly finished rod", "/knowledge/how-long-should-i-wait-before-using-a-newly-finished-rod/"],
+      ["ProKöte instructions (PDF)", "https://cdn.shopify.com/s/files/1/0275/1342/1957/files/PROKOTE.pdf"],
+      ["Flex Coat: tip top adhesive", "https://flexcoat.com/products/tip-top-adhesive"],
+      ["business.govt.nz: how to prepare a quote", "https://www.business.govt.nz/browse-our-resource-library/tips-for-tradies/how-to-prepare-a-quote"],
+    ],
+    "what-is-the-difference-between-graphite-and-fibreglass-blanks":[
+      ["solid and tubular carbon blanks compared", "/knowledge/comparing-solid-and-tubular-carbon-blanks/"],
+      ["choosing a blank for a particular lure", "/knowledge/how-do-i-choose-a-rod-blank-for-a-particular-lure/"],
+      ["power and action", "/knowledge/what-is-the-difference-between-rod-power-and-action/"],
+      ["K-Labs’ glass vs carbon surf rods article", "https://klabs.co.nz/glass-vs-carbon-surf-rods-the-real-difference-isnt-what-most-people-think/"],
+      ["CTS Fishing: materials and build systems", "https://ctsfishing.com/materials/"],
+      ["St. Croix: Legend Glass model specifications", "https://stcroixrods.com/products/legend-glass"],
+      ["K-Labs: understanding blank action", "https://klabs.co.nz/understanding-the-action-of-fishing-rod-blanks-why-it-matters/"],
+    ],
+    "how-do-i-select-a-hook-keeper":[
+      ["complete guide’s wrapping chapter", "/knowledge/complete-rod-building-guide/guide-thread-wrapping/"],
+      ["whether a damaged guide ring can be replaced", "/knowledge/can-i-replace-a-damaged-guide-ring/"],
+      ["Fuji: MHKM multi hook keeper (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/2023_MHKM.pdf"],
+      ["Batson catalogue: ALPS drop shot hook keeper", "https://storage.westernbass.com/brochures/2015_batson/page190/index.html"],
+      ["Mud Hole: the evolution of hook keepers", "https://mudhole.com/blogs/product-reviews/the-evolution-of-hook-keepers-in-rod-building"],
+    ],
+    "why-does-my-rod-cast-poorly-despite-premium-components":[
+      ["what causes line slap during a cast", "/knowledge/what-causes-line-slap-during-a-cast/"],
+      ["how to check casting performance after a build", "/knowledge/how-do-i-check-casting-performance-after-a-build/"],
+      ["what a rod’s casting weight rating tells you", "/knowledge/what-does-a-rod-s-casting-weight-rating-tell-me/"],
+      ["guides for braid and leader knots", "/knowledge/how-do-i-select-guides-for-braid-and-leader-knots/"],
+      ["Fuji: reference guide specifications 2023 (Japanese, PDF)", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
+      ["Shimano: Curado DC 150A", "https://fish.shimano.com/en-US/product/reels/baitcast/a075f00004dfpuqat.html"],
+    ],
+    "how-do-i-choose-between-cork-and-eva-grips":[
+      ["how to check rod balance before bonding grips", "/knowledge/how-do-i-check-rod-balance-before-bonding-grips/"],
+      ["grip reamers chapter", "/knowledge/complete-rod-building-guide/grip-reamers/"],
+      ["handle assembly chapter", "/knowledge/complete-rod-building-guide/handle-assembly/"],
+      ["K-Labs’ article on fitting grips to a reel seat", "https://klabs.co.nz/how-to-fit-fishing-rod-grips-correctly-building-a-seamless-connection-between-grip-and-reel-seat/"],
+      ["K-Labs’ grips article", "https://klabs.co.nz/getting-a-grip-on-grips/"],
+      ["American Tackle: EVA foam foregrips", "https://www.americantackle.us/product-page/eva-foam-foregrips"],
+      ["American Tackle: cork foregrips", "https://www.americantackle.us/product-page/cork-foregrip"],
     ],
     "how-much-epoxy-finish-should-i-use":[
       ["what causes finish sagging on guide wraps", "/knowledge/what-causes-finish-sagging-on-guide-wraps/"],
