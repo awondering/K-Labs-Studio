@@ -153,6 +153,47 @@ async function run(browser, base, db, { tag, width, mobile }) {
   await snap(p, tag, '4-verified-article');
   await tap(`${KB} .knowledge-back`);
 
+  // In-paragraph links (Codex final audit): with the network off, an explanation link opens the other article in the
+  // reader rather than the public page the service worker does not serve, Back returns to the source article, and a
+  // glossary term link opens the glossary at that term. The page URL never changes.
+  {
+    const src = kbSource.ARTICLES.find((x) => x.id === 'fuji-mc-guides');
+    await p.fill(`${KB} [data-knowledge-search]`, src.aliases[0]);
+    await p.waitForSelector(`${KB} [data-knowledge-article="${src.id}"]`);
+    await tap(`${KB} [data-knowledge-article="${src.id}"]`);
+    await p.waitForSelector(`${KB} [data-knowledge-reader="${src.id}"]`);
+    const url = p.url();
+    const offlineFailures = [];
+    const onFail = (r) => offlineFailures.push(r.url());
+    p.on('requestfailed', onFail);
+    await D.context.setOffline(true);
+    await tap(`${KB} [data-knowledge-reader] p [data-knowledge-link="what-is-the-kr-concept-guide-system"]`);
+    await p.waitForSelector(`${KB} [data-knowledge-reader="what-is-the-kr-concept-guide-system"]`);
+    const opened = await p.evaluate((KB) => ({ back: document.querySelector(`${KB} .knowledge-back`)?.textContent.trim(), url: location.href }), KB);
+    ck(tag, 'offline: an explanation link opens the article in the reader; Back says Previous article; URL unchanged', /PREVIOUS ARTICLE$/.test(opened.back) && opened.url === url, opened);
+    await tap(`${KB} .knowledge-back`);
+    await p.waitForSelector(`${KB} [data-knowledge-reader="${src.id}"]`);
+    ck(tag, 'offline: Back returns to the source article', true);
+    await tap(`${KB} [data-knowledge-reader] p [data-knowledge-link="rod-building-glossary"][href$="#term-running-guide"]`);
+    await p.waitForSelector(`${KB} [data-knowledge-reader="rod-building-glossary"] #term-running-guide`);
+    const term = await p.evaluate(() => { const r = document.getElementById('term-running-guide').getBoundingClientRect(); return { top: Math.round(r.top), h: window.innerHeight, url: location.href, count: document.querySelectorAll('[id^="term-"]').length }; });
+    ck(tag, 'offline: a glossary term link opens the glossary scrolled to that term, every term has its public anchor id', term.top >= 0 && term.top < term.h && term.url === url && term.count > 100, term);
+    await tap(`${KB} .knowledge-back`);
+    await p.waitForSelector(`${KB} [data-knowledge-reader="${src.id}"]`);
+    await D.context.setOffline(false);
+    p.off('requestfailed', onFail);
+    // This harness blocks service workers, so a diagram cannot load with the network off here. Allow only diagrams in
+    // the worker's precache list, which tests/service-worker-install-probe.cjs shows being served offline.
+    const precache = fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8');
+    ck(tag, 'offline: the only failed requests are precached diagrams (workers are blocked in this harness)',
+      offlineFailures.every((u) => /^\/assets\/knowledge\/[a-z0-9-]+\.svg$/.test(new URL(u).pathname) && precache.includes(`'${new URL(u).pathname.slice(1)}'`)), offlineFailures);
+    for (let i = 0; i < offlineFailures.length; i++) {
+      const at = D.errors.findIndex((e) => /Failed to load resource/.test(e));
+      if (at >= 0) D.errors.splice(at, 1);
+    }
+    await tap(`${KB} .knowledge-back`);
+  }
+
   // Diagrams and stacked tables in the in-app reader: the figure loads from the app shell, and on a phone the key table
   // becomes labelled cards with no sideways scroll.
   for (const [id, q] of [['where-should-the-stripper-guide-sit-on-a-spinning-rod', 'stripper guide placement'], ['how-do-i-troubleshoot-an-uneven-guide-wrap-finish', 'uneven wrap finish']]) {

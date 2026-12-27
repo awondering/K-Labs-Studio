@@ -18359,15 +18359,18 @@
     if(!glossaryFirstUse.has(key)){
       const article=all.find((a)=>a.id===articleId)||ARTICLES.find((a)=>a.id===articleId);
       const block=article?article.sections.flatMap((s)=>s.blocks).find((b)=>b.type==='p'&&b.text.includes(label)):null;
-      glossaryFirstUse.set(key,block?block.text:null);
+      glossaryFirstUse.set(key,block||null);
     }
     return glossaryFirstUse.get(key);
   }
-  function articleParagraph(articleId,text){
+  // A glossary term links once per article, at its first use. Pass the block itself and first use is decided by
+  // identity, so two paragraphs with the same text cannot both carry the link; with text alone it falls back to text.
+  function articleParagraph(articleId,text,block){
     let parts=[{text}];
     for(const [label,href] of ARTICLE_LINKS[articleId]||[]){
       const term=GLOSSARY_TERM_LINK.test(href);
-      if(term&&firstParagraphWith(articleId,label)!==text)continue;
+      const first=term?firstParagraphWith(articleId,label):null;
+      if(term&&(block?first!==block:!first||first.text!==text))continue;
       let linked=false;
       parts=parts.flatMap((part)=>{
         const start=part.href||(term&&linked)?-1:part.text.indexOf(label);
@@ -18378,11 +18381,36 @@
     }
     return parts;
   }
+  // Same rule as the public pages (scripts/build-knowledge-pages.cjs), so in-app term links and public anchors agree.
+  const termAnchor=(term)=>`term-${term.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}`;
+  const IN_APP_LINK=/^\/knowledge\/([a-z0-9-]+)\/(?:#((?:term-)?[a-z0-9-]+))?$/;
+  // A link to another Knowledge Base article opens it in the reader, which works offline (the service worker does not
+  // serve the public /knowledge/ pages) and keeps Back returning to the article the reader came from. Other links,
+  // such as guide chapters and outside sources, stay ordinary links.
+  function routeInApp(host,link,href,here){
+    const match=IN_APP_LINK.exec(href||'');
+    const target=match&&all.find((a)=>a.id===match[1]);
+    if(!target)return;
+    link.setAttribute('data-knowledge-link',target.id);
+    link.addEventListener('click',(event)=>{
+      if(event.metaKey||event.ctrlKey||event.shiftKey||event.button)return;
+      event.preventDefault();
+      if(target.id===here.articleId&&match[2]){scrollToAnchor(host,match[2]);return;}
+      show(host,{view:'article',articleId:target.id,from:here,anchor:match[2]||''});
+    });
+  }
+  function scrollToAnchor(host,id){
+    const node=host.querySelector(`[id="${id}"]`);
+    if(!node)return false;
+    try{node.scrollIntoView({block:'start'});}catch{}
+    return true;
+  }
   function renderArticle(host,state,body){
     const article=all.find((a)=>a.id===state.articleId);
     if(!article){show(host,{view:'home'});return;}
     const from=state.from||{view:'home'};
-    const backLabel=from.view==='category'?(CATEGORIES.find((c)=>c.id===from.categoryId)||{title:'Knowledge Base'}).title:(from.query?'Results':'Knowledge Base');
+    const here={view:'article',articleId:article.id,from:state.from||null};
+    const backLabel=from.view==='article'?'Previous article':from.view==='category'?(CATEGORIES.find((c)=>c.id===from.categoryId)||{title:'Knowledge Base'}).title:(from.query?'Results':'Knowledge Base');
     body.appendChild(backButton(backLabel,()=>show(host,from)));
     const doc=el('article','knowledge-article');
     doc.setAttribute('data-knowledge-reader',article.id);
@@ -18406,10 +18434,11 @@
       for(const block of section.blocks){
         if(block.type==='p'){
           const paragraph=el('p');
-          for(const {text,href} of articleParagraph(article.id,block.text)){
+          for(const {text,href} of articleParagraph(article.id,block.text,block)){
             if(href){
               const link=el('a','knowledge-article__citation',text);
               link.href=href;
+              routeInApp(host,link,href,here);
               paragraph.appendChild(link);
             }else paragraph.appendChild(document.createTextNode(text));
           }
@@ -18466,6 +18495,7 @@
           for(const item of block.items){
             const link=el('a','',item.letter);
             link.href=`#${item.id}`;
+            link.addEventListener('click',(event)=>{if(scrollToAnchor(host,item.id))event.preventDefault();});
             nav.appendChild(link);
           }
           part.appendChild(nav);
@@ -18473,10 +18503,12 @@
           const list=el('div','knowledge-glossary');
           for(const item of block.items){
             const entry=el('p','knowledge-glossary__entry');
+            entry.id=termAnchor(item.term);
             const term=el('strong','',item.href?'':item.term);
             if(item.href&&/^\/knowledge\/[a-z0-9-]+\/(?:[a-z0-9-]+\/)?$/.test(item.href)){
               const link=el('a','knowledge-article__citation',item.term);
               link.href=item.href;
+              routeInApp(host,link,item.href,here);
               term.appendChild(link);
             }else if(item.href)term.textContent=item.term;
             entry.appendChild(term);
@@ -18529,10 +18561,12 @@
     state.categoryId=next.categoryId||'';
     state.articleId=next.articleId||'';
     state.from=next.from||null;
+    state.anchor=next.anchor||'';
     if(next.view==='home')state.query=next.query!==undefined?next.query:'';
     const input=host.querySelector('[data-knowledge-search]');
     if(input && input.value!==state.query)input.value=state.query;
     render(host);
+    if(state.anchor&&scrollToAnchor(host,state.anchor))return;
     const card=host.closest('.workshop-tool-card')||host;
     if(next.view!=='home' || next.scroll!==false){
       try{card.scrollIntoView({block:'start'});}catch{}
@@ -18596,5 +18630,5 @@
   function isMounted(host){
     return !!host && states.has(host);
   }
-  return Object.freeze({CATEGORIES,ARTICLES,articles,useDrafts,isLocalReviewHost,normalise,search,readMinutes,articleParagraph,marked,mount,unmount,isMounted,show});
+  return Object.freeze({CATEGORIES,ARTICLES,articles,useDrafts,isLocalReviewHost,normalise,search,readMinutes,articleParagraph,termAnchor,marked,mount,unmount,isMounted,show});
 });

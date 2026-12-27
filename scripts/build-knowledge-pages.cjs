@@ -151,7 +151,7 @@ function categoryRow(category, count) {
 
 function block(b, articleId, articleParagraph) {
   if (b.type === 'p') {
-    const text = articleParagraph(articleId, b.text).map(({ text, href }) => href
+    const text = articleParagraph(articleId, b.text, b).map(({ text, href }) => href
       ? `<a class="knowledge-article__citation" href="${escapeHtml(href)}">${escapeHtml(text)}</a>`
       : escapeHtml(text)).join('');
     return `        <p>${text}</p>`;
