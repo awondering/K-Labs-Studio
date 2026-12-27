@@ -2320,32 +2320,79 @@
     },
     {
       "id": "how-to-practise-wrapping-a-rod-guide",
-    "source": "K-Labs Complete Guide to Custom Rod Building, guide thread wrapping.",
+      "source": "K-Labs Complete Guide to Custom Rod Building, guide thread wrapping.",
       "category": "techniques",
       "status": "verified",
-      "updated": "2026-12-06",
-      "title": "How to Practise Wrapping a Rod Guide",
-      "summary": "Use a spare guide and scrap blank to practise starting, packing and tying off a guide wrap.",
+      "updated": "2026-12-27",
+      "title": "How to practise wrapping a rod guide",
+      "summary": "Practise starting, packing and tying off a guide wrap on scrap blank with a spare guide, then test it and repeat until the wrap holds without loosening.",
       "aliases": [
         "guide wrap practice",
         "pull-through loop guide wrapping"
       ],
-      "related": [],
+      "related": [
+        "how-tight-should-rod-wrapping-thread-be",
+        "why-do-thread-wraps-have-gaps",
+        "what-causes-thread-tunnels-beside-guide-feet"
+      ],
       "sections": [
         {
-          "heading": "At the workbench",
+          "heading": "Set up",
           "blocks": [
             {
               "type": "p",
-              "text": "Tape a sound spare guide to scrap blank. Pull the thread through your tensioner before starting and check the drag feels even. Trap the start under several tight turns and trim it. Climb the foot with neighbouring turns touching, pause to remove tape once the foot is held, and pack any gaps with a smooth tool. Fold fine line in half, lay both legs flat on the blank and wrap over both. Leave the loop opening at the finishing end and the two free tails at the starting end. Put the cut tag through the opening and pull both tails together towards the start. Trim the tag close without cutting the blank or adjacent wraps. Turn the scrap and gently try to shift the guide. Redo the wrap if the tag lifts, the thread unwinds or the foot flops. Repeat until you can stop and start the blank without letting the thread loosen."
+              "text": "Use a sound spare guide and a length of scrap blank. Tape the guide on, and pull some thread through the tensioner by hand to check the drag feels even."
+            }
+          ]
+        },
+        {
+          "heading": "Start and climb the foot",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                "Trap the thread start under several tight turns, then trim the tag.",
+                "Climb the foot with each turn touching the last.",
+                "Once the foot is held, stop, pinch the thread and remove the tape.",
+                "Close any gaps with a smooth burnishing tool."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Tie off",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                "With a few turns to go, fold a piece of fine line in half.",
+                "Lay both legs flat on the blank and wrap over both, with the loop at the finishing end and the free tails at the starting end.",
+                "Cut the thread, pass the end through the loop and pull both tails together towards the start.",
+                "Trim the tag close without touching the blank or the next wraps."
+              ]
             },
             {
               "type": "p",
-              "text": "Follow the complete rod-building guide for the full procedure."
+              "text": "Diagrams of the start and the pull-through tie-off are in chapter 8 of the complete guide."
+            }
+          ]
+        },
+        {
+          "heading": "Test the practice wrap",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Turn the scrap and gently try to move the guide. Redo the wrap if the tag lifts, the thread unwinds or the foot moves. Repeat until you can stop and restart without the thread going slack."
+            },
+            {
+              "type": "p",
+              "text": "Tension, gaps and tunnels each have their own page; the full method is in the complete rod-building guide."
             }
           ]
         }
-      ]
+      ],
+      "seoTitle": "How to Practise Wrapping a Rod Guide | K-Labs Studio",
+      "metaDescription": "Practise rod guide wrapping on scrap blank: setting tension, starting the wrap, climbing the foot, the pull-through tie-off, and testing your practice wrap."
     },
     {
       "id": "comparing-solid-and-tubular-carbon-blanks",
@@ -10145,7 +10192,7 @@
       "id": "how-do-i-use-a-grip-wrap-calculator",
       "category": "techniques",
       "status": "verified",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "title": "Using Studio’s Grip Wrap Calculator",
       "summary": "Enter the straight or tapered grip dimensions, cover width and trimming allowance to estimate material for a continuous spiral wrap.",
       "aliases": [
@@ -10180,7 +10227,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Theoretical Wrap Length is the modeled spiral. Material Required includes the trimming allowance you entered. A tapered profile also displays separate start and finish cut angles. Write down both the profile and the allowance so you can recreate the estimate later."
+              "text": "Theoretical Wrap Length is the modelled spiral. Material Required includes the trimming allowance you entered. A tapered profile also displays separate start and finish cut angles. Write down both the profile and the allowance so you can recreate the estimate later."
             }
           ]
         },
@@ -10189,7 +10236,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "The calculator assumes turns meet without a gap or overlap. If your layout deliberately leaves a gap or overlaps the previous turn, treat this output as a different layout. If you use Print Cut Template, select actual size and check the printed calibration line."
+              "text": "The calculator assumes turns meet without a gap or overlap. If your layout deliberately leaves a gap or overlaps the previous turn, treat this output as a different layout."
             }
           ]
         },
@@ -10198,7 +10245,30 @@
           "blocks": [
             {
               "type": "p",
-              "text": "For a simple example, a straight 25 mm diameter grip covered over 120 mm with 10 mm wide tape has a circumference of about 78.5 mm. An axial-width approximation gives roughly 12 turns, or 942 mm before allowing for the helical path, trimming and material behaviour. It is a useful rough check, not the calculator’s exact output."
+              "text": "For a simple example, a straight 25 mm diameter grip covered over 120 mm with 10 mm wide tape has a circumference of about 78.5 mm. A quick estimate is the surface area divided by the tape width: 78.5 × 120 ÷ 10, or about 942 mm. For a straight grip with turns that just touch, that is exactly what the calculator models."
+            },
+            {
+              "type": "table",
+              "caption": "Calculator output for this example, with the default 5% allowance",
+              "columns": [
+                "Output",
+                "Shown"
+              ],
+              "rows": [
+                [
+                  "Number of Revolutions",
+                  "11.90"
+                ],
+                [
+                  "Theoretical Wrap Length",
+                  "942.478 mm"
+                ],
+                [
+                  "Material Required",
+                  "989.6 mm"
+                ]
+              ],
+              "layout": "stack"
             },
             {
               "type": "p",
@@ -10210,7 +10280,9 @@
             }
           ]
         }
-      ]
+      ],
+      "seoTitle": "Using Studio’s Grip Wrap Calculator | K-Labs Studio",
+      "metaDescription": "Using the Studio grip wrap calculator: entering a straight or tapered grip, reading the outputs, a worked 25 mm example and checking the printed template."
     },
     {
       "id": "how-should-i-number-guides-in-a-spiral-layout",
@@ -15507,7 +15579,7 @@
       "id": "what-is-the-kr-concept-guide-system",
       "category": "techniques",
       "status": "verified",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "title": "What the Fuji KR Concept guide system does",
       "summary": "Understand Fuji’s rapid-choke spinning layout, the roles of KL-H, KB and KT guides, and where to start a dry layout.",
       "aliases": [
@@ -15536,6 +15608,46 @@
           ]
         },
         {
+          "heading": "Fuji’s five steps",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Fuji’s reference guide sets out the KR layout for spinning rods in five steps. Paraphrased from the Japanese:"
+            },
+            {
+              "type": "steps",
+              "items": [
+                "Butt guide, the first choke guide. Choose the guides and how many, then fit the reel and extend its centre line forward until it meets the rod. Slide the butt guide along from the reel towards the tip; where the top of its ring touches the centre line is its position.",
+                "Belly guide. With the tip-top fitted temporarily, set the belly guide provisionally about halfway between the butt guide and the tip-top.",
+                "Second and third choke guides. Space them evenly along a straight line from the centre of the butt guide ring to the centre of the belly guide ring. Fuji notes the line will not necessarily pass through their ring centres.",
+                "Tip guides. Choose their ring size for the lure, line and action, and space them progressively closer towards the tip-top. In KR layouts the running guides and tip-top share one ring size.",
+                "Balance. Bend the rod and check the line angle. If it looks unnatural, move the belly guide, then reposition the choke and tip guides to suit."
+              ]
+            },
+            {
+              "type": "figure",
+              "src": "/assets/knowledge/kr-spinning-butt-guide.svg",
+              "alt": "A spinning reel on a rod with its centre line extended forward. A tall butt guide slid along from the reel is positioned where the top of its ring touches that line.",
+              "caption": "Step 1: the butt guide goes where the top of its ring meets the reel’s extended centre line.",
+              "width": 720,
+              "height": 400
+            },
+            {
+              "type": "p",
+              "text": "Fuji warns that a butt guide too close to the reel can cost distance and cause tangles, and one too far away can reduce casting control, rod power and hook-setting power. Too rapid a choke also costs distance, so the guide choice matters as much as the positions."
+            }
+          ]
+        },
+        {
+          "heading": "How KR differs from the New Guide Concept",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Fuji’s older New Guide Concept treats the line leaving a spinning spool as a cone that narrows to one choke point. Because the reel’s centre line slopes towards the rod at about 4°, it meets the rod some way up, and the choke guide goes near that point. KR uses several choke guides to straighten the line much sooner, with tall frames, so Fuji says the New Guide Concept’s method cannot be applied to it directly."
+            }
+          ]
+        },
+        {
           "heading": "Build from a matching reference",
           "blocks": [
             {
@@ -15552,7 +15664,7 @@
               "text": "A size number alone is not a layout. For a light spinning build, compare the selected guide models, ring sizes and frame heights with the fitted reel. Start with the appropriate Fuji guide layout reference and use its dimensions as a proposal, not a substitute for checking the rod."
             },
             {
-              "type": "list",
+              "type": "steps",
               "items": [
                 "Fit the intended reel and mark the reference point used by the chart. Record the blank length and the reel seat position.",
                 "Temporarily fit the reduction group and belly guide before laying out the running guides. Check the line path through all the rings, not just through the first one.",
@@ -15563,14 +15675,21 @@
             {
               "type": "p",
               "text": "A reel change, different frame height or bulkier leader knot is a reason to revisit the train. A drawn layout cannot establish an optimum casting setup by itself."
-            },
+            }
+          ]
+        },
+        {
+          "heading": "Frame choice",
+          "blocks": [
             {
               "type": "p",
-              "text": "If you are considering a double-foot stripper, compare Fuji MC and KW frames before transferring a KL-H layout."
+              "text": "Fuji’s KR examples use its own frames: tall KL-H in the choke group, KB at the belly and KT among the runners. If you want a double-foot frame for the first choke guide, compare Fuji MC and KW frames, then repeat step 1 with the frame you choose; a different frame height moves the position."
             }
           ]
         }
-      ]
+      ],
+      "seoTitle": "Fuji KR Concept Guides: How the Layout Works | K-Labs Studio",
+      "metaDescription": "Fuji’s KR Concept for spinning rods: the five-step layout from Fuji’s reference guide, finding the butt guide, how it differs from the New Guide Concept."
     },
     {
       "id": "where-should-the-stripper-guide-sit-on-a-spinning-rod",
@@ -15875,211 +15994,608 @@
       ]
     },
     {
-      // Verified 27 Nov 2026 under the K-Labs evidence rules: every claim is a calculation (recomputed by
-      // tests/knowledge-articles.test.cjs) or a statement about Studio checked against its code. Merges two drafts.
-      id:'how-do-i-convert-circumference-to-diameter',
-      category:'techniques',
-      status:'verified',
-      updated:'2026-11-27',
-      title:'How to convert between diameter and circumference',
-      summary:'Circumference is diameter multiplied by pi, and diameter is circumference divided by pi. Worked examples, rounding, and shapes that are not round.',
-      aliases:['How do I convert circumference to diameter','convert circumference to diameter','How to convert circumference to diameter',
-        'How do I calculate circumference from diameter','calculate circumference from diameter','How to calculate circumference from diameter'],
-      tags:['diameter','circumference','pi','measurement','calculator','blank','grip'],
-      source:'Mathematics: pi is the ratio of a circle\'s circumference to its diameter. The worked examples are recalculated by K-Labs automated tests.',
-      related:['how-should-i-record-measurements-in-millimetres-and-inches','why-do-calculations-differ-from-measurements-on-the-rod','how-do-i-verify-a-printed-wrap-template-is-to-scale'],
-      sections:[
-        {heading:'The formulas',blocks:[
-          {type:'p',text:'Pi (π) is the ratio of any circle\'s circumference to its diameter, about 3.14159. So:'},
-          {type:'list',items:['Circumference = π × diameter','Diameter = circumference ÷ π']},
-          {type:'p',text:'Use the same unit for both. The answer is in the unit you measured in: millimetres in, millimetres out.'}
-        ]},
-        {heading:'Worked examples',blocks:[
-          {type:'list',items:[
-            'A blank 12.0 mm in diameter: 12.0 × π = 37.70 mm around.',
-            'A grip that measures 100 mm around: 100 ÷ π = 31.83 mm in diameter.',
-            'A blank 0.500 in in diameter: 0.500 × π = 1.571 in around.'
-          ]}
-        ]},
-        {heading:'Rounding',blocks:[
-          {type:'p',text:'Keep π to at least 3.1416 and round only the final answer. Using 3.14 puts every result about 0.05% out, which is 0.02 mm on the circumference of a 12 mm blank.'}
-        ]},
-        {heading:'Shapes that are not round',blocks:[
-          {type:'p',text:'The formulas describe circles only. For an oval or irregular section, circumference ÷ π gives the diameter of a circle with the same distance around, not the section\'s actual width in any direction.'}
-        ]},
-        {heading:'In Studio',blocks:[
-          {type:'p',text:'Workshop → Diameter & Circumference converts either way: enter one value and Studio calculates the other, in the measurement units chosen in Settings.'}
-        ]}
-      ]
+      "id": "how-do-i-convert-circumference-to-diameter",
+      "category": "techniques",
+      "status": "verified",
+      "updated": "2026-12-27",
+      "title": "How to convert between diameter and circumference",
+      "summary": "Circumference is diameter multiplied by pi, and diameter is circumference divided by pi. Worked examples, rounding, and shapes that are not round.",
+      "aliases": [
+        "How do I convert circumference to diameter",
+        "convert circumference to diameter",
+        "How to convert circumference to diameter",
+        "How do I calculate circumference from diameter",
+        "calculate circumference from diameter",
+        "How to calculate circumference from diameter"
+      ],
+      "tags": [
+        "diameter",
+        "circumference",
+        "pi",
+        "measurement",
+        "calculator",
+        "blank",
+        "grip"
+      ],
+      "source": "Mathematics: pi is the ratio of a circle's circumference to its diameter. The worked examples are recalculated by K-Labs automated tests.",
+      "related": [
+        "how-should-i-record-measurements-in-millimetres-and-inches",
+        "why-do-calculations-differ-from-measurements-on-the-rod",
+        "how-do-i-verify-a-printed-wrap-template-is-to-scale"
+      ],
+      "sections": [
+        {
+          "heading": "The formulas",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Pi (π) is the ratio of any circle's circumference to its diameter, about 3.14159. So:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Circumference = π × diameter",
+                "Diameter = circumference ÷ π"
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Use the same unit for both. The answer is in the unit you measured in: millimetres in, millimetres out."
+            }
+          ]
+        },
+        {
+          "heading": "Worked examples",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "A blank 12.0 mm in diameter: 12.0 × π = 37.70 mm around.",
+                "A grip that measures 100 mm around: 100 ÷ π = 31.83 mm in diameter.",
+                "A blank 0.500 in in diameter: 0.500 × π = 1.571 in around."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Rounding",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Keep π to at least 3.1416 and round only the final answer. Using 3.14 puts every result about 0.05% out, which is 0.02 mm on the circumference of a 12 mm blank."
+            }
+          ]
+        },
+        {
+          "heading": "Shapes that are not round",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The formulas describe circles only. For an oval or irregular section, circumference ÷ π gives the diameter of a circle with the same distance around, not the section's actual width in any direction."
+            },
+            {
+              "type": "p",
+              "text": "This matters for rigid parts. A slightly oval section 12.4 mm across one way and 11.8 mm the other is about 38.02 mm around, and 38.02 ÷ π = 12.10 mm. A winding check with a 12.2 mm bore looks as if it will fit, but it will not pass the 12.4 mm width. For a rigid part, measure the widest direction with callipers; see measuring a blank’s diameter."
+            }
+          ]
+        },
+        {
+          "heading": "In Studio",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Workshop → Diameter & Circumference converts either way: enter one value and Studio calculates the other, in the measurement units chosen in Settings."
+            }
+          ]
+        }
+      ],
+      "seoTitle": "Diameter to Circumference: Formula and Examples | K-Labs Studio",
+      "metaDescription": "Convert between diameter and circumference: the formulas, worked examples, rounding, and why an oval blank can pass the maths but not a rigid part."
     },
     {
-      // Verified 27 Nov 2026 (batch 01): NIST definition of the inch, calculations recomputed by
-      // tests/knowledge-articles.test.cjs, and Studio statements checked against its code. Merges two drafts.
-      id:'how-should-i-record-measurements-in-millimetres-and-inches',
-      category:'techniques',
-      status:'verified',
-      updated:'2026-11-27',
-      title:'Recording rod measurements in millimetres and inches',
-      summary:'One inch is exactly 25.4 mm. Label every figure with its unit and the point it is measured from, and convert from the original measurement.',
-      aliases:['How should I record measurements in millimetres and inches','convert inches to millimetres','convert millimetres to inches',
-        'inches to mm','mm to inches','How do I prevent inconsistent measurements across a build','inconsistent measurements'],
-      tags:['measurement','units','millimetres','inches','conversion','reference point'],
-      source:'NIST, "SI Units – Length": the inch is exactly equivalent to 25.4 mm, effective 1 July 1959. The worked figures are recalculated by K-Labs automated tests; the Studio statements are checked against Studio itself.',
-      related:['how-do-i-convert-circumference-to-diameter','how-should-i-measure-guide-positions','why-do-calculations-differ-from-measurements-on-the-rod'],
-      sections:[
-        {heading:'The exact conversion',blocks:[
-          {type:'p',text:'Since 1959 the inch has been defined as exactly 25.4 mm, so converting between the two is exact arithmetic:'},
-          {type:'list',items:['Millimetres = inches × 25.4','Inches = millimetres ÷ 25.4']}
-        ]},
-        {heading:'Worked examples',blocks:[
-          {type:'list',items:[
-            'A 7 ft rod is 84 in: 84 × 25.4 = 2133.6 mm.',
-            'A 300 mm grip: 300 ÷ 25.4 = 11.811 in.',
-            'Fractions convert exactly too: 1/8 in = 0.125 in = 3.175 mm, and 5/16 in = 0.3125 in = 7.9375 mm.'
-          ]}
-        ]},
-        {heading:'Convert once, from the original',blocks:[
-          {type:'p',text:'Rounding before converting adds error. 300 mm rounded to 11.8 in converts back to 299.72 mm, 0.28 mm short. Keep the figure you measured and convert from that, rounding only the result.'}
-        ]},
-        {heading:'Label the unit and the reference point',blocks:[
-          {type:'p',text:'A length means nothing without the point it is measured from. On a 2133.6 mm rod, a position 300 mm from the tip is 1833.6 mm from the butt. Write the unit, the end it is measured from, and whether a fraction or a decimal was used beside every figure.'}
-        ]},
-        {heading:'In Studio',blocks:[
-          {type:'p',text:'Settings → Measurement Units offers Metric (mm), Decimal Inches and Fractional Inches. Guide Setup lists guide positions from the tip; a build\'s reel seat position is recorded from the butt.'}
-        ]}
-      ]
+      "id": "how-should-i-record-measurements-in-millimetres-and-inches",
+      "category": "techniques",
+      "status": "verified",
+      "updated": "2026-12-27",
+      "title": "Recording rod measurements in millimetres and inches",
+      "summary": "One inch is exactly 25.4 mm. Label every figure with its unit and the point it is measured from, and convert from the original measurement.",
+      "aliases": [
+        "How should I record measurements in millimetres and inches",
+        "convert inches to millimetres",
+        "convert millimetres to inches",
+        "inches to mm",
+        "mm to inches",
+        "How do I prevent inconsistent measurements across a build",
+        "inconsistent measurements"
+      ],
+      "tags": [
+        "measurement",
+        "units",
+        "millimetres",
+        "inches",
+        "conversion",
+        "reference point"
+      ],
+      "source": "NIST, \"SI Units – Length\": the inch is exactly equivalent to 25.4 mm, effective 1 July 1959. The worked figures are recalculated by K-Labs automated tests; the Studio statements are checked against Studio itself.",
+      "related": [
+        "how-do-i-convert-circumference-to-diameter",
+        "how-should-i-measure-guide-positions",
+        "why-do-calculations-differ-from-measurements-on-the-rod"
+      ],
+      "sections": [
+        {
+          "heading": "The exact conversion",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Since 1959 the inch has been defined as exactly 25.4 mm, so converting between the two is exact arithmetic:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Millimetres = inches × 25.4",
+                "Inches = millimetres ÷ 25.4"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Worked examples",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "A 7 ft rod is 84 in: 84 × 25.4 = 2133.6 mm.",
+                "A 300 mm grip: 300 ÷ 25.4 = 11.811 in.",
+                "Fractions convert exactly too: 1/8 in = 0.125 in = 3.175 mm, and 5/16 in = 0.3125 in = 7.9375 mm."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Convert once, from the original",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Rounding before converting adds error. 300 mm rounded to 11.8 in converts back to 299.72 mm, 0.28 mm short. Keep the figure you measured and convert from that, rounding only the result."
+            }
+          ]
+        },
+        {
+          "heading": "Fractions round",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A fraction is a rounding too. 300 mm is 11.811 in. To the nearest 1/16 in that is 11 13/16 in, which is 300.04 mm. To the nearest 1/8 in it is 11 3/4 in, which is 298.45 mm, 1.55 mm short. Record which fraction you rounded to, or keep the decimal."
+            }
+          ]
+        },
+        {
+          "heading": "Label the unit and the reference point",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A length means nothing without the point it is measured from. On a 2133.6 mm rod, a position 300 mm from the tip is 1833.6 mm from the butt. Write the unit, the end it is measured from, and whether a fraction or a decimal was used beside every figure."
+            }
+          ]
+        },
+        {
+          "heading": "In Studio",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Settings → Measurement Units offers Metric (mm), Decimal Inches and Fractional Inches. Guide Setup lists guide positions from the tip; a build's reel seat position is recorded from the butt."
+            }
+          ]
+        }
+      ],
+      "seoTitle": "Rod Measurements in Millimetres and Inches | K-Labs Studio",
+      "metaDescription": "Recording rod measurements in mm and inches: the exact 25.4 conversion, worked examples, rounding to fractions, and labelling the reference point."
     },
     {
-      // Verified 27 Nov 2026 (batch 01): calculations recomputed by tests; Studio statement checked against its code. Merges two drafts.
-      id:'how-should-i-measure-guide-positions',
-      category:'techniques',
-      status:'verified',
-      updated:'2026-11-27',
-      title:'How to measure guide positions and spacing',
-      summary:'Measure every guide from the same end of the rod to the same point on each guide. Spacing is then the difference between neighbouring positions.',
-      aliases:['How should I measure guide positions','What does effective guide spacing mean','guide spacing','measure guide spacing',
-        'guide positions from the tip','effective guide spacing'],
-      tags:['guides','guide spacing','layout','measurement','reference point'],
-      source:'Arithmetic on positions measured from one end of the rod. The worked figures are recalculated by K-Labs automated tests; the Studio statement is checked against Studio itself.',
-      related:['how-should-i-record-measurements-in-millimetres-and-inches','why-do-calculations-differ-from-measurements-on-the-rod'],
-      sections:[
-        {heading:'Position and spacing',blocks:[
-          {type:'p',text:'A guide\'s position is its distance from one fixed end of the rod. The spacing between two guides is the difference between their positions. For guides at 110, 235 and 380 mm from the tip:'},
-          {type:'list',items:['Tip to guide 1: 110 mm','Guide 1 to guide 2: 235 − 110 = 125 mm','Guide 2 to guide 3: 380 − 235 = 145 mm']}
-        ]},
-        {heading:'Use the same point on every guide',blocks:[
-          {type:'p',text:'Measure to the same feature on every guide, such as the ring centre. If one guide is measured to its foot instead, both spacings next to it are wrong by the distance from foot to ring centre: one too long, the other too short.'}
-        ]},
-        {heading:'From the tip or from the butt',blocks:[
-          {type:'p',text:'The two are linked by the rod\'s length: distance from the butt = rod length − distance from the tip. On a 2100 mm rod, a guide 380 mm from the tip is 1720 mm from the butt. Spacings come out the same either way, but a list that mixes the two does not add up.'}
-        ]},
-        {heading:'Comparing two layouts',blocks:[
-          {type:'p',text:'Before comparing guide tables from different sources, check that both measure from the same end, to the same point on each guide, in the same unit. Otherwise one rod can look like two different layouts.'}
-        ]},
-        {heading:'In Studio',blocks:[
-          {type:'p',text:'Workshop → Guide Setup lists each guide\'s position measured from the tip, in the measurement units chosen in Settings.'}
-        ]}
-      ]
+      "id": "how-should-i-measure-guide-positions",
+      "category": "techniques",
+      "status": "verified",
+      "updated": "2026-12-27",
+      "title": "How to measure guide positions and spacing",
+      "summary": "Measure every guide from the same end of the rod to the same point on each guide. Spacing is then the difference between neighbouring positions.",
+      "aliases": [
+        "How should I measure guide positions",
+        "What does effective guide spacing mean",
+        "guide spacing",
+        "measure guide spacing",
+        "guide positions from the tip",
+        "effective guide spacing"
+      ],
+      "tags": [
+        "guides",
+        "guide spacing",
+        "layout",
+        "measurement",
+        "reference point"
+      ],
+      "source": "Arithmetic on positions measured from one end of the rod. The worked figures are recalculated by K-Labs automated tests; the Studio statement is checked against Studio itself.",
+      "related": [
+        "how-should-i-record-measurements-in-millimetres-and-inches",
+        "why-do-calculations-differ-from-measurements-on-the-rod"
+      ],
+      "sections": [
+        {
+          "heading": "Position and spacing",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A guide's position is its distance from one fixed end of the rod. The spacing between two guides is the difference between their positions. For guides at 110, 235 and 380 mm from the tip:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Tip to guide 1: 110 mm",
+                "Guide 1 to guide 2: 235 − 110 = 125 mm",
+                "Guide 2 to guide 3: 380 − 235 = 145 mm"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Use the same point on every guide",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Measure to the same feature on every guide, such as the ring centre. If one guide is measured to its foot instead, both spacings next to it are wrong by the distance from foot to ring centre: one too long, the other too short."
+            },
+            {
+              "type": "figure",
+              "src": "/assets/knowledge/guide-measuring-point.svg",
+              "alt": "Three guides at 110, 235 and 380 mm from the tip. Guide 2 is measured to its foot end, 7 mm further, so its spacings read 132 and 138 mm instead of 125 and 145 mm.",
+              "caption": "Measured to its foot, guide 2 makes one spacing 7 mm too long and the next 7 mm too short.",
+              "width": 720,
+              "height": 340
+            }
+          ]
+        },
+        {
+          "heading": "From the tip or from the butt",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The two are linked by the rod's length: distance from the butt = rod length − distance from the tip. On a 2100 mm rod, a guide 380 mm from the tip is 1720 mm from the butt. Spacings come out the same either way, but a list that mixes the two does not add up."
+            }
+          ]
+        },
+        {
+          "heading": "Comparing two layouts",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Before comparing guide tables from different sources, check that both measure from the same end, to the same point on each guide, in the same unit. Otherwise one rod can look like two different layouts."
+            }
+          ]
+        },
+        {
+          "heading": "In Studio",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Workshop → Guide Setup lists each guide's position measured from the tip, in the measurement units chosen in Settings."
+            },
+            {
+              "type": "p",
+              "text": "For a worked spinning layout, see guide spacing on a spinning rod. You can try Guide Setup with sample figures in the Studio demonstration."
+            }
+          ]
+        }
+      ],
+      "seoTitle": "How to Measure Rod Guide Positions and Spacing | K-Labs Studio",
+      "metaDescription": "Measuring rod guide positions: one reference end, one point on every guide, the foot-versus-ring-centre error shown, and tip-to-butt conversion."
     },
     {
-      // Verified 27 Nov 2026 (batch 01): calculations recomputed by tests; Studio template statements checked against its code.
-      id:'how-do-i-verify-a-printed-wrap-template-is-to-scale',
-      category:'techniques',
-      status:'verified',
-      updated:'2026-11-27',
-      title:'How to check a printed wrap template is to scale',
-      summary:'For a full-circumference template, compare its printed width with the stated circumference. For a diamond marking guide, measure along a mark column.',
-      aliases:['How do I verify a printed wrap template is to scale','print template at 100%','printed template wrong size','wrap template scale','actual size printing'],
-      tags:['thread wrap','template','printing','scale','circumference','Thread Design Studio'],
-      source:'Arithmetic: a full-size wrap template is one circumference wide. The worked figures are recalculated by K-Labs automated tests; the Thread Design Studio statements are checked against Studio itself.',
-      related:['how-do-i-convert-circumference-to-diameter'],
-      sections:[
-        {heading:'Why the width matters',blocks:[
-          {type:'p',text:'A full-circumference wrapping template is drawn one circumference wide. Print scaling changes the dimensions of that pattern. A diamond marking guide is a different layout, with two columns of axial marks. Its page width does not represent the rod circumference.'}
-        ]},
-        {heading:'The check',blocks:[
-          {type:'steps',items:[
-            'Print with page scaling turned off (actual size, or 100%).',
-            'On a full-circumference template, measure the outlined pattern width with a ruler.',
-            'Compare that width with the printed circumference, allowing for rounding on the label.'
-          ]}
-        ]},
-        {heading:'Working out the scale',blocks:[
-          {type:'p',text:'Scale = measured width ÷ stated circumference × 100. A template stating 37.7 mm that measures 35.8 mm is approximately 95% of actual size. Reprint with scaling turned off rather than correcting by hand.'}
-        ]},
-        {heading:'In Studio',blocks:[
-          {type:'p',text:'The grid wrapping template in Thread Design Studio prints the rod diameter, circumference and mark spacing. Its outlined pattern is one circumference wide. On the diamond marking guide, compare the distance between two consecutive marks in the same column with the printed crossing spacing. Use actual size for both.'}
-        ]}
-      ]
+      "id": "how-do-i-verify-a-printed-wrap-template-is-to-scale",
+      "category": "techniques",
+      "status": "verified",
+      "updated": "2026-12-27",
+      "title": "How to check a printed wrap template is to scale",
+      "summary": "For a full-circumference template, compare its printed width with the stated circumference. For a diamond marking guide, measure along a mark column.",
+      "aliases": [
+        "How do I verify a printed wrap template is to scale",
+        "print template at 100%",
+        "printed template wrong size",
+        "wrap template scale",
+        "actual size printing"
+      ],
+      "tags": [
+        "thread wrap",
+        "template",
+        "printing",
+        "scale",
+        "circumference",
+        "Thread Design Studio"
+      ],
+      "source": "Arithmetic: a full-size wrap template is one circumference wide. The worked figures are recalculated by K-Labs automated tests; the Thread Design Studio statements are checked against Studio itself.",
+      "related": [
+        "how-do-i-convert-circumference-to-diameter"
+      ],
+      "sections": [
+        {
+          "heading": "Why the width matters",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A full-circumference wrapping template is drawn one circumference wide. Print scaling changes the dimensions of that pattern. A diamond marking guide is a different layout, with two columns of axial marks. Its page width does not represent the rod circumference."
+            }
+          ]
+        },
+        {
+          "heading": "The check",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                "Print with page scaling turned off (actual size, or 100%).",
+                "On a full-circumference template, measure the outlined pattern width with a ruler.",
+                "Compare that width with the printed circumference, allowing for rounding on the label."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Working out the scale",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Scale = measured width ÷ stated circumference × 100. A template stating 37.7 mm that measures 35.8 mm is approximately 95% of actual size. Reprint with scaling turned off rather than correcting by hand."
+            }
+          ]
+        },
+        {
+          "heading": "Grip wrap templates use a check line",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The Grip Wrap cut template is a different print. It shows the cut shape for the tape ends, not one circumference of the grip, so its width cannot be checked against the circumference. Instead it carries a 50 mm check line marked “measure this after printing”. If that line does not measure 50 mm, fix the printer scaling and print again."
+            },
+            {
+              "type": "p",
+              "text": "You can try both templates with sample figures in the Studio demonstration."
+            }
+          ]
+        },
+        {
+          "heading": "In Studio",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The grid wrapping template in Thread Design Studio prints the rod diameter, circumference and mark spacing. Its outlined pattern is one circumference wide. On the diamond marking guide, compare the distance between two consecutive marks in the same column with the printed crossing spacing. Use actual size for both."
+            }
+          ]
+        }
+      ],
+      "seoTitle": "How to Check a Printed Wrap Template Is to Scale | K-Labs Studio",
+      "metaDescription": "Check a printed rod wrap template: measure a full-circumference pattern’s width, work out the scale, and use the grip template’s 50 mm check line."
     },
     {
-      // Verified 27 Nov 2026 (batch 01): every figure is a calculation recomputed by tests.
-      id:'why-do-calculations-differ-from-measurements-on-the-rod',
-      category:'troubleshooting',
-      status:'verified',
-      updated:'2026-11-27',
-      title:'Why calculated and measured figures differ',
-      summary:'Rounded inputs, mixed units and different reference points make a correct calculation disagree with the rod. Check each before doubting the formula.',
-      aliases:['Why do calculations differ from measurements on the rod','calculation does not match measurement','calculator wrong','measurement mismatch'],
-      tags:['measurement','calculator','rounding','units','reference point'],
-      source:'Arithmetic. The worked figures are recalculated by K-Labs automated tests.',
-      related:['how-should-i-record-measurements-in-millimetres-and-inches','how-should-i-measure-guide-positions','how-do-i-convert-circumference-to-diameter'],
-      sections:[
-        {heading:'Inputs that are slightly off',blocks:[
-          {type:'p',text:'A calculation is only as close as its inputs. A blank measured as 12.0 mm that is really 12.1 mm gives a circumference of 37.70 mm instead of 38.01 mm: 0.31 mm short.'}
-        ]},
-        {heading:'Mixed units',blocks:[
-          {type:'p',text:'A figure in inches read as millimetres is 25.4 times too small: 12 in is 304.8 mm, not 12 mm. Errors this large usually mean a unit mix-up.'}
-        ]},
-        {heading:'Different reference points',blocks:[
-          {type:'p',text:'Distances measured from opposite ends are complements: distance from the butt = rod length − distance from the tip. On a 2100 mm rod, guides 380 mm and 500 mm from the tip are 1720 mm and 1600 mm from the butt. Convert each position before comparing. A constant difference instead suggests checking for a displaced zero or a consistently different measurement point.'}
-        ]},
-        {heading:'Check in this order',blocks:[
-          {type:'steps',items:[
-            'Confirm both figures are in the same unit.',
-            'Confirm both are measured from the same end and to the same point.',
-            'Re-measure the inputs, then recalculate from the new figures.'
-          ]}
-        ]}
-      ]
+      "id": "why-do-calculations-differ-from-measurements-on-the-rod",
+      "category": "troubleshooting",
+      "status": "verified",
+      "updated": "2026-12-27",
+      "title": "Why calculated and measured figures differ",
+      "summary": "Rounded inputs, mixed units and different reference points make a correct calculation disagree with the rod. Check each before doubting the formula.",
+      "aliases": [
+        "Why do calculations differ from measurements on the rod",
+        "calculation does not match measurement",
+        "calculator wrong",
+        "measurement mismatch"
+      ],
+      "tags": [
+        "measurement",
+        "calculator",
+        "rounding",
+        "units",
+        "reference point"
+      ],
+      "source": "Arithmetic. The worked figures are recalculated by K-Labs automated tests.",
+      "related": [
+        "how-should-i-record-measurements-in-millimetres-and-inches",
+        "how-should-i-measure-guide-positions",
+        "how-do-i-convert-circumference-to-diameter"
+      ],
+      "sections": [
+        {
+          "heading": "Inputs that are slightly off",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A calculation is only as close as its inputs. A blank measured as 12.0 mm that is really 12.1 mm gives a circumference of 37.70 mm instead of 38.01 mm: 0.31 mm short."
+            },
+            {
+              "type": "p",
+              "text": "The fix is a better input; see measuring a blank’s diameter."
+            }
+          ]
+        },
+        {
+          "heading": "Mixed units",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A figure in inches read as millimetres is 25.4 times too small: 12 in is 304.8 mm, not 12 mm. Errors this large usually mean a unit mix-up."
+            }
+          ]
+        },
+        {
+          "heading": "Different reference points",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Distances measured from opposite ends are complements: distance from the butt = rod length − distance from the tip. On a 2100 mm rod, guides 380 mm and 500 mm from the tip are 1720 mm and 1600 mm from the butt. Convert each position before comparing. A constant difference instead suggests checking for a displaced zero or a consistently different measurement point."
+            }
+          ]
+        },
+        {
+          "heading": "Offset or scale?",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Compare the errors at several points. A constant offset is the same everywhere; a scale error grows with distance."
+            },
+            {
+              "type": "table",
+              "caption": "Two kinds of error, illustrative figures",
+              "columns": [
+                "Planned position from the tip",
+                "Tape hooked 5 mm short (offset)",
+                "Template printed at 98% (scale)"
+              ],
+              "rows": [
+                [
+                  "100 mm",
+                  "reads 105 mm",
+                  "reads 98 mm"
+                ],
+                [
+                  "500 mm",
+                  "reads 505 mm",
+                  "reads 490 mm"
+                ],
+                [
+                  "1000 mm",
+                  "reads 1005 mm",
+                  "reads 980 mm"
+                ]
+              ],
+              "layout": "stack"
+            },
+            {
+              "type": "p",
+              "text": "An offset leaves every spacing correct, so check the zero or the start point. A scale error makes every spacing wrong by the same percentage, so check the printer scaling or the tape."
+            }
+          ]
+        },
+        {
+          "heading": "Check in this order",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                "Confirm both figures are in the same unit.",
+                "Confirm both are measured from the same end and to the same point.",
+                "Re-measure the inputs, then recalculate from the new figures."
+              ]
+            }
+          ]
+        }
+      ],
+      "seoTitle": "Why Rod Calculations Differ From Measurements | K-Labs Studio",
+      "metaDescription": "Why a correct rod calculation can disagree with the rod: input error, mixed units, reference points, and telling a constant offset from a scale error."
     },
     {
-      // Verified 27 Nov 2026 (batch 01): every figure is a calculation recomputed by tests.
-      id:'how-should-i-compare-component-cost-and-selling-price',
-      category:'faqs',
-      status:'verified',
-      updated:'2026-11-27',
-      title:'Margin and markup: what is the difference?',
-      summary:'Markup is profit as a share of the cost; margin is profit as a share of the selling price. The same sale gives two different percentages.',
-      aliases:['How should I compare component cost and selling price','margin vs markup','markup vs margin','markup percentage','margin percentage','price for a target margin'],
-      tags:['pricing','margin','markup','profit','cost','tax'],
-      source:'Arithmetic. The worked figures are recalculated by K-Labs automated tests.',
-      related:['how-to-price-a-custom-fishing-rod'],
-      sections:[
-        {heading:'The formulas',blocks:[
-          {type:'list',items:['Profit = selling price − cost','Markup = profit ÷ cost × 100','Margin = profit ÷ selling price × 100']}
-        ]},
-        {heading:'Worked example',blocks:[
-          {type:'p',text:'A component bought for $40 and sold for $60 makes $20 profit. That is a 50% markup but a 33.3% margin.'}
-        ]},
-        {heading:'Converting between them',blocks:[
-          {type:'list',items:['Margin = markup ÷ (100 + markup) × 100','Markup = margin ÷ (100 − margin) × 100']},
-          {type:'p',text:'A 50% markup is a 33.3% margin, and a 50% margin needs a 100% markup.'}
-        ]},
-        {heading:'Pricing for a target margin',blocks:[
-          {type:'p',text:'Selling price = cost ÷ (1 − margin ÷ 100). For a 40% margin on a $40 cost: $40 ÷ 0.6 = $66.67.'}
-        ]},
-        {heading:'Leave tax out of both figures',blocks:[
-          {type:'p',text:'Compare like with like. If the selling price includes a sales tax such as GST, take the tax out before working out margin or markup: at a 15% rate, a $69.00 tax-inclusive price is $60.00 before tax.'}
-        ]}
-      ]
+      "id": "how-should-i-compare-component-cost-and-selling-price",
+      "category": "faqs",
+      "status": "verified",
+      "updated": "2026-12-27",
+      "title": "Margin and markup: what is the difference?",
+      "summary": "Markup is profit as a share of the cost; margin is profit as a share of the selling price. The same sale gives two different percentages.",
+      "aliases": [
+        "How should I compare component cost and selling price",
+        "margin vs markup",
+        "markup vs margin",
+        "markup percentage",
+        "margin percentage",
+        "price for a target margin"
+      ],
+      "tags": [
+        "pricing",
+        "margin",
+        "markup",
+        "profit",
+        "cost",
+        "tax"
+      ],
+      "source": "Arithmetic. The worked figures are recalculated by K-Labs automated tests.",
+      "related": [
+        "how-to-price-a-custom-fishing-rod"
+      ],
+      "sections": [
+        {
+          "heading": "The formulas",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Profit = selling price − cost",
+                "Markup = profit ÷ cost × 100",
+                "Margin = profit ÷ selling price × 100"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Worked example",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A component bought for $40 and sold for $60 makes $20 profit. That is a 50% markup but a 33.3% margin."
+            }
+          ]
+        },
+        {
+          "heading": "Converting between them",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Margin = markup ÷ (100 + markup) × 100",
+                "Markup = margin ÷ (100 − margin) × 100"
+              ]
+            },
+            {
+              "type": "p",
+              "text": "A 50% markup is a 33.3% margin, and a 50% margin needs a 100% markup."
+            }
+          ]
+        },
+        {
+          "heading": "Pricing for a target margin",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Selling price = cost ÷ (1 − margin ÷ 100). For a 40% margin on a $40 cost: $40 ÷ 0.6 = $66.67."
+            }
+          ]
+        },
+        {
+          "heading": "Edge cases",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Price equal to cost: both are 0%.",
+                "Price below cost: both are negative, a loss.",
+                "Margin can approach but never reach 100%, because profit is always less than the price. Markup has no upper limit.",
+                "A free item has no margin: dividing by a zero price is undefined."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Leave tax out of both figures",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Compare like with like. If the selling price includes a sales tax such as GST, take the tax out before working out margin or markup: at a 15% rate, a $69.00 tax-inclusive price is $60.00 before tax."
+            }
+          ]
+        }
+      ],
+      "seoTitle": "Margin and Markup: Component Cost vs Selling Price | K-Labs Studio",
+      "metaDescription": "Compare component cost and selling price: margin and markup formulas, a worked example, converting between them, edge cases and taking GST out first."
     },
     // Verified 29 Nov 2026 (SEO guide 1): every figure is recalculated by tests/knowledge-articles.test.cjs.
     {
       "id": "how-to-price-a-custom-fishing-rod",
       "category": "faqs",
       "status": "verified",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "title": "How to Price a Custom Fishing Rod — Costs, Labour & Your Return",
       "summary": "Price a custom rod from its parts list: count every component, set a selling price, then check Your Return and what it pays you per hour.",
       "aliases": [
@@ -16102,7 +16618,7 @@
         "quote",
         "business"
       ],
-      "source": "Rod-building practice and arithmetic. Every worked figure is recalculated by K-Labs automated tests; statements about Studio are checked against Studio's code.",
+      "source": "Rod-building practice and arithmetic. Every worked figure is recalculated by K-Labs automated tests; statements about Studio are checked against Studio's code. | Inland Revenue: registering for GST (https://www.ird.govt.nz/gst/registering-for-gst). Checked 27 Dec 2026.",
       "related": [
         "how-should-i-compare-component-cost-and-selling-price",
         "what-information-should-i-collect-before-quoting-a-custom-rod",
@@ -16180,7 +16696,7 @@
             },
             {
               "type": "p",
-              "text": "Count all the hours you are at the bench or on the job: talking the customer through options, ordering parts, fitting the grip and seat, spacing and static-testing the guides, wrapping, each coat of finish, and the final check. Curing time does not count, but the visits to turn the rod and mix finish do. Time a few builds honestly; most builders find their first guess is short."
+              "text": "Count all the hours you are at the bench or on the job: talking the customer through options, ordering parts, fitting the grip and seat, spacing and static-testing the guides, wrapping, each coat of finish, and the final check. Curing time does not count, but the visits to turn the rod and mix finish do. Time a few builds and price from the real figures, not your estimate."
             }
           ]
         },
@@ -16212,6 +16728,10 @@
             {
               "type": "p",
               "text": "If you are registered for a sales tax such as GST, it is added on top of your price and passed on; it is never part of Your Return. If you are not registered, you do not charge it. Whether you need to register depends on where you are and what you earn, so check your own tax authority's rules rather than guessing."
+            },
+            {
+              "type": "p",
+              "text": "In New Zealand, Inland Revenue says you must register for GST if your turnover was at least $60,000 in the last 12 months or is expected to be in the next 12, or if you add GST to your prices. Other countries set their own rules and rates."
             }
           ]
         },
@@ -16355,8 +16875,22 @@
               "text": "Studio's demonstration builds a sample rod with fictional data, including the pricing and payments, without an account. Open the demonstration, choose Build a Rod, and watch the Components Cost, Job Price and Your Return work together."
             }
           ]
+        },
+        {
+          "heading": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Inland Revenue: registering for GST"
+            },
+            {
+              "type": "p",
+              "text": "Sources checked 27 December 2026."
+            }
+          ]
         }
-      ]
+      ],
+      "seoTitle": "How to Price a Custom Fishing Rod — Costs, Labour & Your Return | K-Labs Studio"
     }
   ]);
 
@@ -16553,6 +17087,42 @@
   // Link the named primary guidance where readers need it to apply the article.
   // Inline links: each label is linked where it first appears in a paragraph of that article.
   const ARTICLE_LINKS=Object.freeze({
+    "what-is-the-kr-concept-guide-system":[
+      ["Fuji MC and KW frames", "/knowledge/fuji-mc-guides/"],
+      ["Fuji guide layout reference", "https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf"],
+    ],
+    "how-do-i-verify-a-printed-wrap-template-is-to-scale":[
+      ["Studio demonstration", "/?demo"],
+    ],
+    "why-do-calculations-differ-from-measurements-on-the-rod":[
+      ["measuring a blank’s diameter", "/knowledge/how-do-i-measure-a-blank-s-diameter-accurately/"],
+    ],
+    "how-should-i-compare-component-cost-and-selling-price":[
+
+    ],
+    "how-to-practise-wrapping-a-rod-guide":[
+      ["complete rod-building guide", "/knowledge/complete-rod-building-guide/guide-thread-wrapping/"],
+      ["chapter 8 of the complete guide", "/knowledge/complete-rod-building-guide/guide-thread-wrapping/"],
+    ],
+    "how-do-i-use-a-grip-wrap-calculator":[
+      ["checking a printed wrap template", "/knowledge/how-do-i-verify-a-printed-wrap-template-is-to-scale/"],
+    ],
+    "how-should-i-record-measurements-in-millimetres-and-inches":[
+
+    ],
+    "how-do-i-convert-circumference-to-diameter":[
+      ["measuring a blank’s diameter", "/knowledge/how-do-i-measure-a-blank-s-diameter-accurately/"],
+    ],
+    "how-should-i-measure-guide-positions":[
+      ["guide spacing on a spinning rod", "/knowledge/how-do-i-determine-guide-spacing-on-a-spinning-rod/"],
+      ["Studio demonstration", "/?demo"],
+    ],
+    "how-to-price-a-custom-fishing-rod":[
+      ["Margin and markup: what is the difference?", "/knowledge/how-should-i-compare-component-cost-and-selling-price/"],
+      ["What to ask before quoting a custom rod", "/knowledge/what-information-should-i-collect-before-quoting-a-custom-rod/"],
+      ["Recording a customer deposit on a rod build", "/knowledge/how-should-i-record-a-customer-deposit/"],
+      ["Open the demonstration", "/?demo"],
+    ],
     "how-do-i-select-a-tip-top-guide":[
       ["K-Labs damaged tip-top insert guide", "https://klabs.co.nz/how-to-replace-a-fishing-rod-tip/"],
     ],
@@ -17350,19 +17920,7 @@
       ["Anglers Resource: MC range and model options", "https://anglersresource.net/product/next-generation-tangle-free-guide/"],
       ["Mud Hole: listed MC ring, size and frame variants", "https://mudhole.com/products/fuji-mc-concept-guides"],
     ],
-    'how-to-practise-wrapping-a-rod-guide': [['complete rod-building guide','/knowledge/complete-rod-building-guide/guide-thread-wrapping/']],
 
-    'what-is-the-kr-concept-guide-system':[
-      ['Fuji MC and KW frames','/knowledge/fuji-mc-guides/'],
-      ['Fuji guide layout reference','https://www.fujitackle.com/cms-fuji/wp-content/uploads/2023/04/01_intro.pdf'],
-    ],
-    'how-do-i-use-a-grip-wrap-calculator': [['checking a printed wrap template','/knowledge/how-do-i-verify-a-printed-wrap-template-is-to-scale/']],
-    'how-to-price-a-custom-fishing-rod':[
-      ['Margin and markup: what is the difference?','/knowledge/how-should-i-compare-component-cost-and-selling-price/'],
-      ['What to ask before quoting a custom rod','/knowledge/what-information-should-i-collect-before-quoting-a-custom-rod/'],
-      ['Recording a customer deposit on a rod build','/knowledge/how-should-i-record-a-customer-deposit/'],
-      ['Open the demonstration','/?demo'],
-    ],
   });
   function articleParagraph(articleId,text){
     let parts=[{text}];

@@ -161,3 +161,30 @@ test('batch 01: merged questions find their one article', () => {
     assert.equal(kb.search(q)[0]?.article.id, id, q);
   }
 });
+
+// ---------- Remediation batch 15 (27 Dec 2026) ----------
+test('batch 15 figures: fractional rounding, oval section, offset vs scale, grip calculator output', () => {
+  const u = article('how-should-i-record-measurements-in-millimetres-and-inches');
+  for (const s of ['To the nearest 1/16 in that is 11 13/16 in, which is 300.04 mm', 'To the nearest 1/8 in it is 11 3/4 in, which is 298.45 mm, 1.55 mm short']) has(u, s);
+  const inches = 300 / 25.4;
+  assert.equal(Math.round(inches * 16), 189); assert.equal(189 / 16, 11 + 13 / 16); assert.equal(fixed(189 / 16 * 25.4, 2), '300.04');
+  assert.equal(Math.round(inches * 8), 94); assert.equal(94 / 8, 11.75); assert.equal(fixed(11.75 * 25.4, 2), '298.45'); assert.equal(fixed(300 - 11.75 * 25.4, 2), '1.55');
+  const c = article('how-do-i-convert-circumference-to-diameter');
+  has(c, 'is about 38.02 mm around');
+  const [a, b] = [6.2, 5.9]; const h = ((a - b) / (a + b)) ** 2; // Ramanujan's ellipse perimeter approximation
+  assert.equal(fixed(Math.PI * (a + b) * (1 + 3 * h / (10 + Math.sqrt(4 - 3 * h))), 2), '38.02');
+  assert.ok(12.2 > 38.02 / Math.PI && 12.2 < 12.4, 'the bore passes the circumference test but not the widest direction');
+  const tables = (id) => JSON.stringify(kb.ARTICLES.find((x) => x.id === id).sections); // includes table cells
+  const o = tables('why-do-calculations-differ-from-measurements-on-the-rod');
+  for (const [planned, offset, scaled] of [[100, 105, 98], [500, 505, 490], [1000, 1005, 980]]) {
+    has(o, `reads ${offset} mm`); has(o, `reads ${scaled} mm`);
+    assert.equal(planned + 5, offset); assert.equal(Math.round(planned * 0.98), scaled);
+  }
+  const g = tables('how-do-i-use-a-grip-wrap-calculator');
+  for (const s of ['11.90', '942.478 mm', '989.6 mm', '78.5 × 120 ÷ 10']) has(g, s);
+  const src = read('js/ui.js'); const start = src.indexOf('function gripWrapCoverage'); const end = src.indexOf('// Square, flush finished end');
+  const gripWrapCoverage = new Function('numberOrZero', `${src.slice(start, end)}; return gripWrapCoverage;`)((v) => Number(v) || 0);
+  const out = gripWrapCoverage(25, 25, 120, 10);
+  assert.equal(out.revolutions.toFixed(2), '11.90'); assert.equal(out.lengthMm.toFixed(3), '942.478'); assert.equal((out.lengthMm * 1.05).toFixed(1), '989.6');
+  assert.match(src, /allowancePercent:5,/);
+});
